@@ -31,7 +31,8 @@
    "blocks": [
     {
      "list": [
-      "Por domínio: Resumo → A fundo (🔴/🔵) → Flashcards → Quiz da seção → Terminal → Cenários → Simulado.",
+      "<b>Comece pela 🧱 Base de TI e Nuvem</b> se algum termo (IP, porta, DNS, subnet, contêiner, criptografia...) não estiver claro. Cada lição abre com um cenário real, explica do zero com analogia e mostra a visão de segurança.",
+      "Por domínio: Resumo → A fundo (🎬 cenário, 🔴/🔵) → Flashcards → Quiz da seção → Terminal → Cenários → Simulado.",
       "<b>Caderno de erros</b>: tudo que você erra volta em 1, 3, 7, 14 e 30 dias. Faça a revisão do dia antes de estudar algo novo.",
       "<b>Pontos fracos</b>: o app mede o acerto por tópico e mostra onde treinar.",
       "<b>Simulado Geral</b>: 65 questões/90 min no peso oficial, com nota estimada de 100 a 1000."
@@ -44,6 +45,7 @@
    "blocks": [
     {
      "list": [
+      "Semana 0 (se precisar): Base de TI e Nuvem, 2 a 3 lições por dia. Faça o quiz de cada lição antes de seguir.",
       "Semana 1: Domínio 1 + Mapa de Serviços (15 min/dia).",
       "Semana 2: Domínio 2 (o seu forte: aproveite os blocos 🔴/🔵).",
       "Semana 3: Domínio 3 (o maior) + Mapa de Serviços todo dia.",

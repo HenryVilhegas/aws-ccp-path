@@ -5,6 +5,13 @@
    "title": "Infraestrutura global",
    "blocks": [
     {
+     "scene": {
+      "story": "Uma empresa brasileira vai lançar o app também na Europa e quer que os europeus tenham baixa latência, com dados de europeus guardados lá (GDPR).",
+      "ask": "Como organizar Regiões e entrega?",
+      "answer": "Uma Região na Europa (ex.: Frankfurt) para dados e aplicação dos europeus, a de São Paulo para os brasileiros, e <b>CloudFront</b> (edge locations) para conteúdo estático perto de todos."
+     }
+    },
+    {
      "list": [
       "<b>Região</b>: área geográfica com várias AZs, isolada das outras. Escolha por: compliance/soberania, latência, serviços disponíveis, preço.",
       "<b>Availability Zone</b>: um ou mais datacenters com energia/rede independentes. Multi-AZ = alta disponibilidade.",
@@ -17,6 +24,13 @@
   {
    "title": "Implantação e operação",
    "blocks": [
+    {
+     "scene": {
+      "story": "Cada ambiente (dev, teste, produção) foi criado à mão no console e nenhum é igual ao outro. Recriar leva uma semana.",
+      "ask": "Como resolver?",
+      "answer": "<b>Infraestrutura como código</b> com <b>CloudFormation</b> (ou CDK): o ambiente vira um arquivo versionado, recriado igual em minutos. Para operar servidores em massa, <b>Systems Manager</b>."
+     }
+    },
     {
      "list": [
       "Acesso: <b>Console</b>, <b>CLI</b>, <b>SDKs</b>, APIs. Acesso programático usa credenciais (de preferência temporárias).",
@@ -32,6 +46,13 @@
    "title": "Computação",
    "blocks": [
     {
+     "scene": {
+      "story": "Um processamento de relatórios roda 1 vez por noite por 20 minutos, numa EC2 ligada 24 h. Outro sistema roda o ano inteiro, estável.",
+      "ask": "Que opção de computação e de preço para cada um?",
+      "answer": "Os relatórios: <b>Lambda</b> (se couber em 15 min) ou <b>Spot/Fargate</b> agendado, pagando só o tempo usado. O sistema estável: EC2 com <b>Savings Plans</b> ou instâncias reservadas."
+     }
+    },
+    {
      "list": [
       "<b>EC2</b>: VMs. Famílias: uso geral (M/T), compute (C), memória (R/X), storage (I/D), acelerada (P/G/Inf).",
       "<b>Auto Scaling</b> + <b>Elastic Load Balancing</b> (ALB camada 7, NLB camada 4, GWLB).",
@@ -45,6 +66,13 @@
   {
    "title": "Armazenamento",
    "blocks": [
+    {
+     "scene": {
+      "story": "A empresa guarda vídeos acessados muito no primeiro mês e quase nunca depois. Tudo está em S3 Standard.",
+      "ask": "Como reduzir o custo sem trabalho manual?",
+      "answer": "<b>Lifecycle</b> do S3: mover para Standard-IA depois de 30 dias e para Glacier depois de 90. Se o padrão de acesso for imprevisível, <b>S3 Intelligent-Tiering</b> move sozinho."
+     }
+    },
     {
      "list": [
       "<b>S3</b>: objetos, 11 noves de durabilidade. Classes: Standard, Intelligent-Tiering, Standard-IA, One Zone-IA, Glacier Instant/Flexible/Deep Archive. Lifecycle policies.",
@@ -60,6 +88,13 @@
    "title": "Bancos de dados",
    "blocks": [
     {
+     "scene": {
+      "story": "O banco MySQL da loja trava na Black Friday porque muitas consultas leem o mesmo catálogo de produtos.",
+      "ask": "Duas formas de aliviar o banco?",
+      "answer": "<b>Read replicas</b> no RDS/Aurora para dividir as leituras e cache com <b>ElastiCache</b> para as consultas repetidas. Para disponibilidade (não desempenho), <b>Multi-AZ</b>."
+     }
+    },
+    {
      "list": [
       "Relacional: <b>RDS</b> (MySQL, PostgreSQL, MariaDB, Oracle, SQL Server, Db2) e <b>Aurora</b> (compatível MySQL/PostgreSQL, mais performance). Multi-AZ e read replicas.",
       "NoSQL: <b>DynamoDB</b> (chave-valor, serverless, milissegundos). Cache: <b>ElastiCache</b>, <b>MemoryDB</b>.",
@@ -72,6 +107,13 @@
   {
    "title": "Redes e entrega de conteúdo",
    "blocks": [
+    {
+     "scene": {
+      "story": "A matriz precisa de uma conexão privada, estável e de alta banda entre o datacenter e a AWS. Hoje usam a internet comum.",
+      "ask": "Quais as opções?",
+      "answer": "<b>Site-to-Site VPN</b> (rápida de montar, cifrada, pela internet) ou <b>Direct Connect</b> (link dedicado, privado, banda e latência estáveis). Muitas empresas usam Direct Connect com VPN de backup."
+     }
+    },
     {
      "list": [
       "<b>VPC</b>: rede isolada. Subnet pública (rota para <b>Internet Gateway</b>) e privada (saída via <b>NAT gateway</b>).",
@@ -87,6 +129,13 @@
    "title": "IA/ML e analytics",
    "blocks": [
     {
+     "scene": {
+      "story": "O atendimento quer transcrever ligações, detectar o sentimento do cliente e traduzir para o inglês, sem time de cientistas de dados.",
+      "ask": "Quais serviços prontos usar?",
+      "answer": "<b>Transcribe</b> (voz → texto), <b>Comprehend</b> (sentimento) e <b>Translate</b> (tradução). Para criar modelos próprios, <b>SageMaker</b>; para IA generativa, <b>Bedrock</b>."
+     }
+    },
+    {
      "list": [
       "IA prontas: <b>Rekognition</b> (imagem/vídeo), <b>Comprehend</b> (sentimento/NLP), <b>Translate</b>, <b>Transcribe</b> (voz→texto), <b>Polly</b> (texto→voz), <b>Lex</b> (chatbot), <b>Textract</b> (texto de documentos), <b>Kendra</b> (busca).",
       "<b>SageMaker AI</b>: construir/treinar/implantar modelos. <b>Bedrock</b>: modelos de IA generativa via API. <b>Amazon Q</b>: assistente de IA.",
@@ -98,6 +147,13 @@
   {
    "title": "Integração e outros serviços",
    "blocks": [
+    {
+     "scene": {
+      "story": "Quando o site recebe um pedido, ele chama direto o sistema de estoque. Se o estoque cai, o pedido se perde.",
+      "ask": "Como desacoplar?",
+      "answer": "Colocar uma fila <b>SQS</b> entre os dois: o site deixa o pedido na fila e o estoque processa quando puder. Para avisar vários sistemas ao mesmo tempo, <b>SNS</b>; para orquestrar etapas, <b>Step Functions</b>."
+     }
+    },
     {
      "list": [
       "<b>SQS</b>: fila, desacopla componentes. <b>SNS</b>: pub/sub, notificações (e-mail, SMS, push). <b>EventBridge</b>: barramento de eventos/agendamento. <b>Step Functions</b>: orquestra fluxos.",

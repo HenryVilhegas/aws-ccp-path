@@ -9,6 +9,7 @@ Abrir o `index.html` direto (file://) não funciona: o navegador bloqueia o carr
 
 ## Módulos
 - **0 · Plano e Visão Geral**: formato da prova, por que CLF-C02 (e não AI Practitioner) para defesa, plano de 4 semanas, palavras-chave da prova e próximos passos (Security Specialty).
+- **🧱 Base de TI e Nuvem (do zero)**: 14 lições para quem quer entender de verdade antes dos serviços: servidor, IP/portas/protocolos, DNS e HTTPS, firewall/NAT/rede privada, virtualização e contêineres, armazenamento bloco/arquivo/objeto, bancos de dados, datacenter e disponibilidade, por que a nuvem existe, IaaS/PaaS/SaaS e responsabilidade, identidade, criptografia, logs/backup/DR e uma arquitetura completa. Cada lição: **🎬 cenário real** com pergunta e resposta escondida, **🧠 analogia**, explicação, **☁️ como fica na AWS**, **🔴/🔵 visão de segurança** e link para o domínio da prova.
 - **1 · Conceitos de Nuvem (24%)**: benefícios, IaaS/PaaS/SaaS, Well-Architected, CAF e 7 Rs, economia.
 - **2 · Segurança e Compliance (30%)**: responsabilidade compartilhada, IAM, KMS/CloudHSM/Macie, SG x NACL, WAF/Shield, CloudTrail/GuardDuty/Inspector/Security Hub, Artifact/SCP/Control Tower.
 - **3 · Tecnologia e Serviços (34%)**: infraestrutura global, computação, storage, bancos, rede, IA/analytics, integração.
@@ -17,15 +18,16 @@ Abrir o `index.html` direto (file://) não funciona: o navegador bloqueia o carr
 - **🧪 Laboratórios**: 10 roteiros para fazer numa conta AWS sua (Free Tier/créditos): proteger a conta, alarme de custo, CloudTrail, GuardDuty + alerta por e-mail, S3 blindado, EC2 sem porta 22, simulação de chave vazada, Security Hub e limpeza final. Cada lab tem custo, passos, CLI, verificação, o que cai na prova e limpeza.
 
 ## Números
-- **510 questões** (430 nos 4 domínios, usadas no Simulado Geral, + 80 no Mapa de Serviços), 151 difíceis no estilo "qual é a MELHOR opção" e 59 de múltipla resposta.
-- **1.530 explicações de "por que não"**: toda alternativa errada de toda questão tem o motivo de estar errada.
-- **267 flashcards**, 28 desafios de terminal, 28 cenários práticos, 10 laboratórios.
+- **580 questões** (430 nos 4 domínios, usadas no Simulado Geral, + 80 no Mapa de Serviços + 70 na Base de TI), 151 difíceis no estilo "qual é a MELHOR opção" e 59 de múltipla resposta.
+- **1.740 explicações de "por que não"**: toda alternativa errada de toda questão tem o motivo de estar errada.
+- **309 flashcards**, 28 desafios de terminal, 28 cenários práticos, 10 laboratórios.
 
 ## Como o conteúdo foi revisado
 - **Escopo**: conferido contra o exam guide oficial da CLF-C02 (task statements 1.1–4.3) e a lista oficial de serviços in-scope.
 - **Base técnica**: as skills oficiais da AWS para agentes de IA ([Agent Toolkit for AWS](https://github.com/aws/agent-toolkit-for-aws)): `aws-security`, `aws-iam`, `aws-billing-and-cost-management`, `aws-compute`, `aws-storage`, `aws-networking`, `aws-database`, `setting-up-cloudtrail-multi-region`. Delas vieram, por exemplo: a separação Security Hub / Security Hub CSPM, GuardDuty Attack Sequences, os descontos atuais de Savings Plans (Compute ~66%, EC2 Instance ~72%, Database SP), o Free Tier de créditos (desde jul/2025) e pegadinhas de EC2 (instance store, quotas x capacidade).
 
 ## O que este app tem a mais que os outros
+- **Aprender por cenário**: toda seção dos 4 domínios abre com um 🎬 problema real ("a fatura subiu 40%", "credencial usada às 2h de outro país") para você pensar antes de ver o serviço que resolve.
 - **Questões de múltipla resposta** ("Escolha 2"), como na prova real.
 - **Simulado no formato da prova**: navegar entre questões, marcar 🚩 para revisão, grade de questões, trocar a resposta até finalizar, tempo no ritmo real (65 questões / 90 min).
 - **Simulado Geral** no peso oficial (24/30/34/12%) com **nota estimada de 100 a 1000** (corte 700).
@@ -54,7 +56,7 @@ Por módulo: `<id>.json` (flashcards e questões), `<id>-study.json` (resumo), `
 Opcionais, carregados se existirem: `<id>-extra.json` (mais questões/flashcards) e `<id>-pbq-extra.json` (mais cenários).
 
 Formato de questão de múltipla resposta: `"answer": [1, 3]` (índices das corretas). Uma única correta: `"answer": 2`.
-Blocos do material: `h`, `p`, `list`, `table` (primeira linha = cabeçalho), `red`/`blue`, `tip`, `warn`, `code`, `svg`, `seealso`.
+Blocos do material: `scene` (história, pergunta, resposta), `analogy`, `aws`, `h`, `p`, `list`, `table` (primeira linha = cabeçalho), `red`/`blue`, `tip`, `warn`, `code`, `svg`, `seealso`.
 
 ## Avisos
 - Questões **originais**, escritas a partir do exam guide público da CLF-C02. Não são dumps.

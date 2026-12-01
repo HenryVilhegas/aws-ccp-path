@@ -5,6 +5,13 @@
    "title": "Responsabilidade compartilhada",
    "blocks": [
     {
+     "scene": {
+      "story": "Uma instância EC2 foi invadida por uma falha no Apache que tinha patch disponível havia 3 meses.",
+      "ask": "De quem era a responsabilidade de aplicar esse patch?",
+      "answer": "Do <b>cliente</b>. No EC2 (IaaS), sistema operacional e aplicações são do cliente. A AWS cuida do hardware e do hipervisor. Ferramentas como o Systems Manager Patch Manager ajudam a automatizar."
+     }
+    },
+    {
      "list": [
       "AWS: segurança <b>DA</b> nuvem (datacenter, hardware, rede física, hypervisor, infraestrutura dos serviços gerenciados).",
       "Cliente: segurança <b>NA</b> nuvem (dados, IAM, configuração, SO em EC2, Security Groups, criptografia).",
@@ -17,6 +24,13 @@
   {
    "title": "IAM e gestão de acesso",
    "blocks": [
+    {
+     "scene": {
+      "story": "O time de dev usa um único usuário 'admin' com a mesma senha, sem MFA, e a access key dele está no código do projeto.",
+      "ask": "Liste o que está errado e como corrigir.",
+      "answer": "Conta compartilhada (sem rastreio de quem fez o quê), sem MFA, permissão excessiva e chave fixa no código. Correção: um login por pessoa no <b>IAM Identity Center</b> com MFA, grupos com permissões mínimas e <b>roles</b> no lugar das chaves."
+     }
+    },
     {
      "list": [
       "<b>Root user</b>: só para tarefas que exigem root. Ativar MFA, não criar access keys.",
@@ -33,6 +47,13 @@
    "title": "Proteção de dados e criptografia",
    "blocks": [
     {
+     "scene": {
+      "story": "Um auditor pergunta: 'como vocês garantem que os dados de cartão estão protegidos no banco e no caminho até ele, e quem pode usar a chave?'",
+      "ask": "Que serviços respondem a cada parte?",
+      "answer": "Em repouso: criptografia do RDS/S3 com <b>KMS</b>. Em trânsito: <b>TLS</b> com certificado do <b>ACM</b>. Quem usa a chave: <b>key policy</b> no KMS e o registro de cada uso no <b>CloudTrail</b>."
+     }
+    },
+    {
      "list": [
       "Em repouso: <b>KMS</b> (chaves gerenciadas, integração com S3/EBS/RDS). <b>CloudHSM</b>: HSM dedicado (FIPS 140-3 nível 3), você controla as chaves.",
       "Em trânsito: TLS. <b>ACM</b> emite e renova certificados SSL/TLS de graça para ELB/CloudFront.",
@@ -44,6 +65,13 @@
   {
    "title": "Segurança de rede e proteção",
    "blocks": [
+    {
+     "scene": {
+      "story": "O site sofre picos de tráfego falso e tentativas de SQL injection toda semana.",
+      "ask": "Que camadas colocar na frente da aplicação?",
+      "answer": "<b>AWS Shield</b> (DDoS; o Standard já vem incluído), <b>AWS WAF</b> (regras contra SQL injection/XSS) no CloudFront ou ALB, e Security Groups deixando a aplicação acessível só a partir do balanceador."
+     }
+    },
     {
      "list": [
       "<b>Security Group</b>: firewall da instância, <b>stateful</b>, só regras de permitir.",
@@ -59,6 +87,13 @@
    "title": "Detecção e monitoramento",
    "blocks": [
     {
+     "scene": {
+      "story": "Às 2h da manhã, uma credencial de um desenvolvedor faz chamadas de API a partir de um IP de outro país e começa a criar instâncias.",
+      "ask": "Que serviço detecta isso e como o time fica sabendo?",
+      "answer": "<b>GuardDuty</b> detecta o comportamento anormal (analisa CloudTrail, VPC Flow Logs e DNS). O achado vai para o <b>EventBridge</b>, que avisa por <b>SNS</b> ou aciona uma Lambda para bloquear. O <b>Security Hub</b> centraliza tudo."
+     }
+    },
+    {
      "list": [
       "<b>CloudTrail</b>: quem fez qual chamada de API, quando, de onde (auditoria).",
       "<b>CloudWatch</b>: métricas, logs, alarmes. <b>Config</b>: histórico de configuração e regras de compliance.",
@@ -73,6 +108,13 @@
   {
    "title": "Compliance e governança",
    "blocks": [
+    {
+     "scene": {
+      "story": "Um cliente grande pede o relatório SOC 2 e o certificado ISO 27001 da infraestrutura antes de assinar o contrato.",
+      "ask": "Onde conseguir esses documentos da AWS?",
+      "answer": "No <b>AWS Artifact</b>, que disponibiliza os relatórios de compliance da AWS sob demanda. Para provar que a SUA configuração está conforme, use <b>AWS Config</b> e <b>Audit Manager</b>."
+     }
+    },
     {
      "list": [
       "<b>AWS Artifact</b>: relatórios de compliance da AWS (SOC, PCI, ISO) e acordos (BAA).",

@@ -1,0 +1,1045 @@
+{
+ "level": "base",
+ "sections": [
+  {
+   "title": "O que é um servidor",
+   "blocks": [
+    {
+     "scene": {
+      "story": "Uma padaria quer vender pelo site. O dono pergunta: 'meu notebook não serve? Por que preciso de um servidor?'",
+      "ask": "O que um servidor tem de diferente do notebook dele?",
+      "answer": "Na peça, quase nada: é um computador. A diferença é o <b>papel</b> e o <b>jeito de operar</b>: fica ligado 24 h, em lugar com energia e internet estáveis, acessível por um endereço fixo, e aguenta muitos clientes ao mesmo tempo. Se o notebook fechar a tampa, o site sai do ar."
+     }
+    },
+    {
+     "analogy": "Pense num restaurante: o <b>cliente</b> (navegador) faz o pedido, o <b>garçom</b> (rede) leva, a <b>cozinha</b> (servidor) prepara e devolve. A CPU é o cozinheiro, a RAM é a bancada (rápida, mas limpa no fim do dia) e o disco é a despensa (guarda tudo)."
+    },
+    {
+     "h": "As peças e o que acontece quando faltam"
+    },
+    {
+     "table": [
+      [
+       "Peça",
+       "Função",
+       "Quando falta..."
+      ],
+      [
+       "CPU",
+       "Faz as contas, executa os programas",
+       "Site lento, fila de pedidos"
+      ],
+      [
+       "RAM",
+       "Guarda o que está em uso agora",
+       "O sistema usa o disco como memória e trava"
+      ],
+      [
+       "Disco",
+       "Guarda arquivos de forma permanente",
+       "Não cabe mais log/arquivo, aplicação para"
+      ],
+      [
+       "Rede",
+       "Conversa com o mundo",
+       "Gargalo: muita gente, pouca banda"
+      ]
+     ]
+    },
+    {
+     "h": "Escalar: quando um servidor não dá conta"
+    },
+    {
+     "list": [
+      "<b>Vertical (scale up)</b>: trocar por um servidor maior (mais CPU/RAM). Simples, mas tem limite e costuma exigir parar.",
+      "<b>Horizontal (scale out)</b>: colocar mais servidores iguais e dividir os clientes entre eles com um <b>balanceador de carga</b>. É assim que sites grandes crescem."
+     ]
+    },
+    {
+     "aws": [
+      "Servidor virtual na AWS = <b>instância EC2</b>. Você escolhe o tamanho (tipo de instância: t3.micro, m7i.large...).",
+      "Disco do EC2 = <b>EBS</b>. Balanceador = <b>Elastic Load Balancing</b>. Mais/menos servidores automaticamente = <b>Auto Scaling</b>."
+     ]
+    },
+    {
+     "red": "Servidor exposto na internet com serviço desatualizado (SSH, RDP, painel web) é varrido por robôs em minutos.",
+     "blue": "Ligar só o necessário, atualizar (patch), fechar portas que não usa e monitorar CPU/rede: pico estranho pode ser mineração de cripto."
+    },
+    {
+     "tip": "Na prova, 'escalar horizontalmente' = mais instâncias (Auto Scaling + ELB); 'verticalmente' = instância maior."
+    },
+    {
+     "seealso": [
+      {
+       "label": "Computação (EC2)",
+       "to": "d3#computacao"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Rede: IP, portas e protocolos",
+   "blocks": [
+    {
+     "scene": {
+      "story": "Você sobe um site num servidor, mas ninguém consegue acessar. O servidor está ligado e o programa está rodando.",
+      "ask": "Quais são os 3 primeiros suspeitos?",
+      "answer": "1) O <b>IP</b>: o servidor tem IP público alcançável? 2) A <b>porta</b>: o programa está ouvindo na 443/80 e a porta está liberada no firewall? 3) O <b>protocolo</b>: o cliente está tentando HTTPS e o servidor só fala HTTP? Na AWS, o campeão de causas é o <b>Security Group</b> sem a porta liberada."
+     }
+    },
+    {
+     "analogy": "Um prédio: o <b>IP</b> é o endereço do prédio, a <b>porta</b> é o número do apartamento (cada morador = um programa), o <b>protocolo</b> é a língua que se fala ao interfone. A faixa <b>CIDR</b> é o quarteirão inteiro."
+    },
+    {
+     "h": "Portas que caem em prova e no dia a dia"
+    },
+    {
+     "table": [
+      [
+       "Porta",
+       "Serviço",
+       "Observação de segurança"
+      ],
+      [
+       "22",
+       "SSH (Linux)",
+       "Nunca aberta para 0.0.0.0/0; prefira Session Manager"
+      ],
+      [
+       "3389",
+       "RDP (Windows)",
+       "Alvo número 1 de força bruta"
+      ],
+      [
+       "80 / 443",
+       "HTTP / HTTPS",
+       "443 é o padrão; 80 só para redirecionar"
+      ],
+      [
+       "53",
+       "DNS",
+       "UDP e TCP"
+      ],
+      [
+       "3306 / 5432",
+       "MySQL / PostgreSQL",
+       "Banco nunca deve ficar público"
+      ]
+     ]
+    },
+    {
+     "h": "IP público x privado"
+    },
+    {
+     "p": "Faixas <b>privadas</b> (10.x, 172.16–31.x, 192.168.x) só funcionam dentro de uma rede e não são roteadas na internet. IP <b>público</b> é alcançável de qualquer lugar. Bons projetos deixam quase tudo em IP privado e expõem só o necessário (ex.: o balanceador)."
+    },
+    {
+     "aws": [
+      "Sua rede privada na AWS = <b>VPC</b>, definida por um CIDR (ex.: 10.0.0.0/16) e dividida em <b>subnets</b>.",
+      "Firewall da instância = <b>Security Group</b> (libera porta e origem). IP público fixo = <b>Elastic IP</b>."
+     ]
+    },
+    {
+     "red": "Atacante faz varredura (scan) de portas na internet inteira em minutos procurando 22, 3389 e bancos abertos.",
+     "blue": "Regra de ouro: liberar só a porta necessária, só para a origem necessária. Ex.: 443 para todos no balanceador; 5432 só do Security Group da aplicação."
+    },
+    {
+     "warn": "0.0.0.0/0 significa 'qualquer IP do mundo'. Em porta de administração ou banco, é falha grave."
+    },
+    {
+     "seealso": [
+      {
+       "label": "Segurança de rede",
+       "to": "d2#seguranca-de-rede-e-protecao"
+      },
+      {
+       "label": "Redes na AWS",
+       "to": "d3#redes-e-entrega-de-conteudo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Como a internet funciona: DNS e HTTPS",
+   "blocks": [
+    {
+     "scene": {
+      "story": "Um cliente da padaria liga: 'o site abre no Wi-Fi da loja, mas no 4G aparece que o endereço não existe'.",
+      "ask": "Onde você investigaria primeiro?",
+      "answer": "No <b>DNS</b>. 'Endereço não existe' = o nome não foi traduzido em IP. Pode ser registro criado errado, propagação ainda acontecendo (TTL) ou o domínio expirado. Se o problema fosse o servidor, o erro seria de conexão ou tempo esgotado, não de nome."
+     }
+    },
+    {
+     "analogy": "O DNS é a lista de contatos do celular: você toca em 'Mãe' e ele disca o número. Ninguém decora IP, assim como ninguém decora telefone. O <b>certificado</b> HTTPS é o RG do site, assinado por um cartório (a autoridade certificadora)."
+    },
+    {
+     "h": "O que o cadeado do navegador garante (e o que não garante)"
+    },
+    {
+     "list": [
+      "✅ A conversa está <b>cifrada</b>: quem está no meio (Wi-Fi público) não lê.",
+      "✅ O certificado foi emitido para <b>aquele domínio</b>.",
+      "❌ Não garante que o site é honesto. Golpista também tem cadeado em <i>banco-seguro-login.com</i>."
+     ]
+    },
+    {
+     "h": "TTL"
+    },
+    {
+     "p": "Cada resposta de DNS tem um <b>TTL</b> (tempo de vida): por quanto tempo os outros podem guardar a resposta em cache. TTL alto = menos consultas, mas mudanças demoram a valer."
+    },
+    {
+     "aws": [
+      "DNS gerenciado = <b>Route 53</b> (também registra domínios e faz roteamento por latência, failover e geolocalização).",
+      "Certificados TLS grátis para usar no ELB/CloudFront = <b>AWS Certificate Manager (ACM)</b>.",
+      "Entregar o site perto do usuário, com HTTPS e cache = <b>CloudFront</b>."
+     ]
+    },
+    {
+     "red": [
+      "DNS hijacking: invasor muda os registros do domínio e manda os visitantes para um site falso.",
+      "Typosquatting: registrar domínio parecido para phishing."
+     ],
+     "blue": [
+      "MFA e bloqueio de transferência no registrador do domínio.",
+      "HTTPS em tudo, certificado renovado automaticamente (ACM), HSTS."
+     ]
+    },
+    {
+     "tip": "Route 53 = DNS. ACM = certificados. CloudFront = CDN. A prova adora perguntar 'qual serviço traduz nome em IP'."
+    },
+    {
+     "seealso": [
+      {
+       "label": "Redes e entrega de conteúdo",
+       "to": "d3#redes-e-entrega-de-conteudo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Firewall, NAT e rede privada",
+   "blocks": [
+    {
+     "scene": {
+      "story": "Os servidores do banco de dados precisam baixar atualizações de segurança, mas ninguém da internet pode alcançá-los.",
+      "ask": "Como montar isso?",
+      "answer": "Banco em <b>subnet privada</b> (sem rota de entrada da internet) e saída por um <b>NAT</b>. O NAT só deixa passar conexões que começaram de dentro. Na AWS: NAT Gateway numa subnet pública e rota 0.0.0.0/0 da subnet privada apontando para ele."
+     }
+    },
+    {
+     "analogy": "Um condomínio: a <b>portaria</b> é o firewall (confere quem entra). A <b>subnet privada</b> são os apartamentos sem porta para a rua. O <b>NAT</b> é o porteiro que vai buscar a pizza para você: você recebe a entrega, mas o entregador nunca sabe em qual apartamento você mora."
+    },
+    {
+     "h": "Defesa em camadas"
+    },
+    {
+     "p": "Um firewall só não basta. O padrão é empilhar: borda (WAF/DDoS), rede (ACL da subnet), máquina (firewall da instância), aplicação (autenticação) e dados (criptografia). Se uma camada falhar, a próxima segura."
+    },
+    {
+     "table": [
+      [
+       "Camada",
+       "Exemplo genérico",
+       "Na AWS"
+      ],
+      [
+       "Borda",
+       "Firewall de aplicação, anti-DDoS",
+       "AWS WAF, AWS Shield"
+      ],
+      [
+       "Subnet",
+       "ACL de rede (stateless)",
+       "Network ACL"
+      ],
+      [
+       "Instância",
+       "Firewall do host (stateful)",
+       "Security Group"
+      ],
+      [
+       "Saída controlada",
+       "NAT",
+       "NAT Gateway"
+      ]
+     ]
+    },
+    {
+     "aws": [
+      "<b>Security Group</b>: stateful, só regras de permitir, aplicado na instância/interface.",
+      "<b>Network ACL</b>: stateless, permite e nega, aplicada na subnet, regras numeradas em ordem.",
+      "<b>Internet Gateway</b> liga a VPC à internet; <b>NAT Gateway</b> dá saída para subnets privadas."
+     ]
+    },
+    {
+     "red": "Movimento lateral: o atacante invade um servidor web e, se a rede for 'plana', chega direto no banco e nos outros servidores.",
+     "blue": "Segmentar: web na pública, aplicação e banco na privada, Security Groups permitindo só a camada vizinha."
+    },
+    {
+     "tip": "Pegadinha clássica: Security Group = stateful e só ALLOW; Network ACL = stateless, ALLOW e DENY, nível de subnet."
+    },
+    {
+     "seealso": [
+      {
+       "label": "Segurança de rede",
+       "to": "d2#seguranca-de-rede-e-protecao"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Virtualização e contêineres",
+   "blocks": [
+    {
+     "scene": {
+      "story": "A equipe diz: 'na minha máquina funciona!', mas no servidor a aplicação quebra por versão diferente de biblioteca.",
+      "ask": "Qual tecnologia resolve isso?",
+      "answer": "<b>Contêiner</b> (Docker). A imagem leva a aplicação e as dependências exatas; roda igual no notebook, no teste e na produção."
+     }
+    },
+    {
+     "analogy": "VM é um <b>apartamento</b> completo dentro de um prédio: cada um tem cozinha e banheiro próprios (sistema operacional). Contêiner é um <b>quarto de hotel</b>: isolado, mas compartilha a estrutura do prédio (kernel), por isso é mais leve. Serverless é <b>pedir delivery</b>: você só come; não tem cozinha."
+    },
+    {
+     "table": [
+      [
+       "",
+       "VM",
+       "Contêiner",
+       "Serverless"
+      ],
+      [
+       "Unidade",
+       "Sistema operacional inteiro",
+       "Aplicação + dependências",
+       "Função / código"
+      ],
+      [
+       "Sobe em",
+       "minutos",
+       "segundos",
+       "milissegundos"
+      ],
+      [
+       "Você cuida de",
+       "SO, patches, app",
+       "imagem e app",
+       "só o código"
+      ],
+      [
+       "Cobra por",
+       "tempo ligada",
+       "recursos usados",
+       "execução"
+      ]
+     ]
+    },
+    {
+     "p": "Quanto mais à direita, menos você administra, e menos controle você tem."
+    },
+    {
+     "aws": [
+      "VM = <b>EC2</b>. Contêineres = <b>ECS</b> ou <b>EKS</b> (Kubernetes); rodar contêiner sem gerenciar servidor = <b>Fargate</b>. Funções = <b>Lambda</b>. Imagens de contêiner = <b>ECR</b>.",
+      "O hipervisor da AWS é o <b>Nitro</b>; a AWS cuida dele (responsabilidade da AWS)."
+     ]
+    },
+    {
+     "red": [
+      "Imagem de contêiner baixada da internet com malware ou biblioteca vulnerável.",
+      "Contêiner rodando como root com acesso ao host: fuga para a máquina."
+     ],
+     "blue": [
+      "Escanear imagens (Amazon Inspector escaneia ECR), usar imagens oficiais mínimas, não rodar como root.",
+      "No Lambda, dar à função só as permissões que ela usa."
+     ]
+    },
+    {
+     "tip": "'Rodar código sem gerenciar servidores, pagando por execução' = Lambda. 'Contêineres sem gerenciar servidores' = Fargate."
+    },
+    {
+     "seealso": [
+      {
+       "label": "Computação",
+       "to": "d3#computacao"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Armazenamento: bloco, arquivo e objeto",
+   "blocks": [
+    {
+     "scene": {
+      "story": "A padaria quer guardar 5 anos de notas fiscais por obrigação legal. Quase ninguém vai consultar.",
+      "ask": "Onde guardar gastando pouco?",
+      "answer": "Armazenamento de <b>objeto</b> numa classe de <b>arquivamento</b> (S3 Glacier). Custa centavos por GB; recuperar demora de minutos a horas, o que é aceitável para algo que quase não se lê. Com <b>regra de ciclo de vida</b>, o S3 move e apaga sozinho depois do prazo."
+     }
+    },
+    {
+     "analogy": "<b>Bloco</b> é o HD dentro do seu computador. <b>Arquivo</b> é a pasta compartilhada do escritório que todo mundo abre. <b>Objeto</b> é um guarda-volumes gigante: você deixa a caixa, recebe uma etiqueta (a chave/URL) e pega quando quiser."
+    },
+    {
+     "table": [
+      [
+       "Tipo",
+       "Quem acessa",
+       "Bom para",
+       "Na AWS"
+      ],
+      [
+       "Bloco",
+       "1 instância (em geral)",
+       "SO, banco, baixa latência",
+       "EBS, instance store"
+      ],
+      [
+       "Arquivo",
+       "Várias ao mesmo tempo",
+       "Pasta compartilhada, conteúdo web",
+       "EFS (Linux), FSx (Windows e outros)"
+      ],
+      [
+       "Objeto",
+       "Qualquer um via API/URL",
+       "Backup, imagens, logs, data lake, site estático",
+       "S3"
+      ]
+     ]
+    },
+    {
+     "h": "Durabilidade x disponibilidade"
+    },
+    {
+     "p": "<b>Durabilidade</b> = chance de NÃO perder o dado (S3: 11 noves, 99,999999999%). <b>Disponibilidade</b> = chance de conseguir acessar agora. Um dado pode estar seguro (durável) e mesmo assim momentaneamente indisponível."
+    },
+    {
+     "aws": [
+      "<b>S3</b> para objetos (com classes Standard, Intelligent-Tiering, Standard-IA, Glacier).",
+      "<b>EBS</b> para disco de EC2 (snapshots vão para o S3). <b>EFS</b> para arquivos compartilhados Linux. <b>AWS Backup</b> centraliza backups."
+     ]
+    },
+    {
+     "red": [
+      "Bucket S3 público por engano: vazamentos famosos de dados de milhões de pessoas.",
+      "Ransomware que cifra ou apaga backups."
+     ],
+     "blue": [
+      "S3 Block Public Access ligado na conta inteira; criptografia padrão; versionamento.",
+      "Backups imutáveis (S3 Object Lock / AWS Backup Vault Lock) para resistir a ransomware."
+     ]
+    },
+    {
+     "tip": "Na prova: 'arquivamento barato, recuperação em horas' = Glacier. 'Disco de EC2' = EBS. 'Compartilhado entre várias EC2 Linux' = EFS."
+    },
+    {
+     "seealso": [
+      {
+       "label": "Armazenamento na AWS",
+       "to": "d3#armazenamento"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Bancos de dados",
+   "blocks": [
+    {
+     "scene": {
+      "story": "A padaria tem um banco MySQL no próprio servidor. Toda madrugada alguém precisa fazer backup manual e, quando o servidor caiu, perderam um dia de pedidos.",
+      "ask": "O que mudaria indo para um banco gerenciado?",
+      "answer": "Backups automáticos com restauração a qualquer ponto no tempo, patches aplicados pelo provedor e, se ativar <b>Multi-AZ</b>, uma cópia em outro datacenter que assume sozinha se o principal cair. Na AWS: <b>Amazon RDS</b>."
+     }
+    },
+    {
+     "analogy": "Relacional é uma <b>planilha</b> muito organizada, com colunas fixas e abas que se referenciam. NoSQL é um <b>arquivo de fichas</b>: cada ficha pode ter campos diferentes e você acha pela etiqueta (a chave) instantaneamente. Cache é o <b>post-it</b> na tela com a resposta que todo mundo pergunta."
+    },
+    {
+     "table": [
+      [
+       "Precisa de...",
+       "Escolha",
+       "Na AWS"
+      ],
+      [
+       "Tabelas, SQL, transações",
+       "Relacional",
+       "RDS, Aurora"
+      ],
+      [
+       "Chave-valor com milissegundos em qualquer escala",
+       "NoSQL",
+       "DynamoDB"
+      ],
+      [
+       "Cache em memória",
+       "Cache",
+       "ElastiCache"
+      ],
+      [
+       "Análise de grandes volumes (BI)",
+       "Data warehouse",
+       "Redshift"
+      ],
+      [
+       "Relações complexas (rede social, fraude)",
+       "Grafo",
+       "Neptune"
+      ]
+     ]
+    },
+    {
+     "h": "Réplica x backup"
+    },
+    {
+     "p": "Réplica copia tudo em tempo real, inclusive o erro: se alguém apagar uma tabela, a réplica apaga junto. Backup é foto de um momento e permite voltar no tempo. Você precisa dos dois."
+    },
+    {
+     "aws": [
+      "<b>RDS</b> (MySQL, PostgreSQL, SQL Server, Oracle, MariaDB) e <b>Aurora</b> (relacional da AWS, compatível com MySQL/PostgreSQL).",
+      "<b>DynamoDB</b> (NoSQL serverless), <b>ElastiCache</b> (Redis/Memcached), <b>Redshift</b> (data warehouse).",
+      "Migrar banco com pouca parada = <b>AWS DMS</b>."
+     ]
+    },
+    {
+     "red": [
+      "SQL injection: a aplicação monta a consulta com texto do usuário e o atacante lê ou apaga o banco.",
+      "Banco exposto à internet com senha padrão."
+     ],
+     "blue": [
+      "Consultas parametrizadas, AWS WAF na frente da aplicação, banco em subnet privada.",
+      "Senha no Secrets Manager com rotação, criptografia com KMS, backups testados."
+     ]
+    },
+    {
+     "tip": "'Gerenciado, relacional' = RDS/Aurora. 'NoSQL serverless, milissegundos' = DynamoDB. 'Data warehouse' = Redshift. 'Alta disponibilidade do RDS' = Multi-AZ; 'escalar leitura' = read replica."
+    },
+    {
+     "seealso": [
+      {
+       "label": "Bancos de dados na AWS",
+       "to": "d3#bancos-de-dados"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Datacenter: disponibilidade e latência",
+   "blocks": [
+    {
+     "scene": {
+      "story": "O site da padaria roda num único servidor numa sala do escritório. Um dia, cai a energia do bairro por 6 horas.",
+      "ask": "O que faltou e como a nuvem resolveria?",
+      "answer": "Faltou redundância: um só servidor, um só prédio, uma só energia. Na AWS você roda em pelo menos duas <b>Availability Zones</b> (datacenters separados, com energia e rede independentes, perto o bastante para baixa latência). Se uma cair, a outra segura."
+     }
+    },
+    {
+     "analogy": "Disponibilidade é como <b>pneu estepe</b>: o carro não para porque um pneu furou. Ponto único de falha é ter estepe para tudo, menos para o motorista. Latência é a distância até o supermercado: o mais perto é mais rápido, não importa quão rápido você dirija."
+    },
+    {
+     "table": [
+      [
+       "Disponibilidade",
+       "Fora do ar por ano (aprox.)"
+      ],
+      [
+       "99%",
+       "3,65 dias"
+      ],
+      [
+       "99,9%",
+       "8,8 horas"
+      ],
+      [
+       "99,99%",
+       "53 minutos"
+      ],
+      [
+       "99,999%",
+       "5 minutos"
+      ]
+     ]
+    },
+    {
+     "h": "Alta disponibilidade, tolerância a falhas e DR"
+    },
+    {
+     "list": [
+      "<b>Alta disponibilidade</b>: o sistema continua no ar com pouca ou nenhuma interrupção (ex.: 2 AZs + balanceador).",
+      "<b>Tolerância a falhas</b>: nem percebe a falha; tudo duplicado ativo.",
+      "<b>Recuperação de desastres (DR)</b>: plano para quando algo grande cai (uma Região inteira), medido por RPO e RTO (veja a lição de backup)."
+     ]
+    },
+    {
+     "aws": [
+      "<b>Região</b> = área geográfica (ex.: São Paulo, sa-east-1) com várias <b>AZs</b>. <b>AZ</b> = um ou mais datacenters isolados.",
+      "<b>Edge locations</b> = pontos de presença perto dos usuários para CloudFront e Route 53.",
+      "Escolha de Região: <b>compliance</b>/lei de dados, <b>latência</b> para o usuário, <b>serviços</b> disponíveis e <b>preço</b>."
+     ]
+    },
+    {
+     "red": "DDoS tenta derrubar a disponibilidade por excesso de tráfego.",
+     "blue": "Distribuir em várias AZs, usar CloudFront e AWS Shield para absorver picos e ataques."
+    },
+    {
+     "tip": "'Alta disponibilidade' na prova quase sempre = várias AZs. 'Recuperação de desastres de uma Região inteira' = outra Região."
+    },
+    {
+     "seealso": [
+      {
+       "label": "Infraestrutura global",
+       "to": "d3#infraestrutura-global"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Por que a nuvem existe",
+   "blocks": [
+    {
+     "scene": {
+      "story": "A padaria vende 10 vezes mais no Natal. Com servidor próprio, o dono teria que comprar máquinas para aguentar o Natal, que ficariam paradas o resto do ano.",
+      "ask": "Como a nuvem muda essa conta?",
+      "answer": "Com <b>elasticidade</b>: em dezembro o Auto Scaling sobe mais servidores; em janeiro desliga. Ele paga só pelo que usou, sem investimento inicial. Esse é o benefício 'pare de adivinhar capacidade'."
+     }
+    },
+    {
+     "analogy": "Servidor próprio é <b>comprar um carro</b>: paga tudo antes, paga seguro e manutenção mesmo parado. Nuvem é <b>Uber/aluguel</b>: paga quando usa, troca de tamanho quando precisa (van para a mudança, carro pequeno no dia a dia)."
+    },
+    {
+     "h": "Os 6 benefícios que a AWS cita (e a prova cobra)"
+    },
+    {
+     "list": [
+      "Trocar despesa de capital (CapEx) por despesa variável (OpEx).",
+      "Aproveitar a economia de escala.",
+      "Parar de adivinhar capacidade.",
+      "Aumentar velocidade e agilidade.",
+      "Parar de gastar dinheiro mantendo datacenters.",
+      "Ficar global em minutos."
+     ]
+    },
+    {
+     "h": "Quando a nuvem NÃO é automaticamente mais barata"
+    },
+    {
+     "p": "Recurso esquecido ligado, superdimensionado ou com tráfego de saída alto custa caro. Nuvem barata exige disciplina: desligar o que não usa, dimensionar certo, usar descontos (Savings Plans) e monitorar gastos."
+    },
+    {
+     "aws": [
+      "Elasticidade = <b>Auto Scaling</b>. Global em minutos = <b>Regiões</b> no mundo todo.",
+      "Comparar custo on-premises x nuvem = <b>TCO</b>; estimar = <b>AWS Pricing Calculator</b>; acompanhar = <b>Cost Explorer</b> e <b>Budgets</b>."
+     ]
+    },
+    {
+     "red": "Credencial vazada usada para subir máquinas caras de mineração: a elasticidade vira fatura de milhares de dólares.",
+     "blue": "Budgets com alerta, Cost Anomaly Detection e permissões mínimas para criar recursos."
+    },
+    {
+     "tip": "Os 6 benefícios caem quase sempre. 'Pague só pelo que usar, sem investimento inicial' = CapEx → OpEx."
+    },
+    {
+     "seealso": [
+      {
+       "label": "Benefícios da nuvem",
+       "to": "d1#beneficios-da-nuvem"
+      },
+      {
+       "label": "Economia da nuvem",
+       "to": "d1#economia-da-nuvem"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "IaaS, PaaS, SaaS e quem cuida do quê",
+   "blocks": [
+    {
+     "scene": {
+      "story": "Um bucket S3 de uma empresa ficou público e vazou dados. O gerente diz: 'a culpa é da AWS, o servidor é deles'.",
+      "ask": "Ele está certo?",
+      "answer": "Não. A AWS garante o datacenter e o serviço S3 funcionando com segurança. <b>Configurar quem acessa o bucket é do cliente.</b> A maioria dos vazamentos em nuvem vem de configuração errada do cliente, não de falha do provedor."
+     }
+    },
+    {
+     "analogy": "A clássica <b>pizza</b>: <b>on-premises</b> é fazer em casa (você compra tudo, tem forno, faz a massa). <b>IaaS</b> é comprar a massa pronta e assar em casa. <b>PaaS</b> é pedir delivery e servir na sua mesa. <b>SaaS</b> é comer no restaurante: você só escolhe e come."
+    },
+    {
+     "table": [
+      [
+       "Quem cuida de...",
+       "On-premises",
+       "IaaS (EC2)",
+       "PaaS (RDS/Beanstalk)",
+       "SaaS"
+      ],
+      [
+       "Datacenter e hardware",
+       "Você",
+       "AWS",
+       "AWS",
+       "Provedor"
+      ],
+      [
+       "Sistema operacional e patches",
+       "Você",
+       "<b>Você</b>",
+       "AWS",
+       "Provedor"
+      ],
+      [
+       "Aplicação",
+       "Você",
+       "Você",
+       "Você",
+       "Provedor"
+      ],
+      [
+       "Dados e quem acessa",
+       "Você",
+       "Você",
+       "Você",
+       "<b>Você</b>"
+      ]
+     ]
+    },
+    {
+     "p": "Repare na última linha: em <b>todos</b> os modelos, seus dados, suas contas e permissões são responsabilidade sua."
+    },
+    {
+     "aws": [
+      "IaaS: EC2, EBS, VPC. PaaS: Elastic Beanstalk, RDS, Lambda (serverless). SaaS da AWS: Amazon Connect, WorkSpaces, Chime.",
+      "Documentos de compliance da AWS (SOC, ISO, PCI) = <b>AWS Artifact</b>."
+     ]
+    },
+    {
+     "red": "Atacantes procuram configurações erradas do cliente (bucket público, chave de acesso no GitHub), não falhas da AWS.",
+     "blue": "Saber exatamente o que é seu: dados, IAM, Security Groups, criptografia, patches do SO no EC2. Ferramentas: AWS Config, Security Hub, Trusted Advisor."
+    },
+    {
+     "tip": "'Patches do sistema operacional do EC2' = cliente. 'Patches do RDS/hipervisor' = AWS. 'Dados e IAM' = sempre o cliente."
+    },
+    {
+     "seealso": [
+      {
+       "label": "Responsabilidade compartilhada",
+       "to": "d2#responsabilidade-compartilhada"
+      },
+      {
+       "label": "Modelos de serviço",
+       "to": "d1#modelos-de-servico-e-implantacao"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Identidade: autenticação e autorização",
+   "blocks": [
+    {
+     "scene": {
+      "story": "Um estagiário recebeu acesso de administrador 'para não ficar travado'. Ele clica num phishing e a senha vaza.",
+      "ask": "Qual o estrago e o que teria evitado?",
+      "answer": "Com admin, o atacante faz tudo: apaga recursos, cria máquinas, rouba dados. Teria evitado: <b>MFA</b> (a senha sozinha não basta) e <b>privilégio mínimo</b> (o estagiário só acessaria o que usa, limitando o estrago)."
+     }
+    },
+    {
+     "analogy": "Num prédio comercial, <b>autenticação</b> é a portaria conferir seu documento. <b>Autorização</b> é o crachá abrir só os andares do seu trabalho. <b>MFA</b> é precisar do crachá e da digital. <b>Privilégio mínimo</b> é o crachá do entregador não abrir a sala do cofre."
+    },
+    {
+     "h": "Peças de identidade na nuvem"
+    },
+    {
+     "list": [
+      "<b>Usuário</b>: uma pessoa ou aplicação com credenciais.",
+      "<b>Grupo</b>: junta usuários com a mesma função para dar permissões de uma vez.",
+      "<b>Papel (role)</b>: permissões que alguém ou algo <b>assume</b> temporariamente, sem senha fixa. É o jeito certo de dar acesso a servidores e aplicações.",
+      "<b>Política</b>: o documento que diz o que é permitido ou negado."
+     ]
+    },
+    {
+     "h": "Por que credencial temporária é melhor"
+    },
+    {
+     "p": "Chave fixa vaza (em código, no GitHub, num print) e vale até alguém lembrar de apagar. Credencial temporária expira sozinha em minutos ou horas."
+    },
+    {
+     "aws": [
+      "<b>IAM</b>: usuários, grupos, roles e policies. <b>IAM Identity Center</b>: login único (SSO) para pessoas.",
+      "<b>Usuário root</b>: dono da conta; MFA, sem chaves de acesso, uso raríssimo.",
+      "<b>STS</b> emite credenciais temporárias; <b>Cognito</b> faz login dos usuários do seu app; <b>Secrets Manager</b> guarda senhas de banco."
+     ]
+    },
+    {
+     "red": [
+      "Phishing e reuso de senha vazada.",
+      "Chave de acesso esquecida no GitHub é encontrada por robôs em minutos."
+     ],
+     "blue": [
+      "MFA para todos, principalmente root e admins.",
+      "Roles para EC2/Lambda em vez de chaves no código; IAM Access Analyzer para achar acessos excessivos."
+     ]
+    },
+    {
+     "tip": "'Dar permissão a uma EC2 para acessar o S3' = IAM role (nunca colocar access key na instância)."
+    },
+    {
+     "seealso": [
+      {
+       "label": "IAM na AWS",
+       "to": "d2#iam-e-gestao-de-acesso"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Criptografia sem mistério",
+   "blocks": [
+    {
+     "scene": {
+      "story": "Um notebook com a planilha de clientes foi roubado. O disco estava criptografado.",
+      "ask": "Os dados vazaram?",
+      "answer": "Muito provavelmente não: sem a chave, o ladrão vê só dados embaralhados. Por isso criptografia em repouso é obrigatória para dados sensíveis. O ponto crítico passa a ser <b>proteger a chave</b>."
+     }
+    },
+    {
+     "analogy": "Criptografia é um <b>cofre</b>: o dado vai trancado e só quem tem a chave abre. <b>Em trânsito</b> é o carro-forte levando o dinheiro; <b>em repouso</b> é o cofre do banco. <b>Hash</b> é a impressão digital: identifica, mas não dá para reconstruir a pessoa a partir dela."
+    },
+    {
+     "h": "A chave é o que importa"
+    },
+    {
+     "p": "O algoritmo (AES-256, por exemplo) é público e forte. O que mantém o segredo é a chave. Quem guarda, gira e controla o uso das chaves controla os dados. Por isso existem serviços dedicados só a chaves."
+    },
+    {
+     "table": [
+      [
+       "Precisa de...",
+       "Use"
+      ],
+      [
+       "Proteger dado na rede",
+       "TLS (HTTPS)"
+      ],
+      [
+       "Proteger dado guardado",
+       "Criptografia em repouso (AES) com chave gerenciada"
+      ],
+      [
+       "Conferir se um arquivo foi alterado",
+       "Hash (SHA-256)"
+      ],
+      [
+       "Guardar senhas de usuários",
+       "Hash com sal (bcrypt, Argon2), nunca texto puro"
+      ]
+     ]
+    },
+    {
+     "aws": [
+      "<b>KMS</b>: cria e controla chaves, integrado a S3, EBS, RDS e outros; tudo registrado no CloudTrail.",
+      "<b>CloudHSM</b>: hardware dedicado de chaves (exigência regulatória forte). <b>ACM</b>: certificados TLS. <b>Secrets Manager</b>: segredos com rotação.",
+      "Na AWS, muitos serviços já criptografam em repouso por padrão (ex.: S3)."
+     ]
+    },
+    {
+     "red": "Atacante não quebra o AES: ele rouba a chave ou a credencial de quem pode usar a chave.",
+     "blue": "Chaves no KMS com política restrita, rotação, e alertas no CloudTrail para uso anormal da chave."
+    },
+    {
+     "tip": "'Gerenciar chaves de criptografia' = KMS. 'HSM dedicado, single-tenant' = CloudHSM. 'Certificado SSL/TLS' = ACM."
+    },
+    {
+     "seealso": [
+      {
+       "label": "Proteção de dados",
+       "to": "d2#protecao-de-dados-e-criptografia"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Logs, monitoramento, backup e DR",
+   "blocks": [
+    {
+     "scene": {
+      "story": "Às 3 da manhã, alguém apagou servidores da empresa. De manhã, ninguém sabe quem foi nem quando.",
+      "ask": "O que faltava?",
+      "answer": "Faltava <b>auditoria</b> (registro de quem chamou qual ação, quando e de onde) e <b>alerta</b> para ações destrutivas. Na AWS, o CloudTrail registra as chamadas de API e o EventBridge/CloudWatch avisa na hora."
+     }
+    },
+    {
+     "analogy": "Métricas são o <b>painel do carro</b> (velocidade, temperatura). Logs são a <b>caixa-preta</b> do avião. Alarme é a <b>luz vermelha</b> que acende no painel. Backup é o <b>seguro</b>: você torce para nunca usar, mas precisa testar se ele paga."
+    },
+    {
+     "h": "Estratégias de recuperação de desastres (da mais barata à mais rápida)"
+    },
+    {
+     "table": [
+      [
+       "Estratégia",
+       "Como é",
+       "RTO/RPO"
+      ],
+      [
+       "Backup e restauração",
+       "Só backups; recria tudo quando precisar",
+       "Horas"
+      ],
+      [
+       "Pilot light",
+       "Núcleo mínimo (ex.: banco replicado) ligado na outra Região",
+       "Dezenas de minutos"
+      ],
+      [
+       "Warm standby",
+       "Cópia menor do ambiente rodando, aumenta na hora",
+       "Minutos"
+      ],
+      [
+       "Multi-site ativo-ativo",
+       "Duas Regiões atendendo ao mesmo tempo",
+       "Quase zero"
+      ]
+     ]
+    },
+    {
+     "warn": "Backup que nunca foi restaurado é só esperança. Teste a restauração."
+    },
+    {
+     "aws": [
+      "<b>CloudWatch</b>: métricas, logs e alarmes. <b>CloudTrail</b>: quem fez o quê nas APIs. <b>AWS Config</b>: histórico de configuração e conformidade.",
+      "<b>AWS Backup</b>: backups centralizados com cópia para outra Região e Vault Lock. <b>Elastic Disaster Recovery</b>: replica servidores para recuperar rápido."
+     ]
+    },
+    {
+     "red": [
+      "Atacante desliga o CloudTrail e apaga logs para esconder o rastro.",
+      "Ransomware espera o backup ser sobrescrito antes de atacar."
+     ],
+     "blue": [
+      "Logs centralizados numa conta separada; alerta para StopLogging.",
+      "Backup com retenção imutável em outra conta/Região e teste periódico de restauração."
+     ]
+    },
+    {
+     "tip": "'Quem fez a chamada de API?' = CloudTrail. 'CPU alta, alarme' = CloudWatch. 'Configuração mudou?' = Config."
+    },
+    {
+     "seealso": [
+      {
+       "label": "Detecção e monitoramento",
+       "to": "d2#deteccao-e-monitoramento"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Juntando tudo: um site na nuvem",
+   "blocks": [
+    {
+     "scene": {
+      "story": "A padaria virou rede com 30 lojas. O site precisa aguentar campanha na TV, não pode perder pedidos e já sofreu tentativa de invasão.",
+      "ask": "Desenhe na cabeça: o que vai na frente, no meio e atrás?",
+      "answer": "<b>Frente</b>: Route 53 + CloudFront + WAF + Shield (nome, velocidade, proteção). <b>Meio</b>: ALB distribuindo para EC2 em Auto Scaling em 2 AZs (aguenta o pico, sobrevive à queda de uma AZ). <b>Atrás</b>: RDS Multi-AZ com backup automático e KMS, em subnet privada. <b>Em volta</b>: IAM com MFA, CloudTrail, GuardDuty, CloudWatch e Budgets."
+     }
+    },
+    {
+     "analogy": "É a padaria inteira: o <b>endereço</b> (DNS), a <b>vitrine perto do cliente</b> (CDN), o <b>segurança na porta</b> (WAF), a <b>atendente que distribui a fila</b> (balanceador), os <b>caixas</b> que abrem conforme o movimento (Auto Scaling), o <b>estoque nos fundos</b> trancado (banco em subnet privada) e as <b>câmeras</b> gravando tudo (CloudTrail)."
+    },
+    {
+     "table": [
+      [
+       "Camada",
+       "Conceito-base",
+       "Serviço AWS",
+       "Pilar do Well-Architected"
+      ],
+      [
+       "Nome",
+       "DNS",
+       "Route 53",
+       "Confiabilidade"
+      ],
+      [
+       "Borda",
+       "CDN, firewall de aplicação",
+       "CloudFront, WAF, Shield",
+       "Desempenho, Segurança"
+      ],
+      [
+       "Distribuição",
+       "Balanceador",
+       "ELB (ALB)",
+       "Confiabilidade"
+      ],
+      [
+       "Aplicação",
+       "Servidores elásticos",
+       "EC2 + Auto Scaling (ou ECS/Lambda)",
+       "Eficiência de desempenho, Custo"
+      ],
+      [
+       "Dados",
+       "Banco gerenciado, criptografia",
+       "RDS Multi-AZ, KMS, S3",
+       "Confiabilidade, Segurança"
+      ],
+      [
+       "Operação",
+       "Logs, métricas, auditoria",
+       "CloudWatch, CloudTrail, Budgets",
+       "Excelência operacional, Custo"
+      ]
+     ]
+    },
+    {
+     "p": "Se você entende essa tabela, entende metade da prova: a maioria das questões é 'qual peça resolve este problema'."
+    },
+    {
+     "aws": [
+      "Os 6 pilares do <b>Well-Architected</b>: excelência operacional, segurança, confiabilidade, eficiência de desempenho, otimização de custos e sustentabilidade.",
+      "Para testar sua arquitetura: <b>Well-Architected Tool</b> e <b>Trusted Advisor</b>."
+     ]
+    },
+    {
+     "red": [
+      "Atacante testa a borda (WAF), procura uma instância com IP público esquecida e credenciais em código.",
+      "DDoS na campanha de TV."
+     ],
+     "blue": [
+      "Nada com IP público além do balanceador/CDN; WAF com regras gerenciadas; Shield.",
+      "GuardDuty + Security Hub + alertas; menor privilégio em tudo."
+     ]
+    },
+    {
+     "tip": "Diante de qualquer questão de arquitetura, pergunte: é nome, borda, distribuição, aplicação, dados ou operação? Isso elimina metade das alternativas."
+    },
+    {
+     "seealso": [
+      {
+       "label": "Well-Architected",
+       "to": "d1#well-architected-framework"
+      },
+      {
+       "label": "Mapa de serviços",
+       "to": "svc#seguranca-e-identidade"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

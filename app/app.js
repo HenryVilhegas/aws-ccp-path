@@ -8,6 +8,7 @@
 
 const LEVELS = [
   { id: "plano", label: "0 · Plano e Visão Geral", ready: true },
+  { id: "base", label: "🧱 Base de TI e Nuvem", ready: true },
   { id: "d1", label: "1 · Conceitos de Nuvem", ready: true },
   { id: "d2", label: "2 · Segurança e Compliance", ready: true },
   { id: "d3", label: "3 · Tecnologia e Serviços", ready: true },
@@ -517,6 +518,9 @@ function renderStudy() {
     const isRead = read.has(sec.title);
     html += `<section class="study-section" id="sec-${slug(sec.title)}"><h2>${sec.title}</h2>`;
     for (const b of sec.blocks) {
+      if (b.scene) html += `<div class="scene"><b>🎬 Cenário</b><p>${b.scene.story}</p><p class="scene-ask">🤔 ${b.scene.ask}</p>` +
+        `<details><summary>Pense um pouco e toque para ver a resposta</summary><p>${b.scene.answer}</p></details></div>`;
+      if (b.analogy) html += `<div class="callout analogy"><b>🧠 Analogia</b><p>${b.analogy}</p></div>`;
       if (b.h) html += `<h3>${b.h}</h3>`;
       if (b.p) html += `<p>${b.p}</p>`;
       if (b.list) html += "<ul>" + b.list.map((i) => `<li>${i}</li>`).join("") + "</ul>";
@@ -530,6 +534,7 @@ function renderStudy() {
           (b.red ? '<div class="rb-red"><b>🔴 Visão do atacante</b>' + side(b.red) + "</div>" : "") +
           (b.blue ? '<div class="rb-blue"><b>🔵 Visão do defensor</b>' + side(b.blue) + "</div>" : "") + "</div>";
       }
+      if (b.aws) html += '<div class="callout aws"><b>☁️ Na AWS</b><ul>' + b.aws.map((i) => "<li>" + i + "</li>").join("") + "</ul></div>";
       if (b.tip) html += '<div class="callout tip"><b>💡 Dica de prova</b><p>' + b.tip + "</p></div>";
       if (b.warn) html += '<div class="callout warn"><b>⚠ Pegadinha</b><p>' + b.warn + "</p></div>";
       if (b.clean) html += '<div class="callout clean"><b>🧹 Limpeza (não pule)</b><p>' + b.clean + "</p></div>";

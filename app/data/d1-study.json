@@ -5,6 +5,13 @@
    "title": "Benefícios da nuvem",
    "blocks": [
     {
+     "scene": {
+      "story": "Uma startup gastou R$ 400 mil em servidores antes de lançar o app. O app não pegou e as máquinas ficaram paradas.",
+      "ask": "Qual benefício da nuvem teria evitado esse prejuízo?",
+      "answer": "Trocar <b>CapEx por OpEx</b> (e parar de adivinhar capacidade): na nuvem eles subiriam o app pagando por hora, e se não desse certo desligariam tudo sem ter comprado nada."
+     }
+    },
+    {
      "list": [
       "<b>Economia de escala</b>: a AWS compra em massa e repassa preço menor.",
       "<b>Trocar CapEx por OpEx</b>: paga pelo uso, sem comprar servidor antes.",
@@ -21,6 +28,13 @@
    "title": "Modelos de serviço e implantação",
    "blocks": [
     {
+     "scene": {
+      "story": "Um banco quer usar a nuvem, mas o regulador exige que alguns sistemas fiquem no datacenter próprio por mais 2 anos.",
+      "ask": "Qual modelo de implantação atende?",
+      "answer": "<b>Nuvem híbrida</b>: parte na AWS, parte on-premises, conectadas (VPN ou Direct Connect). Se precisar de serviços AWS dentro do próprio datacenter, existe o <b>Outposts</b>."
+     }
+    },
+    {
      "list": [
       "<b>IaaS</b>: você gerencia SO e app (EC2). <b>PaaS</b>: gerencia só app e dados (Elastic Beanstalk, RDS). <b>SaaS</b>: só usa (WorkMail, Amazon Connect).",
       "Implantação: <b>nuvem</b> (tudo na AWS), <b>híbrida</b> (on-premises + AWS, ex.: Outposts, Direct Connect), <b>on-premises/privada</b>."
@@ -32,6 +46,13 @@
    "title": "Well-Architected Framework",
    "blocks": [
     {
+     "scene": {
+      "story": "O sistema funciona, mas cai toda vez que uma instância reinicia, ninguém sabe quanto custa e o deploy é manual de madrugada.",
+      "ask": "Quais pilares do Well-Architected estão sendo violados?",
+      "answer": "<b>Confiabilidade</b> (ponto único de falha), <b>otimização de custos</b> (sem visibilidade) e <b>excelência operacional</b> (deploy manual, sem automação). A Well-Architected Tool faz esse diagnóstico por perguntas."
+     }
+    },
+    {
      "list": [
       "6 pilares: <b>Excelência Operacional</b>, <b>Segurança</b>, <b>Confiabilidade</b>, <b>Eficiência de Performance</b>, <b>Otimização de Custos</b>, <b>Sustentabilidade</b>.",
       "<b>AWS Well-Architected Tool</b>: revisa a carga de trabalho contra os pilares, de graça."
@@ -42,6 +63,13 @@
   {
    "title": "Migração e CAF",
    "blocks": [
+    {
+     "scene": {
+      "story": "Uma empresa quer sair do datacenter em 6 meses. Tem 200 servidores; alguns sistemas são antigos e ninguém quer mexer no código.",
+      "ask": "Que estratégia usar para os sistemas antigos e por onde começar?",
+      "answer": "Para os antigos, <b>rehost</b> (lift-and-shift, levar como está, ex.: Application Migration Service). Antes, descobrir o que existe (<b>Migration Hub/Application Discovery</b>) e alinhar pessoas e processos com o <b>CAF</b>, não só a tecnologia."
+     }
+    },
     {
      "list": [
       "<b>AWS CAF</b> (Cloud Adoption Framework): 6 perspectivas. Negócio, Pessoas, Governança (negócio) · Plataforma, Segurança, Operações (técnicas).",
@@ -55,6 +83,13 @@
   {
    "title": "Economia da nuvem",
    "blocks": [
+    {
+     "scene": {
+      "story": "O diretor financeiro compara: 'o servidor custa R$ 20 mil e a instância na AWS R$ 1 mil por mês, então em 20 meses o servidor se paga'.",
+      "ask": "O que falta nessa conta?",
+      "answer": "O <b>TCO</b> completo: energia, refrigeração, espaço, links, licenças, pessoas para operar, peças de reposição, segurança física e o custo de ter capacidade ociosa. Nuvem também tem economia em gente e agilidade, não só em hardware."
+     }
+    },
     {
      "list": [
       "Custo fixo (datacenter, hardware) vira custo variável.",

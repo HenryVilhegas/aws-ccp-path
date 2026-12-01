@@ -416,3 +416,15 @@ figure.diagram svg { width: 100%; height: auto; min-width: 480px; display: block
 .streak.goal { color: #79b8ff; }
 .streak.goal.done { color: #6ee787; }
 .brand { flex-wrap: wrap; }
+
+/* Cenário, analogia e "na AWS" (Base de TI e cenários dos domínios) */
+.scene { border: 1px solid rgba(227,179,65,.45); background: rgba(227,179,65,.08); border-radius: 12px; padding: 12px 14px; margin: 6px 0 14px; }
+.scene > b { color: #e3b341; }
+.scene p { margin: 6px 0; }
+.scene .scene-ask { font-weight: 600; }
+.scene details { margin-top: 6px; }
+.scene summary { cursor: pointer; color: #e3b341; font-size: 14px; }
+.scene details p { border-left: 3px solid #e3b341; padding-left: 10px; }
+.callout.analogy { border-color: #a371f7; }
+.callout.aws { border-color: #ff9900; }
+.callout.aws ul { margin: 6px 0 0; padding-left: 18px; }

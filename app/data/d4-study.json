@@ -5,6 +5,13 @@
    "title": "Modelos de preço",
    "blocks": [
     {
+     "scene": {
+      "story": "Uma empresa tem servidores rodando 24 h há 2 anos com carga estável, pagando On-Demand. Também roda testes que podem ser interrompidos a qualquer hora.",
+      "ask": "Qual modelo de preço para cada um?",
+      "answer": "Carga estável: <b>Savings Plans</b> ou <b>Reserved Instances</b> (até ~72% de desconto, compromisso de 1 ou 3 anos). Testes interrompíveis: <b>Spot</b> (até ~90% de desconto)."
+     }
+    },
+    {
      "list": [
       "<b>On-Demand</b>: paga por segundo/hora, sem compromisso. Bom para curto prazo e imprevisível.",
       "<b>Reserved Instances</b> (1 ou 3 anos, até ~72% off; Standard x Convertible) e <b>Savings Plans</b> (compromisso de US$/hora por 1 ou 3 anos: Compute SP até ~66% e vale para EC2, Fargate e Lambda; EC2 Instance SP até ~72%; também há Database e SageMaker SP).",
@@ -18,6 +25,13 @@
   {
    "title": "Ferramentas de custo e cobrança",
    "blocks": [
+    {
+     "scene": {
+      "story": "A fatura subiu 40% no mês e ninguém sabe por quê. São 5 contas e várias equipes.",
+      "ask": "Como investigar e evitar surpresa?",
+      "answer": "<b>Cost Explorer</b> para ver o que subiu, <b>tags de alocação de custo</b> por equipe, <b>Organizations</b> com faturamento consolidado, e <b>Budgets</b> + <b>Cost Anomaly Detection</b> para alertar antes do fim do mês."
+     }
+    },
     {
      "list": [
       "<b>Pricing Calculator</b>: estima custo ANTES de criar. <b>Cost Explorer</b>: analisa e prevê gastos passados/futuros.",
@@ -33,6 +47,13 @@
   {
    "title": "Suporte e recursos",
    "blocks": [
+    {
+     "scene": {
+      "story": "Um sistema crítico de produção caiu e a empresa precisa de resposta da AWS em menos de 1 hora, com um contato técnico dedicado (TAM).",
+      "ask": "Qual plano de suporte?",
+      "answer": "Resposta em menos de 1 hora para produção fora do ar existe a partir do <b>Business</b>; ter um <b>TAM</b> dedicado exige <b>Enterprise</b> (o Enterprise On-Ramp tem um pool de TAMs)."
+     }
+    },
     {
      "list": [
       "Planos atuais (desde dez/2025): <b>Basic</b> (grátis), <b>Business Support+</b>, <b>Enterprise</b>, <b>Unified Operations</b>. Developer, Business (clássico) e Enterprise On-Ramp acabam em 01/01/2027.",

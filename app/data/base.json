@@ -1,0 +1,1591 @@
+{
+ "level": "base",
+ "name": "Base de TI e Nuvem (do zero)",
+ "description": "Antes da AWS: servidor, rede, DNS, firewall, virtualização, armazenamento, banco, datacenter, identidade, criptografia e logs, sempre com cenário real, analogia e visão de segurança.",
+ "flashcards": [
+  {
+   "id": "base-fc-1",
+   "topic": "O que é um servidor",
+   "front": "Servidor",
+   "back": "Computador que fica ligado servindo algo (site, e-mail, banco) para outros computadores, os clientes."
+  },
+  {
+   "id": "base-fc-2",
+   "topic": "O que é um servidor",
+   "front": "Escala vertical x horizontal",
+   "back": "Vertical: máquina maior. Horizontal: mais máquinas iguais com balanceador. A nuvem favorece a horizontal."
+  },
+  {
+   "id": "base-fc-3",
+   "topic": "O que é um servidor",
+   "front": "RAM x disco",
+   "back": "RAM: rápida, temporária, some ao desligar. Disco: mais lento, permanente."
+  },
+  {
+   "id": "base-fc-4",
+   "topic": "Rede: IP, portas e protocolos",
+   "front": "Porta 443",
+   "back": "HTTPS. A porta padrão da web segura."
+  },
+  {
+   "id": "base-fc-5",
+   "topic": "Rede: IP, portas e protocolos",
+   "front": "TCP x UDP",
+   "back": "TCP: confiável, com confirmação e ordem. UDP: rápido, sem garantia (streaming, DNS, jogos)."
+  },
+  {
+   "id": "base-fc-6",
+   "topic": "Rede: IP, portas e protocolos",
+   "front": "CIDR /16 x /24",
+   "back": "/16 = 65.536 IPs; /24 = 256 IPs. Quanto maior o número depois da barra, menor a faixa."
+  },
+  {
+   "id": "base-fc-7",
+   "topic": "Rede: IP, portas e protocolos",
+   "front": "0.0.0.0/0",
+   "back": "Qualquer endereço IPv4 do mundo."
+  },
+  {
+   "id": "base-fc-8",
+   "topic": "Como a internet funciona: DNS e HTTPS",
+   "front": "DNS",
+   "back": "Traduz nome (exemplo.com) em endereço IP. Na AWS: Route 53."
+  },
+  {
+   "id": "base-fc-9",
+   "topic": "Como a internet funciona: DNS e HTTPS",
+   "front": "HTTPS / TLS",
+   "back": "HTTP cifrado com TLS; o certificado prova que o site é dono do domínio. Na AWS: ACM fornece certificados."
+  },
+  {
+   "id": "base-fc-10",
+   "topic": "Como a internet funciona: DNS e HTTPS",
+   "front": "Registro A x CNAME",
+   "back": "A: nome → IPv4. CNAME: nome → outro nome."
+  },
+  {
+   "id": "base-fc-11",
+   "topic": "Firewall, NAT e rede privada",
+   "front": "Stateful x stateless",
+   "back": "Stateful lembra a conexão (volta liberada automaticamente). Stateless avalia cada pacote; precisa liberar ida e volta."
+  },
+  {
+   "id": "base-fc-12",
+   "topic": "Firewall, NAT e rede privada",
+   "front": "NAT",
+   "back": "Permite que máquinas privadas iniciem conexões para fora sem aceitar conexões de fora."
+  },
+  {
+   "id": "base-fc-13",
+   "topic": "Firewall, NAT e rede privada",
+   "front": "Security Group x NACL",
+   "back": "SG: instância, stateful, só allow. NACL: subnet, stateless, allow e deny."
+  },
+  {
+   "id": "base-fc-14",
+   "topic": "Virtualização e contêineres",
+   "front": "Hipervisor",
+   "back": "Software que divide um servidor físico em várias máquinas virtuais isoladas."
+  },
+  {
+   "id": "base-fc-15",
+   "topic": "Virtualização e contêineres",
+   "front": "Contêiner x VM",
+   "back": "Contêiner compartilha o kernel e leva só app + dependências (leve). VM tem SO inteiro (mais pesada, mais isolada)."
+  },
+  {
+   "id": "base-fc-16",
+   "topic": "Virtualização e contêineres",
+   "front": "Serverless",
+   "back": "Você só envia o código; o provedor gerencia servidores e escala. Paga por uso. Ex.: Lambda."
+  },
+  {
+   "id": "base-fc-17",
+   "topic": "Armazenamento: bloco, arquivo e objeto",
+   "front": "Bloco / arquivo / objeto",
+   "back": "Bloco: disco de uma máquina (EBS). Arquivo: pasta compartilhada (EFS). Objeto: arquivos via API, escala infinita (S3)."
+  },
+  {
+   "id": "base-fc-18",
+   "topic": "Armazenamento: bloco, arquivo e objeto",
+   "front": "Durabilidade",
+   "back": "Probabilidade de não perder o dado. S3 = 99,999999999% (11 noves)."
+  },
+  {
+   "id": "base-fc-19",
+   "topic": "Armazenamento: bloco, arquivo e objeto",
+   "front": "Ciclo de vida (lifecycle)",
+   "back": "Regra que move objetos para classes mais baratas e os apaga depois de um prazo."
+  },
+  {
+   "id": "base-fc-20",
+   "topic": "Bancos de dados",
+   "front": "SQL x NoSQL",
+   "back": "SQL: tabelas, relações, transações. NoSQL: formatos flexíveis, escala horizontal e baixa latência."
+  },
+  {
+   "id": "base-fc-21",
+   "topic": "Bancos de dados",
+   "front": "Réplica x backup",
+   "back": "Réplica copia em tempo real (inclusive erros). Backup permite voltar a um momento anterior."
+  },
+  {
+   "id": "base-fc-22",
+   "topic": "Bancos de dados",
+   "front": "Banco gerenciado",
+   "back": "Provedor cuida de instalação, patches, backups e réplicas. Você cuida de dados, acesso e consultas."
+  },
+  {
+   "id": "base-fc-23",
+   "topic": "Datacenter: disponibilidade e latência",
+   "front": "Availability Zone",
+   "back": "Um ou mais datacenters isolados dentro de uma Região, com energia e rede independentes."
+  },
+  {
+   "id": "base-fc-24",
+   "topic": "Datacenter: disponibilidade e latência",
+   "front": "Ponto único de falha",
+   "back": "Componente cuja falha derruba o sistema inteiro."
+  },
+  {
+   "id": "base-fc-25",
+   "topic": "Datacenter: disponibilidade e latência",
+   "front": "Latência",
+   "back": "Tempo de ida e volta de uma comunicação. Cai com a proximidade física."
+  },
+  {
+   "id": "base-fc-26",
+   "topic": "Por que a nuvem existe",
+   "front": "CapEx x OpEx",
+   "back": "CapEx: investimento antecipado (comprar servidores). OpEx: despesa variável conforme o uso (nuvem)."
+  },
+  {
+   "id": "base-fc-27",
+   "topic": "Por que a nuvem existe",
+   "front": "Elasticidade",
+   "back": "Aumentar e diminuir recursos automaticamente conforme a demanda."
+  },
+  {
+   "id": "base-fc-28",
+   "topic": "Por que a nuvem existe",
+   "front": "Economia de escala",
+   "back": "Como a AWS compra em volume gigantesco, o custo por unidade cai e é repassado em preços menores."
+  },
+  {
+   "id": "base-fc-29",
+   "topic": "IaaS, PaaS, SaaS e quem cuida do quê",
+   "front": "IaaS / PaaS / SaaS",
+   "back": "IaaS: aluga infraestrutura (EC2). PaaS: traz só o app (Beanstalk, RDS). SaaS: usa o software pronto."
+  },
+  {
+   "id": "base-fc-30",
+   "topic": "IaaS, PaaS, SaaS e quem cuida do quê",
+   "front": "Responsabilidade compartilhada",
+   "back": "AWS: segurança DA nuvem (físico, hardware, hipervisor). Cliente: segurança NA nuvem (dados, IAM, configuração)."
+  },
+  {
+   "id": "base-fc-31",
+   "topic": "Identidade: autenticação e autorização",
+   "front": "Autenticação x autorização",
+   "back": "AuthN: quem é você. AuthZ: o que você pode fazer."
+  },
+  {
+   "id": "base-fc-32",
+   "topic": "Identidade: autenticação e autorização",
+   "front": "MFA",
+   "back": "Segundo fator além da senha (app autenticador, chave física)."
+  },
+  {
+   "id": "base-fc-33",
+   "topic": "Identidade: autenticação e autorização",
+   "front": "IAM role",
+   "back": "Permissões assumidas temporariamente por pessoa, serviço ou aplicação, sem credencial fixa."
+  },
+  {
+   "id": "base-fc-34",
+   "topic": "Identidade: autenticação e autorização",
+   "front": "Least privilege",
+   "back": "Conceder só as permissões necessárias para a tarefa."
+  },
+  {
+   "id": "base-fc-35",
+   "topic": "Criptografia sem mistério",
+   "front": "Em trânsito x em repouso",
+   "back": "Trânsito: dados na rede (TLS). Repouso: dados armazenados (AES com chave no KMS)."
+  },
+  {
+   "id": "base-fc-36",
+   "topic": "Criptografia sem mistério",
+   "front": "Hash",
+   "back": "Impressão digital de mão única. Confere integridade; usado para guardar senhas (com sal)."
+  },
+  {
+   "id": "base-fc-37",
+   "topic": "Criptografia sem mistério",
+   "front": "KMS",
+   "back": "Serviço da AWS para criar, controlar e auditar o uso de chaves de criptografia."
+  },
+  {
+   "id": "base-fc-38",
+   "topic": "Logs, monitoramento, backup e DR",
+   "front": "RPO x RTO",
+   "back": "RPO: quanto dado posso perder. RTO: quanto tempo posso ficar fora do ar."
+  },
+  {
+   "id": "base-fc-39",
+   "topic": "Logs, monitoramento, backup e DR",
+   "front": "Regra 3-2-1",
+   "back": "3 cópias, em 2 mídias diferentes, 1 fora do local (de preferência 1 imutável)."
+  },
+  {
+   "id": "base-fc-40",
+   "topic": "Logs, monitoramento, backup e DR",
+   "front": "CloudWatch x CloudTrail",
+   "back": "CloudWatch: desempenho (métricas, logs, alarmes). CloudTrail: auditoria das chamadas de API."
+  },
+  {
+   "id": "base-fc-41",
+   "topic": "Juntando tudo: um site na nuvem",
+   "front": "Arquitetura web clássica",
+   "back": "Route 53 → CloudFront/WAF → ALB → EC2 Auto Scaling (2 AZs, privado) → RDS Multi-AZ (privado)."
+  },
+  {
+   "id": "base-fc-42",
+   "topic": "Juntando tudo: um site na nuvem",
+   "front": "6 pilares Well-Architected",
+   "back": "Excelência operacional, segurança, confiabilidade, eficiência de desempenho, otimização de custos, sustentabilidade."
+  }
+ ],
+ "questions": [
+  {
+   "id": "base-q-1",
+   "topic": "O que é um servidor",
+   "difficulty": "facil",
+   "question": "O que define um servidor?",
+   "options": [
+    "Ser um computador muito caro e especial",
+    "O papel: ficar disponível servindo recursos a outros computadores",
+    "Rodar obrigatoriamente Windows",
+    "Não ter CPU nem memória"
+   ],
+   "answer": 1,
+   "explanation": "Servidor é um papel. Qualquer computador pode ser servidor; os de datacenter só são feitos para isso (redundância, 24 h).",
+   "wrong": {
+    "Ser um computador muito caro e especial": "Preço não define. Um Raspberry Pi pode ser servidor.",
+    "Rodar obrigatoriamente Windows": "A maioria dos servidores na internet roda Linux.",
+    "Não ter CPU nem memória": "Todo servidor tem CPU, RAM, disco e rede, como qualquer computador."
+   }
+  },
+  {
+   "id": "base-q-2",
+   "topic": "O que é um servidor",
+   "difficulty": "facil",
+   "question": "Qual peça guarda os dados mesmo depois de desligar o computador?",
+   "options": [
+    "RAM",
+    "CPU",
+    "Disco",
+    "Placa de rede"
+   ],
+   "answer": 2,
+   "explanation": "O disco (SSD/HD) é o armazenamento permanente. Na AWS, o disco de uma EC2 é o EBS.",
+   "wrong": {
+    "RAM": "A RAM perde tudo ao desligar; é memória de trabalho.",
+    "CPU": "A CPU processa, não armazena dados de forma permanente.",
+    "Placa de rede": "A placa de rede só transmite dados."
+   }
+  },
+  {
+   "id": "base-q-3",
+   "topic": "O que é um servidor",
+   "difficulty": "medio",
+   "question": "Uma loja virtual fica lenta toda Black Friday. A equipe quer colocar mais servidores iguais e dividir os acessos entre eles. Isso é:",
+   "options": [
+    "Escala vertical",
+    "Escala horizontal",
+    "Backup",
+    "Virtualização"
+   ],
+   "answer": 1,
+   "explanation": "Mais máquinas iguais + balanceador = escala horizontal (scale out). Na AWS: Auto Scaling + Elastic Load Balancing.",
+   "wrong": {
+    "Escala vertical": "Vertical é trocar por uma máquina maior, não adicionar máquinas.",
+    "Backup": "Backup é cópia de dados para recuperar; não divide acesso.",
+    "Virtualização": "Virtualização permite várias máquinas virtuais num físico, mas o que foi descrito é escalar horizontalmente."
+   }
+  },
+  {
+   "id": "base-q-4",
+   "topic": "O que é um servidor",
+   "difficulty": "medio",
+   "question": "Quem distribui os acessos entre vários servidores iguais?",
+   "options": [
+    "Balanceador de carga",
+    "Firewall",
+    "Servidor DNS",
+    "Disco"
+   ],
+   "answer": 0,
+   "explanation": "O balanceador (load balancer) recebe os acessos e os divide entre servidores saudáveis. Na AWS: Elastic Load Balancing.",
+   "wrong": {
+    "Firewall": "Firewall decide o que pode passar, não divide carga.",
+    "Servidor DNS": "DNS traduz nome em IP; pode até ajudar a distribuir, mas o componente clássico para isso é o balanceador.",
+    "Disco": "Disco armazena dados."
+   }
+  },
+  {
+   "id": "base-q-5",
+   "topic": "O que é um servidor",
+   "difficulty": "dificil",
+   "question": "Por que a escala horizontal é preferida em nuvem em vez da vertical?",
+   "options": [
+    "Porque é sempre mais barata em qualquer caso",
+    "Porque não tem limite prático, permite crescer/diminuir sem parar e tolera falha de uma máquina",
+    "Porque dispensa balanceador",
+    "Porque servidores maiores não existem na nuvem"
+   ],
+   "answer": 1,
+   "explanation": "Com várias máquinas, uma pode cair sem derrubar o site, e você adiciona/remove conforme a demanda (elasticidade).",
+   "wrong": {
+    "Porque é sempre mais barata em qualquer caso": "Nem sempre é mais barata; a vantagem principal é elasticidade e tolerância a falhas.",
+    "Porque dispensa balanceador": "Pelo contrário: escala horizontal normalmente precisa de balanceador.",
+    "Porque servidores maiores não existem na nuvem": "Existem instâncias enormes; você pode escalar verticalmente também."
+   }
+  },
+  {
+   "id": "base-q-6",
+   "topic": "Rede: IP, portas e protocolos",
+   "difficulty": "facil",
+   "question": "Qual porta o HTTPS usa por padrão?",
+   "options": [
+    "22",
+    "80",
+    "443",
+    "3389"
+   ],
+   "answer": 2,
+   "explanation": "HTTPS = 443. HTTP sem criptografia = 80.",
+   "wrong": {
+    "22": "22 é SSH.",
+    "80": "80 é HTTP sem criptografia.",
+    "3389": "3389 é RDP (acesso remoto ao Windows)."
+   }
+  },
+  {
+   "id": "base-q-7",
+   "topic": "Rede: IP, portas e protocolos",
+   "difficulty": "facil",
+   "question": "Dentro de uma mesma máquina, o que indica QUAL programa deve receber a conexão?",
+   "options": [
+    "O endereço IP",
+    "A porta",
+    "O nome do domínio",
+    "O CIDR"
+   ],
+   "answer": 1,
+   "explanation": "O IP leva até a máquina; a porta indica o programa (servidor web, SSH, banco...).",
+   "wrong": {
+    "O endereço IP": "O IP identifica a máquina, não o programa.",
+    "O nome do domínio": "O domínio vira um IP via DNS; não escolhe o programa.",
+    "O CIDR": "CIDR descreve uma faixa de endereços."
+   }
+  },
+  {
+   "id": "base-q-8",
+   "topic": "Rede: IP, portas e protocolos",
+   "difficulty": "medio",
+   "question": "Qual faixa tem MAIS endereços IP?",
+   "options": [
+    "10.0.0.0/24",
+    "10.0.0.0/16",
+    "10.0.0.0/28",
+    "10.0.0.0/32"
+   ],
+   "answer": 1,
+   "explanation": "Quanto menor o número depois da barra, maior a faixa. /16 = 65.536; /24 = 256; /28 = 16; /32 = 1.",
+   "wrong": {
+    "10.0.0.0/24": "/24 tem 256 endereços.",
+    "10.0.0.0/28": "/28 tem só 16 endereços.",
+    "10.0.0.0/32": "/32 é um único IP."
+   }
+  },
+  {
+   "id": "base-q-9",
+   "topic": "Rede: IP, portas e protocolos",
+   "difficulty": "medio",
+   "question": "Qual protocolo é mais adequado para uma chamada de vídeo ao vivo, em que perder um pedacinho é melhor que atrasar?",
+   "options": [
+    "TCP",
+    "UDP",
+    "SSH",
+    "FTP"
+   ],
+   "answer": 1,
+   "explanation": "UDP não espera confirmação nem reenvia: chega rápido, mesmo que perca algum pacote. Ideal para tempo real.",
+   "wrong": {
+    "TCP": "TCP reenvia o que se perde, o que gera atraso em tempo real.",
+    "SSH": "SSH é acesso remoto seguro, não transporte de vídeo.",
+    "FTP": "FTP é transferência de arquivos."
+   }
+  },
+  {
+   "id": "base-q-10",
+   "topic": "Rede: IP, portas e protocolos",
+   "difficulty": "dificil",
+   "question": "Um banco de dados PostgreSQL ficou com a porta 5432 liberada para 0.0.0.0/0. Qual o problema e a correção?",
+   "options": [
+    "Nenhum, a senha já protege",
+    "Qualquer IP da internet tenta conectar; liberar 5432 só a partir da origem da aplicação",
+    "Só é problema em IPv6",
+    "Trocar para a porta 3306 resolve"
+   ],
+   "answer": 1,
+   "explanation": "Expor banco à internet convida força bruta e exploração de falhas. O certo é aceitar só a origem que precisa (na AWS, o Security Group da aplicação) e deixar o banco em subnet privada.",
+   "wrong": {
+    "Nenhum, a senha já protege": "Senha é uma camada só; exposição pública permite força bruta e exploração de vulnerabilidades.",
+    "Só é problema em IPv6": "0.0.0.0/0 é justamente todo o IPv4.",
+    "Trocar para a porta 3306 resolve": "Mudar a porta não esconde nada de um scanner; é segurança por obscuridade."
+   }
+  },
+  {
+   "id": "base-q-11",
+   "topic": "Como a internet funciona: DNS e HTTPS",
+   "difficulty": "facil",
+   "question": "O que o DNS faz?",
+   "options": [
+    "Cifra a conversa entre navegador e site",
+    "Traduz nomes de domínio em endereços IP",
+    "Bloqueia ataques DDoS",
+    "Guarda os arquivos do site"
+   ],
+   "answer": 1,
+   "explanation": "DNS é a 'agenda': nome → IP. Na AWS, Route 53.",
+   "wrong": {
+    "Cifra a conversa entre navegador e site": "Quem cifra é o TLS (HTTPS).",
+    "Bloqueia ataques DDoS": "DDoS é tratado por Shield/WAF, não pelo DNS em si.",
+    "Guarda os arquivos do site": "Arquivos ficam no servidor ou em armazenamento como o S3."
+   }
+  },
+  {
+   "id": "base-q-12",
+   "topic": "Como a internet funciona: DNS e HTTPS",
+   "difficulty": "facil",
+   "question": "Qual serviço AWS é o DNS gerenciado?",
+   "options": [
+    "CloudFront",
+    "Route 53",
+    "ACM",
+    "VPC"
+   ],
+   "answer": 1,
+   "explanation": "Route 53 é o DNS da AWS (o nome vem da porta 53 do DNS).",
+   "wrong": {
+    "CloudFront": "CloudFront é CDN (entrega de conteúdo).",
+    "ACM": "ACM emite e gerencia certificados TLS.",
+    "VPC": "VPC é sua rede privada."
+   }
+  },
+  {
+   "id": "base-q-13",
+   "topic": "Como a internet funciona: DNS e HTTPS",
+   "difficulty": "medio",
+   "question": "O cadeado do navegador (HTTPS) garante que:",
+   "options": [
+    "O site é confiável e não é golpe",
+    "A comunicação está cifrada e o certificado pertence àquele domínio",
+    "O servidor não tem vírus",
+    "A senha do usuário é forte"
+   ],
+   "answer": 1,
+   "explanation": "HTTPS protege o caminho e confirma o domínio. Site de golpe também pode ter certificado válido.",
+   "wrong": {
+    "O site é confiável e não é golpe": "Golpistas conseguem certificados para domínios próprios; cadeado não é selo de honestidade.",
+    "O servidor não tem vírus": "HTTPS não diz nada sobre a saúde do servidor.",
+    "A senha do usuário é forte": "Força da senha não tem relação com o TLS."
+   }
+  },
+  {
+   "id": "base-q-14",
+   "topic": "Como a internet funciona: DNS e HTTPS",
+   "difficulty": "medio",
+   "question": "Você trocou o IP do servidor no DNS, mas alguns usuários ainda caem no IP antigo por horas. O motivo mais provável é:",
+   "options": [
+    "O TTL alto: as respostas antigas ainda estão em cache",
+    "O certificado expirou",
+    "O Security Group bloqueou",
+    "O banco de dados caiu"
+   ],
+   "answer": 0,
+   "explanation": "Resolvedores guardam a resposta pelo tempo do TTL. Antes de migrações, abaixe o TTL com antecedência.",
+   "wrong": {
+    "O certificado expirou": "Certificado expirado dá erro de segurança, não leva ao IP antigo.",
+    "O Security Group bloqueou": "Bloqueio daria erro de conexão, não resposta com IP antigo.",
+    "O banco de dados caiu": "O banco não interfere na resolução de nomes."
+   }
+  },
+  {
+   "id": "base-q-15",
+   "topic": "Como a internet funciona: DNS e HTTPS",
+   "difficulty": "dificil",
+   "question": "Qual combinação entrega um site com HTTPS, cache perto do usuário e nome de domínio próprio na AWS?",
+   "options": [
+    "Route 53 + CloudFront + ACM",
+    "IAM + KMS + S3 Glacier",
+    "EBS + EFS + RDS",
+    "Shield + Inspector + Macie"
+   ],
+   "answer": 0,
+   "explanation": "Route 53 resolve o nome, CloudFront entrega com cache nas edge locations e o ACM fornece o certificado TLS.",
+   "wrong": {
+    "IAM + KMS + S3 Glacier": "Identidade, chaves e arquivamento; nada disso entrega site.",
+    "EBS + EFS + RDS": "Armazenamento e banco, não entrega/DNS/certificado.",
+    "Shield + Inspector + Macie": "Proteção DDoS, vulnerabilidades e dados sensíveis; não montam a entrega do site."
+   }
+  },
+  {
+   "id": "base-q-16",
+   "topic": "Firewall, NAT e rede privada",
+   "difficulty": "facil",
+   "question": "Para que serve uma subnet privada?",
+   "options": [
+    "Deixar o servidor mais rápido",
+    "Colocar recursos que não devem receber conexões diretas da internet",
+    "Economizar com DNS",
+    "Guardar backups"
+   ],
+   "answer": 1,
+   "explanation": "Subnet privada não tem rota de entrada da internet. Ideal para bancos e servidores internos.",
+   "wrong": {
+    "Deixar o servidor mais rápido": "Ser privada não muda desempenho.",
+    "Economizar com DNS": "Não tem relação com DNS.",
+    "Guardar backups": "Subnet é parte da rede, não armazenamento."
+   }
+  },
+  {
+   "id": "base-q-17",
+   "topic": "Firewall, NAT e rede privada",
+   "difficulty": "medio",
+   "question": "Um servidor em subnet privada precisa baixar atualizações da internet, sem aceitar conexões de fora. O que usar?",
+   "options": [
+    "Internet Gateway direto na instância",
+    "NAT Gateway",
+    "Elastic IP na instância",
+    "Abrir 0.0.0.0/0 no Security Group"
+   ],
+   "answer": 1,
+   "explanation": "NAT permite saída iniciada de dentro e bloqueia entrada não solicitada.",
+   "wrong": {
+    "Internet Gateway direto na instância": "Rota direta para o Internet Gateway tornaria a subnet pública.",
+    "Elastic IP na instância": "IP público expõe a instância à internet.",
+    "Abrir 0.0.0.0/0 no Security Group": "Isso libera entrada do mundo todo: o oposto do pedido."
+   }
+  },
+  {
+   "id": "base-q-18",
+   "topic": "Firewall, NAT e rede privada",
+   "difficulty": "medio",
+   "question": "Um firewall 'stateful' significa que:",
+   "options": [
+    "Ele avalia cada pacote isoladamente",
+    "Ele lembra a conexão e permite a resposta automaticamente",
+    "Ele só funciona com IPv6",
+    "Ele bloqueia tudo por padrão e não aceita regras"
+   ],
+   "answer": 1,
+   "explanation": "Stateful acompanha a sessão: se a ida foi permitida, a volta passa. O Security Group é stateful.",
+   "wrong": {
+    "Ele avalia cada pacote isoladamente": "Isso é stateless (como a Network ACL).",
+    "Ele só funciona com IPv6": "Stateful não tem relação com versão de IP.",
+    "Ele bloqueia tudo por padrão e não aceita regras": "Firewalls aceitam regras; 'bloquear por padrão' é outra característica."
+   }
+  },
+  {
+   "id": "base-q-19",
+   "topic": "Firewall, NAT e rede privada",
+   "difficulty": "dificil",
+   "question": "Qual afirmação sobre controles de rede na AWS está correta?",
+   "options": [
+    "Security Groups têm regras de DENY explícitas",
+    "Network ACLs são stateless e permitem regras de ALLOW e DENY no nível da subnet",
+    "Network ACLs são aplicadas na instância",
+    "Security Groups precisam de regra de saída para a resposta de uma conexão permitida"
+   ],
+   "answer": 1,
+   "explanation": "NACL: subnet, stateless, allow e deny, avaliadas em ordem numérica. SG: instância, stateful, só allow.",
+   "wrong": {
+    "Security Groups têm regras de DENY explícitas": "Security Group só tem regras de permitir; o que não está permitido é negado.",
+    "Network ACLs são aplicadas na instância": "NACL é aplicada na subnet.",
+    "Security Groups precisam de regra de saída para a resposta de uma conexão permitida": "Por serem stateful, a resposta volta automaticamente."
+   }
+  },
+  {
+   "id": "base-q-20",
+   "topic": "Firewall, NAT e rede privada",
+   "difficulty": "dificil",
+   "question": "Por que separar web, aplicação e banco em camadas de rede diferentes?",
+   "options": [
+    "Para pagar menos de transferência",
+    "Para limitar o estrago se uma camada for invadida (evitar movimento lateral)",
+    "Porque a AWS obriga",
+    "Para o DNS funcionar"
+   ],
+   "answer": 1,
+   "explanation": "Segmentação é defesa em camadas: invadir o servidor web não dá acesso livre ao banco.",
+   "wrong": {
+    "Para pagar menos de transferência": "O motivo principal é segurança, não custo.",
+    "Porque a AWS obriga": "A AWS não obriga; é boa prática.",
+    "Para o DNS funcionar": "DNS funciona com qualquer topologia."
+   }
+  },
+  {
+   "id": "base-q-21",
+   "topic": "Virtualização e contêineres",
+   "difficulty": "facil",
+   "question": "O que permite dividir um servidor físico em várias máquinas virtuais?",
+   "options": [
+    "Hipervisor",
+    "DNS",
+    "NAT",
+    "Balanceador"
+   ],
+   "answer": 0,
+   "explanation": "O hipervisor isola e distribui CPU, memória e disco entre VMs.",
+   "wrong": {
+    "DNS": "DNS traduz nomes.",
+    "NAT": "NAT dá saída de rede a máquinas privadas.",
+    "Balanceador": "Balanceador divide acessos entre servidores, não cria VMs."
+   }
+  },
+  {
+   "id": "base-q-22",
+   "topic": "Virtualização e contêineres",
+   "difficulty": "medio",
+   "question": "Qual é a principal diferença entre contêiner e máquina virtual?",
+   "options": [
+    "Contêiner tem sistema operacional completo próprio",
+    "Contêiner compartilha o kernel do host e é mais leve",
+    "VM sobe em milissegundos",
+    "Contêineres não podem rodar na nuvem"
+   ],
+   "answer": 1,
+   "explanation": "Contêiner leva só app e dependências, compartilhando o kernel; por isso sobe em segundos.",
+   "wrong": {
+    "Contêiner tem sistema operacional completo próprio": "Quem tem SO completo é a VM.",
+    "VM sobe em milissegundos": "VM costuma levar minutos; quem é rápido é o contêiner/serverless.",
+    "Contêineres não podem rodar na nuvem": "Rodam: ECS, EKS e Fargate existem para isso."
+   }
+  },
+  {
+   "id": "base-q-23",
+   "topic": "Virtualização e contêineres",
+   "difficulty": "medio",
+   "question": "Uma função precisa redimensionar uma imagem toda vez que alguém faz upload, poucas vezes por dia. Qual modelo é mais econômico?",
+   "options": [
+    "Uma VM ligada 24 h",
+    "Serverless (Lambda) acionado pelo upload",
+    "Um cluster Kubernetes dedicado",
+    "Um servidor físico próprio"
+   ],
+   "answer": 1,
+   "explanation": "Com uso esporádico, pagar por execução é muito mais barato que manter algo ligado o tempo todo.",
+   "wrong": {
+    "Uma VM ligada 24 h": "Pagaria 24 h para usar poucos segundos por dia.",
+    "Um cluster Kubernetes dedicado": "Complexo e caro para uma tarefa pequena e esporádica.",
+    "Um servidor físico próprio": "Investimento alto e ocioso a maior parte do tempo."
+   }
+  },
+  {
+   "id": "base-q-24",
+   "topic": "Virtualização e contêineres",
+   "difficulty": "dificil",
+   "question": "Quanto MAIS gerenciado o serviço (VM → contêiner → serverless), mais:",
+   "options": [
+    "Você administra patches do sistema operacional",
+    "Responsabilidade fica com o provedor e menos controle fica com você",
+    "Caro sempre fica",
+    "Exposto à internet ele fica"
+   ],
+   "answer": 1,
+   "explanation": "Subir na abstração transfere tarefas (SO, patches, escala) ao provedor, em troca de menos controle fino.",
+   "wrong": {
+    "Você administra patches do sistema operacional": "No serverless você não vê o SO; o provedor aplica os patches.",
+    "Caro sempre fica": "Pode ficar mais barato, principalmente com uso variável.",
+    "Exposto à internet ele fica": "Exposição depende da configuração, não do nível de abstração."
+   }
+  },
+  {
+   "id": "base-q-25",
+   "topic": "Virtualização e contêineres",
+   "difficulty": "dificil",
+   "question": "Qual prática reduz o risco de rodar contêineres com bibliotecas vulneráveis?",
+   "options": [
+    "Usar a tag latest de qualquer imagem pública",
+    "Escanear as imagens no registro e usar imagens base mínimas e oficiais",
+    "Rodar o contêiner como root para evitar erros de permissão",
+    "Desativar logs"
+   ],
+   "answer": 1,
+   "explanation": "Escaneamento (ex.: Amazon Inspector no ECR) e imagens enxutas diminuem a superfície de ataque.",
+   "wrong": {
+    "Usar a tag latest de qualquer imagem pública": "Imagem pública desconhecida pode trazer malware; latest muda sem controle.",
+    "Rodar o contêiner como root para evitar erros de permissão": "Root facilita a fuga para o host.",
+    "Desativar logs": "Sem logs você não detecta nem investiga."
+   }
+  },
+  {
+   "id": "base-q-26",
+   "topic": "Armazenamento: bloco, arquivo e objeto",
+   "difficulty": "facil",
+   "question": "Qual tipo de armazenamento funciona como o 'HD' de uma única máquina virtual?",
+   "options": [
+    "Objeto",
+    "Bloco",
+    "Arquivo compartilhado",
+    "CDN"
+   ],
+   "answer": 1,
+   "explanation": "Bloco = disco. Na AWS, EBS é o disco das instâncias EC2.",
+   "wrong": {
+    "Objeto": "Objeto (S3) é acessado por API, não montado como disco do sistema.",
+    "Arquivo compartilhado": "Arquivo é pensado para várias máquinas ao mesmo tempo.",
+    "CDN": "CDN entrega conteúdo com cache, não é disco."
+   }
+  },
+  {
+   "id": "base-q-27",
+   "topic": "Armazenamento: bloco, arquivo e objeto",
+   "difficulty": "facil",
+   "question": "Qual serviço AWS é armazenamento de objetos?",
+   "options": [
+    "EBS",
+    "EFS",
+    "S3",
+    "RDS"
+   ],
+   "answer": 2,
+   "explanation": "Amazon S3 = Simple Storage Service, armazenamento de objetos.",
+   "wrong": {
+    "EBS": "EBS é armazenamento em bloco.",
+    "EFS": "EFS é sistema de arquivos compartilhado.",
+    "RDS": "RDS é banco de dados relacional gerenciado."
+   }
+  },
+  {
+   "id": "base-q-28",
+   "topic": "Armazenamento: bloco, arquivo e objeto",
+   "difficulty": "medio",
+   "question": "Dez servidores Linux precisam ler e gravar na mesma pasta ao mesmo tempo. Qual opção se encaixa?",
+   "options": [
+    "EBS",
+    "EFS",
+    "S3 Glacier",
+    "Instance store"
+   ],
+   "answer": 1,
+   "explanation": "EFS é sistema de arquivos NFS compartilhado entre várias instâncias.",
+   "wrong": {
+    "EBS": "Um volume EBS normalmente fica anexado a uma instância só.",
+    "S3 Glacier": "Glacier é arquivamento, com recuperação lenta.",
+    "Instance store": "Instance store é disco temporário local de uma instância."
+   }
+  },
+  {
+   "id": "base-q-29",
+   "topic": "Armazenamento: bloco, arquivo e objeto",
+   "difficulty": "medio",
+   "question": "Dados que precisam ser guardados por anos e quase nunca são lidos devem ir para:",
+   "options": [
+    "S3 Standard",
+    "Uma classe de arquivamento como S3 Glacier",
+    "Volume EBS de alto desempenho",
+    "Memória RAM"
+   ],
+   "answer": 1,
+   "explanation": "Arquivamento tem o menor custo de armazenamento; a contrapartida é recuperar devagar e pagar pela recuperação.",
+   "wrong": {
+    "S3 Standard": "Standard é para acesso frequente; custa mais para guardar.",
+    "Volume EBS de alto desempenho": "Caro e desnecessário para dados parados.",
+    "Memória RAM": "RAM é temporária e caríssima por GB."
+   }
+  },
+  {
+   "id": "base-q-30",
+   "topic": "Armazenamento: bloco, arquivo e objeto",
+   "difficulty": "dificil",
+   "question": "Qual medida mais ajuda a sobreviver a um ransomware que tenta apagar os backups?",
+   "options": [
+    "Guardar o backup no mesmo servidor",
+    "Backups imutáveis (ex.: S3 Object Lock ou AWS Backup Vault Lock)",
+    "Desligar a criptografia",
+    "Usar uma única cópia em disco local"
+   ],
+   "answer": 1,
+   "explanation": "Imutável = ninguém, nem um admin comprometido, apaga ou altera antes do prazo. É a última linha de defesa.",
+   "wrong": {
+    "Guardar o backup no mesmo servidor": "Se o servidor for comprometido, o backup vai junto.",
+    "Desligar a criptografia": "Criptografia protege confidencialidade; desligar só piora.",
+    "Usar uma única cópia em disco local": "Cópia única local é o primeiro alvo do ransomware."
+   }
+  },
+  {
+   "id": "base-q-31",
+   "topic": "Bancos de dados",
+   "difficulty": "facil",
+   "question": "Qual tipo de banco usa tabelas com linhas e colunas e linguagem SQL?",
+   "options": [
+    "Relacional",
+    "Chave-valor",
+    "Grafo",
+    "Cache"
+   ],
+   "answer": 0,
+   "explanation": "Bancos relacionais organizam dados em tabelas relacionadas e usam SQL.",
+   "wrong": {
+    "Chave-valor": "Chave-valor é NoSQL: busca por chave, sem tabelas relacionadas.",
+    "Grafo": "Grafo modela nós e relações, não tabelas.",
+    "Cache": "Cache guarda respostas em memória; não é o banco principal."
+   }
+  },
+  {
+   "id": "base-q-32",
+   "topic": "Bancos de dados",
+   "difficulty": "medio",
+   "question": "O que um banco de dados GERENCIADO tira das suas costas?",
+   "options": [
+    "A modelagem das tabelas e as consultas",
+    "Instalação, patches, backups automáticos e réplica",
+    "O controle de quem acessa os dados",
+    "A escolha de quais dados guardar"
+   ],
+   "answer": 1,
+   "explanation": "O provedor opera a infraestrutura do banco. Dados, permissões e consultas continuam com você.",
+   "wrong": {
+    "A modelagem das tabelas e as consultas": "Continua sendo sua responsabilidade.",
+    "O controle de quem acessa os dados": "Permissões de acesso aos dados continuam com o cliente.",
+    "A escolha de quais dados guardar": "Decisão do negócio, sempre do cliente."
+   }
+  },
+  {
+   "id": "base-q-33",
+   "topic": "Bancos de dados",
+   "difficulty": "medio",
+   "question": "Alguém apagou uma tabela por engano. A réplica em outro datacenter ajuda a recuperar?",
+   "options": [
+    "Sim, a réplica guarda a versão antiga",
+    "Não, a réplica replica o erro; é preciso restaurar um backup",
+    "Sim, se estiver em outra Região",
+    "Só se for NoSQL"
+   ],
+   "answer": 1,
+   "explanation": "Réplica serve para disponibilidade; backup serve para voltar no tempo.",
+   "wrong": {
+    "Sim, a réplica guarda a versão antiga": "Réplica acompanha o principal em tempo (quase) real.",
+    "Sim, se estiver em outra Região": "Estar longe não impede que o comando de apagar seja replicado.",
+    "Só se for NoSQL": "O comportamento de réplica é o mesmo em SQL e NoSQL."
+   }
+  },
+  {
+   "id": "base-q-34",
+   "topic": "Bancos de dados",
+   "difficulty": "medio",
+   "question": "Um carrinho de compras precisa de leitura e gravação em milissegundos para milhões de usuários, sem gerenciar servidores. Qual serviço?",
+   "options": [
+    "Amazon RDS",
+    "Amazon DynamoDB",
+    "Amazon Redshift",
+    "Amazon S3 Glacier"
+   ],
+   "answer": 1,
+   "explanation": "DynamoDB é NoSQL chave-valor serverless, com latência de milissegundos em qualquer escala.",
+   "wrong": {
+    "Amazon RDS": "RDS é relacional e exige escolher tamanho de instância.",
+    "Amazon Redshift": "Redshift é para análise (BI), não para transações rápidas.",
+    "Amazon S3 Glacier": "Glacier é arquivamento lento."
+   }
+  },
+  {
+   "id": "base-q-35",
+   "topic": "Bancos de dados",
+   "difficulty": "dificil",
+   "question": "Qual ataque explora uma aplicação que monta a consulta SQL juntando o texto digitado pelo usuário?",
+   "options": [
+    "DDoS",
+    "SQL injection",
+    "Phishing",
+    "Man-in-the-middle"
+   ],
+   "answer": 1,
+   "explanation": "Na SQL injection o atacante injeta comandos na consulta. Defesas: consultas parametrizadas, validação, WAF e conta de banco com o mínimo de privilégios.",
+   "wrong": {
+    "DDoS": "DDoS derruba pelo volume, não manipula consultas.",
+    "Phishing": "Phishing engana pessoas, geralmente por e-mail.",
+    "Man-in-the-middle": "MITM intercepta a comunicação; não depende da consulta SQL."
+   }
+  },
+  {
+   "id": "base-q-36",
+   "topic": "Datacenter: disponibilidade e latência",
+   "difficulty": "facil",
+   "question": "O que é latência?",
+   "options": [
+    "Quantidade de dados por segundo",
+    "Tempo de ida e volta de uma comunicação",
+    "Percentual do tempo no ar",
+    "Custo de transferência"
+   ],
+   "answer": 1,
+   "explanation": "Latência é atraso. Largura de banda é volume por segundo.",
+   "wrong": {
+    "Quantidade de dados por segundo": "Isso é largura de banda (throughput).",
+    "Percentual do tempo no ar": "Isso é disponibilidade.",
+    "Custo de transferência": "Custo não é latência."
+   }
+  },
+  {
+   "id": "base-q-37",
+   "topic": "Datacenter: disponibilidade e latência",
+   "difficulty": "medio",
+   "question": "Qual é a forma mais básica de alta disponibilidade na AWS?",
+   "options": [
+    "Uma instância grande numa AZ",
+    "Recursos distribuídos em pelo menos duas Availability Zones",
+    "Backups semanais",
+    "Usar a Região mais barata"
+   ],
+   "answer": 1,
+   "explanation": "Duas ou mais AZs removem o datacenter como ponto único de falha.",
+   "wrong": {
+    "Uma instância grande numa AZ": "Continua tendo um ponto único de falha.",
+    "Backups semanais": "Backup recupera dados, mas não mantém o sistema no ar.",
+    "Usar a Região mais barata": "Preço não tem relação com disponibilidade."
+   }
+  },
+  {
+   "id": "base-q-38",
+   "topic": "Datacenter: disponibilidade e latência",
+   "difficulty": "medio",
+   "question": "Um sistema com 99,9% de disponibilidade pode ficar fora do ar, por ano, aproximadamente:",
+   "options": [
+    "5 minutos",
+    "53 minutos",
+    "8,8 horas",
+    "3,6 dias"
+   ],
+   "answer": 2,
+   "explanation": "0,1% de 8.760 horas ≈ 8,8 horas.",
+   "wrong": {
+    "5 minutos": "Isso é 99,999%.",
+    "53 minutos": "Isso é 99,99%.",
+    "3,6 dias": "Isso é 99%."
+   }
+  },
+  {
+   "id": "base-q-39",
+   "topic": "Datacenter: disponibilidade e latência",
+   "difficulty": "dificil",
+   "question": "Uma empresa brasileira precisa, por lei, manter dados de clientes no Brasil e quer baixa latência para usuários daqui. O que pesa mais na escolha da Região?",
+   "options": [
+    "Compliance (residência de dados) e latência: Região de São Paulo",
+    "Apenas o preço",
+    "A Região com mais serviços, onde quer que esteja",
+    "A Região com menos AZs"
+   ],
+   "answer": 0,
+   "explanation": "Os 4 critérios são compliance, latência, serviços disponíveis e preço. Aqui a lei manda, e a proximidade ajuda.",
+   "wrong": {
+    "Apenas o preço": "Preço é um critério, mas compliance vem antes quando há exigência legal.",
+    "A Região com mais serviços, onde quer que esteja": "Não adianta ter serviços se a lei exige os dados no Brasil.",
+    "A Região com menos AZs": "Menos AZs não traz vantagem."
+   }
+  },
+  {
+   "id": "base-q-40",
+   "topic": "Datacenter: disponibilidade e latência",
+   "difficulty": "dificil",
+   "question": "Qual a diferença entre alta disponibilidade e recuperação de desastres?",
+   "options": [
+    "São sinônimos",
+    "Alta disponibilidade mantém o sistema no ar diante de falhas comuns; DR é o plano para eventos grandes, como perder uma Região",
+    "DR é só backup em fita",
+    "Alta disponibilidade depende de outra Região obrigatoriamente"
+   ],
+   "answer": 1,
+   "explanation": "HA lida com falhas do dia a dia (uma máquina ou AZ). DR lida com catástrofes e é medido por RPO/RTO.",
+   "wrong": {
+    "São sinônimos": "Têm objetivos e escalas diferentes.",
+    "DR é só backup em fita": "DR pode ir de backup e restauração até um ambiente ativo em outra Região.",
+    "Alta disponibilidade depende de outra Região obrigatoriamente": "Várias AZs na mesma Região já dão alta disponibilidade."
+   }
+  },
+  {
+   "id": "base-q-41",
+   "topic": "Por que a nuvem existe",
+   "difficulty": "facil",
+   "question": "Trocar a compra de servidores por pagamento conforme o uso é trocar:",
+   "options": [
+    "OpEx por CapEx",
+    "CapEx por OpEx",
+    "SaaS por IaaS",
+    "Região por AZ"
+   ],
+   "answer": 1,
+   "explanation": "Compra antecipada = CapEx; pagamento variável pelo uso = OpEx.",
+   "wrong": {
+    "OpEx por CapEx": "É o contrário: sai do investimento (CapEx) para a despesa variável (OpEx).",
+    "SaaS por IaaS": "São modelos de serviço, não tipos de custo.",
+    "Região por AZ": "São conceitos de infraestrutura."
+   }
+  },
+  {
+   "id": "base-q-42",
+   "topic": "Por que a nuvem existe",
+   "difficulty": "facil",
+   "question": "Aumentar e diminuir recursos automaticamente conforme a demanda é:",
+   "options": [
+    "Elasticidade",
+    "Durabilidade",
+    "Latência",
+    "Compliance"
+   ],
+   "answer": 0,
+   "explanation": "Elasticidade é o coração da nuvem. Na AWS, Auto Scaling.",
+   "wrong": {
+    "Durabilidade": "Durabilidade é não perder dados.",
+    "Latência": "Latência é tempo de resposta.",
+    "Compliance": "Compliance é cumprir normas e leis."
+   }
+  },
+  {
+   "id": "base-q-43",
+   "topic": "Por que a nuvem existe",
+   "difficulty": "medio",
+   "question": "Uma empresa comprou servidores para aguentar o pico do Natal e eles ficam ociosos 11 meses. Qual benefício da nuvem resolve isso?",
+   "options": [
+    "Ficar global em minutos",
+    "Parar de adivinhar capacidade",
+    "Economia de escala",
+    "Trocar SaaS por PaaS"
+   ],
+   "answer": 1,
+   "explanation": "Com a nuvem você ajusta a capacidade à demanda real em vez de dimensionar pelo pico.",
+   "wrong": {
+    "Ficar global em minutos": "Fala de alcance geográfico, não de ociosidade.",
+    "Economia de escala": "Reduz o preço unitário, mas não resolve a ociosidade sozinha.",
+    "Trocar SaaS por PaaS": "Não é um benefício da lista."
+   }
+  },
+  {
+   "id": "base-q-44",
+   "topic": "Por que a nuvem existe",
+   "difficulty": "medio",
+   "question": "Por que a AWS consegue cobrar menos por unidade do que um datacenter próprio pequeno?",
+   "options": [
+    "Porque não tem custos de energia",
+    "Por economia de escala: compra e opera em volume enorme",
+    "Porque usa só servidores usados",
+    "Porque não oferece segurança física"
+   ],
+   "answer": 1,
+   "explanation": "Volume gigantesco reduz custos de hardware, energia e operação por cliente.",
+   "wrong": {
+    "Porque não tem custos de energia": "A AWS tem custos de energia enormes; só dilui entre muitos clientes.",
+    "Porque usa só servidores usados": "Não é verdade.",
+    "Porque não oferece segurança física": "A AWS investe muito em segurança física."
+   }
+  },
+  {
+   "id": "base-q-45",
+   "topic": "Por que a nuvem existe",
+   "difficulty": "dificil",
+   "question": "Em qual situação a nuvem pode sair MAIS cara que o esperado?",
+   "options": [
+    "Quando se desligam recursos fora do horário",
+    "Quando recursos ficam ligados sem uso e superdimensionados, sem monitoramento de custo",
+    "Quando se usa Auto Scaling",
+    "Quando se usam Savings Plans"
+   ],
+   "answer": 1,
+   "explanation": "O modelo pague-pelo-uso também cobra pelo esquecimento. Dimensionar, desligar e monitorar são parte do jogo.",
+   "wrong": {
+    "Quando se desligam recursos fora do horário": "Desligar reduz custo.",
+    "Quando se usa Auto Scaling": "Auto Scaling ajusta a capacidade e evita desperdício.",
+    "Quando se usam Savings Plans": "Savings Plans dão desconto por compromisso de uso."
+   }
+  },
+  {
+   "id": "base-q-46",
+   "topic": "IaaS, PaaS, SaaS e quem cuida do quê",
+   "difficulty": "facil",
+   "question": "Usar o Gmail ou o Microsoft 365 é um exemplo de:",
+   "options": [
+    "IaaS",
+    "PaaS",
+    "SaaS",
+    "On-premises"
+   ],
+   "answer": 2,
+   "explanation": "SaaS = software pronto para usar.",
+   "wrong": {
+    "IaaS": "IaaS seria alugar servidores e instalar tudo.",
+    "PaaS": "PaaS seria uma plataforma para rodar a sua aplicação.",
+    "On-premises": "On-premises é infraestrutura própria."
+   }
+  },
+  {
+   "id": "base-q-47",
+   "topic": "IaaS, PaaS, SaaS e quem cuida do quê",
+   "difficulty": "facil",
+   "question": "No EC2, quem aplica os patches do sistema operacional?",
+   "options": [
+    "A AWS",
+    "O cliente",
+    "O fabricante do hardware",
+    "Ninguém, é automático sempre"
+   ],
+   "answer": 1,
+   "explanation": "EC2 é IaaS: o SO é do cliente. (O Systems Manager ajuda a automatizar, mas a responsabilidade é sua.)",
+   "wrong": {
+    "A AWS": "A AWS cuida do hipervisor e hardware, não do SO da sua instância.",
+    "O fabricante do hardware": "O fabricante não acessa sua instância.",
+    "Ninguém, é automático sempre": "Não é automático por padrão."
+   }
+  },
+  {
+   "id": "base-q-48",
+   "topic": "IaaS, PaaS, SaaS e quem cuida do quê",
+   "difficulty": "medio",
+   "question": "Em qualquer modelo (IaaS, PaaS ou SaaS), qual responsabilidade continua SEMPRE com o cliente?",
+   "options": [
+    "Segurança física do datacenter",
+    "Dados e gestão de acesso (quem pode o quê)",
+    "Patches do hipervisor",
+    "Refrigeração e energia"
+   ],
+   "answer": 1,
+   "explanation": "Seus dados e suas identidades são sempre seus.",
+   "wrong": {
+    "Segurança física do datacenter": "É do provedor.",
+    "Patches do hipervisor": "É do provedor.",
+    "Refrigeração e energia": "É do provedor."
+   }
+  },
+  {
+   "id": "base-q-49",
+   "topic": "IaaS, PaaS, SaaS e quem cuida do quê",
+   "difficulty": "medio",
+   "question": "Uma empresa quer subir sua aplicação web sem se preocupar com servidores, SO e balanceador. Qual modelo e serviço?",
+   "options": [
+    "IaaS com EC2",
+    "PaaS com Elastic Beanstalk",
+    "SaaS com WorkSpaces",
+    "On-premises"
+   ],
+   "answer": 1,
+   "explanation": "Elastic Beanstalk recebe o código e provisiona EC2, balanceador e Auto Scaling por você.",
+   "wrong": {
+    "IaaS com EC2": "Com EC2 você cuidaria de SO, configuração e escala.",
+    "SaaS com WorkSpaces": "WorkSpaces é desktop virtual, não plataforma para a sua aplicação.",
+    "On-premises": "Seria o máximo de responsabilidade."
+   }
+  },
+  {
+   "id": "base-q-50",
+   "topic": "IaaS, PaaS, SaaS e quem cuida do quê",
+   "difficulty": "dificil",
+   "question": "Um bucket S3 ficou público e vazou dados. Pelo modelo de responsabilidade compartilhada:",
+   "options": [
+    "A AWS é responsável, pois o S3 é dela",
+    "O cliente é responsável pela configuração de acesso ao bucket",
+    "A responsabilidade é dividida meio a meio",
+    "É culpa do provedor de internet"
+   ],
+   "answer": 1,
+   "explanation": "A AWS protege a infraestrutura do S3; permissões, políticas e Block Public Access são configuração do cliente.",
+   "wrong": {
+    "A AWS é responsável, pois o S3 é dela": "A AWS garante o serviço, não as permissões que o cliente define.",
+    "A responsabilidade é dividida meio a meio": "A divisão é por tarefa, não por porcentagem.",
+    "É culpa do provedor de internet": "O provedor de internet não configura buckets."
+   }
+  },
+  {
+   "id": "base-q-51",
+   "topic": "Identidade: autenticação e autorização",
+   "difficulty": "facil",
+   "question": "Provar quem você é (com senha e MFA) é:",
+   "options": [
+    "Autorização",
+    "Autenticação",
+    "Auditoria",
+    "Criptografia"
+   ],
+   "answer": 1,
+   "explanation": "Autenticação = identidade. Autorização vem depois e define o que você pode fazer.",
+   "wrong": {
+    "Autorização": "Autorização define permissões depois que você já foi identificado.",
+    "Auditoria": "Auditoria registra o que foi feito.",
+    "Criptografia": "Criptografia protege dados."
+   }
+  },
+  {
+   "id": "base-q-52",
+   "topic": "Identidade: autenticação e autorização",
+   "difficulty": "facil",
+   "question": "Qual medida sozinha mais reduz invasões por senha vazada?",
+   "options": [
+    "Trocar a senha a cada semana",
+    "Ativar MFA",
+    "Usar senha só com números",
+    "Compartilhar a conta de admin"
+   ],
+   "answer": 1,
+   "explanation": "Com MFA, a senha vazada sozinha não basta para entrar.",
+   "wrong": {
+    "Trocar a senha a cada semana": "Troca frequente ajuda pouco e leva a senhas fracas.",
+    "Usar senha só com números": "Enfraquece a senha.",
+    "Compartilhar a conta de admin": "Piora: ninguém sabe quem fez o quê."
+   }
+  },
+  {
+   "id": "base-q-53",
+   "topic": "Identidade: autenticação e autorização",
+   "difficulty": "medio",
+   "question": "Uma aplicação na EC2 precisa ler arquivos de um bucket S3. Qual a forma correta de dar o acesso?",
+   "options": [
+    "Colocar access key e secret no código",
+    "Associar uma IAM role à instância com permissão de leitura só naquele bucket",
+    "Usar o usuário root",
+    "Deixar o bucket público"
+   ],
+   "answer": 1,
+   "explanation": "A role entrega credenciais temporárias que giram sozinhas; com política restrita ao bucket, segue o privilégio mínimo.",
+   "wrong": {
+    "Colocar access key e secret no código": "Chave fixa no código vaza fácil.",
+    "Usar o usuário root": "Root nunca deve ser usado para aplicações.",
+    "Deixar o bucket público": "Expõe os dados para o mundo."
+   }
+  },
+  {
+   "id": "base-q-54",
+   "topic": "Identidade: autenticação e autorização",
+   "difficulty": "medio",
+   "question": "O princípio do privilégio mínimo diz que:",
+   "options": [
+    "Todos devem ter acesso de administrador para agilizar",
+    "Cada identidade recebe só as permissões necessárias para sua tarefa",
+    "Só o root pode ter permissões",
+    "Permissões devem ser revisadas uma vez por década"
+   ],
+   "answer": 1,
+   "explanation": "Menos permissão = menor estrago se a conta for comprometida.",
+   "wrong": {
+    "Todos devem ter acesso de administrador para agilizar": "É o oposto do princípio.",
+    "Só o root pode ter permissões": "O root deve ser evitado no dia a dia.",
+    "Permissões devem ser revisadas uma vez por década": "Revisões devem ser frequentes."
+   }
+  },
+  {
+   "id": "base-q-55",
+   "topic": "Identidade: autenticação e autorização",
+   "difficulty": "dificil",
+   "question": "Por que credenciais temporárias são mais seguras que chaves de acesso de longo prazo?",
+   "options": [
+    "Porque são mais curtas",
+    "Porque expiram sozinhas, limitando o tempo de uso se vazarem",
+    "Porque dispensam permissões",
+    "Porque só funcionam no console"
+   ],
+   "answer": 1,
+   "explanation": "Se vazar, a janela de abuso é curta. Roles e Identity Center usam credenciais temporárias via STS.",
+   "wrong": {
+    "Porque são mais curtas": "O tamanho não é o ponto; a expiração é.",
+    "Porque dispensam permissões": "Elas carregam permissões, definidas pela role.",
+    "Porque só funcionam no console": "Funcionam na CLI, SDK e console."
+   }
+  },
+  {
+   "id": "base-q-56",
+   "topic": "Criptografia sem mistério",
+   "difficulty": "facil",
+   "question": "O HTTPS protege os dados:",
+   "options": [
+    "Em repouso",
+    "Em trânsito",
+    "Apenas no banco de dados",
+    "Apenas em backups"
+   ],
+   "answer": 1,
+   "explanation": "TLS/HTTPS protege o caminho pela rede.",
+   "wrong": {
+    "Em repouso": "Em repouso é dado armazenado, protegido por criptografia de disco/banco.",
+    "Apenas no banco de dados": "HTTPS não atua dentro do banco.",
+    "Apenas em backups": "Backups são dados em repouso."
+   }
+  },
+  {
+   "id": "base-q-57",
+   "topic": "Criptografia sem mistério",
+   "difficulty": "facil",
+   "question": "Qual serviço AWS gerencia chaves de criptografia?",
+   "options": [
+    "IAM",
+    "KMS",
+    "Route 53",
+    "CloudFront"
+   ],
+   "answer": 1,
+   "explanation": "AWS Key Management Service (KMS).",
+   "wrong": {
+    "IAM": "IAM gerencia identidades e permissões.",
+    "Route 53": "Route 53 é DNS.",
+    "CloudFront": "CloudFront é CDN."
+   }
+  },
+  {
+   "id": "base-q-58",
+   "topic": "Criptografia sem mistério",
+   "difficulty": "medio",
+   "question": "Qual é a forma correta de um sistema guardar as senhas dos usuários?",
+   "options": [
+    "Em texto puro numa tabela protegida",
+    "Cifradas com uma chave que o app usa para decifrar e comparar",
+    "Como hash com sal (bcrypt/Argon2)",
+    "Em Base64"
+   ],
+   "answer": 2,
+   "explanation": "Hash de mão única com sal: nem o sistema conhece a senha original; só compara o hash.",
+   "wrong": {
+    "Em texto puro numa tabela protegida": "Qualquer vazamento expõe todas as senhas.",
+    "Cifradas com uma chave que o app usa para decifrar e comparar": "Se a chave vazar, todas as senhas são reveladas.",
+    "Em Base64": "Base64 é só codificação, qualquer um reverte."
+   }
+  },
+  {
+   "id": "base-q-59",
+   "topic": "Criptografia sem mistério",
+   "difficulty": "medio",
+   "question": "Num ataque real, o que o atacante tenta roubar para ler dados criptografados com AES-256?",
+   "options": [
+    "O algoritmo",
+    "A chave ou a credencial que pode usar a chave",
+    "O nome do arquivo",
+    "O endereço IP"
+   ],
+   "answer": 1,
+   "explanation": "O algoritmo é público e forte; o segredo está na chave e em quem pode usá-la.",
+   "wrong": {
+    "O algoritmo": "O algoritmo é público; conhecê-lo não decifra nada.",
+    "O nome do arquivo": "Não ajuda a decifrar.",
+    "O endereço IP": "Não ajuda a decifrar."
+   }
+  },
+  {
+   "id": "base-q-60",
+   "topic": "Criptografia sem mistério",
+   "difficulty": "dificil",
+   "question": "Uma regulação exige que as chaves fiquem num hardware dedicado, exclusivo do cliente. Qual serviço?",
+   "options": [
+    "AWS KMS com chave gerenciada pela AWS",
+    "AWS CloudHSM",
+    "AWS Secrets Manager",
+    "AWS Certificate Manager"
+   ],
+   "answer": 1,
+   "explanation": "CloudHSM oferece HSMs dedicados (single-tenant) sob controle do cliente.",
+   "wrong": {
+    "AWS KMS com chave gerenciada pela AWS": "KMS usa HSMs compartilhados e gerenciados pela AWS.",
+    "AWS Secrets Manager": "Guarda segredos, não é um HSM dedicado.",
+    "AWS Certificate Manager": "Emite e gerencia certificados TLS."
+   }
+  },
+  {
+   "id": "base-q-61",
+   "topic": "Logs, monitoramento, backup e DR",
+   "difficulty": "facil",
+   "question": "Qual serviço registra quem fez qual chamada de API na conta AWS?",
+   "options": [
+    "CloudWatch",
+    "CloudTrail",
+    "Route 53",
+    "S3"
+   ],
+   "answer": 1,
+   "explanation": "CloudTrail é a auditoria: quem, o quê, quando, de onde.",
+   "wrong": {
+    "CloudWatch": "CloudWatch é monitoramento de desempenho e logs de aplicação.",
+    "Route 53": "Route 53 é DNS.",
+    "S3": "S3 pode guardar os logs, mas não os gera."
+   }
+  },
+  {
+   "id": "base-q-62",
+   "topic": "Logs, monitoramento, backup e DR",
+   "difficulty": "medio",
+   "question": "A empresa aceita perder no máximo 1 hora de dados. Isso define o:",
+   "options": [
+    "RTO",
+    "RPO",
+    "SLA do provedor",
+    "TTL"
+   ],
+   "answer": 1,
+   "explanation": "RPO = perda de dados aceitável, medida em tempo desde o último ponto de recuperação.",
+   "wrong": {
+    "RTO": "RTO é o tempo para voltar a funcionar.",
+    "SLA do provedor": "SLA é o compromisso de disponibilidade do provedor.",
+    "TTL": "TTL é tempo de cache do DNS."
+   }
+  },
+  {
+   "id": "base-q-63",
+   "topic": "Logs, monitoramento, backup e DR",
+   "difficulty": "medio",
+   "question": "Qual estratégia de DR mantém duas Regiões atendendo ao mesmo tempo, com RTO quase zero?",
+   "options": [
+    "Backup e restauração",
+    "Pilot light",
+    "Warm standby",
+    "Multi-site ativo-ativo"
+   ],
+   "answer": 3,
+   "explanation": "Ativo-ativo é a mais rápida e a mais cara.",
+   "wrong": {
+    "Backup e restauração": "A mais barata e a mais lenta (horas).",
+    "Pilot light": "Só o núcleo fica ligado; leva dezenas de minutos para subir o resto.",
+    "Warm standby": "Ambiente reduzido rodando; recupera em minutos, mas não atende ao mesmo tempo em plena capacidade."
+   }
+  },
+  {
+   "id": "base-q-64",
+   "topic": "Logs, monitoramento, backup e DR",
+   "difficulty": "medio",
+   "question": "Você quer ser avisado quando a CPU de um servidor ficar acima de 80% por 5 minutos. Use:",
+   "options": [
+    "Um alarme do CloudWatch",
+    "AWS Artifact",
+    "IAM Access Analyzer",
+    "AWS Organizations"
+   ],
+   "answer": 0,
+   "explanation": "Alarmes do CloudWatch observam métricas e disparam notificações/ações.",
+   "wrong": {
+    "AWS Artifact": "Artifact entrega relatórios de compliance.",
+    "IAM Access Analyzer": "Analisa acessos e políticas.",
+    "AWS Organizations": "Organiza várias contas."
+   }
+  },
+  {
+   "id": "base-q-65",
+   "topic": "Logs, monitoramento, backup e DR",
+   "difficulty": "dificil",
+   "question": "Por que guardar os logs de auditoria numa conta separada e com retenção imutável?",
+   "options": [
+    "Para ficarem mais baratos",
+    "Para que um atacante que invadir a conta principal não consiga apagar o rastro",
+    "Porque a AWS exige",
+    "Para acelerar o CloudWatch"
+   ],
+   "answer": 1,
+   "explanation": "Atacantes tentam apagar logs. Separar e travar preserva as evidências para investigação.",
+   "wrong": {
+    "Para ficarem mais baratos": "O motivo é integridade das evidências, não preço.",
+    "Porque a AWS exige": "É boa prática, não exigência.",
+    "Para acelerar o CloudWatch": "Não tem relação com desempenho."
+   }
+  },
+  {
+   "id": "base-q-66",
+   "topic": "Juntando tudo: um site na nuvem",
+   "difficulty": "facil",
+   "question": "Na arquitetura web clássica, o que deve ficar em subnet privada?",
+   "options": [
+    "O balanceador de carga público",
+    "Os servidores de aplicação e o banco de dados",
+    "O DNS",
+    "A CDN"
+   ],
+   "answer": 1,
+   "explanation": "Só a porta de entrada (balanceador/CDN) fica exposta; aplicação e banco ficam privados.",
+   "wrong": {
+    "O balanceador de carga público": "O balanceador público precisa de subnet pública para receber os acessos.",
+    "O DNS": "Route 53 é um serviço global, não fica na sua subnet.",
+    "A CDN": "CloudFront roda nas edge locations da AWS."
+   }
+  },
+  {
+   "id": "base-q-67",
+   "topic": "Juntando tudo: um site na nuvem",
+   "difficulty": "medio",
+   "question": "Qual combinação dá alta disponibilidade à camada de aplicação?",
+   "options": [
+    "Uma EC2 grande com Elastic IP",
+    "EC2 em Auto Scaling distribuído em duas AZs atrás de um ALB",
+    "Uma EC2 com backup diário",
+    "Lambda numa única AZ escolhida por você"
+   ],
+   "answer": 1,
+   "explanation": "Várias instâncias, em várias AZs, com balanceador e substituição automática.",
+   "wrong": {
+    "Uma EC2 grande com Elastic IP": "Continua sendo um ponto único de falha.",
+    "Uma EC2 com backup diário": "Backup não mantém o sistema no ar.",
+    "Lambda numa única AZ escolhida por você": "O Lambda já roda em várias AZs; você não escolhe uma única."
+   }
+  },
+  {
+   "id": "base-q-68",
+   "topic": "Juntando tudo: um site na nuvem",
+   "difficulty": "medio",
+   "question": "Qual peça protege o site contra SQL injection e XSS na borda?",
+   "options": [
+    "AWS WAF",
+    "Amazon Route 53",
+    "AWS Budgets",
+    "Amazon EBS"
+   ],
+   "answer": 0,
+   "explanation": "WAF é firewall de aplicação web (camada 7), com regras gerenciadas para esses ataques.",
+   "wrong": {
+    "Amazon Route 53": "Route 53 é DNS.",
+    "AWS Budgets": "Budgets controla gastos.",
+    "Amazon EBS": "EBS é disco."
+   }
+  },
+  {
+   "id": "base-q-69",
+   "topic": "Juntando tudo: um site na nuvem",
+   "difficulty": "medio",
+   "question": "Qual NÃO é um dos 6 pilares do AWS Well-Architected Framework?",
+   "options": [
+    "Segurança",
+    "Confiabilidade",
+    "Sustentabilidade",
+    "Marketing"
+   ],
+   "answer": 3,
+   "explanation": "Os pilares são excelência operacional, segurança, confiabilidade, eficiência de desempenho, otimização de custos e sustentabilidade.",
+   "wrong": {
+    "Segurança": "É um dos pilares.",
+    "Confiabilidade": "É um dos pilares.",
+    "Sustentabilidade": "É o sexto pilar, adicionado em 2021."
+   }
+  },
+  {
+   "id": "base-q-70",
+   "topic": "Juntando tudo: um site na nuvem",
+   "difficulty": "dificil",
+   "question": "Uma campanha na TV vai multiplicar o tráfego por 20 durante 2 horas. O que garante desempenho e custo baixo ao mesmo tempo?",
+   "options": [
+    "Comprar instâncias reservadas para o pico",
+    "CloudFront para estáticos + Auto Scaling na aplicação, voltando ao normal depois",
+    "Aumentar manualmente para a maior instância e deixar assim",
+    "Desligar o WAF para ganhar velocidade"
+   ],
+   "answer": 1,
+   "explanation": "Cache na borda tira carga da origem; Auto Scaling cresce no pico e encolhe depois, e você paga só as horas usadas.",
+   "wrong": {
+    "Comprar instâncias reservadas para o pico": "Reserva é compromisso de 1 ou 3 anos; pagar o ano todo por 2 horas é desperdício.",
+    "Aumentar manualmente para a maior instância e deixar assim": "Caro e com limite; não é elástico.",
+    "Desligar o WAF para ganhar velocidade": "Abre a porta para ataques justamente quando há mais visibilidade."
+   }
+  }
+ ]
+}
