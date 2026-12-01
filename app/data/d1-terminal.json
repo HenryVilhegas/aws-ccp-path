@@ -1,0 +1,50 @@
+[
+ {
+  "id": "d1-t-1",
+  "topic": "Primeiros passos",
+  "q": "Configure a AWS CLI com suas credenciais e região padrão.",
+  "a": [
+   "^aws\\s+configure$"
+  ],
+  "ex": "aws configure",
+  "out": "AWS Access Key ID [None]: ****************\nAWS Secret Access Key [None]: ****************\nDefault region name [None]: sa-east-1\nDefault output format [None]: json",
+  "why": "Grava credenciais e região em ~/.aws. Prefira credenciais temporárias (IAM Identity Center: aws configure sso).",
+  "hint": "aws configure"
+ },
+ {
+  "id": "d1-t-2",
+  "topic": "Primeiros passos",
+  "q": "Descubra com qual identidade (conta e ARN) a CLI está autenticada.",
+  "a": [
+   "^aws\\s+sts\\s+get-caller-identity$"
+  ],
+  "ex": "aws sts get-caller-identity",
+  "out": "{\n  \"UserId\": \"AIDAEXEMPLO\",\n  \"Account\": \"123456789012\",\n  \"Arn\": \"arn:aws:iam::123456789012:user/henry\"\n}",
+  "why": "Primeiro comando de qualquer investigação: quem sou eu? Atacantes rodam o mesmo comando com chaves roubadas.",
+  "hint": "aws sts ..."
+ },
+ {
+  "id": "d1-t-3",
+  "topic": "Primeiros passos",
+  "q": "Configure um perfil chamado lab (sem usar o perfil padrão).",
+  "a": [
+   "^aws\\s+configure\\s+--profile\\s+lab$"
+  ],
+  "ex": "aws configure --profile lab",
+  "out": "AWS Access Key ID [None]: ...",
+  "why": "Perfis separam contas/papéis. Use --profile lab nos comandos seguintes.",
+  "hint": "aws configure --profile ..."
+ },
+ {
+  "id": "d1-t-4",
+  "topic": "Primeiros passos",
+  "q": "Liste as Regiões habilitadas para a sua conta.",
+  "a": [
+   "^aws\\s+ec2\\s+describe-regions(\\s+--output\\s+table)?$"
+  ],
+  "ex": "aws ec2 describe-regions",
+  "out": "{ \"Regions\": [ {\"RegionName\": \"sa-east-1\"}, {\"RegionName\": \"us-east-1\"}, ... ] }",
+  "why": "Mostra onde você pode implantar: base do \"go global in minutes\".",
+  "hint": "aws ec2 describe-..."
+ }
+]

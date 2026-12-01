@@ -1,0 +1,192 @@
+[
+ {
+  "id": "d2-p-1",
+  "type": "match",
+  "title": "Qual serviço de segurança?",
+  "intro": "Ligue a necessidade ao serviço.",
+  "pairs": [
+   [
+    "Detectar criptomineração e IPs maliciosos",
+    "Amazon GuardDuty"
+   ],
+   [
+    "Achar CVEs em EC2 e imagens ECR",
+    "Amazon Inspector"
+   ],
+   [
+    "Achar PII em buckets S3",
+    "Amazon Macie"
+   ],
+   [
+    "Saber quem chamou a API DeleteBucket",
+    "AWS CloudTrail"
+   ],
+   [
+    "Painel único de achados",
+    "AWS Security Hub"
+   ],
+   [
+    "Baixar relatório SOC 2 da AWS",
+    "AWS Artifact"
+   ]
+  ],
+  "why": "Esta é a confusão mais comum da prova: cada serviço responde uma pergunta diferente."
+ },
+ {
+  "id": "d2-p-2",
+  "type": "match",
+  "title": "AWS ou cliente?",
+  "intro": "Ligue cada tarefa ao responsável (modelo de responsabilidade compartilhada).",
+  "pairs": [
+   [
+    "Patch do SO de uma instância EC2",
+    "Cliente"
+   ],
+   [
+    "Segurança física do datacenter",
+    "AWS"
+   ],
+   [
+    "Patch do motor do banco no RDS",
+    "AWS"
+   ],
+   [
+    "Regras do Security Group",
+    "Cliente"
+   ],
+   [
+    "Hypervisor e rede física",
+    "AWS"
+   ],
+   [
+    "Criptografar os dados no S3",
+    "Cliente"
+   ]
+  ],
+  "why": "Regra: o que você configura ou coloca na nuvem é seu; a infraestrutura que roda os serviços é da AWS."
+ },
+ {
+  "id": "d2-p-3",
+  "type": "match",
+  "title": "Proteção de rede",
+  "intro": "Ligue a necessidade ao recurso.",
+  "pairs": [
+   [
+    "Negar um IP na subnet",
+    "Network ACL"
+   ],
+   [
+    "Permitir 443 só para as instâncias web",
+    "Security Group"
+   ],
+   [
+    "Bloquear SQL injection",
+    "AWS WAF"
+   ],
+   [
+    "DDoS com equipe de resposta 24/7",
+    "AWS Shield Advanced"
+   ],
+   [
+    "Regras de firewall em 50 contas",
+    "AWS Firewall Manager"
+   ]
+  ],
+  "why": "SG não nega, NACL nega; camada 7 é WAF; DDoS é Shield."
+ },
+ {
+  "id": "d2-p-4",
+  "type": "log",
+  "title": "CloudTrail: login suspeito",
+  "intro": "Você recebeu este evento do CloudTrail.",
+  "log": "{\n  \"eventTime\": \"2026-11-30T03:12:44Z\",\n  \"eventName\": \"ConsoleLogin\",\n  \"userIdentity\": { \"type\": \"Root\", \"arn\": \"arn:aws:iam::123456789012:root\" },\n  \"sourceIPAddress\": \"185.220.101.7\",\n  \"responseElements\": { \"ConsoleLogin\": \"Success\" },\n  \"additionalEventData\": { \"MFAUsed\": \"No\" }\n}",
+  "question": "Qual é o problema mais grave e a primeira correção?",
+  "options": [
+   "Login normal; nada a fazer",
+   "Root logou sem MFA às 3h de um IP desconhecido; trocar a senha do root, ativar MFA e investigar",
+   "O CloudTrail está mal configurado; recriar o trail",
+   "Um usuário IAM sem permissão tentou logar; apagar o usuário"
+  ],
+  "answer": 1,
+  "why": "Root + sem MFA + horário e IP estranhos = provável comprometimento. Contenha (senha, MFA), revise access keys e investigue o que foi feito depois."
+ },
+ {
+  "id": "d2-p-5",
+  "type": "log",
+  "title": "CloudTrail: apagando rastros",
+  "intro": "Estes eventos aparecem em sequência.",
+  "log": "eventName: GetCallerIdentity   user: dev-ci   ip: 45.155.205.10\neventName: ListBuckets         user: dev-ci   ip: 45.155.205.10\neventName: StopLogging         user: dev-ci   ip: 45.155.205.10\neventName: DeleteDetector      user: dev-ci   ip: 45.155.205.10",
+  "question": "O que está acontecendo?",
+  "options": [
+   "Rotina normal de CI/CD",
+   "Credencial de dev-ci provavelmente vazou: recon e depois desativação do CloudTrail e do GuardDuty",
+   "Falha do serviço S3",
+   "Atualização automática da AWS"
+  ],
+  "answer": 1,
+  "why": "GetCallerIdentity + listagem + StopLogging + DeleteDetector é o padrão de um atacante se orientando e apagando a visibilidade. Desative a chave, restaure logging e investigue."
+ },
+ {
+  "id": "d2-p-6",
+  "type": "order",
+  "title": "Resposta a credencial vazada",
+  "intro": "Uma access key IAM apareceu num repositório público. Ordene a resposta.",
+  "items": [
+   "Desativar (inativar) a access key exposta",
+   "Revisar no CloudTrail tudo que foi feito com essa chave",
+   "Remover recursos criados pelo atacante e reverter mudanças",
+   "Apagar a chave e emitir credencial nova (de preferência role temporária)",
+   "Causa raiz: secret scanning no pipeline e política de não usar chaves fixas"
+  ],
+  "why": "Contenção primeiro (inativar), depois escopo (CloudTrail), erradicação, recuperação e lições aprendidas."
+ },
+ {
+  "id": "d2-p-7",
+  "type": "log",
+  "title": "CloudTrail: role suspeita",
+  "intro": "Trecho de eventos do CloudTrail em sequência.",
+  "log": "eventName: CreateUser        userIdentity.arn: ...:assumed-role/app-lambda/fn  ip: 18.231.x.x\neventName: AttachUserPolicy  policyArn: arn:aws:iam::aws:policy/AdministratorAccess\neventName: CreateAccessKey   userName: backup-svc2",
+  "question": "O que está acontecendo e como deveria ter sido evitado?",
+  "options": [
+   "Deploy normal da aplicação",
+   "A role da Lambda tinha permissões de IAM demais: alguém criou um usuário admin persistente; aplicar least privilege e alertar em eventos de IAM",
+   "Erro da AWS",
+   "Rotina do AWS Backup"
+  ],
+  "answer": 1,
+  "why": "Uma função de app não deveria criar usuários. Persistência via novo usuário + access key é técnica clássica. Least privilege e alertas (EventBridge) em CreateUser/AttachUserPolicy."
+ },
+ {
+  "id": "d2-p-8",
+  "type": "match",
+  "title": "Identidade e acesso",
+  "intro": "Ligue a necessidade ao recurso.",
+  "pairs": [
+   [
+    "Login corporativo SAML sem usuário IAM",
+    "Federação"
+   ],
+   [
+    "SSO para 30 contas",
+    "IAM Identity Center"
+   ],
+   [
+    "Login de clientes num app mobile",
+    "Amazon Cognito"
+   ],
+   [
+    "AD gerenciado na AWS",
+    "AWS Directory Service"
+   ],
+   [
+    "Compartilhar subnet entre contas",
+    "AWS RAM"
+   ],
+   [
+    "Limite máximo de permissão por conta",
+    "SCP"
+   ]
+  ],
+  "why": "Cada serviço de identidade tem um público: funcionários, clientes ou contas."
+ }
+]

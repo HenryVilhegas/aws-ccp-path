@@ -1,0 +1,70 @@
+{
+ "level": "Domínio 1",
+ "sections": [
+  {
+   "title": "Benefícios da nuvem",
+   "blocks": [
+    {
+     "list": [
+      "<b>Economia de escala</b>: a AWS compra em massa e repassa preço menor.",
+      "<b>Trocar CapEx por OpEx</b>: paga pelo uso, sem comprar servidor antes.",
+      "<b>Parar de adivinhar capacidade</b>: escala conforme a demanda.",
+      "<b>Velocidade e agilidade</b>: recurso em minutos.",
+      "<b>Parar de gastar com datacenter</b>: foco no negócio.",
+      "<b>Global em minutos</b>: várias Regiões no mundo.",
+      "<b>Elasticidade</b> (aumenta/diminui automático) ≠ <b>escalabilidade</b> (capacidade de crescer). <b>Alta disponibilidade</b> = continuar no ar mesmo com falha."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Modelos de serviço e implantação",
+   "blocks": [
+    {
+     "list": [
+      "<b>IaaS</b>: você gerencia SO e app (EC2). <b>PaaS</b>: gerencia só app e dados (Elastic Beanstalk, RDS). <b>SaaS</b>: só usa (WorkMail, Amazon Connect).",
+      "Implantação: <b>nuvem</b> (tudo na AWS), <b>híbrida</b> (on-premises + AWS, ex.: Outposts, Direct Connect), <b>on-premises/privada</b>."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Well-Architected Framework",
+   "blocks": [
+    {
+     "list": [
+      "6 pilares: <b>Excelência Operacional</b>, <b>Segurança</b>, <b>Confiabilidade</b>, <b>Eficiência de Performance</b>, <b>Otimização de Custos</b>, <b>Sustentabilidade</b>.",
+      "<b>AWS Well-Architected Tool</b>: revisa a carga de trabalho contra os pilares, de graça."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Migração e CAF",
+   "blocks": [
+    {
+     "list": [
+      "<b>AWS CAF</b> (Cloud Adoption Framework): 6 perspectivas. Negócio, Pessoas, Governança (negócio) · Plataforma, Segurança, Operações (técnicas).",
+      "<b>7 Rs</b>: Rehost (lift-and-shift), Replatform, Refactor, Repurchase, Retain, Retire, Relocate.",
+      "Ferramentas: <b>Application Migration Service (MGN)</b>, <b>Database Migration Service (DMS)</b>, <b>Schema Conversion Tool</b>, <b>Migration Hub</b>, família <b>Snow</b> (offline, para muitos TB/PB).",
+      "Avaliar antes: <b>Application Discovery Service</b> (inventário/dependências) e <b>Migration Evaluator</b> (caso de negócio). Benefícios do CAF: menos risco, ESG, receita, eficiência."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Economia da nuvem",
+   "blocks": [
+    {
+     "list": [
+      "Custo fixo (datacenter, hardware) vira custo variável.",
+      "<b>TCO</b>: comparar todos os custos (energia, refrigeração, pessoal, licença) do on-prem contra a nuvem.",
+      "Licenças: <b>BYOL</b> (traz a sua) ou <b>licença incluída</b> no preço.",
+      "<b>Rightsizing</b>: usar o tamanho certo de instância. Automação reduz custo operacional (menos trabalho manual).",
+      "<b>License Manager</b>: controla licenças de software (BYOL)."
+     ]
+    }
+   ]
+  }
+ ]
+}

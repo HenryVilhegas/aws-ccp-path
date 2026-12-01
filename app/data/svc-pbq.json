@@ -1,0 +1,233 @@
+[
+ {
+  "id": "svc-p-1",
+  "type": "match",
+  "title": "Mapa: Segurança e identidade",
+  "intro": "Ligue a necessidade ao serviço.",
+  "pairs": [
+   [
+    "Detectar ameaças e atividade maliciosa na conta",
+    "Amazon GuardDuty"
+   ],
+   [
+    "Achar vulnerabilidades em EC2, ECR e Lambda",
+    "Amazon Inspector"
+   ],
+   [
+    "Achar dados sensíveis (PII) no S3",
+    "Amazon Macie"
+   ],
+   [
+    "Painel central de achados de segurança",
+    "AWS Security Hub"
+   ],
+   [
+    "Investigar causa raiz de um achado",
+    "Amazon Detective"
+   ],
+   [
+    "Gerenciar chaves de criptografia",
+    "AWS KMS"
+   ]
+  ],
+  "why": "Repita até ligar tudo de primeira: este é o treino mais rápido para o domínio 3."
+ },
+ {
+  "id": "svc-p-2",
+  "type": "match",
+  "title": "Mapa: Computação e contêineres",
+  "intro": "Ligue a necessidade ao serviço.",
+  "pairs": [
+   [
+    "Máquinas virtuais",
+    "Amazon EC2"
+   ],
+   [
+    "Código por evento, sem servidor",
+    "AWS Lambda"
+   ],
+   [
+    "Contêineres sem gerenciar servidores",
+    "AWS Fargate"
+   ],
+   [
+    "Kubernetes gerenciado",
+    "Amazon EKS"
+   ],
+   [
+    "Orquestrador de contêineres da AWS",
+    "Amazon ECS"
+   ],
+   [
+    "Registro de imagens de contêiner",
+    "Amazon ECR"
+   ]
+  ],
+  "why": "Repita até ligar tudo de primeira: este é o treino mais rápido para o domínio 3."
+ },
+ {
+  "id": "svc-p-3",
+  "type": "match",
+  "title": "Mapa: Storage e banco de dados",
+  "intro": "Ligue a necessidade ao serviço.",
+  "pairs": [
+   [
+    "Armazenamento de objetos",
+    "Amazon S3"
+   ],
+   [
+    "Disco em bloco para EC2",
+    "Amazon EBS"
+   ],
+   [
+    "Arquivos NFS compartilhados (Linux)",
+    "Amazon EFS"
+   ],
+   [
+    "Arquivos Windows/SMB, Lustre",
+    "Amazon FSx"
+   ],
+   [
+    "Arquivamento de longo prazo barato",
+    "S3 Glacier Deep Archive"
+   ],
+   [
+    "Storage híbrido (on-prem ↔ AWS)",
+    "AWS Storage Gateway"
+   ]
+  ],
+  "why": "Repita até ligar tudo de primeira: este é o treino mais rápido para o domínio 3."
+ },
+ {
+  "id": "svc-p-4",
+  "type": "match",
+  "title": "Mapa: Rede e entrega",
+  "intro": "Ligue a necessidade ao serviço.",
+  "pairs": [
+   [
+    "Rede privada isolada",
+    "Amazon VPC"
+   ],
+   [
+    "DNS e registro de domínio",
+    "Amazon Route 53"
+   ],
+   [
+    "CDN com cache",
+    "Amazon CloudFront"
+   ],
+   [
+    "IPs estáticos anycast pela rede da AWS",
+    "AWS Global Accelerator"
+   ],
+   [
+    "Link dedicado com o datacenter",
+    "AWS Direct Connect"
+   ],
+   [
+    "Túnel IPsec com o datacenter",
+    "AWS Site-to-Site VPN"
+   ]
+  ],
+  "why": "Repita até ligar tudo de primeira: este é o treino mais rápido para o domínio 3."
+ },
+ {
+  "id": "svc-p-5",
+  "type": "match",
+  "title": "Mapa: Gerenciamento e governança",
+  "intro": "Ligue a necessidade ao serviço.",
+  "pairs": [
+   [
+    "Log de chamadas de API",
+    "AWS CloudTrail"
+   ],
+   [
+    "Métricas, logs e alarmes",
+    "Amazon CloudWatch"
+   ],
+   [
+    "Histórico e conformidade de configuração",
+    "AWS Config"
+   ],
+   [
+    "Infraestrutura como código",
+    "AWS CloudFormation"
+   ],
+   [
+    "Operar frota: patch, Session Manager",
+    "AWS Systems Manager"
+   ],
+   [
+    "Várias contas, SCP, fatura única",
+    "AWS Organizations"
+   ]
+  ],
+  "why": "Repita até ligar tudo de primeira: este é o treino mais rápido para o domínio 3."
+ },
+ {
+  "id": "svc-p-6",
+  "type": "match",
+  "title": "Mapa: Analytics, IA e integração",
+  "intro": "Ligue a necessidade ao serviço.",
+  "pairs": [
+   [
+    "SQL sobre dados no S3",
+    "Amazon Athena"
+   ],
+   [
+    "ETL e catálogo de dados",
+    "AWS Glue"
+   ],
+   [
+    "Streaming em tempo real",
+    "Amazon Kinesis"
+   ],
+   [
+    "Hadoop/Spark gerenciado",
+    "Amazon EMR"
+   ],
+   [
+    "Dashboards de BI",
+    "Amazon QuickSight"
+   ],
+   [
+    "Treinar e implantar modelos de ML",
+    "Amazon SageMaker AI"
+   ]
+  ],
+  "why": "Repita até ligar tudo de primeira: este é o treino mais rápido para o domínio 3."
+ },
+ {
+  "id": "svc-p-7",
+  "type": "match",
+  "title": "Mapa: Migração, custo e usuário final",
+  "intro": "Ligue a necessidade ao serviço.",
+  "pairs": [
+   [
+    "Migrar servidores (rehost)",
+    "AWS Application Migration Service"
+   ],
+   [
+    "Migrar bancos de dados",
+    "AWS Database Migration Service"
+   ],
+   [
+    "Transferir petabytes offline",
+    "AWS Snowball"
+   ],
+   [
+    "Transferir arquivos online",
+    "AWS DataSync"
+   ],
+   [
+    "Estimar custo antes",
+    "AWS Pricing Calculator"
+   ],
+   [
+    "Analisar e prever gasto",
+    "AWS Cost Explorer"
+   ]
+  ],
+  "why": "Repita até ligar tudo de primeira: este é o treino mais rápido para o domínio 3."
+ }
+]

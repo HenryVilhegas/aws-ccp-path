@@ -1,0 +1,913 @@
+{
+ "level": "Domínio 4",
+ "name": "4 · Cobrança, Preços e Suporte",
+ "description": "Domínio 4 (12%): modelos de preço (On-Demand, RI, Savings Plans, Spot), ferramentas de custo (Calculator, Cost Explorer, Budgets) e planos de suporte, incluindo a mudança de 2026/2027.",
+ "flashcards": [
+  {
+   "id": "d4-fc-1",
+   "topic": "Modelos de preço",
+   "front": "On-Demand",
+   "back": "Sem compromisso, paga por segundo/hora. Para cargas curtas ou imprevisíveis."
+  },
+  {
+   "id": "d4-fc-2",
+   "topic": "Modelos de preço",
+   "front": "Spot Instances",
+   "back": "Até 90% de desconto usando capacidade ociosa; pode ser interrompida com aviso de 2 minutos."
+  },
+  {
+   "id": "d4-fc-3",
+   "topic": "Modelos de preço",
+   "front": "Reserved Instances",
+   "back": "Compromisso de 1 ou 3 anos para carga estável; até ~72% de desconto."
+  },
+  {
+   "id": "d4-fc-4",
+   "topic": "Modelos de preço",
+   "front": "Standard x Convertible RI",
+   "back": "Standard: maior desconto, menos flexível. Convertible: pode trocar família/SO, desconto menor."
+  },
+  {
+   "id": "d4-fc-5",
+   "topic": "Modelos de preço",
+   "front": "Savings Plans",
+   "back": "Compromisso de gasto em US$/hora por 1 ou 3 anos. Compute SP (até ~66%) vale para EC2, Fargate e Lambda; EC2 Instance SP (até ~72%) fica preso à família/região."
+  },
+  {
+   "id": "d4-fc-6",
+   "topic": "Modelos de preço",
+   "front": "Dedicated Host",
+   "back": "Servidor físico dedicado; permite usar licenças por socket/núcleo (BYOL)."
+  },
+  {
+   "id": "d4-fc-7",
+   "topic": "Modelos de preço",
+   "front": "Transferência de dados",
+   "back": "Entrada geralmente grátis; saída para internet e entre Regiões é cobrada."
+  },
+  {
+   "id": "d4-fc-8",
+   "topic": "Modelos de preço",
+   "front": "Free Tier hoje",
+   "back": "Contas novas (desde jul/2025): créditos de até US$ 200 por 6 meses. ~30 serviços Always Free para todos. Contas antigas: 12 meses até expirar."
+  },
+  {
+   "id": "d4-fc-9",
+   "topic": "Ferramentas de custo e cobrança",
+   "front": "AWS Pricing Calculator",
+   "back": "Estima o custo de uma arquitetura antes de criá-la."
+  },
+  {
+   "id": "d4-fc-10",
+   "topic": "Ferramentas de custo e cobrança",
+   "front": "AWS Cost Explorer",
+   "back": "Analisa gastos passados e faz previsão; recomenda RI/Savings Plans."
+  },
+  {
+   "id": "d4-fc-11",
+   "topic": "Ferramentas de custo e cobrança",
+   "front": "AWS Budgets",
+   "back": "Orçamentos de custo/uso com alertas (e ações)."
+  },
+  {
+   "id": "d4-fc-12",
+   "topic": "Ferramentas de custo e cobrança",
+   "front": "Cost Anomaly Detection",
+   "back": "Usa ML para detectar gastos fora do padrão e alertar."
+  },
+  {
+   "id": "d4-fc-13",
+   "topic": "Ferramentas de custo e cobrança",
+   "front": "Cost and Usage Report (CUR)",
+   "back": "Dados de cobrança mais detalhados, entregues no S3."
+  },
+  {
+   "id": "d4-fc-14",
+   "topic": "Ferramentas de custo e cobrança",
+   "front": "Cost allocation tags",
+   "back": "Tags ativadas no Billing para dividir custo por projeto/time."
+  },
+  {
+   "id": "d4-fc-15",
+   "topic": "Ferramentas de custo e cobrança",
+   "front": "Consolidated billing",
+   "back": "Uma fatura para todas as contas do Organizations, com desconto por volume somado."
+  },
+  {
+   "id": "d4-fc-16",
+   "topic": "Ferramentas de custo e cobrança",
+   "front": "AWS Compute Optimizer",
+   "back": "Recomenda rightsizing de EC2, EBS, Lambda e ECS com ML."
+  },
+  {
+   "id": "d4-fc-17",
+   "topic": "Suporte e recursos",
+   "front": "TAM",
+   "back": "Technical Account Manager: contato técnico designado e proativo (plano Enterprise)."
+  },
+  {
+   "id": "d4-fc-18",
+   "topic": "Suporte e recursos",
+   "front": "Planos de suporte atuais",
+   "back": "Basic (grátis), Business Support+, Enterprise, Unified Operations."
+  },
+  {
+   "id": "d4-fc-19",
+   "topic": "Suporte e recursos",
+   "front": "AWS Health Dashboard",
+   "back": "Mostra eventos e manutenções da AWS que afetam seus recursos."
+  },
+  {
+   "id": "d4-fc-20",
+   "topic": "Suporte e recursos",
+   "front": "AWS re:Post",
+   "back": "Comunidade de perguntas e respostas da AWS."
+  },
+  {
+   "id": "d4-fc-21",
+   "topic": "Suporte e recursos",
+   "front": "AWS Marketplace",
+   "back": "Catálogo de software e serviços de terceiros com cobrança na fatura AWS."
+  },
+  {
+   "id": "d4-fc-22",
+   "topic": "Suporte e recursos",
+   "front": "AWS Trust & Safety",
+   "back": "Equipe para reportar uso abusivo de recursos da AWS."
+  },
+  {
+   "id": "d4-fc-23",
+   "topic": "Suporte e recursos",
+   "front": "AWS Professional Services x APN",
+   "back": "Professional Services: consultoria da própria AWS. APN: rede de parceiros (consultorias, ISVs)."
+  },
+  {
+   "id": "d4-fc-24",
+   "topic": "Ferramentas de custo e cobrança",
+   "front": "Cost Optimization Hub",
+   "back": "Centraliza recomendações de economia (rightsizing, SP/RI, ociosos) de várias contas."
+  },
+  {
+   "id": "d4-fc-25",
+   "topic": "Modelos de preço",
+   "front": "Database Savings Plans",
+   "back": "Compromisso de US$/hora que dá desconto em RDS, Aurora, DynamoDB, ElastiCache e outros bancos."
+  },
+  {
+   "id": "d4-fc-26",
+   "topic": "Suporte e recursos",
+   "front": "AWS Knowledge Center",
+   "back": "Artigos com respostas às dúvidas mais frequentes dos clientes."
+  },
+  {
+   "id": "d4-fc-27",
+   "topic": "Suporte e recursos",
+   "front": "Service Quotas",
+   "back": "Ver e pedir aumento dos limites (quotas) dos serviços."
+  }
+ ],
+ "questions": [
+  {
+   "id": "d4-q-1",
+   "topic": "Modelos de preço",
+   "difficulty": "facil",
+   "question": "Uma carga de processamento em lote pode ser interrompida e reiniciada sem problema. Qual modelo é mais barato?",
+   "options": [
+    "On-Demand",
+    "Reserved Instances",
+    "Spot Instances",
+    "Dedicated Hosts"
+   ],
+   "answer": 2,
+   "explanation": "Spot dá até 90% de desconto para cargas tolerantes a interrupção."
+  },
+  {
+   "id": "d4-q-2",
+   "topic": "Modelos de preço",
+   "difficulty": "facil",
+   "question": "Uma aplicação vai rodar 24/7 pelos próximos 3 anos com uso estável. Qual opção dá o maior desconto?",
+   "options": [
+    "On-Demand",
+    "Spot",
+    "Reserved Instances ou Savings Plans de 3 anos, pagamento adiantado",
+    "Dedicated Instances On-Demand"
+   ],
+   "answer": 2,
+   "explanation": "Compromisso longo + pagamento antecipado = maior desconto."
+  },
+  {
+   "id": "d4-q-3",
+   "topic": "Modelos de preço",
+   "difficulty": "medio",
+   "question": "Uma empresa quer desconto por compromisso, mas pode mudar de EC2 para Fargate ou Lambda no futuro. O que comprar?",
+   "options": [
+    "Standard Reserved Instances",
+    "Compute Savings Plans",
+    "EC2 Instance Savings Plans",
+    "Spot Instances"
+   ],
+   "answer": 1,
+   "explanation": "Compute Savings Plans valem para EC2 (qualquer família/região), Fargate e Lambda."
+  },
+  {
+   "id": "d4-q-4",
+   "topic": "Modelos de preço",
+   "difficulty": "medio",
+   "question": "Uma empresa tem licenças de software cobradas por núcleo físico e quer usá-las no EC2. Qual opção?",
+   "options": [
+    "Dedicated Hosts",
+    "Spot Instances",
+    "Savings Plans",
+    "Instâncias T"
+   ],
+   "answer": 0,
+   "explanation": "Dedicated Hosts dão visibilidade de sockets/núcleos para BYOL."
+  },
+  {
+   "id": "d4-q-5",
+   "topic": "Modelos de preço",
+   "difficulty": "medio",
+   "question": "Qual tipo de transferência de dados normalmente NÃO é cobrado?",
+   "options": [
+    "Saída da AWS para a internet",
+    "Entre Regiões",
+    "Entrada de dados da internet para a AWS",
+    "Saída do CloudFront"
+   ],
+   "answer": 2,
+   "explanation": "Inbound para a AWS é geralmente gratuito."
+  },
+  {
+   "id": "d4-q-6",
+   "topic": "Modelos de preço",
+   "difficulty": "medio",
+   "question": "Qual a diferença entre Standard e Convertible Reserved Instances?",
+   "options": [
+    "Convertible tem desconto maior",
+    "Standard permite trocar a família da instância",
+    "Convertible permite trocar atributos (família, SO) com desconto menor",
+    "Não há diferença"
+   ],
+   "answer": 2,
+   "explanation": "Mais flexibilidade = menos desconto."
+  },
+  {
+   "id": "d4-q-7",
+   "topic": "Modelos de preço",
+   "difficulty": "dificil",
+   "question": "Quais DOIS serviços não têm custo próprio (você paga apenas pelos recursos que eles criam ou usam)?",
+   "options": [
+    "AWS CloudFormation",
+    "NAT gateway",
+    "AWS Identity and Access Management (IAM)",
+    "Amazon GuardDuty",
+    "AWS Shield Advanced"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "explanation": "IAM e CloudFormation são gratuitos. NAT gateway, GuardDuty e Shield Advanced cobram."
+  },
+  {
+   "id": "d4-q-8",
+   "topic": "Modelos de preço",
+   "difficulty": "medio",
+   "question": "O que acontece com uma Spot Instance quando a AWS precisa da capacidade de volta?",
+   "options": [
+    "Ela é cobrada como On-Demand",
+    "Ela recebe um aviso de 2 minutos e é interrompida",
+    "Ela vira uma Reserved Instance",
+    "Ela migra para outra Região sozinha"
+   ],
+   "answer": 1,
+   "explanation": "Spot pode ser recuperada com aviso de 2 minutos."
+  },
+  {
+   "id": "d4-q-9",
+   "topic": "Modelos de preço",
+   "difficulty": "medio",
+   "question": "Uma equipe de testes precisa de servidores por algumas horas, em horários imprevisíveis, sem interrupção. Qual modelo?",
+   "options": [
+    "On-Demand",
+    "Spot",
+    "Reserved Instances de 3 anos",
+    "Dedicated Hosts reservados"
+   ],
+   "answer": 0,
+   "explanation": "Curto prazo, imprevisível e sem tolerância a interrupção: On-Demand."
+  },
+  {
+   "id": "d4-q-10",
+   "topic": "Ferramentas de custo e cobrança",
+   "difficulty": "facil",
+   "question": "Qual ferramenta estima o custo de uma arquitetura antes de implantá-la?",
+   "options": [
+    "AWS Cost Explorer",
+    "AWS Pricing Calculator",
+    "AWS Budgets",
+    "AWS Cost and Usage Report"
+   ],
+   "answer": 1,
+   "explanation": "A Pricing Calculator faz estimativas prévias."
+  },
+  {
+   "id": "d4-q-11",
+   "topic": "Ferramentas de custo e cobrança",
+   "difficulty": "facil",
+   "question": "Uma empresa quer receber um alerta quando o gasto mensal passar de US$ 500. Qual serviço?",
+   "options": [
+    "AWS Budgets",
+    "AWS Pricing Calculator",
+    "AWS Artifact",
+    "Amazon Inspector"
+   ],
+   "answer": 0,
+   "explanation": "Budgets define limites e envia alertas (e pode executar ações)."
+  },
+  {
+   "id": "d4-q-12",
+   "topic": "Ferramentas de custo e cobrança",
+   "difficulty": "medio",
+   "question": "Qual ferramenta permite visualizar os gastos dos últimos meses por serviço e prever os próximos?",
+   "options": [
+    "AWS Cost Explorer",
+    "AWS Pricing Calculator",
+    "AWS Trusted Advisor",
+    "AWS Health Dashboard"
+   ],
+   "answer": 0,
+   "explanation": "Cost Explorer analisa histórico e faz previsões."
+  },
+  {
+   "id": "d4-q-13",
+   "topic": "Ferramentas de custo e cobrança",
+   "difficulty": "medio",
+   "question": "Qual serviço usa machine learning para identificar gasto fora do padrão e alertar?",
+   "options": [
+    "AWS Budgets",
+    "AWS Cost Anomaly Detection",
+    "AWS Config",
+    "AWS Compute Optimizer"
+   ],
+   "answer": 1,
+   "explanation": "Cost Anomaly Detection aprende o padrão e alerta sobre anomalias."
+  },
+  {
+   "id": "d4-q-14",
+   "topic": "Ferramentas de custo e cobrança",
+   "difficulty": "medio",
+   "question": "Uma empresa quer saber quanto cada projeto gasta na AWS. O que deve usar?",
+   "options": [
+    "Cost allocation tags",
+    "Security Groups",
+    "IAM roles",
+    "Route tables"
+   ],
+   "answer": 0,
+   "explanation": "Tags de alocação de custo agrupam o gasto por projeto, time ou centro de custo."
+  },
+  {
+   "id": "d4-q-15",
+   "topic": "Ferramentas de custo e cobrança",
+   "difficulty": "medio",
+   "question": "Qual relatório fornece o nível mais detalhado de dados de custo e uso, entregue em um bucket S3?",
+   "options": [
+    "AWS Cost and Usage Report (CUR) / Data Exports",
+    "Billing Dashboard",
+    "AWS Budgets report",
+    "Trusted Advisor"
+   ],
+   "answer": 0,
+   "explanation": "O CUR traz dados linha a linha para análise com Athena/QuickSight."
+  },
+  {
+   "id": "d4-q-16",
+   "topic": "Ferramentas de custo e cobrança",
+   "difficulty": "dificil",
+   "question": "Quais DOIS benefícios o faturamento consolidado do AWS Organizations oferece?",
+   "options": [
+    "Uma única fatura para várias contas",
+    "Suporte Enterprise gratuito",
+    "Descontos por volume somando o uso de todas as contas",
+    "Instâncias EC2 grátis",
+    "Criptografia automática de dados"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "explanation": "Consolidated billing junta as faturas e soma o uso para atingir faixas de desconto."
+  },
+  {
+   "id": "d4-q-17",
+   "topic": "Ferramentas de custo e cobrança",
+   "difficulty": "medio",
+   "question": "Qual serviço recomenda o tamanho ideal de instâncias EC2 com base no uso real?",
+   "options": [
+    "AWS Compute Optimizer",
+    "AWS Pricing Calculator",
+    "AWS Artifact",
+    "Amazon Macie"
+   ],
+   "answer": 0,
+   "explanation": "Compute Optimizer usa ML para rightsizing."
+  },
+  {
+   "id": "d4-q-18",
+   "topic": "Suporte e recursos",
+   "difficulty": "facil",
+   "question": "Qual plano de suporte é gratuito e incluído em todas as contas?",
+   "options": [
+    "Basic",
+    "Business Support+",
+    "Enterprise",
+    "Unified Operations"
+   ],
+   "answer": 0,
+   "explanation": "O Basic inclui suporte de conta/faturamento, documentação, re:Post e Health Dashboard."
+  },
+  {
+   "id": "d4-q-19",
+   "topic": "Suporte e recursos",
+   "difficulty": "medio",
+   "question": "Qual plano inclui um Technical Account Manager (TAM) designado?",
+   "options": [
+    "Basic",
+    "Business Support+",
+    "Enterprise Support",
+    "Nenhum plano tem TAM"
+   ],
+   "answer": 2,
+   "explanation": "TAM designado é marca registrada do Enterprise."
+  },
+  {
+   "id": "d4-q-20",
+   "topic": "Suporte e recursos",
+   "difficulty": "medio",
+   "question": "Onde um cliente vê eventos e manutenções programadas da AWS que afetam os SEUS recursos?",
+   "options": [
+    "AWS Health Dashboard",
+    "AWS Artifact",
+    "AWS Marketplace",
+    "Amazon CloudWatch Logs"
+   ],
+   "answer": 0,
+   "explanation": "O Health Dashboard mostra eventos personalizados para a conta."
+  },
+  {
+   "id": "d4-q-21",
+   "topic": "Suporte e recursos",
+   "difficulty": "medio",
+   "question": "Recursos hospedados na AWS estão sendo usados para enviar spam e atacar a sua empresa. Quem contatar?",
+   "options": [
+    "AWS Trust & Safety (Abuse)",
+    "AWS Professional Services",
+    "AWS Marketplace",
+    "O seu TAM"
+   ],
+   "answer": 0,
+   "explanation": "Uso abusivo de recursos AWS é reportado ao Trust & Safety."
+  },
+  {
+   "id": "d4-q-22",
+   "topic": "Suporte e recursos",
+   "difficulty": "medio",
+   "question": "Uma empresa quer comprar e implantar um firewall de um fornecedor terceiro com cobrança na fatura AWS. Onde?",
+   "options": [
+    "AWS Marketplace",
+    "AWS Artifact",
+    "AWS re:Post",
+    "AWS Partner Central"
+   ],
+   "answer": 0,
+   "explanation": "Marketplace é o catálogo de software de terceiros."
+  },
+  {
+   "id": "d4-q-23",
+   "topic": "Suporte e recursos",
+   "difficulty": "medio",
+   "question": "Qual recurso é uma comunidade de perguntas e respostas da AWS, disponível gratuitamente?",
+   "options": [
+    "AWS re:Post",
+    "AWS IQ",
+    "AWS Professional Services",
+    "Concierge"
+   ],
+   "answer": 0,
+   "explanation": "re:Post substituiu os antigos fóruns da AWS."
+  },
+  {
+   "id": "d4-q-24",
+   "topic": "Suporte e recursos",
+   "difficulty": "dificil",
+   "question": "Quais DUAS categorias fazem parte das recomendações do AWS Trusted Advisor?",
+   "options": [
+    "Segurança",
+    "Marketing",
+    "Otimização de custos",
+    "Recursos humanos",
+    "Design de interface"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "explanation": "Trusted Advisor cobre custo, performance, segurança, tolerância a falhas, limites de serviço e excelência operacional."
+  },
+  {
+   "id": "d4-q-25",
+   "topic": "Suporte e recursos",
+   "difficulty": "medio",
+   "question": "Uma empresa quer contratar uma consultoria parceira certificada para migrar para a AWS. Onde encontra?",
+   "options": [
+    "AWS Partner Network (APN)",
+    "AWS Artifact",
+    "AWS Budgets",
+    "Amazon Connect"
+   ],
+   "answer": 0,
+   "explanation": "A APN reúne consultorias e fornecedores parceiros."
+  },
+  {
+   "id": "d4-q-26",
+   "topic": "Modelos de preço",
+   "difficulty": "medio",
+   "question": "Uma empresa tem servidores de banco Microsoft SQL Server com licença por núcleo físico e precisa de visibilidade de sockets e núcleos. Qual opção de compra?",
+   "options": [
+    "Spot Instances",
+    "Dedicated Hosts",
+    "Compute Savings Plans",
+    "On-Demand compartilhada"
+   ],
+   "answer": 1,
+   "explanation": "Dedicated Hosts mostram sockets/núcleos físicos, o que permite BYOL por núcleo."
+  },
+  {
+   "id": "d4-q-27",
+   "topic": "Modelos de preço",
+   "difficulty": "medio",
+   "question": "Qual é a forma de pagamento de Reserved Instances que dá o MAIOR desconto?",
+   "options": [
+    "No Upfront",
+    "Partial Upfront",
+    "All Upfront",
+    "Mensal sem compromisso"
+   ],
+   "answer": 2,
+   "explanation": "Pagar tudo adiantado (All Upfront) dá o maior desconto."
+  },
+  {
+   "id": "d4-q-28",
+   "topic": "Modelos de preço",
+   "difficulty": "dificil",
+   "question": "Uma empresa quer o maior desconto possível em EC2 e sabe que vai usar a família M7g em sa-east-1 por 3 anos. Qual opção atende melhor?",
+   "options": [
+    "Compute Savings Plans",
+    "EC2 Instance Savings Plans",
+    "Spot Instances",
+    "On-Demand"
+   ],
+   "answer": 1,
+   "explanation": "EC2 Instance SP (até ~72%) troca flexibilidade por desconto maior quando família e Região são fixas."
+  },
+  {
+   "id": "d4-q-29",
+   "topic": "Modelos de preço",
+   "difficulty": "medio",
+   "question": "Qual afirmação sobre a cobrança de transferência de dados está correta?",
+   "options": [
+    "Toda transferência é gratuita",
+    "Saída da AWS para a internet é cobrada; entrada geralmente é gratuita",
+    "Entrada é cobrada; saída é gratuita",
+    "Transferência entre Regiões é sempre gratuita"
+   ],
+   "answer": 1,
+   "explanation": "Data transfer out é cobrado; inbound geralmente não."
+  },
+  {
+   "id": "d4-q-30",
+   "topic": "Modelos de preço",
+   "difficulty": "medio",
+   "question": "Uma empresa usa EC2 hoje, mas planeja migrar parte para Lambda e Fargate no próximo ano. Quer desconto por compromisso sem perder flexibilidade. O que comprar?",
+   "options": [
+    "Standard Reserved Instances",
+    "Compute Savings Plans",
+    "Dedicated Hosts",
+    "Spot Fleet"
+   ],
+   "answer": 1,
+   "explanation": "Compute SP se aplica automaticamente a EC2, Fargate e Lambda."
+  },
+  {
+   "id": "d4-q-31",
+   "topic": "Modelos de preço",
+   "difficulty": "medio",
+   "question": "Qual opção garante capacidade de EC2 numa AZ específica, sem compromisso de 1 ou 3 anos?",
+   "options": [
+    "On-Demand Capacity Reservations",
+    "Spot Instances",
+    "Savings Plans",
+    "Dedicated Instances"
+   ],
+   "answer": 0,
+   "explanation": "Capacity Reservations reservam capacidade numa AZ e podem ser canceladas a qualquer momento."
+  },
+  {
+   "id": "d4-q-32",
+   "topic": "Modelos de preço",
+   "difficulty": "dificil",
+   "question": "Quais DUAS cargas são boas candidatas a Spot Instances?",
+   "options": [
+    "Banco de dados de produção que não pode parar",
+    "Renderização de vídeo em lote que pode recomeçar",
+    "Pipeline de CI que roda testes em paralelo",
+    "Servidor de autenticação único da empresa",
+    "Controlador de domínio Active Directory"
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "explanation": "Spot serve para cargas tolerantes a interrupção e sem estado: lote, CI, big data."
+  },
+  {
+   "id": "d4-q-33",
+   "topic": "Modelos de preço",
+   "difficulty": "medio",
+   "question": "Uma conta AWS criada em 2026 quer saber o que recebe no nível gratuito. O que é correto?",
+   "options": [
+    "12 meses de EC2 t2.micro grátis, sem créditos",
+    "Créditos (até US$ 200) por 6 meses, mais serviços Always Free",
+    "Nenhum benefício gratuito",
+    "Uso ilimitado de S3 por 1 ano"
+   ],
+   "answer": 1,
+   "explanation": "Desde 15/07/2025 contas novas recebem créditos por 6 meses; os serviços Always Free continuam."
+  },
+  {
+   "id": "d4-q-34",
+   "topic": "Modelos de preço",
+   "difficulty": "facil",
+   "question": "Qual modelo de preço cobra apenas pelo tempo de uso, por segundo ou hora, sem compromisso?",
+   "options": [
+    "On-Demand",
+    "Reserved Instances",
+    "Savings Plans",
+    "Dedicated Host reservado"
+   ],
+   "answer": 0,
+   "explanation": "On-Demand: paga o que usar, sem compromisso."
+  },
+  {
+   "id": "d4-q-35",
+   "topic": "Ferramentas de custo e cobrança",
+   "difficulty": "medio",
+   "question": "Uma empresa revende AWS para clientes e precisa gerar faturas personalizadas por cliente. Qual serviço?",
+   "options": [
+    "AWS Billing Conductor",
+    "AWS Budgets",
+    "AWS Pricing Calculator",
+    "AWS Cost Anomaly Detection"
+   ],
+   "answer": 0,
+   "explanation": "Billing Conductor personaliza e refatura custos por grupo de contas."
+  },
+  {
+   "id": "d4-q-36",
+   "topic": "Ferramentas de custo e cobrança",
+   "difficulty": "medio",
+   "question": "Qual ferramenta junta, num lugar só, recomendações de rightsizing, Savings Plans e recursos ociosos de várias contas?",
+   "options": [
+    "Cost Optimization Hub",
+    "AWS Artifact",
+    "AWS Config",
+    "Amazon Inspector"
+   ],
+   "answer": 0,
+   "explanation": "Cost Optimization Hub agrega recomendações de economia."
+  },
+  {
+   "id": "d4-q-37",
+   "topic": "Ferramentas de custo e cobrança",
+   "difficulty": "dificil",
+   "question": "Quais DUAS ações ajudam a atribuir custos a cada time da empresa?",
+   "options": [
+    "Ativar cost allocation tags e aplicar tags nos recursos",
+    "Separar os times em contas diferentes do AWS Organizations",
+    "Usar Security Groups por time",
+    "Comprar Spot Instances",
+    "Ativar o Shield Advanced"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explanation": "Tags de alocação e contas separadas (com faturamento consolidado) mostram o custo de cada time."
+  },
+  {
+   "id": "d4-q-38",
+   "topic": "Ferramentas de custo e cobrança",
+   "difficulty": "medio",
+   "question": "Uma empresa quer que um alerta seja enviado e uma ação automática aplicada (ex.: aplicar uma policy que bloqueia novos recursos) quando o gasto passar do limite. O que usar?",
+   "options": [
+    "AWS Budgets com Budget Actions",
+    "AWS Cost Explorer",
+    "AWS Pricing Calculator",
+    "AWS Health Dashboard"
+   ],
+   "answer": 0,
+   "explanation": "Budgets pode executar ações (aplicar IAM/SCP, parar instâncias) ao atingir o limite."
+  },
+  {
+   "id": "d4-q-39",
+   "topic": "Ferramentas de custo e cobrança",
+   "difficulty": "medio",
+   "question": "No AWS Organizations, como Reserved Instances compradas em uma conta beneficiam as outras?",
+   "options": [
+    "Não beneficiam",
+    "O desconto pode ser compartilhado entre as contas da organização",
+    "Precisam ser transferidas manualmente toda semana",
+    "Só valem na conta de gerenciamento"
+   ],
+   "answer": 1,
+   "explanation": "Com faturamento consolidado, RIs e Savings Plans são compartilhados (pode desativar)."
+  },
+  {
+   "id": "d4-q-40",
+   "topic": "Ferramentas de custo e cobrança",
+   "difficulty": "facil",
+   "question": "Qual ferramenta é usada para estimar o custo mensal de uma arquitetura nova que ainda não existe?",
+   "options": [
+    "AWS Pricing Calculator",
+    "AWS Cost Explorer",
+    "AWS CUR",
+    "AWS Budgets"
+   ],
+   "answer": 0,
+   "explanation": "Pricing Calculator: estimativa antes de criar."
+  },
+  {
+   "id": "d4-q-41",
+   "topic": "Ferramentas de custo e cobrança",
+   "difficulty": "medio",
+   "question": "Uma analista quer consultar com SQL o detalhe linha a linha da fatura de vários meses. Qual combinação?",
+   "options": [
+    "CUR/Data Exports no S3 + Amazon Athena",
+    "AWS Budgets + SNS",
+    "Pricing Calculator + Excel",
+    "Trusted Advisor + CloudTrail"
+   ],
+   "answer": 0,
+   "explanation": "O CUR entrega os dados no S3 e o Athena consulta com SQL."
+  },
+  {
+   "id": "d4-q-42",
+   "topic": "Ferramentas de custo e cobrança",
+   "difficulty": "dificil",
+   "question": "Quais DUAS ferramentas analisam gastos que JÁ aconteceram?",
+   "options": [
+    "AWS Cost Explorer",
+    "AWS Pricing Calculator",
+    "AWS Cost and Usage Report",
+    "AWS Well-Architected Tool",
+    "AWS Artifact"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "explanation": "Cost Explorer e CUR olham o histórico. A Calculator é estimativa prévia."
+  },
+  {
+   "id": "d4-q-43",
+   "topic": "Suporte e recursos",
+   "difficulty": "medio",
+   "question": "Qual serviço permite ver e solicitar o aumento de limites como o número de vCPUs On-Demand por Região?",
+   "options": [
+    "Service Quotas",
+    "AWS Budgets",
+    "AWS Artifact",
+    "AWS Organizations"
+   ],
+   "answer": 0,
+   "explanation": "Service Quotas centraliza os limites e os pedidos de aumento."
+  },
+  {
+   "id": "d4-q-44",
+   "topic": "Suporte e recursos",
+   "difficulty": "medio",
+   "question": "Onde encontrar guias, padrões e estratégias testadas pela AWS para migrar e modernizar aplicações?",
+   "options": [
+    "AWS Prescriptive Guidance",
+    "AWS Artifact",
+    "AWS Marketplace",
+    "AWS Health Dashboard"
+   ],
+   "answer": 0,
+   "explanation": "Prescriptive Guidance reúne padrões e guias práticos."
+  },
+  {
+   "id": "d4-q-45",
+   "topic": "Suporte e recursos",
+   "difficulty": "medio",
+   "question": "Qual fonte reúne boletins de segurança e boas práticas publicadas pela AWS?",
+   "options": [
+    "AWS Security Center / Security Blog",
+    "AWS Cost Explorer",
+    "AWS Pricing Calculator",
+    "AWS Billing Conductor"
+   ],
+   "answer": 0,
+   "explanation": "Security Center, Security Blog e Security Bulletins são as fontes de segurança."
+  },
+  {
+   "id": "d4-q-46",
+   "topic": "Suporte e recursos",
+   "difficulty": "dificil",
+   "question": "Uma empresa com cargas de produção críticas quer um contato técnico designado, revisões de arquitetura proativas e workshops. Qual plano de suporte?",
+   "options": [
+    "Basic",
+    "Business Support+",
+    "Enterprise Support",
+    "Developer"
+   ],
+   "answer": 2,
+   "explanation": "TAM designado e operações proativas são do Enterprise (ou acima, Unified Operations)."
+  },
+  {
+   "id": "d4-q-47",
+   "topic": "Suporte e recursos",
+   "difficulty": "medio",
+   "question": "Qual serviço do plano Basic mostra o status geral dos serviços AWS e eventos que afetam sua conta?",
+   "options": [
+    "AWS Health Dashboard",
+    "AWS Trusted Advisor completo",
+    "Technical Account Manager",
+    "AWS Professional Services"
+   ],
+   "answer": 0,
+   "explanation": "O Health Dashboard está disponível para todos."
+  },
+  {
+   "id": "d4-q-48",
+   "topic": "Suporte e recursos",
+   "difficulty": "medio",
+   "question": "Uma empresa quer comprar uma solução SIEM de um fornecedor terceiro, com implantação rápida e cobrança na fatura AWS. Onde?",
+   "options": [
+    "AWS Marketplace",
+    "AWS Artifact",
+    "AWS re:Post",
+    "AWS Knowledge Center"
+   ],
+   "answer": 0,
+   "explanation": "Produtos de segurança de terceiros são encontrados no Marketplace."
+  },
+  {
+   "id": "d4-q-49",
+   "topic": "Suporte e recursos",
+   "difficulty": "dificil",
+   "question": "Quais DOIS itens o plano Basic inclui sem custo?",
+   "options": [
+    "Technical Account Manager designado",
+    "AWS re:Post e documentação",
+    "Checagens básicas (core) do Trusted Advisor",
+    "Resposta em 15 minutos para casos críticos",
+    "Revisões de arquitetura proativas"
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "explanation": "Basic: atendimento de conta/faturamento, documentação, re:Post, Health Dashboard e as checagens core do Trusted Advisor."
+  },
+  {
+   "id": "d4-q-50",
+   "topic": "Suporte e recursos",
+   "difficulty": "medio",
+   "question": "Desde dezembro de 2025, quais são os planos de suporte pagos da AWS nas Regiões comerciais?",
+   "options": [
+    "Developer, Business e Enterprise On-Ramp",
+    "Business Support+, Enterprise Support e Unified Operations",
+    "Bronze, Prata e Ouro",
+    "Somente Enterprise"
+   ],
+   "answer": 1,
+   "explanation": "A AWS simplificou para Business Support+, Enterprise e Unified Operations; os antigos acabam em 01/01/2027."
+  },
+  {
+   "id": "d4-q-51",
+   "topic": "Suporte e recursos",
+   "difficulty": "medio",
+   "question": "Uma startup precisa de suporte técnico 24/7 com assistência de IA e engenheiros, com resposta rápida para produção fora do ar, mas sem TAM. Qual plano atual?",
+   "options": [
+    "Basic",
+    "Business Support+",
+    "Unified Operations",
+    "Enterprise Support"
+   ],
+   "answer": 1,
+   "explanation": "Business Support+ é o plano pago de entrada, com acesso 24/7 e resposta a casos críticos em até 30 minutos."
+  }
+ ]
+}

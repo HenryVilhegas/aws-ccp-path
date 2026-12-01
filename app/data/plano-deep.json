@@ -1,0 +1,244 @@
+{
+ "level": "Visão Geral",
+ "sections": [
+  {
+   "title": "Sobre a prova CLF-C02",
+   "blocks": [
+    {
+     "h": "Formato",
+     "p": "A <b>AWS Certified Cloud Practitioner (CLF-C02)</b> é a certificação de entrada da AWS. Ela cobra <b>entendimento conceitual</b>: o que é cada serviço, quando usar, quem é responsável por quê e como se cobra. Não pede comandos nem arquitetura detalhada."
+    },
+    {
+     "table": [
+      [
+       "Item",
+       "Valor"
+      ],
+      [
+       "Questões",
+       "65 (50 pontuadas + 15 não pontuadas)"
+      ],
+      [
+       "Tempo",
+       "90 minutos"
+      ],
+      [
+       "Tipos",
+       "Múltipla escolha e múltipla resposta"
+      ],
+      [
+       "Nota",
+       "100–1000, corte 700 (escala compensada)"
+      ],
+      [
+       "Validade",
+       "3 anos"
+      ],
+      [
+       "Pré-requisito",
+       "Nenhum (sugere ~6 meses de contato com AWS)"
+      ]
+     ]
+    },
+    {
+     "table": [
+      [
+       "Domínio",
+       "Peso",
+       "O que cai"
+      ],
+      [
+       "1 · Conceitos de Nuvem",
+       "24%",
+       "benefícios, Well-Architected, migração/CAF, economia"
+      ],
+      [
+       "2 · Segurança e Compliance",
+       "30%",
+       "responsabilidade compartilhada, IAM, proteção, compliance"
+      ],
+      [
+       "3 · Tecnologia e Serviços",
+       "34%",
+       "infra global, computação, storage, banco, rede, IA/analytics"
+      ],
+      [
+       "4 · Cobrança, Preços e Suporte",
+       "12%",
+       "modelos de preço, ferramentas de custo, planos de suporte"
+      ]
+     ]
+    },
+    {
+     "tip": "Domínios 2 e 3 somam <b>64%</b> da prova. Se o tempo apertar, priorize-os."
+    },
+    {
+     "warn": "Confira sempre a página oficial da AWS (exam guide) antes de agendar. Datas, preço e escopo mudam. Este app usa questões próprias, não é dump."
+    }
+   ]
+  },
+  {
+   "title": "Por que a Cloud Practitioner (e não a de IA)",
+   "blocks": [
+    {
+     "p": "Você estuda <b>defesa cibernética</b>. A pergunta é: qual das duas foundational agrega mais nessa trilha?"
+    },
+    {
+     "table": [
+      [
+       "",
+       "Cloud Practitioner (CLF-C02)",
+       "AI Practitioner (AIF-C01)"
+      ],
+      [
+       "Foco",
+       "Nuvem AWS de ponta a ponta",
+       "IA, ML e GenAI na AWS"
+      ],
+      [
+       "Segurança",
+       "30% da prova",
+       "Um domínio menor (segurança/governança de IA)"
+      ],
+      [
+       "Próximo passo natural",
+       "Solutions Architect → <b>Security Specialty</b>",
+       "ML Engineer / AI-focused"
+      ],
+      [
+       "Para quem defende rede",
+       "Ensina onde ficam logs, IAM, detecção e resposta",
+       "Útil para avaliar riscos de IA"
+      ]
+     ]
+    },
+    {
+     "tip": "Estratégia sugerida: CLF-C02 agora com o voucher; AI Practitioner depois, se quiser somar a visão de segurança de IA (prompt injection, governança de modelos)."
+    }
+   ]
+  },
+  {
+   "title": "Como estudar com este app",
+   "blocks": [
+    {
+     "h": "O que este app tem de diferente",
+     "list": [
+      "<b>Questões de múltipla resposta</b> (\"Escolha 2\"), iguais às da prova real.",
+      "<b>Simulado no formato da prova</b>: navegar entre questões, marcar 🚩 para revisão, grade de progresso, trocar resposta até finalizar.",
+      "<b>Caderno de erros com revisão espaçada</b>: cada erro volta em 1 → 3 → 7 → 14 → 30 dias. Acertou na última caixa, sai do caderno.",
+      "<b>Pontos fracos</b>: acerto por tópico em todos os módulos, com botão para treinar o tópico.",
+      "<b>Prontidão</b>: média dos 3 últimos simulados gerais na escala 100–1000.",
+      "<b>Busca no material</b>, sequência de dias 🔥 e terminal com AWS CLI."
+     ]
+    },
+    {
+     "h": "Rotina diária (40–60 min)",
+     "list": [
+      "5–10 min: caderno de erros (\"Revisar hoje\").",
+      "20–30 min: uma seção nova (resumo + a fundo) e o quiz da seção.",
+      "10 min: flashcards do módulo atual + Mapa de Serviços.",
+      "Fim de semana: um simulado (do módulo ou geral)."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Plano de 4 semanas",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Semana",
+       "Foco",
+       "Meta"
+      ],
+      [
+       "1",
+       "Domínio 1 (Conceitos) + Mapa de Serviços",
+       "Quiz do D1 acima de 80%"
+      ],
+      [
+       "2",
+       "Domínio 2 (Segurança)",
+       "Simulado do D2 acima de 85% (é sua área)"
+      ],
+      [
+       "3",
+       "Domínio 3 (Tecnologia), o maior",
+       "Flashcards do D3 e do Mapa 70% dominados"
+      ],
+      [
+       "4",
+       "Domínio 4 + revisão geral",
+       "3 simulados gerais com média ≥ 800"
+      ]
+     ]
+    },
+    {
+     "tip": "Só agende a prova quando o card <b>Prontidão</b> ficar verde (média ≥ 800). Isso dá margem para a diferença entre o simulado e a prova real."
+    }
+   ]
+  },
+  {
+   "title": "No dia da prova",
+   "blocks": [
+    {
+     "h": "Palavras-chave que decidem a resposta",
+     "table": [
+      [
+       "Se a pergunta diz...",
+       "Pense em..."
+      ],
+      [
+       "menor esforço operacional / gerenciado",
+       "serviço gerenciado ou serverless (RDS, Lambda, Fargate)"
+      ],
+      [
+       "menor custo para carga tolerante a interrupção",
+       "Spot Instances"
+      ],
+      [
+       "carga estável por 1–3 anos",
+       "Reserved Instances / Savings Plans"
+      ],
+      [
+       "relatório de compliance da AWS (SOC, PCI)",
+       "AWS Artifact"
+      ],
+      [
+       "quem fez a chamada de API",
+       "CloudTrail"
+      ],
+      [
+       "ameaça / atividade maliciosa",
+       "GuardDuty"
+      ],
+      [
+       "vulnerabilidade em EC2/contêiner",
+       "Inspector"
+      ],
+      [
+       "DDoS",
+       "Shield (+ WAF na camada 7)"
+      ]
+     ]
+    },
+    {
+     "warn": "Questão sem resposta vale zero. Se o tempo acabar, chute: não há penalidade por erro."
+    }
+   ]
+  },
+  {
+   "title": "Depois da CLF-C02",
+   "blocks": [
+    {
+     "list": [
+      "<b>AWS Solutions Architect – Associate</b>: base de arquitetura (muito cobrada em vagas).",
+      "<b>AWS Security – Specialty</b>: IAM avançado, KMS, detecção, IR em nuvem. É o alvo para defesa.",
+      "Na prática: monte um laboratório no Free Tier com CloudTrail, GuardDuty e Security Hub ligados e simule incidentes (só na sua conta)."
+     ]
+    }
+   ]
+  }
+ ]
+}

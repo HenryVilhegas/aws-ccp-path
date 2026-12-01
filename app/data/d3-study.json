@@ -1,0 +1,112 @@
+{
+ "level": "Domínio 3",
+ "sections": [
+  {
+   "title": "Infraestrutura global",
+   "blocks": [
+    {
+     "list": [
+      "<b>Região</b>: área geográfica com várias AZs, isolada das outras. Escolha por: compliance/soberania, latência, serviços disponíveis, preço.",
+      "<b>Availability Zone</b>: um ou mais datacenters com energia/rede independentes. Multi-AZ = alta disponibilidade.",
+      "<b>Edge locations</b>: CloudFront, Route 53, Global Accelerator, perto do usuário.",
+      "<b>Local Zones</b> (latência baixa numa cidade), <b>Wavelength</b> (5G), <b>Outposts</b> (no seu datacenter)."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Implantação e operação",
+   "blocks": [
+    {
+     "list": [
+      "Acesso: <b>Console</b>, <b>CLI</b>, <b>SDKs</b>, APIs. Acesso programático usa credenciais (de preferência temporárias).",
+      "<b>CloudFormation</b>: infraestrutura como código (templates). <b>CDK</b>: IaC com linguagem de programação.",
+      "<b>Elastic Beanstalk</b>: PaaS para apps web. <b>Systems Manager</b>: operar frota (patch, Session Manager, Run Command).",
+      "<b>CloudShell</b>: terminal no navegador já autenticado.",
+      "Governança in-scope: <b>Service Quotas</b>, <b>License Manager</b>, <b>AWS Auto Scaling</b>. Dev: <b>CodeBuild</b>, <b>CodePipeline</b>, <b>X-Ray</b>."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Computação",
+   "blocks": [
+    {
+     "list": [
+      "<b>EC2</b>: VMs. Famílias: uso geral (M/T), compute (C), memória (R/X), storage (I/D), acelerada (P/G/Inf).",
+      "<b>Auto Scaling</b> + <b>Elastic Load Balancing</b> (ALB camada 7, NLB camada 4, GWLB).",
+      "Contêineres: <b>ECS</b>, <b>EKS</b> (Kubernetes), <b>Fargate</b> (serverless), <b>ECR</b> (registro de imagens).",
+      "Serverless: <b>Lambda</b> (até 15 min por execução). Simples: <b>Lightsail</b>. Lote: <b>AWS Batch</b>.",
+      "Instance store só sobrevive a reboot. Falta de capacidade na AZ ≠ quota (quota = <b>Service Quotas</b>)."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Armazenamento",
+   "blocks": [
+    {
+     "list": [
+      "<b>S3</b>: objetos, 11 noves de durabilidade. Classes: Standard, Intelligent-Tiering, Standard-IA, One Zone-IA, Glacier Instant/Flexible/Deep Archive. Lifecycle policies.",
+      "<b>EBS</b>: disco em bloco de UMA instância, na mesma AZ. Snapshots no S3.",
+      "<b>Instance store</b>: disco temporário (perde ao parar). <b>EFS</b>: arquivos NFS Linux, várias instâncias. <b>FSx</b>: Windows, Lustre, NetApp, OpenZFS.",
+      "<b>Storage Gateway</b> (híbrido), <b>AWS Backup</b> (backup centralizado).",
+      "<b>S3 Express One Zone</b> (ms, 1 AZ). <b>Elastic Disaster Recovery</b>. Cache local: Storage Gateway/FSx."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Bancos de dados",
+   "blocks": [
+    {
+     "list": [
+      "Relacional: <b>RDS</b> (MySQL, PostgreSQL, MariaDB, Oracle, SQL Server, Db2) e <b>Aurora</b> (compatível MySQL/PostgreSQL, mais performance). Multi-AZ e read replicas.",
+      "NoSQL: <b>DynamoDB</b> (chave-valor, serverless, milissegundos). Cache: <b>ElastiCache</b>, <b>MemoryDB</b>.",
+      "Outros: <b>Redshift</b> (data warehouse), <b>Neptune</b> (grafos), <b>DocumentDB</b> (documentos/MongoDB), <b>Timestream</b>, <b>Keyspaces</b>.",
+      "Banco em EC2 = você gerencia tudo. Gerenciado = AWS cuida de patch, backup, HA."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Redes e entrega de conteúdo",
+   "blocks": [
+    {
+     "list": [
+      "<b>VPC</b>: rede isolada. Subnet pública (rota para <b>Internet Gateway</b>) e privada (saída via <b>NAT gateway</b>).",
+      "<b>Route 53</b>: DNS, registro de domínio, health checks, roteamento (latência, failover, geolocalização).",
+      "<b>CloudFront</b>: CDN com cache nas edge locations. <b>Global Accelerator</b>: IPs anycast pela rede da AWS.",
+      "Híbrido: <b>Site-to-Site VPN</b> (internet, rápido de criar), <b>Direct Connect</b> (link dedicado). <b>Transit Gateway</b>: hub de VPCs. <b>Client VPN</b>.",
+      "<b>PrivateLink</b> (serviços privados entre VPCs/contas). VPN pode ser backup do Direct Connect."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "IA/ML e analytics",
+   "blocks": [
+    {
+     "list": [
+      "IA prontas: <b>Rekognition</b> (imagem/vídeo), <b>Comprehend</b> (sentimento/NLP), <b>Translate</b>, <b>Transcribe</b> (voz→texto), <b>Polly</b> (texto→voz), <b>Lex</b> (chatbot), <b>Textract</b> (texto de documentos), <b>Kendra</b> (busca).",
+      "<b>SageMaker AI</b>: construir/treinar/implantar modelos. <b>Bedrock</b>: modelos de IA generativa via API. <b>Amazon Q</b>: assistente de IA.",
+      "Analytics: <b>Athena</b> (SQL no S3), <b>Glue</b> (ETL/catálogo), <b>Kinesis</b> (streaming), <b>EMR</b> (Hadoop/Spark), <b>QuickSight</b> (BI), <b>OpenSearch</b>, <b>MSK</b> (Kafka)."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Integração e outros serviços",
+   "blocks": [
+    {
+     "list": [
+      "<b>SQS</b>: fila, desacopla componentes. <b>SNS</b>: pub/sub, notificações (e-mail, SMS, push). <b>EventBridge</b>: barramento de eventos/agendamento. <b>Step Functions</b>: orquestra fluxos.",
+      "<b>Amazon Connect</b> (contact center), <b>SES</b> (e-mail em massa), <b>Amplify</b> (apps web/mobile), <b>AppSync</b> (GraphQL), <b>API Gateway</b>.",
+      "<b>IoT Core</b>, <b>WorkSpaces</b> (desktop virtual), <b>AppStream 2.0</b> (streaming de apps).",
+      "<b>WorkSpaces Secure Browser</b>, <b>IoT Core</b>, <b>API Gateway</b>, <b>AppSync</b>."
+     ]
+    }
+   ]
+  }
+ ]
+}

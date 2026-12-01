@@ -1,0 +1,348 @@
+{
+ "level": "Domínio 1",
+ "sections": [
+  {
+   "title": "Benefícios da nuvem",
+   "blocks": [
+    {
+     "h": "As 6 vantagens da computação em nuvem (texto clássico da AWS)",
+     "table": [
+      [
+       "Vantagem",
+       "Em uma frase"
+      ],
+      [
+       "Trade fixed expense for variable expense",
+       "Paga só o que usa, sem investir antes (CapEx → OpEx)."
+      ],
+      [
+       "Benefit from massive economies of scale",
+       "Preço por unidade menor porque a AWS compra muito."
+      ],
+      [
+       "Stop guessing capacity",
+       "Escala para cima/baixo sem superdimensionar."
+      ],
+      [
+       "Increase speed and agility",
+       "Recursos em minutos: experimentar fica barato."
+      ],
+      [
+       "Stop spending money running data centers",
+       "Menos 'trabalho pesado indiferenciado' (racks, energia)."
+      ],
+      [
+       "Go global in minutes",
+       "Implanta em várias Regiões, perto do usuário."
+      ]
+     ]
+    },
+    {
+     "h": "Termos que a prova adora confundir",
+     "list": [
+      "<b>Escalabilidade</b>: capacidade de crescer (vertical = máquina maior; horizontal = mais máquinas).",
+      "<b>Elasticidade</b>: crescer e <b>diminuir automaticamente</b> conforme a demanda (Auto Scaling).",
+      "<b>Alta disponibilidade</b>: o sistema fica no ar com pouca interrupção (várias AZs).",
+      "<b>Tolerância a falhas</b>: continua funcionando mesmo com a falha de um componente.",
+      "<b>Agilidade</b>: tempo menor entre ideia e recurso pronto."
+     ]
+    },
+    {
+     "red": [
+      "Elasticidade também ajuda o atacante: uma conta comprometida pode subir centenas de instâncias para <b>criptomineração</b> em minutos.",
+      "Recurso criado rápido e esquecido (shadow IT) vira superfície de ataque."
+     ],
+     "blue": [
+      "Use <b>AWS Budgets</b> e <b>Cost Anomaly Detection</b> como sensor de segurança: pico de custo pode ser incidente.",
+      "Limite quem pode criar recursos (IAM, SCP) e mantenha inventário com AWS Config."
+     ]
+    },
+    {
+     "warn": "<b>Elasticidade</b> ≠ <b>escalabilidade</b>. Se a questão fala em \"ajustar automaticamente à demanda, para cima e para baixo\", é elasticidade."
+    }
+   ]
+  },
+  {
+   "title": "Modelos de serviço e implantação",
+   "blocks": [
+    {
+     "h": "Quem gerencia o quê",
+     "table": [
+      [
+       "Modelo",
+       "Você gerencia",
+       "Exemplo AWS"
+      ],
+      [
+       "IaaS",
+       "SO, patches, app, dados, rede virtual",
+       "Amazon EC2"
+      ],
+      [
+       "PaaS",
+       "App e dados",
+       "Elastic Beanstalk, Amazon RDS"
+      ],
+      [
+       "SaaS",
+       "Só uso e dados/configuração",
+       "Amazon WorkMail, Amazon Connect, Chime"
+      ],
+      [
+       "Serverless/FaaS",
+       "Código e configuração",
+       "AWS Lambda"
+      ]
+     ]
+    },
+    {
+     "h": "Modelos de implantação",
+     "list": [
+      "<b>Cloud (all-in)</b>: tudo roda na nuvem.",
+      "<b>Híbrido</b>: conecta on-premises e nuvem (Direct Connect, Site-to-Site VPN, <b>AWS Outposts</b> que leva rack AWS para o seu datacenter, Storage Gateway).",
+      "<b>On-premises (nuvem privada)</b>: virtualização própria, sem os benefícios de escala da nuvem pública."
+     ]
+    },
+    {
+     "tip": "Quanto mais \"gerenciado\" o serviço, menos responsabilidade de segurança fica com você. Esse raciocínio liga este tópico ao modelo de responsabilidade compartilhada (Domínio 2).",
+     "seealso": [
+      {
+       "label": "Responsabilidade compartilhada",
+       "to": "d2#responsabilidade-compartilhada"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Well-Architected Framework",
+   "blocks": [
+    {
+     "h": "Os 6 pilares",
+     "table": [
+      [
+       "Pilar",
+       "Ideia central",
+       "Exemplo de prática"
+      ],
+      [
+       "Excelência Operacional",
+       "Rodar e melhorar operações",
+       "Infraestrutura como código, mudanças pequenas e reversíveis"
+      ],
+      [
+       "Segurança",
+       "Proteger dados e sistemas",
+       "Least privilege, rastreabilidade, criptografia, preparar resposta a incidente"
+      ],
+      [
+       "Confiabilidade",
+       "Recuperar de falhas e atender a demanda",
+       "Multi-AZ, backups testados, escalar horizontalmente"
+      ],
+      [
+       "Eficiência de Performance",
+       "Usar recursos de forma eficiente",
+       "Serverless, escolher o tipo certo, ir global"
+      ],
+      [
+       "Otimização de Custos",
+       "Evitar gasto desnecessário",
+       "Rightsizing, Spot/Savings Plans, medir eficiência"
+      ],
+      [
+       "Sustentabilidade",
+       "Reduzir impacto ambiental",
+       "Maximizar uso, serviços gerenciados, região com energia renovável"
+      ]
+     ]
+    },
+    {
+     "h": "Princípios de design do pilar Segurança",
+     "list": [
+      "Implementar uma base forte de identidade (least privilege, sem credenciais de longo prazo).",
+      "Manter rastreabilidade (logs e métricas em tudo).",
+      "Aplicar segurança em todas as camadas.",
+      "Automatizar boas práticas de segurança.",
+      "Proteger dados em trânsito e em repouso.",
+      "Manter pessoas longe dos dados.",
+      "Preparar-se para eventos de segurança (simular incidentes)."
+     ]
+    },
+    {
+     "red": "O atacante explora exatamente o que viola esses princípios: chaves de acesso de longo prazo vazadas no GitHub, ausência de logs (sem rastreabilidade) e permissões amplas.",
+     "blue": "Use o <b>Well-Architected Tool</b> com a <b>Security Pillar</b> como checklist de hardening da conta, e repita a revisão a cada mudança grande."
+    },
+    {
+     "warn": "São <b>6</b> pilares (Sustentabilidade entrou em 2021). Opções com \"Escalabilidade\" ou \"Disponibilidade\" como pilar estão erradas."
+    }
+   ]
+  },
+  {
+   "title": "Migração e CAF",
+   "blocks": [
+    {
+     "h": "AWS Cloud Adoption Framework (CAF)",
+     "table": [
+      [
+       "Perspectiva",
+       "Tipo",
+       "Quem/por quê"
+      ],
+      [
+       "Business",
+       "Negócio",
+       "Garante que a nuvem gera valor ao negócio (CEO, CFO)"
+      ],
+      [
+       "People",
+       "Negócio",
+       "Cultura, treinamento, estrutura (RH)"
+      ],
+      [
+       "Governance",
+       "Negócio",
+       "Riscos, portfólio, benefícios (CIO, PMO)"
+      ],
+      [
+       "Platform",
+       "Técnica",
+       "Arquitetura e plataforma (CTO, arquitetos)"
+      ],
+      [
+       "Security",
+       "Técnica",
+       "Confidencialidade, integridade, disponibilidade (CISO)"
+      ],
+      [
+       "Operations",
+       "Técnica",
+       "Operar e entregar os serviços (TI/ops)"
+      ]
+     ]
+    },
+    {
+     "h": "Estratégias de migração: os 7 Rs",
+     "table": [
+      [
+       "R",
+       "O que é"
+      ],
+      [
+       "Rehost",
+       "\"Lift-and-shift\": move como está (ex.: com MGN)"
+      ],
+      [
+       "Replatform",
+       "\"Lift-tinker-and-shift\": pequena otimização (ex.: banco para RDS)"
+      ],
+      [
+       "Refactor / Re-architect",
+       "Reescreve para nativo de nuvem (serverless, microsserviços)"
+      ],
+      [
+       "Repurchase",
+       "Troca por SaaS (\"drop-and-shop\")"
+      ],
+      [
+       "Retain",
+       "Mantém on-prem por enquanto"
+      ],
+      [
+       "Retire",
+       "Desliga o que não é mais necessário"
+      ],
+      [
+       "Relocate",
+       "Move VMs (ex.: VMware Cloud on AWS) sem mudar nada"
+      ]
+     ]
+    },
+    {
+     "h": "Ferramentas de migração",
+     "list": [
+      "<b>AWS Application Migration Service (MGN)</b>: rehost de servidores.",
+      "<b>AWS DMS</b>: migra bancos com mínimo downtime; com <b>SCT</b> converte schema entre motores diferentes.",
+      "<b>AWS Migration Hub</b>: acompanha as migrações em um só lugar.",
+      "<b>Família Snow</b> (Snowball Edge): dispositivo físico para transferir TB/PB quando a rede é lenta, e para edge computing.",
+      "<b>DataSync</b>: transfere arquivos online entre on-prem e AWS."
+     ]
+    },
+    {
+     "blue": "A perspectiva <b>Security</b> do CAF cobre: governança de segurança, IAM, detecção, proteção de infraestrutura e dados, segurança de aplicação e <b>resposta a incidentes</b>. É seu \"mapa\" de capacidades a construir.",
+     "red": "Migração apressada (rehost puro) leva junto vulnerabilidades antigas: SO sem patch, portas abertas e senhas fracas viram problema na nuvem também."
+    },
+    {
+     "tip": "\"Rede lenta + muitos terabytes + transferir rápido\" → <b>Snowball</b>. \"Migrar banco Oracle para Aurora\" → <b>DMS + SCT</b>."
+    },
+    {
+     "h": "Benefícios do AWS CAF (como o exam guide descreve)",
+     "list": [
+      "Reduzir o <b>risco de negócio</b>.",
+      "Melhorar o desempenho de <b>ESG</b> (ambiental, social e governança).",
+      "Aumentar a <b>receita</b>.",
+      "Aumentar a <b>eficiência operacional</b>."
+     ]
+    },
+    {
+     "h": "Descobrir e avaliar antes de migrar",
+     "list": [
+      "<b>AWS Application Discovery Service</b>: coleta inventário, configuração e dependências dos servidores on-prem.",
+      "<b>Migration Evaluator</b>: cria o caso de negócio (TCO projetado) a partir do uso real.",
+      "<b>AWS Elastic Disaster Recovery</b>: replica servidores para recuperar na AWS (também usado em migração)."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Economia da nuvem",
+   "blocks": [
+    {
+     "h": "CapEx x OpEx",
+     "table": [
+      [
+       "",
+       "On-premises",
+       "AWS"
+      ],
+      [
+       "Gasto",
+       "CapEx (antecipado, fixo)",
+       "OpEx (variável, sob demanda)"
+      ],
+      [
+       "Capacidade",
+       "Compra para o pico (sobra)",
+       "Escala conforme demanda"
+      ],
+      [
+       "Custos escondidos",
+       "Energia, refrigeração, espaço, pessoal, hardware ocioso",
+       "Menos; foco no que é usado"
+      ]
+     ]
+    },
+    {
+     "h": "Conceitos que caem",
+     "list": [
+      "<b>TCO (Total Cost of Ownership)</b>: compara o custo total, incluindo custos indiretos (pessoal, energia, licenças).",
+      "<b>Licenciamento</b>: <b>BYOL</b> (traz licença própria, pode exigir Dedicated Host) ou <b>license-included</b> (já vem no preço da instância).",
+      "<b>Rightsizing</b>: ajustar o tamanho do recurso ao uso real (Compute Optimizer ajuda).",
+      "<b>Automação</b> (CloudFormation, Systems Manager) reduz custo operacional e erros humanos.",
+      "Serviços gerenciados reduzem o custo de operação (patch, backup, alta disponibilidade)."
+     ]
+    },
+    {
+     "warn": "A nuvem não é \"sempre mais barata\" por si só. Ela fica mais barata quando você usa elasticidade, rightsizing e o modelo de preço certo."
+    },
+    {
+     "h": "Gerenciar licenças",
+     "p": "<b>AWS License Manager</b> controla o uso de licenças (Microsoft, Oracle, SAP...) na AWS e on-prem, evitando ficar fora de conformidade com o fornecedor."
+    },
+    {
+     "tip": "Pergunta com \"uma vez só\" x \"repetível\": tarefa pontual pode ser no console; ambiente que se repete (várias contas/regiões) pede <b>IaC (CloudFormation)</b>, que também reduz custo operacional."
+    }
+   ]
+  }
+ ]
+}

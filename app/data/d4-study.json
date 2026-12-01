@@ -1,0 +1,48 @@
+{
+ "level": "Domínio 4",
+ "sections": [
+  {
+   "title": "Modelos de preço",
+   "blocks": [
+    {
+     "list": [
+      "<b>On-Demand</b>: paga por segundo/hora, sem compromisso. Bom para curto prazo e imprevisível.",
+      "<b>Reserved Instances</b> (1 ou 3 anos, até ~72% off; Standard x Convertible) e <b>Savings Plans</b> (compromisso de US$/hora por 1 ou 3 anos: Compute SP até ~66% e vale para EC2, Fargate e Lambda; EC2 Instance SP até ~72%; também há Database e SageMaker SP).",
+      "<b>Spot</b>: até 90% off, pode ser interrompida com aviso de 2 min. Para cargas tolerantes a falha.",
+      "<b>Dedicated Hosts</b> (servidor físico seu, licenças por socket/núcleo, BYOL) e <b>Dedicated Instances</b>.",
+      "Transferência: entrada (inbound) grátis; saída para internet é cobrada. <b>Free Tier</b>: sempre grátis, 12 meses e trials."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ferramentas de custo e cobrança",
+   "blocks": [
+    {
+     "list": [
+      "<b>Pricing Calculator</b>: estima custo ANTES de criar. <b>Cost Explorer</b>: analisa e prevê gastos passados/futuros.",
+      "<b>AWS Budgets</b>: orçamento com alerta (custo, uso, RI/SP). <b>Cost Anomaly Detection</b>: ML para gasto anormal.",
+      "<b>Cost and Usage Report / Data Exports</b>: dados de cobrança mais detalhados. <b>Cost allocation tags</b>.",
+      "<b>Organizations</b>: faturamento consolidado e descontos por volume compartilhados. <b>Billing Conductor</b>: refaturamento.",
+      "<b>Compute Optimizer</b>: rightsizing. Trusted Advisor: checagens de custo.",
+      "<b>Cost Optimization Hub</b>: recomendações de economia num lugar só. Fim do período no Cost Explorer é exclusivo."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Suporte e recursos",
+   "blocks": [
+    {
+     "list": [
+      "Planos atuais (desde dez/2025): <b>Basic</b> (grátis), <b>Business Support+</b>, <b>Enterprise</b>, <b>Unified Operations</b>. Developer, Business (clássico) e Enterprise On-Ramp acabam em 01/01/2027.",
+      "<b>TAM</b> (Technical Account Manager) no Enterprise. <b>Trusted Advisor</b> completo nos planos pagos.",
+      "<b>AWS Health Dashboard</b>, <b>re:Post</b> (comunidade), Knowledge Center, documentação.",
+      "<b>Marketplace</b> (software de terceiros), <b>Partner Network (APN)</b>, <b>Professional Services</b>, <b>Solutions Architects</b>, Trust & Safety (uso indevido).",
+      "Fontes: Knowledge Center, Prescriptive Guidance, Security Center/Blog, Support Center. Quotas: <b>Service Quotas</b>."
+     ]
+    }
+   ]
+  }
+ ]
+}

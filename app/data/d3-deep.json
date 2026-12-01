@@ -1,0 +1,674 @@
+{
+ "level": "Domínio 3",
+ "sections": [
+  {
+   "title": "Infraestrutura global",
+   "blocks": [
+    {
+     "h": "Hierarquia da infraestrutura global",
+     "table": [
+      [
+       "Componente",
+       "O que é",
+       "Para quê"
+      ],
+      [
+       "Região",
+       "Área geográfica com 3+ AZs isoladas",
+       "Soberania de dados, latência, disponibilidade de serviços, preço"
+      ],
+      [
+       "Availability Zone (AZ)",
+       "Um ou mais datacenters com energia, rede e refrigeração independentes",
+       "Alta disponibilidade (Multi-AZ)"
+      ],
+      [
+       "Edge location / PoP",
+       "Pontos de presença em centenas de cidades",
+       "Cache do CloudFront, DNS do Route 53, Global Accelerator"
+      ],
+      [
+       "Local Zone",
+       "Extensão de uma Região numa cidade grande",
+       "Latência de um dígito de ms (games, mídia)"
+      ],
+      [
+       "Wavelength Zone",
+       "Infra AWS dentro da rede 5G da operadora",
+       "Apps móveis de latência ultrabaixa"
+      ],
+      [
+       "Outposts",
+       "Rack AWS no seu datacenter",
+       "Residência de dados/latência local"
+      ]
+     ]
+    },
+    {
+     "h": "Como escolher a Região (4 fatores)",
+     "list": [
+      "<b>Compliance</b> e soberania de dados (ex.: LGPD, regulação do BACEN).",
+      "<b>Proximidade</b> com os clientes (latência).",
+      "<b>Serviços/recursos disponíveis</b> na Região.",
+      "<b>Preço</b> (varia por Região; São Paulo costuma ser mais cara)."
+     ]
+    },
+    {
+     "red": "Atacantes usam Regiões que você não monitora para subir instâncias de mineração, apostando que GuardDuty e CloudTrail só estão ligados na Região principal.",
+     "blue": "CloudTrail multi-região, GuardDuty em todas as Regiões e SCP negando Regiões que a empresa não usa."
+    },
+    {
+     "warn": "Dados <b>não saem</b> da Região sozinhos: a AWS não replica entre Regiões sem você configurar. E alta disponibilidade = várias <b>AZs</b>; recuperação de desastre regional = várias <b>Regiões</b>."
+    }
+   ]
+  },
+  {
+   "title": "Implantação e operação",
+   "blocks": [
+    {
+     "h": "Formas de acesso",
+     "table": [
+      [
+       "Forma",
+       "Uso"
+      ],
+      [
+       "AWS Management Console",
+       "Interface web; bom para aprender e tarefas pontuais"
+      ],
+      [
+       "AWS CLI",
+       "Linha de comando; scripts e automação"
+      ],
+      [
+       "SDKs",
+       "Bibliotecas (Python boto3, Java, JS...) para apps"
+      ],
+      [
+       "AWS CloudShell",
+       "Terminal no navegador já autenticado"
+      ],
+      [
+       "APIs",
+       "Tudo na AWS é chamada de API (registrada no CloudTrail)"
+      ]
+     ]
+    },
+    {
+     "h": "Infraestrutura como código e operação",
+     "list": [
+      "<b>AWS CloudFormation</b>: templates JSON/YAML que criam stacks de recursos de forma repetível. Detecta drift.",
+      "<b>AWS CDK</b>: escreve IaC em TypeScript/Python, gera CloudFormation.",
+      "<b>AWS Elastic Beanstalk</b>: você envia o código; ele cria EC2, ASG, ELB e monitora.",
+      "<b>AWS Systems Manager</b>: Patch Manager, Session Manager (acesso sem SSH/porta 22), Run Command, Parameter Store, inventário.",
+      "<b>AWS OpsWorks</b> está descontinuado; para Chef/Puppet use alternativas.",
+      "Modelos: nuvem, híbrido, on-premises; pagamentos e conectividade via internet pública, VPN ou Direct Connect."
+     ]
+    },
+    {
+     "blue": [
+      "IaC permite revisar mudanças de segurança em pull request antes de aplicar.",
+      "Session Manager registra as sessões no CloudWatch/S3 e elimina chaves SSH."
+     ],
+     "red": "Templates com segredos em texto claro e acesso de escrita ao pipeline de IaC = comprometimento em escala."
+    },
+    {
+     "tip": "\"Provisionar a mesma infraestrutura em várias contas/regiões de forma repetível\" → <b>CloudFormation</b> (StackSets para várias contas)."
+    },
+    {
+     "h": "Gerenciamento e governança (in-scope)",
+     "table": [
+      [
+       "Serviço",
+       "Para quê"
+      ],
+      [
+       "Service Quotas",
+       "Ver/aumentar limites dos serviços"
+      ],
+      [
+       "AWS License Manager",
+       "Controlar licenças de software"
+      ],
+      [
+       "AWS Auto Scaling",
+       "Escala de vários recursos (EC2, DynamoDB, ECS, Aurora) num plano"
+      ],
+      [
+       "AWS Health Dashboard",
+       "Eventos da AWS que afetam sua conta"
+      ],
+      [
+       "AWS Compute Optimizer",
+       "Rightsizing com ML"
+      ],
+      [
+       "AWS Control Tower / Organizations / Service Catalog",
+       "Governança multi-conta"
+      ]
+     ]
+    },
+    {
+     "h": "Ferramentas de desenvolvedor",
+     "list": [
+      "<b>AWS CodeBuild</b>: compila e testa código (CI).",
+      "<b>AWS CodePipeline</b>: orquestra o pipeline de CI/CD.",
+      "<b>AWS X-Ray</b>: rastreia requisições entre microsserviços.",
+      "<b>AWS CLI</b>, SDKs e <b>CloudShell</b>."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Computação",
+   "blocks": [
+    {
+     "h": "Amazon EC2 e famílias",
+     "table": [
+      [
+       "Família",
+       "Otimizada para",
+       "Exemplo"
+      ],
+      [
+       "Uso geral (T, M)",
+       "Equilíbrio CPU/memória",
+       "Web servers, repositórios"
+      ],
+      [
+       "Computação (C)",
+       "CPU alta",
+       "Processamento em lote, games, HPC"
+      ],
+      [
+       "Memória (R, X)",
+       "Muita RAM",
+       "Bancos em memória, analytics"
+      ],
+      [
+       "Storage (I, D)",
+       "I/O de disco local alto",
+       "Data warehouse, bancos NoSQL"
+      ],
+      [
+       "Acelerada (P, G, Inf, Trn)",
+       "GPU/chips de ML",
+       "Treino/inferência de IA, gráficos"
+      ]
+     ]
+    },
+    {
+     "h": "Escala e balanceamento",
+     "list": [
+      "<b>Amazon EC2 Auto Scaling</b>: adiciona/remove instâncias por métrica ou agenda; repõe instâncias com falha.",
+      "<b>Elastic Load Balancing</b>: <b>ALB</b> (HTTP/HTTPS, camada 7, roteia por caminho/host), <b>NLB</b> (TCP/UDP, camada 4, milhões de req/s, IP fixo), <b>GWLB</b> (appliances de segurança de terceiros)."
+     ]
+    },
+    {
+     "h": "Contêineres e serverless",
+     "list": [
+      "<b>Amazon ECS</b>: orquestrador de contêineres da AWS. <b>Amazon EKS</b>: Kubernetes gerenciado.",
+      "<b>AWS Fargate</b>: roda contêineres sem gerenciar servidores (para ECS e EKS).",
+      "<b>Amazon ECR</b>: registro de imagens (com scan do Inspector).",
+      "<b>AWS Lambda</b>: código por evento, paga por requisição e duração, máximo 15 minutos.",
+      "<b>Amazon Lightsail</b>: VPS simples com preço fixo. <b>AWS Batch</b>: jobs em lote. <b>AWS Outposts</b>: computação on-prem."
+     ]
+    },
+    {
+     "red": [
+      "Instâncias com IMDSv1 + SSRF na aplicação permitem roubar as credenciais temporárias da role.",
+      "Função Lambda com role ampla vira pivô para o resto da conta."
+     ],
+     "blue": [
+      "Exigir <b>IMDSv2</b> nas instâncias; role mínima por função/instância.",
+      "Inspector varrendo EC2, ECR e Lambda; patch via Systems Manager."
+     ]
+    },
+    {
+     "tip": "\"Sem gerenciar servidores\" + contêiner → <b>Fargate</b>. \"Sem servidores\" + código curto acionado por evento → <b>Lambda</b>. \"Kubernetes\" → <b>EKS</b>."
+    },
+    {
+     "h": "Pegadinhas de EC2 (da skill oficial aws-compute)",
+     "list": [
+      "<b>Instance store</b> só sobrevive a <b>reboot</b>; perde os dados ao parar, hibernar, terminar ou trocar o tipo.",
+      "<code>InsufficientInstanceCapacity</code> = falta capacidade naquela AZ (não é quota). <code>InstanceLimitExceeded</code> = quota de vCPU: pedir aumento no <b>Service Quotas</b>.",
+      "Auto Scaling usa só o health check do EC2 por padrão; para trocar instâncias que falham no load balancer, ative o health check do ELB.",
+      "Use <b>launch templates</b> (launch configurations estão descontinuadas)."
+     ]
+    },
+    {
+     "blue": [
+      "Exigir IMDSv2 como padrão da conta; acesso por Session Manager com log de sessão ligado.",
+      "Alarmes para RunInstances/TerminateInstances e mudança de Security Group vindos de quem não deveria."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Armazenamento",
+   "blocks": [
+    {
+     "h": "Tipos de armazenamento",
+     "table": [
+      [
+       "Serviço",
+       "Tipo",
+       "Característica-chave"
+      ],
+      [
+       "Amazon S3",
+       "Objeto",
+       "Ilimitado, 99,999999999% durabilidade, acesso por HTTP"
+      ],
+      [
+       "Amazon EBS",
+       "Bloco",
+       "Disco de UMA instância na mesma AZ, persistente, snapshots"
+      ],
+      [
+       "Instance store",
+       "Bloco efêmero",
+       "Muito rápido, perde dados ao parar/terminar"
+      ],
+      [
+       "Amazon EFS",
+       "Arquivo (NFS)",
+       "Linux, compartilhado entre muitas instâncias, multi-AZ, escala sozinho"
+      ],
+      [
+       "Amazon FSx",
+       "Arquivo",
+       "Windows File Server (SMB/AD), Lustre (HPC), NetApp ONTAP, OpenZFS"
+      ],
+      [
+       "AWS Storage Gateway",
+       "Híbrido",
+       "On-prem acessa storage na AWS (File, Volume, Tape)"
+      ],
+      [
+       "AWS Backup",
+       "Backup",
+       "Backup centralizado e políticas para vários serviços"
+      ]
+     ]
+    },
+    {
+     "h": "Classes do S3",
+     "table": [
+      [
+       "Classe",
+       "Quando usar"
+      ],
+      [
+       "S3 Standard",
+       "Acesso frequente"
+      ],
+      [
+       "S3 Intelligent-Tiering",
+       "Padrão de acesso desconhecido/mutável (move sozinho)"
+      ],
+      [
+       "S3 Standard-IA",
+       "Acesso infrequente, recuperação rápida"
+      ],
+      [
+       "S3 One Zone-IA",
+       "Infrequente, dados recriáveis (só 1 AZ)"
+      ],
+      [
+       "S3 Glacier Instant Retrieval",
+       "Arquivo acessado ~1x por trimestre, em milissegundos"
+      ],
+      [
+       "S3 Glacier Flexible Retrieval",
+       "Arquivo, recuperação em minutos a horas"
+      ],
+      [
+       "S3 Glacier Deep Archive",
+       "Mais barato; retenção longa, recuperação em até 12–48 h"
+      ]
+     ]
+    },
+    {
+     "list": [
+      "<b>Lifecycle policies</b> movem objetos entre classes ou apagam após X dias.",
+      "<b>Replicação</b> (mesma Região ou entre Regiões), <b>versionamento</b>, <b>Object Lock</b>.",
+      "Snapshots de EBS ficam no S3 (gerenciado) e são incrementais."
+     ]
+    },
+    {
+     "red": "Snapshots de EBS/RDS marcados como públicos expõem discos inteiros; atacantes listam snapshots públicos procurando segredos.",
+     "blue": "Bloquear compartilhamento público de snapshots, criptografar EBS por padrão e usar AWS Backup com vault lock em conta separada.",
+     "seealso": [
+      {
+       "label": "Proteção de dados (D2)",
+       "to": "d2#protecao-de-dados-e-criptografia"
+      }
+     ]
+    },
+    {
+     "warn": "EBS fica preso a uma AZ. Para usar em outra AZ: snapshot → novo volume. Para compartilhar arquivos entre muitas instâncias Linux: <b>EFS</b>, não EBS."
+    },
+    {
+     "h": "Novidades e detalhes",
+     "list": [
+      "<b>S3 Express One Zone</b>: classe de altíssima performance (latência de um dígito de ms) em uma única AZ, para ML e analytics.",
+      "EFS também tem classes (Standard, Infrequent Access, Archive) com lifecycle.",
+      "<b>Cached file systems</b>: Storage Gateway (File Gateway) e FSx mantêm cache local dos dados mais usados.",
+      "<b>AWS Elastic Disaster Recovery</b>: replicação contínua de servidores para recuperar na AWS."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Bancos de dados",
+   "blocks": [
+    {
+     "h": "Escolhendo o banco",
+     "table": [
+      [
+       "Necessidade",
+       "Serviço"
+      ],
+      [
+       "Relacional gerenciado (SQL)",
+       "Amazon RDS"
+      ],
+      [
+       "Relacional de alta performance, compatível MySQL/PostgreSQL",
+       "Amazon Aurora (também Aurora Serverless)"
+      ],
+      [
+       "NoSQL chave-valor, escala massiva, latência de ms",
+       "Amazon DynamoDB (+ DAX para cache em µs)"
+      ],
+      [
+       "Cache em memória",
+       "Amazon ElastiCache (Redis/Valkey, Memcached)"
+      ],
+      [
+       "Data warehouse / analytics em petabytes",
+       "Amazon Redshift"
+      ],
+      [
+       "Grafos (redes sociais, fraude)",
+       "Amazon Neptune"
+      ],
+      [
+       "Documentos compatível MongoDB",
+       "Amazon DocumentDB"
+      ],
+      [
+       "Séries temporais / Cassandra",
+       "Amazon Timestream / Amazon Keyspaces"
+      ]
+     ]
+    },
+    {
+     "h": "Alta disponibilidade e performance no RDS",
+     "list": [
+      "<b>Multi-AZ</b>: réplica síncrona em outra AZ com failover automático (disponibilidade).",
+      "<b>Read replicas</b>: cópias para leitura (performance), podem ser em outra Região.",
+      "Backups automáticos e snapshots manuais.",
+      "Banco instalado em EC2: você cuida de SO, patch, backup e HA (mais controle, mais trabalho)."
+     ]
+    },
+    {
+     "blue": "Banco em subnet privada, SG aceitando só a camada de app, criptografia em repouso (KMS) e IAM authentication quando possível.",
+     "red": "Banco com endpoint público e senha fraca é alvo de força bruta e de ransomware de banco (dump + DROP + pedido de resgate)."
+    },
+    {
+     "tip": "Multi-AZ = <b>disponibilidade</b> (failover). Read replica = <b>performance de leitura</b>. A prova troca um pelo outro."
+    },
+    {
+     "list": [
+      "<b>Amazon MemoryDB</b>: banco em memória durável (compatível com Redis/Valkey), diferente do ElastiCache, que é cache.",
+      "<b>Aurora Serverless</b> e <b>Aurora DSQL</b>: relacional que escala sozinho.",
+      "Migração: <b>DMS</b> (dados) + <b>SCT/DMS Schema Conversion</b> (schema)."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Redes e entrega de conteúdo",
+   "blocks": [
+    {
+     "h": "Componentes da VPC",
+     "table": [
+      [
+       "Componente",
+       "Função"
+      ],
+      [
+       "Subnet pública",
+       "Tem rota para o Internet Gateway"
+      ],
+      [
+       "Subnet privada",
+       "Sem rota direta para a internet"
+      ],
+      [
+       "Internet Gateway (IGW)",
+       "Liga a VPC à internet"
+      ],
+      [
+       "NAT gateway",
+       "Saída para a internet a partir de subnet privada (sem entrada)"
+      ],
+      [
+       "Route table",
+       "Define para onde vai o tráfego"
+      ],
+      [
+       "VPC peering / Transit Gateway",
+       "Conecta VPCs (1:1 / hub central)"
+      ],
+      [
+       "VPC endpoints (PrivateLink)",
+       "Acessa serviços AWS sem sair para a internet"
+      ],
+      [
+       "Security Group / NACL",
+       "Firewalls de instância / subnet"
+      ]
+     ]
+    },
+    {
+     "h": "Conectividade e entrega",
+     "list": [
+      "<b>AWS Site-to-Site VPN</b>: túnel IPsec pela internet; rápido de montar, barato.",
+      "<b>AWS Direct Connect</b>: link físico dedicado e privado; banda consistente, não passa pela internet; leva semanas para provisionar.",
+      "<b>AWS Client VPN</b>: VPN para usuários remotos.",
+      "<b>Amazon Route 53</b>: DNS gerenciado, registro de domínios, health checks, políticas de roteamento (simple, weighted, latency, failover, geolocation).",
+      "<b>Amazon CloudFront</b>: CDN, cache em edge locations, integra com WAF/Shield.",
+      "<b>AWS Global Accelerator</b>: 2 IPs anycast estáticos que levam o tráfego pela rede global da AWS (TCP/UDP, não faz cache).",
+      "<b>Amazon API Gateway</b>: cria e protege APIs (throttling, autenticação)."
+     ]
+    },
+    {
+     "red": "VPC Flow Logs desligados = você não vê exfiltração nem scan interno.",
+     "blue": "Ligue VPC Flow Logs, use endpoints para S3/DynamoDB e coloque tudo que não precisa de entrada em subnet privada."
+    },
+    {
+     "tip": "\"Conexão dedicada, privada e consistente\" → <b>Direct Connect</b>. \"Conexão criptografada rápida de criar pela internet\" → <b>Site-to-Site VPN</b>. \"Conteúdo estático com baixa latência global\" → <b>CloudFront</b>."
+    },
+    {
+     "h": "Mais componentes que caem",
+     "list": [
+      "<b>AWS PrivateLink</b>: expõe/consome serviços entre VPCs e contas de forma privada (interface endpoints).",
+      "<b>AWS VPN</b> = Site-to-Site VPN (rede ↔ rede) + Client VPN (usuário ↔ rede).",
+      "Direct Connect pode ter criptografia <b>MACsec</b>; VPN pode servir de <b>backup</b> do Direct Connect.",
+      "Route 53: zonas públicas e privadas, health checks, políticas simple/weighted/latency/failover/geolocation."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "IA/ML e analytics",
+   "blocks": [
+    {
+     "h": "Serviços de IA prontos (sem treinar modelo)",
+     "table": [
+      [
+       "Serviço",
+       "Faz"
+      ],
+      [
+       "Amazon Rekognition",
+       "Análise de imagem e vídeo (rostos, objetos, moderação)"
+      ],
+      [
+       "Amazon Comprehend",
+       "NLP: sentimento, entidades, idioma, PII em texto"
+      ],
+      [
+       "Amazon Translate",
+       "Tradução"
+      ],
+      [
+       "Amazon Transcribe",
+       "Voz → texto"
+      ],
+      [
+       "Amazon Polly",
+       "Texto → voz"
+      ],
+      [
+       "Amazon Lex",
+       "Chatbots de voz/texto (tecnologia da Alexa)"
+      ],
+      [
+       "Amazon Textract",
+       "Extrai texto e dados de documentos escaneados"
+      ],
+      [
+       "Amazon Kendra",
+       "Busca inteligente em documentos corporativos"
+      ],
+      [
+       "Amazon Fraud Detector / Personalize",
+       "Fraude online / recomendações"
+      ]
+     ]
+    },
+    {
+     "h": "Plataformas de ML e IA generativa",
+     "list": [
+      "<b>Amazon SageMaker AI</b>: construir, treinar e implantar modelos de ML próprios.",
+      "<b>Amazon Bedrock</b>: acesso via API a foundation models (IA generativa), com guardrails.",
+      "<b>Amazon Q</b>: assistente de IA generativa para negócios e desenvolvedores (Q Developer)."
+     ]
+    },
+    {
+     "h": "Analytics",
+     "table": [
+      [
+       "Serviço",
+       "Faz"
+      ],
+      [
+       "Amazon Athena",
+       "SQL direto em dados no S3, serverless, paga por consulta"
+      ],
+      [
+       "AWS Glue",
+       "ETL serverless e Data Catalog"
+      ],
+      [
+       "Amazon Kinesis",
+       "Streaming de dados em tempo real (Data Streams, Firehose)"
+      ],
+      [
+       "Amazon EMR",
+       "Big data com Hadoop/Spark"
+      ],
+      [
+       "Amazon QuickSight",
+       "BI e dashboards"
+      ],
+      [
+       "Amazon OpenSearch Service",
+       "Busca e análise de logs"
+      ],
+      [
+       "Amazon MSK",
+       "Apache Kafka gerenciado"
+      ],
+      [
+       "AWS Lake Formation",
+       "Montar e governar data lakes"
+      ]
+     ]
+    },
+    {
+     "blue": "Athena consultando logs do CloudTrail/VPC Flow no S3 é uma forma barata de caçar ameaças (threat hunting) sem SIEM.",
+     "red": "IA generativa traz riscos novos: prompt injection e vazamento de dados no contexto. Use guardrails do Bedrock e least privilege."
+    }
+   ]
+  },
+  {
+   "title": "Integração e outros serviços",
+   "blocks": [
+    {
+     "h": "Integração de aplicações",
+     "table": [
+      [
+       "Serviço",
+       "Padrão",
+       "Exemplo"
+      ],
+      [
+       "Amazon SQS",
+       "Fila (desacoplar)",
+       "Pedidos esperam processamento; o consumidor puxa"
+      ],
+      [
+       "Amazon SNS",
+       "Pub/sub (push)",
+       "Um evento notifica e-mail, SMS, Lambda e filas"
+      ],
+      [
+       "Amazon EventBridge",
+       "Barramento de eventos e agendamento",
+       "Regra: achado do GuardDuty → Lambda de resposta"
+      ],
+      [
+       "AWS Step Functions",
+       "Orquestração de fluxos",
+       "Processo com várias etapas e retentativas"
+      ],
+      [
+       "Amazon MQ",
+       "Broker ActiveMQ/RabbitMQ",
+       "Migrar app que já usa esses protocolos"
+      ]
+     ]
+    },
+    {
+     "h": "Outros serviços que caem",
+     "list": [
+      "<b>Amazon Connect</b>: contact center na nuvem. <b>Amazon SES</b>: envio de e-mail (marketing/transacional).",
+      "<b>AWS Amplify</b>: desenvolver e hospedar apps web/mobile full-stack. <b>AWS AppSync</b>: APIs GraphQL.",
+      "<b>Amazon WorkSpaces</b>: desktops virtuais (DaaS). <b>Amazon AppStream 2.0</b>: streaming de apps.",
+      "<b>AWS IoT Core</b>: conectar dispositivos IoT.",
+      "<b>AWS X-Ray</b>: rastrear requisições em apps distribuídas. <b>CodeCommit/CodeBuild/CodeDeploy/CodePipeline</b>: CI/CD."
+     ]
+    },
+    {
+     "blue": "Resposta automatizada: EventBridge recebe o achado do GuardDuty e dispara Lambda/Step Functions para isolar a instância (trocar SG) e notificar via SNS.",
+     "red": "Filas SQS e tópicos SNS com policy pública deixam qualquer um injetar ou ler mensagens."
+    },
+    {
+     "tip": "\"Desacoplar\" → <b>SQS</b>. \"Notificar vários assinantes\" → <b>SNS</b>. \"Reagir a evento/agendar\" → <b>EventBridge</b>."
+    },
+    {
+     "list": [
+      "<b>Amazon WorkSpaces Secure Browser</b>: navegador seguro gerenciado para acessar apps internos sem VPN/desktop completo.",
+      "<b>AWS IoT Core</b>: conecta e gerencia dispositivos IoT com segurança.",
+      "<b>Amazon API Gateway</b> e <b>AWS AppSync</b> (GraphQL) para expor APIs."
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,295 @@
+{
+ "level": "Domínio 4",
+ "sections": [
+  {
+   "title": "Modelos de preço",
+   "blocks": [
+    {
+     "h": "Opções de compra do EC2",
+     "table": [
+      [
+       "Modelo",
+       "Desconto",
+       "Compromisso",
+       "Use quando"
+      ],
+      [
+       "On-Demand",
+       "—",
+       "Nenhum",
+       "Curto prazo, imprevisível, testes"
+      ],
+      [
+       "Reserved Instances",
+       "Até ~72%",
+       "1 ou 3 anos (tipo/região)",
+       "Carga estável e previsível"
+      ],
+      [
+       "Savings Plans",
+       "Até ~66% (Compute) / ~72% (EC2 Instance)",
+       "US$/hora por 1 ou 3 anos",
+       "Estável, mas quer flexibilidade de família/região/serviço"
+      ],
+      [
+       "Spot Instances",
+       "Até 90%",
+       "Nenhum, pode ser interrompida (aviso de 2 min)",
+       "Lote, CI, big data, cargas tolerantes a interrupção"
+      ],
+      [
+       "Dedicated Hosts",
+       "Varia",
+       "Sob demanda ou reservado",
+       "Licenças por socket/núcleo (BYOL), compliance"
+      ],
+      [
+       "Dedicated Instances",
+       "Varia",
+       "—",
+       "Hardware não compartilhado com outros clientes"
+      ],
+      [
+       "Capacity Reservations",
+       "—",
+       "Reserva capacidade numa AZ",
+       "Garantir capacidade (sem desconto por si só)"
+      ]
+     ]
+    },
+    {
+     "h": "Detalhes que caem",
+     "list": [
+      "<b>Standard RI</b>: maior desconto, menos flexível. <b>Convertible RI</b>: pode trocar família/SO, desconto menor.",
+      "Pagamento de RI/SP: <b>All Upfront</b> (maior desconto), Partial Upfront, No Upfront.",
+      "<b>Compute Savings Plans</b> (até ~66%): EC2 de qualquer família/região/SO, Fargate e Lambda. <b>EC2 Instance Savings Plans</b> (até ~72%): família fixa numa região, desconto maior. <b>Database Savings Plans</b>: RDS, Aurora, DynamoDB, ElastiCache e outros bancos. <b>SageMaker Savings Plans</b>: ML.",
+      "Outras reservas: RDS, ElastiCache, Redshift, OpenSearch reserved nodes; DynamoDB reserved capacity."
+     ]
+    },
+    {
+     "h": "O que gera custo",
+     "list": [
+      "<b>Computação</b> (tempo), <b>armazenamento</b> (GB-mês e classe), <b>transferência de dados</b>.",
+      "Entrada de dados (inbound) é geralmente <b>grátis</b>; saída para a internet e entre Regiões é <b>cobrada</b>; entre AZs costuma ter custo pequeno.",
+      "Serviços sem custo próprio: IAM, VPC (o NAT gateway cobra), CloudFormation, Elastic Beanstalk, Auto Scaling (você paga os recursos criados), Organizations.",
+      "<b>Free Tier</b> (mudou em 15/07/2025): contas novas recebem <b>créditos (até US$ 200) por 6 meses</b> no plano gratuito; contas antigas mantêm a oferta de <b>12 meses</b> até expirar; <b>~30 serviços Always Free</b> continuam para todos (ex.: cota mensal de Lambda e DynamoDB). Confira sempre aws.amazon.com/free."
+     ]
+    },
+    {
+     "red": "Contas comprometidas viram mineradoras: instâncias GPU On-Demand em Regiões pouco usadas, gerando milhares de dólares em horas.",
+     "blue": "Budgets com alerta + Cost Anomaly Detection funcionam como alarme de incidente. SCP restringindo tipos de instância e Regiões limita o estrago."
+    },
+    {
+     "tip": "\"Pode ser interrompida\" e \"mais barato\" → <b>Spot</b>. \"Estável por 3 anos, maior desconto\" → <b>RI/Savings Plans All Upfront</b>. \"Licença por núcleo físico\" → <b>Dedicated Host</b>."
+    }
+   ]
+  },
+  {
+   "title": "Ferramentas de custo e cobrança",
+   "blocks": [
+    {
+     "h": "Antes, durante e depois do gasto",
+     "table": [
+      [
+       "Ferramenta",
+       "Para quê"
+      ],
+      [
+       "AWS Pricing Calculator",
+       "Estimar custo de uma arquitetura ANTES de criar"
+      ],
+      [
+       "AWS Cost Explorer",
+       "Visualizar, filtrar e <b>prever</b> custos e uso (até 12 meses de previsão); recomendações de RI/SP"
+      ],
+      [
+       "AWS Budgets",
+       "Definir orçamento de custo/uso/cobertura de RI/SP e receber alerta (e ações automáticas)"
+      ],
+      [
+       "AWS Cost Anomaly Detection",
+       "Detectar gasto anormal com ML e avisar"
+      ],
+      [
+       "AWS Cost and Usage Report (CUR) / Data Exports",
+       "Dados de cobrança mais granulares (linha a linha), para S3/Athena/QuickSight"
+      ],
+      [
+       "Cost allocation tags",
+       "Atribuir custo por projeto, time, centro de custo"
+      ],
+      [
+       "AWS Billing Conductor",
+       "Personalizar faturamento/refaturar (revendas, chargeback)"
+      ],
+      [
+       "AWS Compute Optimizer",
+       "Recomendações de rightsizing com ML"
+      ],
+      [
+       "Billing Dashboard / Bills",
+       "Fatura do mês, pagamentos, Free Tier usage"
+      ]
+     ]
+    },
+    {
+     "h": "AWS Organizations e cobrança",
+     "list": [
+      "<b>Consolidated billing</b>: uma fatura para todas as contas.",
+      "<b>Descontos por volume</b> somados entre as contas (ex.: S3 por GB, transferência).",
+      "RIs e Savings Plans <b>compartilhados</b> entre contas da organização (pode desativar).",
+      "Sem custo adicional pelo Organizations."
+     ]
+    },
+    {
+     "blue": "Cost allocation tags + Budgets por time ajudam a achar recursos órfãos (e esquecidos) que também são risco de segurança.",
+     "red": "Um usuário com acesso a Billing pode alterar formas de pagamento e contatos: proteja com least privilege."
+    },
+    {
+     "warn": "Pricing Calculator = <b>estimativa antes</b>. Cost Explorer = <b>análise do que já foi gasto</b> (e previsão). Budgets = <b>alerta</b> quando passar do limite."
+    },
+    {
+     "h": "Ferramentas que entraram recentemente",
+     "list": [
+      "<b>Cost Optimization Hub</b>: junta num lugar só as recomendações de economia (rightsizing, Savings Plans, RIs, recursos ociosos) de várias contas.",
+      "<b>CUR 2.0 / Data Exports</b>: sucessor do Cost and Usage Report clássico, consultável com Athena.",
+      "<b>Billing views</b> e <b>Billing Conductor</b>: recortar e refaturar custos por grupo (ex.: cobrar cada cliente de um revendedor).",
+      "<b>Free Tier API</b> (<code>aws freetier get-free-tier-usage</code>): acompanha o uso do nível gratuito."
+     ]
+    },
+    {
+     "warn": "No Cost Explorer, o <b>fim do período é exclusivo</b>: <code>Start=2026-11-01,End=2026-12-01</code> cobre só novembro."
+    }
+   ]
+  },
+  {
+   "title": "Suporte e recursos",
+   "blocks": [
+    {
+     "h": "Planos de suporte (mudança recente)",
+     "p": "Em dezembro de 2025 a AWS simplificou os planos pagos em três: <b>Business Support+</b>, <b>Enterprise Support</b> e <b>Unified Operations</b>. Os antigos Developer, Business (clássico) e Enterprise On-Ramp deixam de existir nas Regiões comerciais em <b>1º de janeiro de 2027</b>."
+    },
+    {
+     "table": [
+      [
+       "Plano",
+       "Para quem",
+       "Destaques"
+      ],
+      [
+       "Basic",
+       "Todos (grátis)",
+       "Faturamento e conta, documentação, re:Post, Health Dashboard, checagens básicas do Trusted Advisor"
+      ],
+      [
+       "Business Support+",
+       "Startups, pequenas empresas, devs",
+       "Assistência com IA + engenheiros 24/7, resposta a caso crítico em até 30 min, Trusted Advisor completo"
+      ],
+      [
+       "Enterprise Support",
+       "Cargas de negócio e de produção crítica",
+       "<b>TAM</b> designado, operações proativas, revisões de arquitetura, workshops; resposta mais rápida para casos críticos"
+      ],
+      [
+       "Unified Operations",
+       "Missão crítica",
+       "Equipe dedicada de especialistas, resposta em minutos, testes guiados"
+      ]
+     ]
+    },
+    {
+     "warn": "A prova CLF-C02 foi escrita com os planos <b>antigos</b> (Basic, Developer, Business, Enterprise On-Ramp, Enterprise). Se cair: <b>Developer</b> = horário comercial, só e-mail, um contato; <b>Business</b> = 24/7 por telefone/chat, Trusted Advisor completo, caso de produção fora do ar em &lt; 1 h; <b>Enterprise On-Ramp</b> = pool de TAMs, crítico em &lt; 30 min; <b>Enterprise</b> = <b>TAM designado</b>, Concierge de faturamento, crítico em &lt; 15 min."
+    },
+    {
+     "h": "Outros recursos",
+     "table": [
+      [
+       "Recurso",
+       "Para quê"
+      ],
+      [
+       "AWS Trusted Advisor",
+       "Recomendações: custo, performance, segurança, tolerância a falhas, limites de serviço, excelência operacional"
+      ],
+      [
+       "AWS Health Dashboard",
+       "Eventos da AWS que afetam SEUS recursos (e status geral dos serviços)"
+      ],
+      [
+       "AWS re:Post",
+       "Comunidade de perguntas e respostas (substituiu os fóruns)"
+      ],
+      [
+       "AWS Knowledge Center / documentação / whitepapers",
+       "Conteúdo técnico e boas práticas"
+      ],
+      [
+       "AWS Marketplace",
+       "Comprar software e serviços de terceiros (cobrança na fatura AWS)"
+      ],
+      [
+       "AWS Partner Network (APN)",
+       "Consultorias e ISVs parceiros (inclui parceiros de segurança)"
+      ],
+      [
+       "AWS Professional Services",
+       "Consultoria da própria AWS"
+      ],
+      [
+       "AWS Trust & Safety (Abuse Team)",
+       "Reportar uso abusivo de recursos AWS (spam, ataques vindos de IPs da AWS)"
+      ],
+      [
+       "AWS Solutions Library / Prescriptive Guidance",
+       "Arquiteturas e guias prontos"
+      ]
+     ]
+    },
+    {
+     "blue": "O Health Dashboard avisa quando a AWS detecta, por exemplo, uma access key sua exposta publicamente: trate como incidente.",
+     "red": "Se um IP da AWS está atacando você, denuncie ao <b>AWS Trust & Safety</b> (abuse report)."
+    },
+    {
+     "tip": "\"Quem eu contato se recursos da AWS estão sendo usados para atacar meu site?\" → <b>AWS Trust & Safety team</b>. \"Contato técnico designado e proativo\" → <b>TAM (Enterprise)</b>."
+    },
+    {
+     "h": "Fontes de informação técnica (cai no 4.3)",
+     "table": [
+      [
+       "Fonte",
+       "Use para"
+      ],
+      [
+       "AWS Knowledge Center",
+       "Respostas às dúvidas mais comuns dos clientes"
+      ],
+      [
+       "AWS Prescriptive Guidance",
+       "Padrões e guias de migração/arquitetura testados"
+      ],
+      [
+       "AWS Security Center / Security Blog / Security Bulletins",
+       "Boletins e boas práticas de segurança"
+      ],
+      [
+       "AWS Solutions Architects",
+       "Ajuda de arquitetura (via conta/parceiro)"
+      ],
+      [
+       "Documentação + whitepapers",
+       "Referência técnica oficial"
+      ],
+      [
+       "AWS Support Center",
+       "Abrir e acompanhar casos de suporte"
+      ]
+     ]
+    },
+    {
+     "tip": "Limites de serviço (quotas) são vistos e aumentados no <b>Service Quotas</b>; o Trusted Advisor avisa quando você chega perto deles."
+    }
+   ]
+  }
+ ]
+}

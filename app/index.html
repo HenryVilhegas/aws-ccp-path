@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AWS Cloud Practitioner Path · CLF-C02</title>
+  <meta name="theme-color" content="#ff9900" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="terminal.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">☁</span>
+      <div>
+        <h1>AWS Cloud Practitioner Path</h1>
+        <p class="subtitle">CLF-C02 · foco em segurança 🔴 atacante + 🔵 defensor · termos em EN, explicação em PT-BR</p>
+      </div>
+      <span class="streak" id="streak">🔥</span>
+    </div>
+    <nav class="levels" id="levelNav"></nav>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="view-home" class="view active">
+      <div class="level-head">
+        <h2 id="levelTitle">—</h2>
+        <p id="levelDesc" class="muted"></p>
+      </div>
+
+      <div class="ready-card" id="readyCard" style="display:none">
+        <div class="progress-row"><span class="card-title">🎯 Prontidão para a prova</span><span class="muted">corte 700/1000</span></div>
+        <div class="bar"><div id="readyBar" class="bar-fill"></div></div>
+        <p id="readyInfo"></p>
+      </div>
+
+      <div class="tip-card" id="fullExamCard" style="display:none">
+        <span class="tip-ico">🏁</span>
+        <div class="tip-body">
+          <b>Simulado Geral (formato da prova)</b>
+          <p>65 questões em 90 minutos, sorteadas no peso oficial (24/30/34/12%), com múltipla resposta, marcar para revisão e nota estimada de 100 a 1000.</p>
+          <p class="muted" id="fullExamInfo" style="margin-top:6px"></p>
+        </div>
+        <button class="btn small" id="fullExamBtn">Configurar</button>
+      </div>
+
+      <div class="srs-card" id="srsCard">
+        <span class="tip-ico">📒</span>
+        <div class="srs-body">
+          <span class="card-title">Caderno de erros (revisão espaçada)</span>
+          <p id="srsInfo"></p>
+        </div>
+        <div class="srs-actions">
+          <button class="btn small" id="srsDueBtn">Revisar hoje</button>
+          <button class="btn small ghost" id="srsAllBtn">Revisar todos</button>
+        </div>
+      </div>
+
+      <div class="weak-card" id="weakCard" style="display:none">
+        <div class="progress-row"><span class="card-title">🩹 Pontos fracos</span><span class="muted">acerto por tópico (mín. 3 questões)</span></div>
+        <div id="weakList"></div>
+      </div>
+
+      <div class="progress-card" id="moduleProgress">
+        <div class="progress-row"><span id="statStudyLabel">Seções estudadas</span><span id="statStudy">—</span></div>
+        <div class="bar"><div id="barStudy" class="bar-fill"></div></div>
+        <div class="progress-row" id="flashRow"><span>Flashcards dominados</span><span id="statFlash">0/0</span></div>
+        <div class="bar"><div id="barFlash" class="bar-fill"></div></div>
+        <div class="progress-row"><span>Melhor acerto no quiz</span><span id="statQuiz">—</span></div>
+        <div class="progress-row"><span>Melhor simulado</span><span id="statExam">—</span></div>
+        <p class="bank-info" id="statBank"></p>
+      </div>
+
+      <div class="progress-card" id="overallCard" style="display:none">
+        <div class="progress-row"><span>📊 Progresso geral (todos os módulos)</span><span id="overallPct">—</span></div>
+        <div class="bar"><div id="overallBar" class="bar-fill"></div></div>
+        <div id="overallBreakdown" class="overall-breakdown"></div>
+      </div>
+
+      <div class="history-card" id="historyCard" style="display:none">
+        <div class="history-head"><span>Tentativas recentes</span><button class="link-btn" id="clearHistory">Limpar</button></div>
+        <div id="historyList"></div>
+      </div>
+
+      <div class="tip-card" id="backupCard" style="display:none">
+        <span class="tip-ico">💾</span>
+        <div class="tip-body">
+          <b>Backup do progresso</b>
+          <p>O progresso fica só neste navegador. Exporte um arquivo de vez em quando (e para levar ao celular/outro PC) e importe para restaurar.</p>
+          <p class="muted" id="backupInfo" style="margin-top:6px"></p>
+        </div>
+        <div class="srs-actions">
+          <button class="btn small" id="exportBtn">Exportar</button>
+          <button class="btn small ghost" id="importBtn">Importar</button>
+          <input type="file" id="importFile" accept="application/json,.json" hidden />
+        </div>
+      </div>
+
+      <div class="mode-grid">
+        <button class="mode-card" data-mode="study"><span class="mode-ico">📖</span><h3>Estudar (resumo)</h3><p>Resumo direto dos tópicos, pra revisão rápida.</p></button>
+        <button class="mode-card" data-mode="study-deep"><span class="mode-ico">📚</span><h3>Estudar a fundo</h3><p>Explicações, tabelas, 🔴/🔵 e pegadinhas de prova.</p></button>
+        <button class="mode-card" data-mode="flashcards"><span class="mode-ico">🃏</span><h3>Flashcards</h3><p>Repetição espaçada: o que você erra aparece mais.</p></button>
+        <button class="mode-card" data-mode="quiz"><span class="mode-ico">❓</span><h3>Quiz</h3><p>Feedback imediato. Erros vão pro caderno.</p></button>
+        <button class="mode-card" data-mode="terminal"><span class="mode-ico">💻</span><h3>Terminal (AWS CLI)</h3><p>Digite os comandos de verdade, com saída simulada.</p></button>
+        <button class="mode-card" data-mode="pbq"><span class="mode-ico">🧩</span><h3>Cenários práticos</h3><p>Ligar, ordenar e analisar logs (CloudTrail, fatura...).</p></button>
+        <button class="mode-card" data-mode="exam"><span class="mode-ico">⏱️</span><h3>Simulado do módulo</h3><p>Cronometrado no ritmo da prova, correção no final.</p></button>
+      </div>
+      <button class="link-btn" id="resetProgress">Zerar progresso deste módulo</button>
+    </section>
+
+    <!-- EXAM CONFIG -->
+    <section id="view-examconfig" class="view">
+      <button class="back" data-back>← Voltar</button>
+      <div class="level-head"><h2>Configurar simulado do módulo</h2><p class="muted">Escolha a dificuldade e quantas questões.</p></div>
+      <div class="config-card">
+        <div class="config-group">
+          <label class="config-label">Dificuldade</label>
+          <div class="config-options" id="cfgDifficulty">
+            <button class="config-chip active" data-diff="todas">Todas</button>
+            <button class="config-chip" data-diff="facil">Fácil</button>
+            <button class="config-chip" data-diff="medio">Médio</button>
+            <button class="config-chip" data-diff="dificil">Difícil</button>
+          </div>
+        </div>
+        <div class="config-group">
+          <label class="config-label">Quantidade de questões</label>
+          <div class="config-options" id="cfgAmount"></div>
+          <p class="config-hint" id="cfgAvail"></p>
+        </div>
+        <button class="btn" id="startExamBtn">Começar simulado</button>
+      </div>
+    </section>
+
+    <!-- FULL EXAM CONFIG -->
+    <section id="view-fullexamconfig" class="view">
+      <button class="back" data-back>← Voltar</button>
+      <div class="level-head"><h2>Configurar Simulado Geral</h2><p class="muted">Mistura os 4 domínios no peso oficial do CLF-C02. Igual à prova: 65 questões, 90 minutos, sem feedback até o fim.</p></div>
+      <div class="config-card">
+        <div class="config-group">
+          <label class="config-label">Quantidade de questões</label>
+          <div class="config-options" id="fullExamAmount"></div>
+          <p class="config-hint" id="fullExamAvail"></p>
+        </div>
+        <button class="btn" id="startFullExamBtn">Começar simulado geral</button>
+      </div>
+    </section>
+
+    <!-- STUDY -->
+    <section id="view-study" class="view">
+      <button class="back" data-back>← Voltar</button>
+      <div class="study-search">
+        <input id="studySearch" type="search" placeholder="Buscar no material (ex.: GuardDuty, Savings Plans, NACL)" aria-label="Buscar no material" />
+        <span id="studySearchInfo"></span>
+      </div>
+      <div id="studyContent"></div>
+    </section>
+
+    <!-- FLASHCARD TOPIC PICKER -->
+    <section id="view-flashtopics" class="view">
+      <button class="back" data-back>← Voltar</button>
+      <div class="level-head"><h2>Flashcards</h2><p class="muted">Escolha um tópico ou estude o baralho completo.</p></div>
+      <div class="topic-list" id="flashTopicList"></div>
+    </section>
+
+    <!-- FLASHCARDS -->
+    <section id="view-flashcards" class="view">
+      <button class="back" data-back-flash>← Voltar</button>
+      <div class="counter" id="flashCounter"></div>
+      <div class="flashcard" id="flashcard">
+        <div class="flash-inner">
+          <div class="flash-face flash-front"><div id="flashFront"></div><span class="tap">clique para virar</span></div>
+          <div class="flash-face flash-back"><div id="flashBack"></div></div>
+        </div>
+      </div>
+      <div class="flash-actions">
+        <button class="btn ghost" id="flashMiss">Errei</button>
+        <button class="btn" id="flashHit">Acertei</button>
+      </div>
+      <div class="flash-nav">
+        <button class="btn small" id="flashPrev">Anterior</button>
+        <button class="btn small" id="flashNext">Próximo</button>
+      </div>
+      <p class="kbd-hint">Atalhos: <b>Espaço</b> vira · <b>←/→</b> navega · <b>A</b> acertei · <b>E</b> errei</p>
+    </section>
+
+    <!-- QUIZ / EXAM / REVIEW -->
+    <section id="view-quiz" class="view">
+      <button class="back" id="quizExit">← Sair</button>
+      <div class="quiz-head">
+        <div class="counter" id="quizCounter"></div>
+        <div class="timer" id="quizTimer"></div>
+      </div>
+      <div class="bar quiz-bar"><div id="quizProgress" class="bar-fill"></div></div>
+      <div class="question" id="quizQuestion"></div>
+      <div class="options" id="quizOptions"></div>
+      <div class="feedback" id="quizFeedback"></div>
+      <div class="quiz-actions">
+        <button class="btn" id="quizConfirm" style="display:none">Confirmar resposta</button>
+        <button class="btn" id="quizNext">Próxima</button>
+      </div>
+      <div class="exam-nav" id="examNav" style="display:none">
+        <div class="exam-nav-btns">
+          <button class="btn small" id="examPrev">← Anterior</button>
+          <button class="btn small" id="examFlag">🚩 Marcar p/ revisão</button>
+          <button class="btn small" id="examNext">Próxima →</button>
+          <span class="spacer"></span>
+          <button class="btn" id="examFinish">Finalizar prova</button>
+        </div>
+        <div class="exam-grid" id="examGrid"></div>
+        <p class="exam-legend">Azul = respondida · 🚩 = marcada para revisão · contorno = atual. Você pode voltar e trocar respostas até finalizar.</p>
+      </div>
+      <p class="kbd-hint">Atalhos: <b>1–5</b> responde · <b>Enter</b> confirma/próxima · no simulado: <b>←/→</b> navega · <b>F</b> marca</p>
+    </section>
+
+    <!-- RESULT -->
+    <section id="view-result" class="view">
+      <div class="result-card">
+        <h2 id="resultTitle">Resultado</h2>
+        <div class="score" id="resultScore"></div>
+        <p id="resultMsg" class="muted"></p>
+        <p id="resultSrs" class="result-srs"></p>
+        <div id="resultBreakdown" class="result-breakdown"></div>
+        <div id="resultReview" class="review"></div>
+        <div class="result-actions">
+          <button class="btn" id="retryWrongBtn">Refazer só os erros</button>
+          <button class="btn ghost" data-back>Voltar ao início</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PBQ -->
+    <section id="view-pbq" class="view">
+      <button class="back" data-back>← Voltar</button>
+      <div class="level-head"><h2>Cenários práticos</h2><p class="muted" id="pbqInfo"></p></div>
+      <div class="pbq-card" id="pbqCard"></div>
+    </section>
+
+    <!-- TERMINAL -->
+    <section id="view-terminal" class="view">
+      <button class="back" data-back>← Voltar</button>
+      <div class="level-head"><h2>Terminal de prática (AWS CLI)</h2><p class="muted" id="termInfo"></p></div>
+      <div class="term-toolbar">
+        <label><input type="checkbox" id="termOnlyNew" /> só os que ainda não dominei</label>
+        <button class="btn small ghost" id="termRestart">Recomeçar</button>
+        <button class="btn small" id="termRetry" style="display:none">Refazer os que errei</button>
+      </div>
+      <div class="term" id="term">
+        <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">aws-cli · laboratório (saída simulada)</span></div>
+        <div class="term-body" id="termBody"></div>
+        <form class="term-input" id="termForm" autocomplete="off">
+          <span class="term-prompt">$</span>
+          <input id="termInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Digite o comando" />
+        </form>
+      </div>
+      <div class="term-actions">
+        <button class="btn small ghost" id="termHint">Dica</button>
+        <button class="btn small ghost" id="termReveal">Mostrar resposta</button>
+        <button class="btn small ghost" id="termSkip">Pular</button>
+      </div>
+      <p class="kbd-hint">Digite o comando completo e aperte <b>Enter</b>. Atalhos de treino: <b>dica</b> · <b>resposta</b> · <b>pular</b> · <b>limpar</b></p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Material de estudo não oficial, questões originais (não são dumps) · progresso salvo localmente no navegador</span>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="terminal.js"></script>
+  <script src="pbq.js"></script>
+  <script src="overall.js"></script>
+</body>
+</html>

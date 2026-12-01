@@ -1,0 +1,123 @@
+[
+ {
+  "id": "d2-t-1",
+  "topic": "IAM",
+  "q": "Liste os usuários IAM da conta.",
+  "a": [
+   "^aws\\s+iam\\s+list-users$"
+  ],
+  "ex": "aws iam list-users",
+  "out": "{\"Users\": [{\"UserName\": \"henry\"}, {\"UserName\": \"dev-ci\"}]}",
+  "why": "Inventário de identidades: ponto de partida de qualquer revisão de acesso.",
+  "hint": "aws iam list-..."
+ },
+ {
+  "id": "d2-t-2",
+  "topic": "IAM",
+  "q": "Gere o credential report da conta.",
+  "a": [
+   "^aws\\s+iam\\s+generate-credential-report$"
+  ],
+  "ex": "aws iam generate-credential-report",
+  "out": "{\"State\": \"STARTED\"}",
+  "why": "Depois use 'aws iam get-credential-report' para baixar (CSV em base64).",
+  "hint": "aws iam generate-..."
+ },
+ {
+  "id": "d2-t-3",
+  "topic": "IAM",
+  "q": "Liste as access keys do usuário dev-ci.",
+  "a": [
+   "^aws\\s+iam\\s+list-access-keys\\s+--user-name\\s+dev-ci$"
+  ],
+  "ex": "aws iam list-access-keys --user-name dev-ci",
+  "out": "{\"AccessKeyMetadata\": [{\"AccessKeyId\": \"AKIAEXEMPLO123\", \"Status\": \"Active\"}]}",
+  "why": "Antes de conter um vazamento, descubra quais chaves o usuário tem.",
+  "hint": "aws iam list-access-keys --user-name ..."
+ },
+ {
+  "id": "d2-t-4",
+  "topic": "IAM",
+  "q": "Inative a access key AKIAEXEMPLO123 do usuário dev-ci (contenção).",
+  "a": [
+   "^aws\\s+iam\\s+update-access-key\\s+(--user-name\\s+dev-ci\\s+--access-key-id\\s+AKIAEXEMPLO123|--access-key-id\\s+AKIAEXEMPLO123\\s+--user-name\\s+dev-ci)\\s+--status\\s+Inactive$",
+   "^aws\\s+iam\\s+update-access-key\\s+.*--status\\s+Inactive.*$"
+  ],
+  "ex": "aws iam update-access-key --user-name dev-ci --access-key-id AKIAEXEMPLO123 --status Inactive",
+  "out": "(sem saída: chave inativada)",
+  "why": "Inativar é reversível e para o atacante na hora. Apague depois de investigar.",
+  "hint": "aws iam update-access-key ... --status Inactive"
+ },
+ {
+  "id": "d2-t-5",
+  "topic": "Detecção",
+  "q": "Procure no CloudTrail os eventos StopLogging.",
+  "a": [
+   "^aws\\s+cloudtrail\\s+lookup-events\\s+--lookup-attributes\\s+AttributeKey=EventName,AttributeValue=StopLogging$"
+  ],
+  "ex": "aws cloudtrail lookup-events --lookup-attributes AttributeKey=EventName,AttributeValue=StopLogging",
+  "out": "{\"Events\": [{\"EventName\": \"StopLogging\", \"Username\": \"dev-ci\", \"EventTime\": \"2026-11-30T03:20:01Z\"}]}",
+  "why": "lookup-events consulta os últimos 90 dias de eventos de gerenciamento.",
+  "hint": "aws cloudtrail lookup-events --lookup-attributes AttributeKey=EventName,AttributeValue=..."
+ },
+ {
+  "id": "d2-t-6",
+  "topic": "Detecção",
+  "q": "Verifique o status do trail chamado org-trail (está logando?).",
+  "a": [
+   "^aws\\s+cloudtrail\\s+get-trail-status\\s+--name\\s+org-trail$"
+  ],
+  "ex": "aws cloudtrail get-trail-status --name org-trail",
+  "out": "{\"IsLogging\": false, \"LatestDeliveryTime\": \"2026-11-30T03:19:58Z\"}",
+  "why": "IsLogging false = alguém parou o trail. Religue com 'aws cloudtrail start-logging --name org-trail'.",
+  "hint": "aws cloudtrail get-trail-status --name ..."
+ },
+ {
+  "id": "d2-t-7",
+  "topic": "Detecção",
+  "q": "Religue o trail org-trail.",
+  "a": [
+   "^aws\\s+cloudtrail\\s+start-logging\\s+--name\\s+org-trail$"
+  ],
+  "ex": "aws cloudtrail start-logging --name org-trail",
+  "out": "(sem saída: logging reativado)",
+  "why": "Restaurar a visibilidade é prioridade logo após a contenção.",
+  "hint": "aws cloudtrail start-logging --name ..."
+ },
+ {
+  "id": "d2-t-8",
+  "topic": "Detecção",
+  "q": "Liste os detectores do GuardDuty na região atual.",
+  "a": [
+   "^aws\\s+guardduty\\s+list-detectors$"
+  ],
+  "ex": "aws guardduty list-detectors",
+  "out": "{\"DetectorIds\": []}",
+  "why": "Lista vazia = GuardDuty desativado nesta região (ou apagado pelo atacante).",
+  "hint": "aws guardduty list-..."
+ },
+ {
+  "id": "d2-t-9",
+  "topic": "Dados",
+  "q": "Bloqueie todo acesso público do bucket relatorios-2026.",
+  "a": [
+   "^aws\\s+s3api\\s+put-public-access-block\\s+--bucket\\s+relatorios-2026\\s+--public-access-block-configuration\\s+\\\"?BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true\\\"?$"
+  ],
+  "ex": "aws s3api put-public-access-block --bucket relatorios-2026 --public-access-block-configuration BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true",
+  "out": "(sem saída: Block Public Access ativado)",
+  "why": "As 4 opções juntas impedem ACL e policy públicas. Melhor ainda: ativar na conta inteira (s3control).",
+  "hint": "aws s3api put-public-access-block --bucket ... --public-access-block-configuration BlockPublicAcls=true,..."
+ },
+ {
+  "id": "d2-t-10",
+  "topic": "Dados",
+  "q": "Liste as chaves KMS da conta.",
+  "a": [
+   "^aws\\s+kms\\s+list-keys$"
+  ],
+  "ex": "aws kms list-keys",
+  "out": "{\"Keys\": [{\"KeyId\": \"1234abcd-12ab-34cd-56ef-1234567890ab\"}]}",
+  "why": "Inventário de chaves; o uso de cada uma aparece no CloudTrail.",
+  "hint": "aws kms list-..."
+ }
+]

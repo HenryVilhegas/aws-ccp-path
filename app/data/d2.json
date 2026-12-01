@@ -1,0 +1,1723 @@
+{
+ "level": "Domínio 2",
+ "name": "2 · Segurança e Compliance",
+ "description": "Domínio 2 (30%): responsabilidade compartilhada, IAM, criptografia, proteção de rede, detecção (CloudTrail, GuardDuty, Inspector...) e compliance/governança, com visão 🔴 atacante e 🔵 defensor.",
+ "flashcards": [
+  {
+   "id": "d2-fc-1",
+   "topic": "Responsabilidade compartilhada",
+   "front": "Segurança DA nuvem x NA nuvem",
+   "back": "DA nuvem = AWS (infraestrutura física, hypervisor). NA nuvem = cliente (dados, IAM, configuração)."
+  },
+  {
+   "id": "d2-fc-2",
+   "topic": "Responsabilidade compartilhada",
+   "front": "Patch do SO em EC2",
+   "back": "Responsabilidade do cliente."
+  },
+  {
+   "id": "d2-fc-3",
+   "topic": "Responsabilidade compartilhada",
+   "front": "Patch do motor do banco no RDS",
+   "back": "Responsabilidade da AWS (serviço gerenciado)."
+  },
+  {
+   "id": "d2-fc-4",
+   "topic": "Responsabilidade compartilhada",
+   "front": "Controles compartilhados",
+   "back": "Gestão de patch, gestão de configuração, conscientização e treinamento: cada lado na sua camada."
+  },
+  {
+   "id": "d2-fc-5",
+   "topic": "Responsabilidade compartilhada",
+   "front": "Controles herdados",
+   "back": "Controles físicos e ambientais da AWS que o cliente herda."
+  },
+  {
+   "id": "d2-fc-6",
+   "topic": "IAM e gestão de acesso",
+   "front": "Boas práticas do root user",
+   "back": "MFA, sem access keys, não usar no dia a dia, só para tarefas que exigem root."
+  },
+  {
+   "id": "d2-fc-7",
+   "topic": "IAM e gestão de acesso",
+   "front": "IAM Role",
+   "back": "Identidade assumida com credenciais <b>temporárias</b> (STS). Para EC2, Lambda, contas externas e federação."
+  },
+  {
+   "id": "d2-fc-8",
+   "topic": "IAM e gestão de acesso",
+   "front": "IAM Group",
+   "back": "Conjunto de usuários que recebe as mesmas policies. Não tem credencial e não pode ser aninhado."
+  },
+  {
+   "id": "d2-fc-9",
+   "topic": "IAM e gestão de acesso",
+   "front": "Least privilege",
+   "back": "Dar só as permissões necessárias para a tarefa, nada mais."
+  },
+  {
+   "id": "d2-fc-10",
+   "topic": "IAM e gestão de acesso",
+   "front": "Deny explícito x Allow",
+   "back": "Deny explícito sempre vence. Sem Allow, o padrão é negar."
+  },
+  {
+   "id": "d2-fc-11",
+   "topic": "IAM e gestão de acesso",
+   "front": "IAM Identity Center",
+   "back": "Login único (SSO) para várias contas AWS e apps, integra com IdP externo."
+  },
+  {
+   "id": "d2-fc-12",
+   "topic": "IAM e gestão de acesso",
+   "front": "IAM Access Analyzer",
+   "back": "Encontra recursos acessíveis por entidades externas e permissões não usadas."
+  },
+  {
+   "id": "d2-fc-13",
+   "topic": "IAM e gestão de acesso",
+   "front": "IAM Credential Report",
+   "back": "Relatório de usuários com status de senha, MFA e access keys."
+  },
+  {
+   "id": "d2-fc-14",
+   "topic": "IAM e gestão de acesso",
+   "front": "Secrets Manager x Parameter Store",
+   "back": "Secrets Manager: segredos com rotação automática. Parameter Store: parâmetros/segredos simples, sem rotação nativa."
+  },
+  {
+   "id": "d2-fc-15",
+   "topic": "IAM e gestão de acesso",
+   "front": "Amazon Cognito",
+   "back": "Autenticação de usuários finais em apps web e mobile."
+  },
+  {
+   "id": "d2-fc-16",
+   "topic": "Proteção de dados e criptografia",
+   "front": "AWS KMS",
+   "back": "Cria e gerencia chaves de criptografia; integrado aos serviços; uso registrado no CloudTrail."
+  },
+  {
+   "id": "d2-fc-17",
+   "topic": "Proteção de dados e criptografia",
+   "front": "AWS CloudHSM",
+   "back": "HSM dedicado (single-tenant); o cliente controla as chaves."
+  },
+  {
+   "id": "d2-fc-18",
+   "topic": "Proteção de dados e criptografia",
+   "front": "AWS Certificate Manager",
+   "back": "Emite e renova certificados SSL/TLS (públicos grátis) para ELB, CloudFront, API Gateway."
+  },
+  {
+   "id": "d2-fc-19",
+   "topic": "Proteção de dados e criptografia",
+   "front": "Amazon Macie",
+   "back": "Descobre dados sensíveis (PII) no S3 com machine learning."
+  },
+  {
+   "id": "d2-fc-20",
+   "topic": "Proteção de dados e criptografia",
+   "front": "S3 Object Lock",
+   "back": "Modelo WORM: impede apagar/alterar objetos por um período. Defesa contra ransomware."
+  },
+  {
+   "id": "d2-fc-21",
+   "topic": "Segurança de rede e proteção",
+   "front": "Security Group",
+   "back": "Firewall da instância, stateful, só regras ALLOW."
+  },
+  {
+   "id": "d2-fc-22",
+   "topic": "Segurança de rede e proteção",
+   "front": "Network ACL",
+   "back": "Firewall da subnet, stateless, ALLOW e DENY por número de regra."
+  },
+  {
+   "id": "d2-fc-23",
+   "topic": "Segurança de rede e proteção",
+   "front": "Shield Standard x Advanced",
+   "back": "Standard: grátis, DDoS camadas 3/4. Advanced: pago, SRT 24/7, proteção de custo, camada 7 com WAF."
+  },
+  {
+   "id": "d2-fc-24",
+   "topic": "Segurança de rede e proteção",
+   "front": "AWS WAF",
+   "back": "Firewall de aplicação web (camada 7): SQLi, XSS, IP/país, rate limit."
+  },
+  {
+   "id": "d2-fc-25",
+   "topic": "Segurança de rede e proteção",
+   "front": "AWS Firewall Manager",
+   "back": "Gerencia centralmente WAF, Shield, SG e Network Firewall em várias contas."
+  },
+  {
+   "id": "d2-fc-26",
+   "topic": "Detecção e monitoramento",
+   "front": "AWS CloudTrail",
+   "back": "Registra chamadas de API: quem, o quê, quando, de onde. Auditoria."
+  },
+  {
+   "id": "d2-fc-27",
+   "topic": "Detecção e monitoramento",
+   "front": "Amazon GuardDuty",
+   "back": "Detecção de ameaças com ML sobre CloudTrail, VPC Flow Logs e DNS logs."
+  },
+  {
+   "id": "d2-fc-28",
+   "topic": "Detecção e monitoramento",
+   "front": "Amazon Inspector",
+   "back": "Varredura automática de vulnerabilidades em EC2, imagens no ECR e Lambda."
+  },
+  {
+   "id": "d2-fc-29",
+   "topic": "Detecção e monitoramento",
+   "front": "AWS Config",
+   "back": "Inventário e histórico de configuração; avalia conformidade com regras."
+  },
+  {
+   "id": "d2-fc-30",
+   "topic": "Detecção e monitoramento",
+   "front": "AWS Security Hub",
+   "back": "Painel central de achados de segurança e checagens de boas práticas."
+  },
+  {
+   "id": "d2-fc-31",
+   "topic": "Detecção e monitoramento",
+   "front": "Amazon Detective",
+   "back": "Investiga a causa raiz de achados com grafos de comportamento."
+  },
+  {
+   "id": "d2-fc-32",
+   "topic": "Compliance e governança",
+   "front": "AWS Artifact",
+   "back": "Relatórios de compliance da AWS (SOC, PCI, ISO) e acordos, sob demanda."
+  },
+  {
+   "id": "d2-fc-33",
+   "topic": "Compliance e governança",
+   "front": "Service Control Policy (SCP)",
+   "back": "Limite máximo de permissão em contas do Organizations. Não concede permissão."
+  },
+  {
+   "id": "d2-fc-34",
+   "topic": "Compliance e governança",
+   "front": "AWS Control Tower",
+   "back": "Landing zone multi-conta com guardrails preventivos e detectivos."
+  },
+  {
+   "id": "d2-fc-35",
+   "topic": "Compliance e governança",
+   "front": "AWS Audit Manager",
+   "back": "Coleta evidências continuamente para auditorias."
+  },
+  {
+   "id": "d2-fc-36",
+   "topic": "Detecção e monitoramento",
+   "front": "Security Hub x Security Hub CSPM",
+   "back": "Security Hub: correlaciona achados e mostra exposições. CSPM: checagens de conformidade (CIS, FSBP, PCI)."
+  },
+  {
+   "id": "d2-fc-37",
+   "topic": "Detecção e monitoramento",
+   "front": "GuardDuty Attack Sequences",
+   "back": "Achados críticos que correlacionam vários sinais num ataque em várias etapas."
+  },
+  {
+   "id": "d2-fc-38",
+   "topic": "Detecção e monitoramento",
+   "front": "Amazon Security Lake",
+   "back": "Data lake de logs de segurança em formato OCSF no S3 da sua conta."
+  },
+  {
+   "id": "d2-fc-39",
+   "topic": "IAM e gestão de acesso",
+   "front": "Federação",
+   "back": "Usuários de um IdP externo (SAML/OIDC) entram na AWS com credenciais temporárias."
+  },
+  {
+   "id": "d2-fc-40",
+   "topic": "IAM e gestão de acesso",
+   "front": "AWS Directory Service",
+   "back": "Active Directory gerenciado na AWS (ou conector para o AD on-prem)."
+  },
+  {
+   "id": "d2-fc-41",
+   "topic": "IAM e gestão de acesso",
+   "front": "AWS RAM",
+   "back": "Compartilha recursos (subnets, Transit Gateway...) entre contas."
+  },
+  {
+   "id": "d2-fc-42",
+   "topic": "Segurança de rede e proteção",
+   "front": "Route 53 Resolver DNS Firewall",
+   "back": "Bloqueia a resolução de domínios maliciosos a partir das VPCs."
+  }
+ ],
+ "questions": [
+  {
+   "id": "d2-q-1",
+   "topic": "Responsabilidade compartilhada",
+   "difficulty": "facil",
+   "question": "Segundo o modelo de responsabilidade compartilhada, quem é responsável pela segurança física dos datacenters?",
+   "options": [
+    "O cliente",
+    "A AWS",
+    "Ambos igualmente",
+    "O parceiro APN do cliente"
+   ],
+   "answer": 1,
+   "explanation": "Segurança física é parte da segurança DA nuvem: sempre da AWS."
+  },
+  {
+   "id": "d2-q-2",
+   "topic": "Responsabilidade compartilhada",
+   "difficulty": "facil",
+   "question": "Uma empresa roda um servidor web em Amazon EC2. Quem aplica os patches no sistema operacional?",
+   "options": [
+    "A AWS",
+    "O cliente",
+    "O AWS Support",
+    "Ninguém, o EC2 é imutável"
+   ],
+   "answer": 1,
+   "explanation": "Em IaaS o SO convidado é do cliente (pode automatizar com Systems Manager Patch Manager)."
+  },
+  {
+   "id": "d2-q-3",
+   "topic": "Responsabilidade compartilhada",
+   "difficulty": "medio",
+   "question": "No Amazon RDS, qual tarefa é responsabilidade da AWS?",
+   "options": [
+    "Criar usuários do banco",
+    "Configurar o Security Group do banco",
+    "Aplicar patch no motor do banco de dados",
+    "Classificar os dados armazenados"
+   ],
+   "answer": 2,
+   "explanation": "Por ser gerenciado, a AWS cuida do SO e do patch do motor. Usuários, rede e dados são do cliente."
+  },
+  {
+   "id": "d2-q-4",
+   "topic": "Responsabilidade compartilhada",
+   "difficulty": "medio",
+   "question": "Qual item é um controle COMPARTILHADO entre a AWS e o cliente?",
+   "options": [
+    "Segurança física",
+    "Gestão de patches",
+    "Destruição de discos",
+    "Criptografia dos dados do cliente"
+   ],
+   "answer": 1,
+   "explanation": "Patch, configuração e treinamento são compartilhados: a AWS na infraestrutura, o cliente no que roda nela."
+  },
+  {
+   "id": "d2-q-5",
+   "topic": "Responsabilidade compartilhada",
+   "difficulty": "dificil",
+   "question": "Quais DUAS são responsabilidades do cliente ao usar o Amazon S3?",
+   "options": [
+    "Durabilidade dos discos",
+    "Configurar bucket policies e Block Public Access",
+    "Manutenção do hardware de storage",
+    "Decidir se e como criptografar os dados",
+    "Replicação física entre datacenters da AZ"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "explanation": "Acesso e criptografia dos dados são do cliente. Durabilidade e hardware são da AWS."
+  },
+  {
+   "id": "d2-q-6",
+   "topic": "Responsabilidade compartilhada",
+   "difficulty": "medio",
+   "question": "Em AWS Lambda, pelo que o cliente continua responsável?",
+   "options": [
+    "Patch do sistema operacional",
+    "Escala dos servidores",
+    "Código da função e permissões IAM dela",
+    "Hardware de execução"
+   ],
+   "answer": 2,
+   "explanation": "No serverless o cliente cuida do código, da configuração e das permissões."
+  },
+  {
+   "id": "d2-q-7",
+   "topic": "Responsabilidade compartilhada",
+   "difficulty": "facil",
+   "question": "Um bucket S3 foi deixado com leitura pública e dados vazaram. De quem é a responsabilidade?",
+   "options": [
+    "Da AWS, pois o S3 é dela",
+    "Do cliente, pois configuração de acesso é segurança NA nuvem",
+    "Do provedor de internet",
+    "Da equipe do AWS Support"
+   ],
+   "answer": 1,
+   "explanation": "Configuração de acesso é responsabilidade do cliente. A AWS oferece ferramentas (Block Public Access), mas não decide por você."
+  },
+  {
+   "id": "d2-q-8",
+   "topic": "IAM e gestão de acesso",
+   "difficulty": "facil",
+   "question": "Qual é a boa prática recomendada para o root user da conta AWS?",
+   "options": [
+    "Usá-lo no dia a dia com senha forte",
+    "Criar access keys para ele usar na CLI",
+    "Ativar MFA e usá-lo só para tarefas que exigem root",
+    "Compartilhá-lo com a equipe de TI"
+   ],
+   "answer": 2,
+   "explanation": "Root tem acesso total: MFA, sem access keys, uso só quando obrigatório."
+  },
+  {
+   "id": "d2-q-9",
+   "topic": "IAM e gestão de acesso",
+   "difficulty": "facil",
+   "question": "Uma aplicação em EC2 precisa ler objetos de um bucket S3. Qual a forma mais segura de dar acesso?",
+   "options": [
+    "Gravar access keys no código",
+    "Anexar uma IAM role à instância",
+    "Tornar o bucket público",
+    "Usar a senha do root"
+   ],
+   "answer": 1,
+   "explanation": "Role na instância fornece credenciais temporárias rotacionadas automaticamente."
+  },
+  {
+   "id": "d2-q-10",
+   "topic": "IAM e gestão de acesso",
+   "difficulty": "medio",
+   "question": "Qual princípio diz que um usuário deve ter apenas as permissões necessárias para sua função?",
+   "options": [
+    "Defesa em profundidade",
+    "Separação de funções",
+    "Menor privilégio (least privilege)",
+    "Zero trust"
+   ],
+   "answer": 2,
+   "explanation": "Least privilege reduz o impacto de uma credencial comprometida."
+  },
+  {
+   "id": "d2-q-11",
+   "topic": "IAM e gestão de acesso",
+   "difficulty": "medio",
+   "question": "Uma empresa tem 30 contas AWS e quer que os funcionários entrem uma vez só com as credenciais do Microsoft Entra ID / AD. Qual serviço usar?",
+   "options": [
+    "IAM Identity Center",
+    "Amazon Cognito",
+    "AWS Directory Service apenas",
+    "IAM groups"
+   ],
+   "answer": 0,
+   "explanation": "IAM Identity Center fornece SSO para várias contas e integra com IdP externo."
+  },
+  {
+   "id": "d2-q-12",
+   "topic": "IAM e gestão de acesso",
+   "difficulty": "medio",
+   "question": "Qual serviço armazena a senha de um banco de dados e a rotaciona automaticamente?",
+   "options": [
+    "AWS KMS",
+    "AWS Secrets Manager",
+    "Amazon Macie",
+    "AWS Artifact"
+   ],
+   "answer": 1,
+   "explanation": "Secrets Manager guarda segredos e tem rotação automática integrada."
+  },
+  {
+   "id": "d2-q-13",
+   "topic": "IAM e gestão de acesso",
+   "difficulty": "medio",
+   "question": "Qual relatório lista todos os usuários IAM e o status de senha, MFA e access keys?",
+   "options": [
+    "AWS Cost and Usage Report",
+    "IAM credential report",
+    "AWS Config snapshot",
+    "CloudTrail Insights"
+   ],
+   "answer": 1,
+   "explanation": "O credential report é a forma rápida de auditar credenciais."
+  },
+  {
+   "id": "d2-q-14",
+   "topic": "IAM e gestão de acesso",
+   "difficulty": "dificil",
+   "question": "Uma policy IAM concede Allow para s3:* e outra policy anexada ao mesmo usuário tem Deny explícito para s3:DeleteObject. O que acontece quando ele tenta apagar um objeto?",
+   "options": [
+    "É permitido, porque Allow vem primeiro",
+    "É negado, porque Deny explícito sempre vence",
+    "Depende da ordem em que as policies foram anexadas",
+    "É permitido só se o usuário tiver MFA"
+   ],
+   "answer": 1,
+   "explanation": "Na avaliação de policies, o Deny explícito prevalece sobre qualquer Allow."
+  },
+  {
+   "id": "d2-q-15",
+   "topic": "IAM e gestão de acesso",
+   "difficulty": "medio",
+   "question": "Qual serviço identifica buckets, roles e chaves KMS compartilhados com uma entidade externa à sua conta?",
+   "options": [
+    "Amazon Inspector",
+    "IAM Access Analyzer",
+    "AWS Trusted Advisor",
+    "Amazon Detective"
+   ],
+   "answer": 1,
+   "explanation": "Access Analyzer analisa policies e aponta acesso externo e permissões não usadas."
+  },
+  {
+   "id": "d2-q-16",
+   "topic": "IAM e gestão de acesso",
+   "difficulty": "dificil",
+   "question": "Quais DUAS ações exigem obrigatoriamente o root user?",
+   "options": [
+    "Criar um usuário IAM",
+    "Alterar o e-mail/senha do root e configurações da conta",
+    "Iniciar uma instância EC2",
+    "Fechar a conta AWS",
+    "Criar um bucket S3"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "explanation": "Mudar configurações da conta e fechá-la são tarefas exclusivas do root. O resto pode ser feito por IAM."
+  },
+  {
+   "id": "d2-q-17",
+   "topic": "IAM e gestão de acesso",
+   "difficulty": "medio",
+   "question": "Uma app mobile precisa de cadastro e login de milhões de usuários finais. Qual serviço?",
+   "options": [
+    "IAM users",
+    "IAM Identity Center",
+    "Amazon Cognito",
+    "AWS Organizations"
+   ],
+   "answer": 2,
+   "explanation": "Cognito é feito para identidade de usuários finais de aplicações."
+  },
+  {
+   "id": "d2-q-18",
+   "topic": "IAM e gestão de acesso",
+   "difficulty": "facil",
+   "question": "O que é uma IAM policy?",
+   "options": [
+    "Uma senha temporária",
+    "Um documento JSON que define permissões",
+    "Um grupo de usuários",
+    "Um relatório de auditoria"
+   ],
+   "answer": 1,
+   "explanation": "Policies em JSON com Effect, Action, Resource e Condition."
+  },
+  {
+   "id": "d2-q-19",
+   "topic": "Proteção de dados e criptografia",
+   "difficulty": "facil",
+   "question": "Qual serviço cria e gerencia chaves de criptografia usadas por S3, EBS e RDS?",
+   "options": [
+    "AWS KMS",
+    "AWS Certificate Manager",
+    "Amazon Macie",
+    "AWS Secrets Manager"
+   ],
+   "answer": 0,
+   "explanation": "KMS é o serviço de gestão de chaves integrado aos serviços da AWS."
+  },
+  {
+   "id": "d2-q-20",
+   "topic": "Proteção de dados e criptografia",
+   "difficulty": "medio",
+   "question": "Uma regulação exige um HSM dedicado (single-tenant), com o cliente controlando totalmente as chaves. O que usar?",
+   "options": [
+    "AWS KMS com chaves da AWS",
+    "AWS CloudHSM",
+    "AWS Secrets Manager",
+    "S3 SSE-S3"
+   ],
+   "answer": 1,
+   "explanation": "CloudHSM fornece HSM dedicado validado FIPS, sob controle do cliente."
+  },
+  {
+   "id": "d2-q-21",
+   "topic": "Proteção de dados e criptografia",
+   "difficulty": "facil",
+   "question": "Qual serviço fornece certificados SSL/TLS públicos gratuitos com renovação automática para um Application Load Balancer?",
+   "options": [
+    "AWS KMS",
+    "AWS Certificate Manager (ACM)",
+    "AWS CloudHSM",
+    "Amazon Route 53"
+   ],
+   "answer": 1,
+   "explanation": "ACM emite e renova certificados para ELB, CloudFront e API Gateway."
+  },
+  {
+   "id": "d2-q-22",
+   "topic": "Proteção de dados e criptografia",
+   "difficulty": "medio",
+   "question": "Uma empresa quer descobrir quais buckets S3 contêm CPF, cartões de crédito e outros dados pessoais. Qual serviço?",
+   "options": [
+    "Amazon GuardDuty",
+    "Amazon Inspector",
+    "Amazon Macie",
+    "AWS Config"
+   ],
+   "answer": 2,
+   "explanation": "Macie usa ML para descobrir e classificar dados sensíveis no S3."
+  },
+  {
+   "id": "d2-q-23",
+   "topic": "Proteção de dados e criptografia",
+   "difficulty": "dificil",
+   "question": "Para proteger backups no S3 contra um atacante que roubou credenciais e quer apagá-los, quais DUAS medidas ajudam mais?",
+   "options": [
+    "S3 Object Lock em modo compliance",
+    "Habilitar S3 Transfer Acceleration",
+    "Versionamento com MFA Delete",
+    "Usar a classe S3 Intelligent-Tiering",
+    "Aumentar o tamanho do bucket"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "explanation": "Object Lock (WORM) e versionamento com MFA Delete impedem a destruição dos objetos."
+  },
+  {
+   "id": "d2-q-24",
+   "topic": "Proteção de dados e criptografia",
+   "difficulty": "medio",
+   "question": "Criptografia em trânsito protege dados:",
+   "options": [
+    "Armazenados em disco",
+    "Enquanto viajam pela rede, geralmente com TLS",
+    "Apenas dentro de bancos de dados",
+    "Somente em backups"
+   ],
+   "answer": 1,
+   "explanation": "Em trânsito = durante a transmissão (TLS/HTTPS). Em repouso = armazenado."
+  },
+  {
+   "id": "d2-q-25",
+   "topic": "Proteção de dados e criptografia",
+   "difficulty": "medio",
+   "question": "Onde fica o registro de quem usou uma chave KMS para descriptografar dados?",
+   "options": [
+    "AWS CloudTrail",
+    "Amazon CloudWatch Metrics",
+    "AWS Artifact",
+    "AWS Budgets"
+   ],
+   "answer": 0,
+   "explanation": "Toda chamada de API ao KMS (Decrypt, Encrypt) fica registrada no CloudTrail."
+  },
+  {
+   "id": "d2-q-26",
+   "topic": "Segurança de rede e proteção",
+   "difficulty": "facil",
+   "question": "Qual afirmação sobre Security Groups está correta?",
+   "options": [
+    "São stateless e aceitam regras de negar",
+    "São stateful e só aceitam regras de permitir",
+    "Funcionam no nível da subnet",
+    "Bloqueiam ataques SQL injection"
+   ],
+   "answer": 1,
+   "explanation": "SG é stateful, só ALLOW, no nível da instância/ENI."
+  },
+  {
+   "id": "d2-q-27",
+   "topic": "Segurança de rede e proteção",
+   "difficulty": "medio",
+   "question": "Um IP malicioso está atacando instâncias de uma subnet. Qual recurso permite criar uma regra de NEGAR esse IP?",
+   "options": [
+    "Security Group",
+    "Network ACL",
+    "IAM policy",
+    "Route table"
+   ],
+   "answer": 1,
+   "explanation": "NACL aceita regras de DENY. Security Group só permite."
+  },
+  {
+   "id": "d2-q-28",
+   "topic": "Segurança de rede e proteção",
+   "difficulty": "medio",
+   "question": "Qual serviço protege uma aplicação web contra SQL injection e cross-site scripting?",
+   "options": [
+    "AWS Shield Standard",
+    "AWS WAF",
+    "Network ACL",
+    "Amazon Inspector"
+   ],
+   "answer": 1,
+   "explanation": "WAF filtra requisições HTTP(S) na camada 7."
+  },
+  {
+   "id": "d2-q-29",
+   "topic": "Segurança de rede e proteção",
+   "difficulty": "facil",
+   "question": "Qual proteção contra DDoS está ativa automaticamente e sem custo para todos os clientes AWS?",
+   "options": [
+    "AWS Shield Advanced",
+    "AWS WAF",
+    "AWS Shield Standard",
+    "AWS Firewall Manager"
+   ],
+   "answer": 2,
+   "explanation": "Shield Standard é grátis e automático para ataques comuns de camadas 3/4."
+  },
+  {
+   "id": "d2-q-30",
+   "topic": "Segurança de rede e proteção",
+   "difficulty": "dificil",
+   "question": "Quais DOIS benefícios são exclusivos do AWS Shield Advanced?",
+   "options": [
+    "Proteção básica de camada 3/4",
+    "Acesso 24/7 ao Shield Response Team (SRT)",
+    "Proteção de custo contra picos causados por DDoS",
+    "Ativação automática sem custo",
+    "Criptografia de dados em repouso"
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "explanation": "Advanced adiciona SRT, proteção de custo e mitigação avançada. A proteção básica é do Standard."
+  },
+  {
+   "id": "d2-q-31",
+   "topic": "Segurança de rede e proteção",
+   "difficulty": "medio",
+   "question": "Uma empresa com 50 contas quer aplicar as mesmas regras de WAF e Security Groups em todas, de forma central. Qual serviço?",
+   "options": [
+    "AWS Firewall Manager",
+    "AWS Network Firewall",
+    "AWS Config",
+    "Amazon VPC"
+   ],
+   "answer": 0,
+   "explanation": "Firewall Manager administra WAF, Shield, SG e Network Firewall entre contas do Organizations."
+  },
+  {
+   "id": "d2-q-32",
+   "topic": "Segurança de rede e proteção",
+   "difficulty": "medio",
+   "question": "Qual a diferença entre NACL e Security Group quanto ao estado?",
+   "options": [
+    "Ambos são stateful",
+    "NACL é stateless; SG é stateful",
+    "NACL é stateful; SG é stateless",
+    "Ambos são stateless"
+   ],
+   "answer": 1,
+   "explanation": "Em NACL é preciso liberar ida e volta; no SG a resposta é liberada automaticamente."
+  },
+  {
+   "id": "d2-q-33",
+   "topic": "Detecção e monitoramento",
+   "difficulty": "facil",
+   "question": "Qual serviço registra as chamadas de API feitas na conta (quem, o quê, quando, de onde)?",
+   "options": [
+    "Amazon CloudWatch",
+    "AWS CloudTrail",
+    "AWS Config",
+    "Amazon Inspector"
+   ],
+   "answer": 1,
+   "explanation": "CloudTrail é o log de auditoria de API."
+  },
+  {
+   "id": "d2-q-34",
+   "topic": "Detecção e monitoramento",
+   "difficulty": "medio",
+   "question": "Qual serviço usa machine learning sobre CloudTrail, VPC Flow Logs e logs de DNS para detectar ameaças como criptomineração e acesso de IPs maliciosos?",
+   "options": [
+    "Amazon GuardDuty",
+    "Amazon Macie",
+    "AWS Security Hub",
+    "Amazon Inspector"
+   ],
+   "answer": 0,
+   "explanation": "GuardDuty é o serviço de detecção de ameaças gerenciado."
+  },
+  {
+   "id": "d2-q-35",
+   "topic": "Detecção e monitoramento",
+   "difficulty": "medio",
+   "question": "Uma equipe quer varrer automaticamente instâncias EC2 e imagens de contêiner em busca de CVEs. Qual serviço?",
+   "options": [
+    "Amazon GuardDuty",
+    "Amazon Inspector",
+    "AWS Shield",
+    "AWS Artifact"
+   ],
+   "answer": 1,
+   "explanation": "Inspector faz avaliação contínua de vulnerabilidades em EC2, ECR e Lambda."
+  },
+  {
+   "id": "d2-q-36",
+   "topic": "Detecção e monitoramento",
+   "difficulty": "medio",
+   "question": "Um auditor quer saber como estava configurado um Security Group três semanas atrás e se ele está em conformidade com as regras da empresa. Qual serviço?",
+   "options": [
+    "AWS CloudTrail",
+    "AWS Config",
+    "Amazon CloudWatch",
+    "AWS Trusted Advisor"
+   ],
+   "answer": 1,
+   "explanation": "Config guarda o histórico de configuração dos recursos e avalia regras de conformidade."
+  },
+  {
+   "id": "d2-q-37",
+   "topic": "Detecção e monitoramento",
+   "difficulty": "medio",
+   "question": "Qual serviço agrega achados do GuardDuty, Inspector e Macie em um painel único, com checagens de boas práticas?",
+   "options": [
+    "AWS Security Hub",
+    "Amazon Detective",
+    "AWS Audit Manager",
+    "AWS Control Tower"
+   ],
+   "answer": 0,
+   "explanation": "Security Hub centraliza achados e roda padrões como CIS e AWS Foundational Security Best Practices."
+  },
+  {
+   "id": "d2-q-38",
+   "topic": "Detecção e monitoramento",
+   "difficulty": "facil",
+   "question": "Qual serviço cria um alarme quando a CPU de uma instância passa de 80%?",
+   "options": [
+    "AWS CloudTrail",
+    "Amazon CloudWatch",
+    "AWS Config",
+    "Amazon GuardDuty"
+   ],
+   "answer": 1,
+   "explanation": "CloudWatch coleta métricas e dispara alarmes."
+  },
+  {
+   "id": "d2-q-39",
+   "topic": "Detecção e monitoramento",
+   "difficulty": "dificil",
+   "question": "Após um achado do GuardDuty, o analista precisa entender a causa raiz e quais recursos e IPs se relacionam com o incidente, usando grafos. Qual serviço?",
+   "options": [
+    "Amazon Detective",
+    "AWS Config",
+    "Amazon Inspector",
+    "AWS Trusted Advisor"
+   ],
+   "answer": 0,
+   "explanation": "Detective organiza logs em grafos para investigação e análise de causa raiz."
+  },
+  {
+   "id": "d2-q-40",
+   "topic": "Detecção e monitoramento",
+   "difficulty": "dificil",
+   "question": "Quais DUAS medidas dificultam que um atacante apague seus rastros no CloudTrail?",
+   "options": [
+    "Enviar os logs para um bucket em uma conta de log separada",
+    "Desativar o trail em regiões não usadas",
+    "Usar SCP para negar cloudtrail:StopLogging e DeleteTrail",
+    "Guardar os logs só no CloudWatch por 1 dia",
+    "Dar acesso de administrador a todos"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "explanation": "Isolar os logs em outra conta e bloquear com SCP a desativação do trail protegem a trilha de auditoria."
+  },
+  {
+   "id": "d2-q-41",
+   "topic": "Compliance e governança",
+   "difficulty": "facil",
+   "question": "Onde um cliente baixa o relatório SOC 2 e o atestado PCI DSS da AWS?",
+   "options": [
+    "AWS Artifact",
+    "AWS Audit Manager",
+    "AWS Config",
+    "AWS Trusted Advisor"
+   ],
+   "answer": 0,
+   "explanation": "Artifact é o portal de relatórios de compliance da AWS."
+  },
+  {
+   "id": "d2-q-42",
+   "topic": "Compliance e governança",
+   "difficulty": "medio",
+   "question": "O que uma Service Control Policy (SCP) faz?",
+   "options": [
+    "Concede permissões a usuários",
+    "Define o máximo de permissões disponíveis nas contas de uma OU",
+    "Criptografa dados",
+    "Gera relatórios de custo"
+   ],
+   "answer": 1,
+   "explanation": "SCP é um guardrail: limita, não concede."
+  },
+  {
+   "id": "d2-q-43",
+   "topic": "Compliance e governança",
+   "difficulty": "medio",
+   "question": "Uma empresa quer criar uma landing zone multi-conta seguindo boas práticas, com guardrails prontos. Qual serviço?",
+   "options": [
+    "AWS Control Tower",
+    "AWS Service Catalog",
+    "Amazon VPC",
+    "AWS Systems Manager"
+   ],
+   "answer": 0,
+   "explanation": "Control Tower automatiza a landing zone com Organizations, SCPs e guardrails."
+  },
+  {
+   "id": "d2-q-44",
+   "topic": "Compliance e governança",
+   "difficulty": "medio",
+   "question": "Qual serviço coleta evidências continuamente para facilitar auditorias (ex.: frameworks prontos de PCI, GDPR)?",
+   "options": [
+    "AWS Artifact",
+    "AWS Audit Manager",
+    "Amazon Macie",
+    "AWS Health Dashboard"
+   ],
+   "answer": 1,
+   "explanation": "Audit Manager automatiza a coleta de evidências."
+  },
+  {
+   "id": "d2-q-45",
+   "topic": "Compliance e governança",
+   "difficulty": "dificil",
+   "question": "A AWS tem certificação PCI DSS. Isso significa que a aplicação de pagamentos do cliente na AWS:",
+   "options": [
+    "Já é automaticamente compliant",
+    "Pode usar a infraestrutura certificada, mas o cliente precisa tornar sua parte compliant",
+    "Não precisa de auditoria",
+    "Fica isenta de criptografar dados de cartão"
+   ],
+   "answer": 1,
+   "explanation": "Responsabilidade compartilhada também vale para compliance: a AWS certifica a infraestrutura; a aplicação é do cliente."
+  },
+  {
+   "id": "d2-q-46",
+   "topic": "Compliance e governança",
+   "difficulty": "medio",
+   "question": "Qual serviço verifica se o root tem MFA, se há Security Groups com portas abertas e buckets públicos, além de recomendações de custo?",
+   "options": [
+    "AWS Trusted Advisor",
+    "Amazon Inspector",
+    "AWS Shield",
+    "AWS Artifact"
+   ],
+   "answer": 0,
+   "explanation": "Trusted Advisor dá recomendações em segurança, custo, performance, tolerância a falhas, limites e excelência operacional."
+  },
+  {
+   "id": "d2-q-47",
+   "topic": "Responsabilidade compartilhada",
+   "difficulty": "medio",
+   "question": "Quem é responsável por configurar a criptografia de um volume EBS?",
+   "options": [
+    "A AWS",
+    "O cliente",
+    "O fabricante do disco",
+    "O AWS Support"
+   ],
+   "answer": 1,
+   "explanation": "A AWS oferece a criptografia; ativá-la e gerenciar as chaves é do cliente."
+  },
+  {
+   "id": "d2-q-48",
+   "topic": "Responsabilidade compartilhada",
+   "difficulty": "medio",
+   "question": "No DynamoDB, qual tarefa é da AWS?",
+   "options": [
+    "Definir quem pode ler a tabela",
+    "Manter e corrigir a infraestrutura e o software do banco",
+    "Classificar os dados",
+    "Criar as políticas IAM"
+   ],
+   "answer": 1,
+   "explanation": "DynamoDB é gerenciado/serverless: infraestrutura e software são da AWS."
+  },
+  {
+   "id": "d2-q-49",
+   "topic": "Responsabilidade compartilhada",
+   "difficulty": "dificil",
+   "question": "Quais DUAS tarefas são da AWS no modelo de responsabilidade compartilhada?",
+   "options": [
+    "Manter o hypervisor",
+    "Configurar Network ACLs",
+    "Proteger fisicamente os datacenters",
+    "Criar usuários IAM",
+    "Ativar o MFA do root"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "explanation": "Hypervisor e segurança física: segurança DA nuvem."
+  },
+  {
+   "id": "d2-q-50",
+   "topic": "Responsabilidade compartilhada",
+   "difficulty": "medio",
+   "question": "Treinamento e conscientização de segurança é um controle:",
+   "options": [
+    "Só da AWS",
+    "Só do cliente",
+    "Compartilhado: AWS treina seus funcionários, cliente treina os dele",
+    "Herdado"
+   ],
+   "answer": 2,
+   "explanation": "Conscientização é um dos controles compartilhados."
+  },
+  {
+   "id": "d2-q-51",
+   "topic": "Responsabilidade compartilhada",
+   "difficulty": "medio",
+   "question": "Um cliente usa Amazon EC2. Quem é responsável pelo firewall do sistema operacional e pelo antivírus?",
+   "options": [
+    "AWS",
+    "Cliente",
+    "Ambos igualmente",
+    "Ninguém"
+   ],
+   "answer": 1,
+   "explanation": "Tudo dentro do SO convidado é do cliente."
+  },
+  {
+   "id": "d2-q-52",
+   "topic": "Responsabilidade compartilhada",
+   "difficulty": "dificil",
+   "question": "Como a responsabilidade do cliente MUDA ao trocar EC2 por Lambda?",
+   "options": [
+    "Aumenta: passa a cuidar do hardware",
+    "Diminui: deixa de cuidar do SO e do runtime, mas continua com código, dados e permissões",
+    "Some completamente",
+    "Fica igual"
+   ],
+   "answer": 1,
+   "explanation": "Quanto mais gerenciado, menos camadas ficam com o cliente."
+  },
+  {
+   "id": "d2-q-53",
+   "topic": "IAM e gestão de acesso",
+   "difficulty": "medio",
+   "question": "Uma empresa quer que funcionários entrem na AWS usando o login corporativo (SAML 2.0) sem criar usuários IAM. Qual o conceito?",
+   "options": [
+    "Federação de identidade",
+    "Access keys compartilhadas",
+    "Root user",
+    "Security Groups"
+   ],
+   "answer": 0,
+   "explanation": "Federação dá credenciais temporárias a identidades externas."
+  },
+  {
+   "id": "d2-q-54",
+   "topic": "IAM e gestão de acesso",
+   "difficulty": "medio",
+   "question": "Qual serviço oferece um Active Directory gerenciado na AWS?",
+   "options": [
+    "AWS Directory Service",
+    "Amazon Cognito",
+    "IAM Access Analyzer",
+    "AWS Artifact"
+   ],
+   "answer": 0,
+   "explanation": "Directory Service (AWS Managed Microsoft AD)."
+  },
+  {
+   "id": "d2-q-55",
+   "topic": "IAM e gestão de acesso",
+   "difficulty": "medio",
+   "question": "Uma empresa quer compartilhar uma subnet de uma conta central com outras contas da organização. Qual serviço?",
+   "options": [
+    "AWS Resource Access Manager (RAM)",
+    "AWS Artifact",
+    "Amazon Macie",
+    "AWS Backup"
+   ],
+   "answer": 0,
+   "explanation": "RAM compartilha recursos entre contas."
+  },
+  {
+   "id": "d2-q-56",
+   "topic": "IAM e gestão de acesso",
+   "difficulty": "dificil",
+   "question": "Um desenvolvedor tem permissão iam:CreatePolicyVersion na policy anexada a ele mesmo. Qual o risco?",
+   "options": [
+    "Nenhum, é só leitura",
+    "Ele pode criar uma versão com Action * e virar administrador",
+    "Ele pode apagar a conta",
+    "Ele só consegue ver logs"
+   ],
+   "answer": 1,
+   "explanation": "É uma das ações clássicas de escalada de privilégio em IAM."
+  },
+  {
+   "id": "d2-q-57",
+   "topic": "IAM e gestão de acesso",
+   "difficulty": "medio",
+   "question": "Qual a forma recomendada de dar acesso de uma função Lambda a uma tabela DynamoDB?",
+   "options": [
+    "Access key no código",
+    "Execution role com permissão mínima",
+    "Usuário root",
+    "Bucket policy"
+   ],
+   "answer": 1,
+   "explanation": "Lambda assume a execution role com credenciais temporárias."
+  },
+  {
+   "id": "d2-q-58",
+   "topic": "IAM e gestão de acesso",
+   "difficulty": "medio",
+   "question": "O que é MFA?",
+   "options": [
+    "Usar duas senhas iguais",
+    "Exigir um segundo fator (app, chave física) além da senha",
+    "Criptografar o disco",
+    "Bloquear IPs"
+   ],
+   "answer": 1,
+   "explanation": "Autenticação multifator acrescenta algo que você tem."
+  },
+  {
+   "id": "d2-q-59",
+   "topic": "IAM e gestão de acesso",
+   "difficulty": "dificil",
+   "question": "Quais DUAS práticas reduzem o risco de credenciais vazadas?",
+   "options": [
+    "Usar roles com credenciais temporárias em vez de access keys",
+    "Guardar access keys no repositório Git",
+    "Rotacionar e remover access keys não usadas",
+    "Compartilhar o usuário root",
+    "Desativar o MFA"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "explanation": "Temporárias + higiene de chaves reduzem a janela de exposição."
+  },
+  {
+   "id": "d2-q-60",
+   "topic": "IAM e gestão de acesso",
+   "difficulty": "medio",
+   "question": "Qual serviço guarda parâmetros de configuração e segredos simples, integrado ao Systems Manager?",
+   "options": [
+    "Parameter Store",
+    "AWS Artifact",
+    "Amazon Inspector",
+    "AWS Shield"
+   ],
+   "answer": 0,
+   "explanation": "Systems Manager Parameter Store."
+  },
+  {
+   "id": "d2-q-61",
+   "topic": "IAM e gestão de acesso",
+   "difficulty": "medio",
+   "question": "Uma policy IAM anexada a um bucket S3 (e não a um usuário) é chamada de:",
+   "options": [
+    "Identity-based policy",
+    "Resource-based policy",
+    "SCP",
+    "Permissions boundary"
+   ],
+   "answer": 1,
+   "explanation": "Bucket policy é resource-based."
+  },
+  {
+   "id": "d2-q-62",
+   "topic": "IAM e gestão de acesso",
+   "difficulty": "medio",
+   "question": "Qual serviço da AWS dá login único a várias contas e atribui permissões por conjunto (permission sets)?",
+   "options": [
+    "IAM Identity Center",
+    "AWS Organizations apenas",
+    "Amazon Cognito",
+    "AWS Directory Service"
+   ],
+   "answer": 0,
+   "explanation": "Identity Center usa permission sets para cada conta."
+  },
+  {
+   "id": "d2-q-63",
+   "topic": "Proteção de dados e criptografia",
+   "difficulty": "medio",
+   "question": "Qual serviço gerencia certificados SSL/TLS privados para uso interno (PKI privada)?",
+   "options": [
+    "AWS Private Certificate Authority (via ACM)",
+    "AWS Artifact",
+    "Amazon Macie",
+    "AWS Shield"
+   ],
+   "answer": 0,
+   "explanation": "ACM/AWS Private CA emitem certificados privados."
+  },
+  {
+   "id": "d2-q-64",
+   "topic": "Proteção de dados e criptografia",
+   "difficulty": "medio",
+   "question": "Uma auditoria quer prova de quem usou cada chave de criptografia. Qual combinação?",
+   "options": [
+    "KMS + CloudTrail",
+    "S3 + Glacier",
+    "IAM + Route 53",
+    "Shield + WAF"
+   ],
+   "answer": 0,
+   "explanation": "Uso de chaves KMS é registrado no CloudTrail."
+  },
+  {
+   "id": "d2-q-65",
+   "topic": "Proteção de dados e criptografia",
+   "difficulty": "dificil",
+   "question": "Quais DUAS opções protegem dados em trânsito?",
+   "options": [
+    "TLS/HTTPS com certificado do ACM",
+    "Criptografia SSE-KMS no S3",
+    "VPN IPsec (Site-to-Site VPN)",
+    "Snapshots de EBS",
+    "S3 Glacier Deep Archive"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "explanation": "TLS e IPsec cifram dados em movimento. SSE-KMS é em repouso."
+  },
+  {
+   "id": "d2-q-66",
+   "topic": "Proteção de dados e criptografia",
+   "difficulty": "medio",
+   "question": "Qual recurso do S3 impede que objetos sejam apagados ou alterados por um período de retenção (WORM)?",
+   "options": [
+    "S3 Object Lock",
+    "S3 Transfer Acceleration",
+    "S3 Select",
+    "S3 Intelligent-Tiering"
+   ],
+   "answer": 0,
+   "explanation": "Object Lock implementa WORM."
+  },
+  {
+   "id": "d2-q-67",
+   "topic": "Proteção de dados e criptografia",
+   "difficulty": "medio",
+   "question": "Qual a forma mais simples de impedir que qualquer bucket da conta fique público?",
+   "options": [
+    "Ativar S3 Block Public Access no nível da conta",
+    "Apagar todas as bucket policies manualmente",
+    "Usar CloudFront",
+    "Mudar a classe de storage"
+   ],
+   "answer": 0,
+   "explanation": "Block Public Access na conta vale para todos os buckets."
+  },
+  {
+   "id": "d2-q-68",
+   "topic": "Proteção de dados e criptografia",
+   "difficulty": "medio",
+   "question": "Por que guardar senhas de banco no Secrets Manager e não no código?",
+   "options": [
+    "Fica mais rápido",
+    "Centraliza, controla o acesso por IAM, audita e rotaciona automaticamente",
+    "Deixa a senha pública",
+    "Elimina a necessidade de senha"
+   ],
+   "answer": 1,
+   "explanation": "Segredos fora do código reduzem vazamento e permitem rotação."
+  },
+  {
+   "id": "d2-q-69",
+   "topic": "Proteção de dados e criptografia",
+   "difficulty": "medio",
+   "question": "Os dados do Amazon Macie ajudam principalmente a:",
+   "options": [
+    "Achar e classificar dados sensíveis no S3",
+    "Bloquear DDoS",
+    "Corrigir CVEs",
+    "Gerar faturas"
+   ],
+   "answer": 0,
+   "explanation": "Macie descobre PII e dados sensíveis em buckets."
+  },
+  {
+   "id": "d2-q-70",
+   "topic": "Segurança de rede e proteção",
+   "difficulty": "medio",
+   "question": "Qual recurso bloqueia que instâncias resolvam domínios maliciosos conhecidos (C2, exfiltração por DNS)?",
+   "options": [
+    "Route 53 Resolver DNS Firewall",
+    "Security Group",
+    "AWS Artifact",
+    "Amazon Inspector"
+   ],
+   "answer": 0,
+   "explanation": "DNS Firewall filtra consultas DNS saindo das VPCs."
+  },
+  {
+   "id": "d2-q-71",
+   "topic": "Segurança de rede e proteção",
+   "difficulty": "medio",
+   "question": "Em quais recursos o AWS WAF pode ser associado?",
+   "options": [
+    "CloudFront, Application Load Balancer, API Gateway e AppSync",
+    "Volumes EBS",
+    "Buckets Glacier",
+    "Tabelas DynamoDB"
+   ],
+   "answer": 0,
+   "explanation": "WAF protege as camadas HTTP desses serviços."
+  },
+  {
+   "id": "d2-q-72",
+   "topic": "Segurança de rede e proteção",
+   "difficulty": "medio",
+   "question": "Um site sofre um ataque de HTTP flood (muitas requisições por IP). Qual regra do WAF ajuda diretamente?",
+   "options": [
+    "Rate-based rule",
+    "Regra de criptografia",
+    "Lifecycle policy",
+    "Read replica"
+   ],
+   "answer": 0,
+   "explanation": "Regras baseadas em taxa limitam requisições por IP."
+  },
+  {
+   "id": "d2-q-73",
+   "topic": "Segurança de rede e proteção",
+   "difficulty": "dificil",
+   "question": "Quais DOIS recursos atuam como firewall em uma VPC?",
+   "options": [
+    "Security Groups",
+    "Network ACLs",
+    "Amazon Macie",
+    "AWS Artifact",
+    "Amazon Polly"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explanation": "SG (instância) e NACL (subnet)."
+  },
+  {
+   "id": "d2-q-74",
+   "topic": "Segurança de rede e proteção",
+   "difficulty": "medio",
+   "question": "Onde uma empresa encontra firewalls e soluções de segurança de terceiros prontas para a AWS?",
+   "options": [
+    "AWS Marketplace",
+    "AWS Artifact",
+    "AWS Budgets",
+    "AWS Health Dashboard"
+   ],
+   "answer": 0,
+   "explanation": "Produtos de parceiros ficam no Marketplace."
+  },
+  {
+   "id": "d2-q-75",
+   "topic": "Segurança de rede e proteção",
+   "difficulty": "medio",
+   "question": "Uma regra de entrada num Security Group liberou a porta 443. É preciso criar regra de saída para a resposta?",
+   "options": [
+    "Sim, sempre",
+    "Não, Security Groups são stateful",
+    "Só se for IPv6",
+    "Só em subnets privadas"
+   ],
+   "answer": 1,
+   "explanation": "Por ser stateful, o SG libera automaticamente o retorno."
+  },
+  {
+   "id": "d2-q-76",
+   "topic": "Segurança de rede e proteção",
+   "difficulty": "medio",
+   "question": "Qual serviço gerenciado inspeciona o tráfego da VPC com regras com estado e IPS?",
+   "options": [
+    "AWS Network Firewall",
+    "Amazon Inspector",
+    "AWS Config",
+    "Amazon Macie"
+   ],
+   "answer": 0,
+   "explanation": "Network Firewall é o firewall/IPS gerenciado da VPC."
+  },
+  {
+   "id": "d2-q-77",
+   "topic": "Segurança de rede e proteção",
+   "difficulty": "dificil",
+   "question": "Uma empresa quer proteção contra DDoS de camada 7 com resposta especializada da AWS e reembolso de custos de escala causados pelo ataque. O que contratar?",
+   "options": [
+    "Shield Advanced + WAF",
+    "Só Shield Standard",
+    "Só Security Groups",
+    "Inspector + Macie"
+   ],
+   "answer": 0,
+   "explanation": "Shield Advanced traz SRT e proteção de custo; WAF mitiga a camada 7."
+  },
+  {
+   "id": "d2-q-78",
+   "topic": "Detecção e monitoramento",
+   "difficulty": "medio",
+   "question": "Qual serviço guarda, em formato OCSF, logs de segurança de várias fontes num data lake da sua própria conta?",
+   "options": [
+    "Amazon Security Lake",
+    "Amazon Macie",
+    "AWS Artifact",
+    "AWS Budgets"
+   ],
+   "answer": 0,
+   "explanation": "Security Lake normaliza e centraliza logs de segurança."
+  },
+  {
+   "id": "d2-q-79",
+   "topic": "Detecção e monitoramento",
+   "difficulty": "medio",
+   "question": "Qual tipo de achado do GuardDuty correlaciona vários sinais num ataque em várias etapas?",
+   "options": [
+    "Attack Sequence",
+    "Low severity",
+    "Config rule",
+    "Budget alert"
+   ],
+   "answer": 0,
+   "explanation": "Attack Sequences são críticos e devem ser tratados primeiro."
+  },
+  {
+   "id": "d2-q-80",
+   "topic": "Detecção e monitoramento",
+   "difficulty": "medio",
+   "question": "Qual serviço roda checagens de conformidade contra padrões como CIS e AWS Foundational Security Best Practices?",
+   "options": [
+    "AWS Security Hub (CSPM)",
+    "Amazon Polly",
+    "AWS Batch",
+    "Amazon Lightsail"
+   ],
+   "answer": 0,
+   "explanation": "As checagens de padrões são do Security Hub CSPM."
+  },
+  {
+   "id": "d2-q-81",
+   "topic": "Detecção e monitoramento",
+   "difficulty": "dificil",
+   "question": "Quais DUAS fontes de dados o GuardDuty analisa por padrão?",
+   "options": [
+    "Eventos de gerenciamento do CloudTrail",
+    "VPC Flow Logs",
+    "Código-fonte no GitHub",
+    "Planilhas do Excel",
+    "Faturas do Billing"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explanation": "Fontes básicas: CloudTrail, VPC Flow Logs e logs de DNS."
+  },
+  {
+   "id": "d2-q-82",
+   "topic": "Detecção e monitoramento",
+   "difficulty": "medio",
+   "question": "Qual serviço registra o tráfego IP aceito e rejeitado nas interfaces de rede de uma VPC?",
+   "options": [
+    "VPC Flow Logs",
+    "AWS Artifact",
+    "Amazon Macie",
+    "AWS Shield"
+   ],
+   "answer": 0,
+   "explanation": "Flow Logs registram metadados do tráfego IP."
+  },
+  {
+   "id": "d2-q-83",
+   "topic": "Detecção e monitoramento",
+   "difficulty": "medio",
+   "question": "Uma regra deve detectar automaticamente se algum bucket S3 ficar sem criptografia e corrigir. Qual serviço?",
+   "options": [
+    "AWS Config (regras + remediação)",
+    "Amazon Polly",
+    "AWS Batch",
+    "Amazon Lex"
+   ],
+   "answer": 0,
+   "explanation": "Config avalia regras e pode remediar automaticamente com Systems Manager."
+  },
+  {
+   "id": "d2-q-84",
+   "topic": "Detecção e monitoramento",
+   "difficulty": "medio",
+   "question": "O CloudWatch Logs Insights serve para:",
+   "options": [
+    "Consultar e analisar logs com uma linguagem de consulta",
+    "Emitir certificados",
+    "Bloquear IPs",
+    "Gerar faturas"
+   ],
+   "answer": 0,
+   "explanation": "Logs Insights faz consultas interativas em logs."
+  },
+  {
+   "id": "d2-q-85",
+   "topic": "Detecção e monitoramento",
+   "difficulty": "dificil",
+   "question": "Um analista viu no CloudTrail várias chamadas DescribeInstances e ListBuckets de uma access key, a partir de um IP de outro país, às 3h. Qual a PRIMEIRA ação?",
+   "options": [
+    "Ignorar, é rotina",
+    "Inativar a access key para conter",
+    "Apagar todos os buckets",
+    "Desligar o CloudTrail"
+   ],
+   "answer": 1,
+   "explanation": "Contenção primeiro: inativar a chave; depois investigar o escopo."
+  },
+  {
+   "id": "d2-q-86",
+   "topic": "Detecção e monitoramento",
+   "difficulty": "medio",
+   "question": "Qual serviço avalia automaticamente se instâncias EC2 estão acessíveis pela internet em portas vulneráveis e com CVEs?",
+   "options": [
+    "Amazon Inspector",
+    "AWS Artifact",
+    "Amazon QuickSight",
+    "AWS Budgets"
+   ],
+   "answer": 0,
+   "explanation": "Inspector avalia vulnerabilidades e alcance de rede."
+  },
+  {
+   "id": "d2-q-87",
+   "topic": "Compliance e governança",
+   "difficulty": "medio",
+   "question": "As SCPs do AWS Organizations se aplicam a:",
+   "options": [
+    "Contas membro (incluindo o root delas)",
+    "Somente usuários IAM da conta de gerenciamento",
+    "Clientes finais do Cognito",
+    "Buckets S3 públicos de outras empresas"
+   ],
+   "answer": 0,
+   "explanation": "SCP limita tudo nas contas membro; não afeta a conta de gerenciamento."
+  },
+  {
+   "id": "d2-q-88",
+   "topic": "Compliance e governança",
+   "difficulty": "medio",
+   "question": "Uma empresa quer negar o uso de qualquer Região fora de sa-east-1 e us-east-1 em todas as contas. Qual recurso?",
+   "options": [
+    "SCP no AWS Organizations",
+    "Security Group",
+    "AWS WAF",
+    "Lifecycle policy"
+   ],
+   "answer": 0,
+   "explanation": "SCPs com condição aws:RequestedRegion restringem Regiões."
+  },
+  {
+   "id": "d2-q-89",
+   "topic": "Compliance e governança",
+   "difficulty": "dificil",
+   "question": "Quais DUAS afirmações sobre compliance na AWS estão corretas?",
+   "options": [
+    "Os relatórios de auditoria da AWS são baixados no AWS Artifact",
+    "Se a AWS é certificada, sua aplicação também é automaticamente",
+    "A conformidade pode variar conforme o serviço e a Região",
+    "O cliente não precisa configurar nada",
+    "Compliance é responsabilidade só do cliente"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "explanation": "Artifact para relatórios; cobertura de compliance varia por serviço."
+  },
+  {
+   "id": "d2-q-90",
+   "topic": "Compliance e governança",
+   "difficulty": "medio",
+   "question": "Qual serviço oferece um catálogo de produtos (templates) aprovados pela TI para os times implantarem com segurança?",
+   "options": [
+    "AWS Service Catalog",
+    "AWS Artifact",
+    "Amazon Macie",
+    "AWS Budgets"
+   ],
+   "answer": 0,
+   "explanation": "Service Catalog padroniza o que pode ser implantado."
+  },
+  {
+   "id": "d2-q-91",
+   "topic": "Compliance e governança",
+   "difficulty": "medio",
+   "question": "Para que servem as tags nos recursos AWS do ponto de vista de governança?",
+   "options": [
+    "Organizar, alocar custo e controlar acesso (ABAC)",
+    "Criptografar dados",
+    "Aumentar a performance",
+    "Substituir backups"
+   ],
+   "answer": 0,
+   "explanation": "Tags ajudam em organização, custo e controle de acesso por atributo."
+  },
+  {
+   "id": "d2-q-92",
+   "topic": "Compliance e governança",
+   "difficulty": "medio",
+   "question": "Uma empresa precisa assinar um BAA (Business Associate Addendum) para dados de saúde (HIPAA). Onde?",
+   "options": [
+    "AWS Artifact (Agreements)",
+    "AWS Budgets",
+    "AWS Marketplace",
+    "Amazon Connect"
+   ],
+   "answer": 0,
+   "explanation": "Acordos como o BAA ficam no Artifact."
+  },
+  {
+   "id": "d2-q-93",
+   "topic": "Compliance e governança",
+   "difficulty": "medio",
+   "question": "Qual checagem o AWS Trusted Advisor faz na categoria de segurança?",
+   "options": [
+    "MFA no root e Security Groups com acesso irrestrito",
+    "Tamanho da fonte do site",
+    "Preço das ações da empresa",
+    "Número de funcionários"
+   ],
+   "answer": 0,
+   "explanation": "Trusted Advisor verifica MFA no root, SG abertos, buckets e chaves expostas."
+  },
+  {
+   "id": "d2-q-94",
+   "topic": "Compliance e governança",
+   "difficulty": "dificil",
+   "question": "Quais DUAS opções são guardrails do AWS Control Tower?",
+   "options": [
+    "Preventivos (ex.: SCP que impede desativar o CloudTrail)",
+    "Detectivos (ex.: regra do Config que acusa bucket público)",
+    "Criptografar backups com Glacier",
+    "Comprar Reserved Instances",
+    "Aumentar quotas de EC2"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explanation": "Control Tower usa controles preventivos (SCP) e detectivos (Config)."
+  },
+  {
+   "id": "d2-q-95",
+   "topic": "Responsabilidade compartilhada",
+   "difficulty": "facil",
+   "question": "Quem é responsável pela disponibilidade da infraestrutura global (Regiões e AZs)?",
+   "options": [
+    "A AWS",
+    "O cliente",
+    "Ambos",
+    "O ISP"
+   ],
+   "answer": 0,
+   "explanation": "Infraestrutura global é da AWS."
+  },
+  {
+   "id": "d2-q-96",
+   "topic": "IAM e gestão de acesso",
+   "difficulty": "facil",
+   "question": "Qual identidade tem acesso total à conta e não pode ser restringida por IAM policy?",
+   "options": [
+    "Root user",
+    "Usuário IAM admin",
+    "IAM role",
+    "Grupo Admins"
+   ],
+   "answer": 0,
+   "explanation": "Só o root tem acesso irrestrito (em conta membro, SCP ainda limita)."
+  },
+  {
+   "id": "d2-q-97",
+   "topic": "Proteção de dados e criptografia",
+   "difficulty": "facil",
+   "question": "Criptografia em repouso protege dados:",
+   "options": [
+    "Armazenados (discos, S3, bancos)",
+    "Durante o envio pela rede",
+    "Somente na memória RAM",
+    "Somente em e-mails"
+   ],
+   "answer": 0,
+   "explanation": "Em repouso = armazenados."
+  },
+  {
+   "id": "d2-q-98",
+   "topic": "Detecção e monitoramento",
+   "difficulty": "facil",
+   "question": "Qual serviço envia alertas quando uma métrica passa de um limite?",
+   "options": [
+    "Amazon CloudWatch (alarmes)",
+    "AWS Artifact",
+    "AWS RAM",
+    "AWS Snowball"
+   ],
+   "answer": 0,
+   "explanation": "Alarmes do CloudWatch."
+  },
+  {
+   "id": "d2-q-99",
+   "topic": "Segurança de rede e proteção",
+   "difficulty": "facil",
+   "question": "O AWS Shield Standard tem custo adicional?",
+   "options": [
+    "Não, é incluído para todos",
+    "Sim, US$ 3.000/mês",
+    "Só para EC2",
+    "Só no plano Enterprise"
+   ],
+   "answer": 0,
+   "explanation": "Shield Standard é automático e sem custo extra."
+  },
+  {
+   "id": "d2-q-100",
+   "topic": "Compliance e governança",
+   "difficulty": "facil",
+   "question": "Qual serviço gerencia várias contas AWS de forma central com faturamento único?",
+   "options": [
+    "AWS Organizations",
+    "AWS Artifact",
+    "Amazon Macie",
+    "AWS Shield"
+   ],
+   "answer": 0,
+   "explanation": "Organizations."
+  },
+  {
+   "id": "d2-q-101",
+   "topic": "Proteção de dados e criptografia",
+   "difficulty": "medio",
+   "question": "Uma empresa precisa de chaves de criptografia em hardware que só ela controla, com validação FIPS, para atender regulação bancária. Qual a melhor opção?",
+   "options": [
+    "AWS CloudHSM",
+    "Chaves gerenciadas pela AWS no S3 (SSE-S3)",
+    "Senhas no Parameter Store",
+    "Shield Advanced"
+   ],
+   "answer": 0,
+   "explanation": "CloudHSM é single-tenant e controlado pelo cliente."
+  }
+ ]
+}

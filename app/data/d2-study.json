@@ -1,0 +1,87 @@
+{
+ "level": "Domínio 2",
+ "sections": [
+  {
+   "title": "Responsabilidade compartilhada",
+   "blocks": [
+    {
+     "list": [
+      "AWS: segurança <b>DA</b> nuvem (datacenter, hardware, rede física, hypervisor, infraestrutura dos serviços gerenciados).",
+      "Cliente: segurança <b>NA</b> nuvem (dados, IAM, configuração, SO em EC2, Security Groups, criptografia).",
+      "Varia por serviço: em EC2 você corrige o SO; em RDS/Lambda a AWS corrige o SO/motor.",
+      "Compartilhados: gestão de patches, gestão de configuração, conscientização/treinamento (cada um na sua camada)."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "IAM e gestão de acesso",
+   "blocks": [
+    {
+     "list": [
+      "<b>Root user</b>: só para tarefas que exigem root. Ativar MFA, não criar access keys.",
+      "Usuários, grupos, <b>roles</b> (credenciais temporárias), <b>policies</b> em JSON. <b>Least privilege</b>.",
+      "<b>MFA</b> em todos. <b>IAM Identity Center</b> (SSO) para muitas contas.",
+      "<b>IAM Access Analyzer</b> (acesso externo/não usado), <b>credential report</b>.",
+      "Segredos: <b>Secrets Manager</b> (rotação automática) e Parameter Store.",
+      "<b>Federação</b> (SAML/OIDC), <b>Directory Service</b> (AD gerenciado), <b>RAM</b> (compartilhar recursos entre contas)."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Proteção de dados e criptografia",
+   "blocks": [
+    {
+     "list": [
+      "Em repouso: <b>KMS</b> (chaves gerenciadas, integração com S3/EBS/RDS). <b>CloudHSM</b>: HSM dedicado (FIPS 140-3 nível 3), você controla as chaves.",
+      "Em trânsito: TLS. <b>ACM</b> emite e renova certificados SSL/TLS de graça para ELB/CloudFront.",
+      "<b>Macie</b>: acha dados sensíveis (PII) no S3. S3 Block Public Access, versionamento, Object Lock."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Segurança de rede e proteção",
+   "blocks": [
+    {
+     "list": [
+      "<b>Security Group</b>: firewall da instância, <b>stateful</b>, só regras de permitir.",
+      "<b>Network ACL</b>: firewall da subnet, <b>stateless</b>, permite e nega, regras numeradas.",
+      "<b>AWS WAF</b>: camada 7 (SQLi, XSS, rate limit). <b>Shield Standard</b> (grátis) / <b>Advanced</b> (pago, equipe SRT, proteção de custo).",
+      "<b>Firewall Manager</b>: regras centralizadas em várias contas. <b>Network Firewall</b>: firewall gerenciado para a VPC.",
+      "<b>DNS Firewall</b>, <b>PrivateLink</b>; produtos de terceiros no <b>Marketplace</b>. WAF: CloudFront, ALB, API Gateway, AppSync."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Detecção e monitoramento",
+   "blocks": [
+    {
+     "list": [
+      "<b>CloudTrail</b>: quem fez qual chamada de API, quando, de onde (auditoria).",
+      "<b>CloudWatch</b>: métricas, logs, alarmes. <b>Config</b>: histórico de configuração e regras de compliance.",
+      "<b>GuardDuty</b>: detecção de ameaças com ML (CloudTrail, VPC Flow Logs, DNS).",
+      "<b>Inspector</b>: vulnerabilidades em EC2, contêineres (ECR) e Lambda. <b>Detective</b>: investigação.",
+      "<b>Security Hub</b>: painel central de achados e conformidade.",
+      "<b>Security Hub</b> (achados + exposições) e <b>Security Hub CSPM</b> (padrões CIS/FSBP/PCI). GuardDuty tem <b>Attack Sequences</b>. <b>Security Lake</b>: logs em OCSF."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Compliance e governança",
+   "blocks": [
+    {
+     "list": [
+      "<b>AWS Artifact</b>: relatórios de compliance da AWS (SOC, PCI, ISO) e acordos (BAA).",
+      "<b>Organizations</b> + <b>SCPs</b>: limite máximo de permissões por conta. <b>Control Tower</b>: landing zone multi-conta com guardrails.",
+      "<b>Audit Manager</b>: coleta evidências para auditoria. <b>Config</b> + conformance packs.",
+      "Compliance da AWS não torna sua carga compliant: a parte do cliente continua sua."
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,110 @@
+[
+ {
+  "id": "d1-p-1",
+  "type": "match",
+  "title": "Vantagem da nuvem",
+  "intro": "Ligue a situação à vantagem.",
+  "pairs": [
+   [
+    "Pagar só o que usar, sem comprar servidor",
+    "Trocar CapEx por OpEx"
+   ],
+   [
+    "Preço unitário menor por causa do volume da AWS",
+    "Economia de escala"
+   ],
+   [
+    "Não superdimensionar para o pico",
+    "Parar de adivinhar capacidade"
+   ],
+   [
+    "Subir um ambiente de teste em minutos",
+    "Velocidade e agilidade"
+   ],
+   [
+    "Atender usuários na Ásia sem datacenter lá",
+    "Ir global em minutos"
+   ]
+  ],
+  "why": "As 6 vantagens aparecem disfarçadas em cenários. Treine reconhecê-las pela situação."
+ },
+ {
+  "id": "d1-p-2",
+  "type": "match",
+  "title": "Os 7 Rs",
+  "intro": "Ligue o cenário à estratégia de migração.",
+  "pairs": [
+   [
+    "Mover a VM como está para EC2",
+    "Rehost"
+   ],
+   [
+    "Banco em VM passa para RDS",
+    "Replatform"
+   ],
+   [
+    "Monolito reescrito em Lambda",
+    "Refactor"
+   ],
+   [
+    "Trocar ERP próprio por SaaS",
+    "Repurchase"
+   ],
+   [
+    "Sistema legado desligado",
+    "Retire"
+   ],
+   [
+    "Sistema fica on-prem por regulação",
+    "Retain"
+   ]
+  ],
+  "why": "Pense em quanto muda: nada (rehost), pouco (replatform), tudo (refactor), troca de produto (repurchase)."
+ },
+ {
+  "id": "d1-p-3",
+  "type": "match",
+  "title": "Pilar do Well-Architected",
+  "intro": "Ligue a prática ao pilar.",
+  "pairs": [
+   [
+    "Least privilege e criptografia",
+    "Segurança"
+   ],
+   [
+    "Multi-AZ e backups testados",
+    "Confiabilidade"
+   ],
+   [
+    "Infraestrutura como código e runbooks",
+    "Excelência Operacional"
+   ],
+   [
+    "Escolher o tipo de instância certo",
+    "Eficiência de Performance"
+   ],
+   [
+    "Spot e rightsizing",
+    "Otimização de Custos"
+   ],
+   [
+    "Maximizar utilização e reduzir desperdício de energia",
+    "Sustentabilidade"
+   ]
+  ],
+  "why": "Os 6 pilares sempre aparecem como prática → pilar."
+ },
+ {
+  "id": "d1-p-4",
+  "type": "order",
+  "title": "Planejar uma migração",
+  "intro": "Ordene as fases típicas de uma migração para a AWS.",
+  "items": [
+   "Avaliar (assess): inventário, TCO e caso de negócio",
+   "Mobilizar: landing zone, segurança e plano por aplicação",
+   "Migrar e modernizar: rehost/replatform/refactor",
+   "Operar e otimizar: rightsizing, custos e melhorias"
+  ],
+  "why": "A AWS descreve migração em Assess → Mobilize → Migrate & Modernize. Segurança (landing zone, IAM, logs) entra antes de mover qualquer carga."
+ }
+]

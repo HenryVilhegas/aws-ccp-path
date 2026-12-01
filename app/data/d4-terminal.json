@@ -1,0 +1,50 @@
+[
+ {
+  "id": "d4-t-1",
+  "topic": "Custos",
+  "q": "Veja o custo do mês de novembro de 2026 agrupado por serviço.",
+  "a": [
+   "^aws\\s+ce\\s+get-cost-and-usage\\s+--time-period\\s+Start=2026-11-01,End=2026-12-01\\s+--granularity\\s+MONTHLY\\s+--metrics\\s+(UnblendedCost|BlendedCost|\\\"UnblendedCost\\\")\\s+--group-by\\s+Type=DIMENSION,Key=SERVICE$"
+  ],
+  "ex": "aws ce get-cost-and-usage --time-period Start=2026-11-01,End=2026-12-01 --granularity MONTHLY --metrics UnblendedCost --group-by Type=DIMENSION,Key=SERVICE",
+  "out": "{\"ResultsByTime\": [{\"Groups\": [{\"Keys\": [\"Amazon EC2\"], \"Metrics\": {\"UnblendedCost\": {\"Amount\": \"1584.72\"}}}]}]}",
+  "why": "'ce' é o Cost Explorer via API. Agrupar por SERVICE ou REGION ajuda a achar anomalias.",
+  "hint": "aws ce get-cost-and-usage --time-period Start=...,End=... --granularity MONTHLY --metrics UnblendedCost --group-by Type=DIMENSION,Key=SERVICE"
+ },
+ {
+  "id": "d4-t-2",
+  "topic": "Custos",
+  "q": "Liste os orçamentos (Budgets) da conta 123456789012.",
+  "a": [
+   "^aws\\s+budgets\\s+describe-budgets\\s+--account-id\\s+123456789012$"
+  ],
+  "ex": "aws budgets describe-budgets --account-id 123456789012",
+  "out": "{\"Budgets\": [{\"BudgetName\": \"mensal-500\", \"BudgetLimit\": {\"Amount\": \"500.0\", \"Unit\": \"USD\"}}]}",
+  "why": "Budgets exige o ID da conta nos comandos.",
+  "hint": "aws budgets describe-budgets --account-id ..."
+ },
+ {
+  "id": "d4-t-3",
+  "topic": "Custos",
+  "q": "Veja a previsão de custo de dezembro de 2026.",
+  "a": [
+   "^aws\\s+ce\\s+get-cost-forecast\\s+--time-period\\s+Start=2026-12-0[1-9],End=2027-01-01\\s+--metric\\s+UNBLENDED_COST\\s+--granularity\\s+MONTHLY$"
+  ],
+  "ex": "aws ce get-cost-forecast --time-period Start=2026-12-02,End=2027-01-01 --metric UNBLENDED_COST --granularity MONTHLY",
+  "out": "{\"Total\": {\"Amount\": \"1720.33\", \"Unit\": \"USD\"}}",
+  "why": "Previsão é recurso do Cost Explorer (o período começa hoje ou depois).",
+  "hint": "aws ce get-cost-forecast --time-period Start=...,End=... --metric UNBLENDED_COST --granularity MONTHLY"
+ },
+ {
+  "id": "d4-t-4",
+  "topic": "Suporte",
+  "q": "Liste os eventos do AWS Health que afetam a conta.",
+  "a": [
+   "^aws\\s+health\\s+describe-events(\\s+--region\\s+us-east-1)?$"
+  ],
+  "ex": "aws health describe-events --region us-east-1",
+  "out": "{\"events\": [{\"service\": \"RISK\", \"eventTypeCode\": \"AWS_RISK_CREDENTIALS_EXPOSED\"}]}",
+  "why": "A API do Health exige plano pago (Business Support+ ou superior). AWS_RISK_CREDENTIALS_EXPOSED = a AWS achou sua chave exposta publicamente.",
+  "hint": "aws health describe-..."
+ }
+]

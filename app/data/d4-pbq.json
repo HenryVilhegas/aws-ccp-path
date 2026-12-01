@@ -1,0 +1,113 @@
+[
+ {
+  "id": "d4-p-1",
+  "type": "match",
+  "title": "Modelo de preço",
+  "intro": "Ligue o cenário ao modelo de compra.",
+  "pairs": [
+   [
+    "Teste de algumas horas, imprevisível",
+    "On-Demand"
+   ],
+   [
+    "Renderização em lote que pode ser interrompida",
+    "Spot Instances"
+   ],
+   [
+    "Banco estável 24/7 por 3 anos",
+    "Reserved Instances"
+   ],
+   [
+    "Compromisso flexível entre EC2, Fargate e Lambda",
+    "Compute Savings Plans"
+   ],
+   [
+    "Licença por núcleo físico",
+    "Dedicated Hosts"
+   ]
+  ],
+  "why": "A palavra-chave (interrompível, estável, flexível, licença) decide."
+ },
+ {
+  "id": "d4-p-2",
+  "type": "match",
+  "title": "Ferramenta de custo",
+  "intro": "Ligue a necessidade à ferramenta.",
+  "pairs": [
+   [
+    "Estimar o custo antes de criar",
+    "AWS Pricing Calculator"
+   ],
+   [
+    "Ver e prever o gasto dos últimos meses",
+    "AWS Cost Explorer"
+   ],
+   [
+    "Alerta ao passar de US$ 500",
+    "AWS Budgets"
+   ],
+   [
+    "Detectar gasto estranho com ML",
+    "Cost Anomaly Detection"
+   ],
+   [
+    "Dados linha a linha no S3",
+    "Cost and Usage Report"
+   ],
+   [
+    "Custo por projeto",
+    "Cost allocation tags"
+   ]
+  ],
+  "why": "Antes (Calculator), depois (Explorer/CUR), limite (Budgets), anomalia (Anomaly Detection)."
+ },
+ {
+  "id": "d4-p-3",
+  "type": "match",
+  "title": "Onde buscar ajuda?",
+  "intro": "Ligue a necessidade ao recurso.",
+  "pairs": [
+   [
+    "Contato técnico designado e proativo",
+    "Technical Account Manager"
+   ],
+   [
+    "Pergunta para a comunidade",
+    "AWS re:Post"
+   ],
+   [
+    "Eventos da AWS que afetam minha conta",
+    "AWS Health Dashboard"
+   ],
+   [
+    "Denunciar spam vindo de IP da AWS",
+    "AWS Trust & Safety"
+   ],
+   [
+    "Software de terceiros",
+    "AWS Marketplace"
+   ],
+   [
+    "Consultoria da própria AWS",
+    "AWS Professional Services"
+   ]
+  ],
+  "why": "Suporte é só 12% da prova, mas são pontos fáceis."
+ },
+ {
+  "id": "d4-p-4",
+  "type": "log",
+  "title": "Fatura suspeita",
+  "intro": "Trecho do Cost Explorer agrupado por Região e tipo de uso (últimas 24 h).",
+  "log": "Região        UsageType                       Custo (USD)\nsa-east-1     BoxUsage:t3.medium              4,10\nsa-east-1     NatGateway-Hours                1,08\nap-south-1    BoxUsage:p4d.24xlarge         785,40\nap-south-1    BoxUsage:p4d.24xlarge         785,40\nap-south-1    DataTransfer-Out-Bytes         62,15",
+  "question": "Qual a explicação mais provável e o que fazer?",
+  "options": [
+   "Crescimento normal da aplicação",
+   "Provável conta comprometida minerando cripto com GPUs numa Região não usada: tratar como incidente, parar recursos e investigar no CloudTrail",
+   "Erro de cobrança da AWS, basta abrir chamado de billing",
+   "O NAT gateway está caro demais"
+  ],
+  "answer": 1,
+  "why": "Instâncias GPU caras numa Região que a empresa não usa é o sinal clássico de cryptojacking. Use Cost Anomaly Detection e SCP de Regiões para prevenir."
+ }
+]

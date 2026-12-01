@@ -1,0 +1,573 @@
+{
+ "level": "Mapa",
+ "sections": [
+  {
+   "title": "Segurança e identidade",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Preciso de...",
+       "Serviço"
+      ],
+      [
+       "Detectar ameaças e atividade maliciosa na conta",
+       "<b>Amazon GuardDuty</b>"
+      ],
+      [
+       "Achar vulnerabilidades em EC2, ECR e Lambda",
+       "<b>Amazon Inspector</b>"
+      ],
+      [
+       "Achar dados sensíveis (PII) no S3",
+       "<b>Amazon Macie</b>"
+      ],
+      [
+       "Painel central de achados de segurança",
+       "<b>AWS Security Hub</b>"
+      ],
+      [
+       "Investigar causa raiz de um achado",
+       "<b>Amazon Detective</b>"
+      ],
+      [
+       "Gerenciar chaves de criptografia",
+       "<b>AWS KMS</b>"
+      ],
+      [
+       "HSM dedicado",
+       "<b>AWS CloudHSM</b>"
+      ],
+      [
+       "Certificados SSL/TLS",
+       "<b>AWS Certificate Manager</b>"
+      ],
+      [
+       "Guardar e rotacionar segredos",
+       "<b>AWS Secrets Manager</b>"
+      ],
+      [
+       "Firewall de aplicação web (camada 7)",
+       "<b>AWS WAF</b>"
+      ],
+      [
+       "Proteção contra DDoS",
+       "<b>AWS Shield</b>"
+      ],
+      [
+       "Regras de firewall em várias contas",
+       "<b>AWS Firewall Manager</b>"
+      ],
+      [
+       "SSO para várias contas",
+       "<b>IAM Identity Center</b>"
+      ],
+      [
+       "Login de usuários finais em apps",
+       "<b>Amazon Cognito</b>"
+      ],
+      [
+       "Relatórios de compliance da AWS",
+       "<b>AWS Artifact</b>"
+      ],
+      [
+       "Evidências para auditoria",
+       "<b>AWS Audit Manager</b>"
+      ],
+      [
+       "Centralizar dados de segurança num data lake (formato OCSF)",
+       "<b>Amazon Security Lake</b>"
+      ],
+      [
+       "Active Directory gerenciado",
+       "<b>AWS Directory Service</b>"
+      ],
+      [
+       "Compartilhar recursos entre contas",
+       "<b>AWS Resource Access Manager</b>"
+      ],
+      [
+       "Firewall gerenciado da VPC (IPS)",
+       "<b>AWS Network Firewall</b>"
+      ],
+      [
+       "Achar acesso externo e permissões não usadas",
+       "<b>IAM Access Analyzer</b>"
+      ]
+     ]
+    },
+    {
+     "warn": "Pares que mais confundem: GuardDuty (ameaça) x Inspector (vulnerabilidade) x Macie (dado sensível) x Detective (investigação). CloudTrail (quem fez) x CloudWatch (desempenho) x Config (configuração)."
+    }
+   ]
+  },
+  {
+   "title": "Computação e contêineres",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Preciso de...",
+       "Serviço"
+      ],
+      [
+       "Máquinas virtuais",
+       "<b>Amazon EC2</b>"
+      ],
+      [
+       "Código por evento, sem servidor",
+       "<b>AWS Lambda</b>"
+      ],
+      [
+       "Contêineres sem gerenciar servidores",
+       "<b>AWS Fargate</b>"
+      ],
+      [
+       "Kubernetes gerenciado",
+       "<b>Amazon EKS</b>"
+      ],
+      [
+       "Orquestrador de contêineres da AWS",
+       "<b>Amazon ECS</b>"
+      ],
+      [
+       "Registro de imagens de contêiner",
+       "<b>Amazon ECR</b>"
+      ],
+      [
+       "Enviar código e deixar a AWS provisionar (PaaS)",
+       "<b>AWS Elastic Beanstalk</b>"
+      ],
+      [
+       "VPS simples com preço fixo",
+       "<b>Amazon Lightsail</b>"
+      ],
+      [
+       "Jobs em lote",
+       "<b>AWS Batch</b>"
+      ],
+      [
+       "Hardware AWS no seu datacenter",
+       "<b>AWS Outposts</b>"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Storage e banco de dados",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Preciso de...",
+       "Serviço"
+      ],
+      [
+       "Armazenamento de objetos",
+       "<b>Amazon S3</b>"
+      ],
+      [
+       "Disco em bloco para EC2",
+       "<b>Amazon EBS</b>"
+      ],
+      [
+       "Arquivos NFS compartilhados (Linux)",
+       "<b>Amazon EFS</b>"
+      ],
+      [
+       "Arquivos Windows/SMB, Lustre",
+       "<b>Amazon FSx</b>"
+      ],
+      [
+       "Arquivamento de longo prazo barato",
+       "<b>S3 Glacier Deep Archive</b>"
+      ],
+      [
+       "Storage híbrido (on-prem ↔ AWS)",
+       "<b>AWS Storage Gateway</b>"
+      ],
+      [
+       "Backup centralizado",
+       "<b>AWS Backup</b>"
+      ],
+      [
+       "Banco relacional gerenciado",
+       "<b>Amazon RDS</b>"
+      ],
+      [
+       "Relacional de alta performance (MySQL/PostgreSQL)",
+       "<b>Amazon Aurora</b>"
+      ],
+      [
+       "NoSQL chave-valor serverless",
+       "<b>Amazon DynamoDB</b>"
+      ],
+      [
+       "Cache em memória",
+       "<b>Amazon ElastiCache</b>"
+      ],
+      [
+       "Data warehouse",
+       "<b>Amazon Redshift</b>"
+      ],
+      [
+       "Banco de grafos",
+       "<b>Amazon Neptune</b>"
+      ],
+      [
+       "Banco de documentos (MongoDB)",
+       "<b>Amazon DocumentDB</b>"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Rede e entrega",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Preciso de...",
+       "Serviço"
+      ],
+      [
+       "Rede privada isolada",
+       "<b>Amazon VPC</b>"
+      ],
+      [
+       "DNS e registro de domínio",
+       "<b>Amazon Route 53</b>"
+      ],
+      [
+       "CDN com cache",
+       "<b>Amazon CloudFront</b>"
+      ],
+      [
+       "IPs estáticos anycast pela rede da AWS",
+       "<b>AWS Global Accelerator</b>"
+      ],
+      [
+       "Link dedicado com o datacenter",
+       "<b>AWS Direct Connect</b>"
+      ],
+      [
+       "Túnel IPsec com o datacenter",
+       "<b>AWS Site-to-Site VPN</b>"
+      ],
+      [
+       "Hub para muitas VPCs",
+       "<b>AWS Transit Gateway</b>"
+      ],
+      [
+       "Criar e proteger APIs",
+       "<b>Amazon API Gateway</b>"
+      ],
+      [
+       "Distribuir tráfego entre instâncias",
+       "<b>Elastic Load Balancing</b>"
+      ],
+      [
+       "Acesso privado a serviços entre VPCs/contas",
+       "<b>AWS PrivateLink</b>"
+      ],
+      [
+       "VPN para usuários remotos",
+       "<b>AWS Client VPN</b>"
+      ],
+      [
+       "Bloquear domínios maliciosos no DNS",
+       "<b>Route 53 Resolver DNS Firewall</b>"
+      ]
+     ]
+    },
+    {
+     "tip": "CloudFront faz cache; Global Accelerator não. Direct Connect não passa pela internet; VPN passa (criptografada)."
+    }
+   ]
+  },
+  {
+   "title": "Gerenciamento e governança",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Preciso de...",
+       "Serviço"
+      ],
+      [
+       "Log de chamadas de API",
+       "<b>AWS CloudTrail</b>"
+      ],
+      [
+       "Métricas, logs e alarmes",
+       "<b>Amazon CloudWatch</b>"
+      ],
+      [
+       "Histórico e conformidade de configuração",
+       "<b>AWS Config</b>"
+      ],
+      [
+       "Infraestrutura como código",
+       "<b>AWS CloudFormation</b>"
+      ],
+      [
+       "Operar frota: patch, Session Manager",
+       "<b>AWS Systems Manager</b>"
+      ],
+      [
+       "Várias contas, SCP, fatura única",
+       "<b>AWS Organizations</b>"
+      ],
+      [
+       "Landing zone multi-conta",
+       "<b>AWS Control Tower</b>"
+      ],
+      [
+       "Recomendações de custo, segurança e limites",
+       "<b>AWS Trusted Advisor</b>"
+      ],
+      [
+       "Eventos da AWS que afetam sua conta",
+       "<b>AWS Health Dashboard</b>"
+      ],
+      [
+       "Revisão pelos 6 pilares",
+       "<b>AWS Well-Architected Tool</b>"
+      ],
+      [
+       "Catálogo de produtos aprovados",
+       "<b>AWS Service Catalog</b>"
+      ],
+      [
+       "Rightsizing com ML",
+       "<b>AWS Compute Optimizer</b>"
+      ],
+      [
+       "Ver e aumentar limites dos serviços",
+       "<b>Service Quotas</b>"
+      ],
+      [
+       "Controlar licenças de software",
+       "<b>AWS License Manager</b>"
+      ],
+      [
+       "Recomendações de economia num lugar só",
+       "<b>Cost Optimization Hub</b>"
+      ]
+     ]
+    },
+    {
+     "tip": "Se a pergunta tem \"quem\" + \"API\", é CloudTrail. Se tem \"métrica\"/\"alarme\", é CloudWatch. Se tem \"configuração mudou\"/\"conformidade\", é Config."
+    }
+   ]
+  },
+  {
+   "title": "Analytics, IA e integração",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Preciso de...",
+       "Serviço"
+      ],
+      [
+       "SQL sobre dados no S3",
+       "<b>Amazon Athena</b>"
+      ],
+      [
+       "ETL e catálogo de dados",
+       "<b>AWS Glue</b>"
+      ],
+      [
+       "Streaming em tempo real",
+       "<b>Amazon Kinesis</b>"
+      ],
+      [
+       "Hadoop/Spark gerenciado",
+       "<b>Amazon EMR</b>"
+      ],
+      [
+       "Dashboards de BI",
+       "<b>Amazon QuickSight</b>"
+      ],
+      [
+       "Treinar e implantar modelos de ML",
+       "<b>Amazon SageMaker AI</b>"
+      ],
+      [
+       "IA generativa via API (foundation models)",
+       "<b>Amazon Bedrock</b>"
+      ],
+      [
+       "Imagem e vídeo",
+       "<b>Amazon Rekognition</b>"
+      ],
+      [
+       "Sentimento e NLP",
+       "<b>Amazon Comprehend</b>"
+      ],
+      [
+       "Voz → texto",
+       "<b>Amazon Transcribe</b>"
+      ],
+      [
+       "Texto → voz",
+       "<b>Amazon Polly</b>"
+      ],
+      [
+       "Chatbot",
+       "<b>Amazon Lex</b>"
+      ],
+      [
+       "Texto de documentos escaneados",
+       "<b>Amazon Textract</b>"
+      ],
+      [
+       "Fila de mensagens",
+       "<b>Amazon SQS</b>"
+      ],
+      [
+       "Notificações pub/sub",
+       "<b>Amazon SNS</b>"
+      ],
+      [
+       "Barramento de eventos",
+       "<b>Amazon EventBridge</b>"
+      ],
+      [
+       "Orquestrar fluxos",
+       "<b>AWS Step Functions</b>"
+      ],
+      [
+       "Busca inteligente em documentos",
+       "<b>Amazon Kendra</b>"
+      ],
+      [
+       "Tradução",
+       "<b>Amazon Translate</b>"
+      ],
+      [
+       "Assistente de IA generativa",
+       "<b>Amazon Q</b>"
+      ],
+      [
+       "Busca e análise de logs",
+       "<b>Amazon OpenSearch Service</b>"
+      ],
+      [
+       "Rastrear requisições entre serviços",
+       "<b>AWS X-Ray</b>"
+      ],
+      [
+       "Pipeline de CI/CD",
+       "<b>AWS CodePipeline</b>"
+      ],
+      [
+       "Compilar e testar código",
+       "<b>AWS CodeBuild</b>"
+      ],
+      [
+       "Dispositivos IoT",
+       "<b>AWS IoT Core</b>"
+      ],
+      [
+       "APIs GraphQL",
+       "<b>AWS AppSync</b>"
+      ],
+      [
+       "Apps web/mobile full-stack",
+       "<b>AWS Amplify</b>"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Migração, custo e usuário final",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Preciso de...",
+       "Serviço"
+      ],
+      [
+       "Migrar servidores (rehost)",
+       "<b>AWS Application Migration Service</b>"
+      ],
+      [
+       "Migrar bancos de dados",
+       "<b>AWS Database Migration Service</b>"
+      ],
+      [
+       "Transferir petabytes offline",
+       "<b>AWS Snowball</b>"
+      ],
+      [
+       "Transferir arquivos online",
+       "<b>AWS DataSync</b>"
+      ],
+      [
+       "Estimar custo antes",
+       "<b>AWS Pricing Calculator</b>"
+      ],
+      [
+       "Analisar e prever gasto",
+       "<b>AWS Cost Explorer</b>"
+      ],
+      [
+       "Alerta de orçamento",
+       "<b>AWS Budgets</b>"
+      ],
+      [
+       "Desktop virtual",
+       "<b>Amazon WorkSpaces</b>"
+      ],
+      [
+       "Contact center",
+       "<b>Amazon Connect</b>"
+      ],
+      [
+       "Envio de e-mail em massa",
+       "<b>Amazon SES</b>"
+      ],
+      [
+       "Software de terceiros",
+       "<b>AWS Marketplace</b>"
+      ],
+      [
+       "Descobrir servidores e dependências on-prem",
+       "<b>AWS Application Discovery Service</b>"
+      ],
+      [
+       "Caso de negócio da migração",
+       "<b>Migration Evaluator</b>"
+      ],
+      [
+       "Acompanhar migrações",
+       "<b>AWS Migration Hub</b>"
+      ],
+      [
+       "Recuperação de desastre com replicação contínua",
+       "<b>AWS Elastic Disaster Recovery</b>"
+      ],
+      [
+       "Navegador seguro gerenciado",
+       "<b>Amazon WorkSpaces Secure Browser</b>"
+      ],
+      [
+       "Streaming de aplicativos",
+       "<b>Amazon AppStream 2.0</b>"
+      ],
+      [
+       "Refaturar custos por cliente",
+       "<b>AWS Billing Conductor</b>"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

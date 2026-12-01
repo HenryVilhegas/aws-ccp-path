@@ -1,0 +1,413 @@
+{
+ "level": "Domínio 2",
+ "sections": [
+  {
+   "title": "Responsabilidade compartilhada",
+   "blocks": [
+    {
+     "h": "O modelo que explica quase todo incidente em nuvem",
+     "p": "A maioria dos incidentes na AWS não é a AWS sendo invadida: é o <b>cliente configurando errado</b> o que está sob a responsabilidade dele (bucket público, chave vazada, porta aberta)."
+    },
+    {
+     "svg": "<svg viewBox='0 0 640 150' xmlns='http://www.w3.org/2000/svg' font-family='Segoe UI,Arial,sans-serif' font-size='13' text-anchor='middle' fill='#fff' role='img' aria-label='Responsabilidade compartilhada'><rect x='10' y='10' width='620' height='60' rx='8' fill='#c97a00'/><text x='320' y='34' font-weight='bold'>SEGURANÇA NA NUVEM (cliente)</text><text x='320' y='56'>dados · IAM · configuração · SO e patch em EC2 · Security Groups · criptografia</text><rect x='10' y='80' width='620' height='60' rx='8' fill='#2e7d5b'/><text x='320' y='104' font-weight='bold'>SEGURANÇA DA NUVEM (AWS)</text><text x='320' y='126'>datacenters · hardware · rede física · hypervisor · infraestrutura global</text></svg>"
+    },
+    {
+     "h": "Muda conforme o serviço",
+     "table": [
+      [
+       "Serviço",
+       "AWS cuida",
+       "Cliente cuida"
+      ],
+      [
+       "EC2 (IaaS)",
+       "Hardware, hypervisor, rede física",
+       "SO convidado, patches, apps, firewall (SG), dados, IAM"
+      ],
+      [
+       "RDS (gerenciado)",
+       "SO, patch do motor, backups automáticos (se ativados)",
+       "Usuários do banco, rede (SG), criptografia ligada, dados"
+      ],
+      [
+       "Lambda (serverless)",
+       "SO, runtime, escala",
+       "Código, permissões da função, dados"
+      ],
+      [
+       "S3",
+       "Durabilidade, infraestrutura",
+       "Políticas de acesso, criptografia, Block Public Access, dados"
+      ]
+     ]
+    },
+    {
+     "h": "Controles",
+     "list": [
+      "<b>Herdados</b>: o cliente herda da AWS (controles físicos e ambientais).",
+      "<b>Compartilhados</b>: cada lado na sua camada (gestão de patch, gestão de configuração, conscientização e treinamento).",
+      "<b>Específicos do cliente</b>: proteção de dados, zonas de segurança dentro da VPC, roteamento."
+     ]
+    },
+    {
+     "red": [
+      "Buckets S3 com leitura pública e snapshots EBS/RDS compartilhados publicamente são achados clássicos de reconhecimento.",
+      "EC2 sem patch exposto à internet: a AWS não vai corrigir por você."
+     ],
+     "blue": [
+      "Ative <b>S3 Block Public Access</b> na conta inteira.",
+      "Use AWS Config e Security Hub para detectar configuração fora do padrão.",
+      "Patch de EC2 com <b>Systems Manager Patch Manager</b>."
+     ]
+    },
+    {
+     "warn": "Segurança física do datacenter, destruição de discos e hypervisor são <b>sempre da AWS</b>. Configurar Security Group, criptografar dados e gerenciar usuários são <b>sempre do cliente</b>."
+    }
+   ]
+  },
+  {
+   "title": "IAM e gestão de acesso",
+   "blocks": [
+    {
+     "h": "Root user",
+     "list": [
+      "Criado com a conta (e-mail + senha). Tem acesso total e <b>não pode ser limitado por IAM policy</b> (só por SCP em contas membro).",
+      "Boas práticas: <b>MFA</b>, nenhuma access key, não usar no dia a dia, e-mail/contato atualizados.",
+      "Tarefas que exigem root: alterar configurações da conta (nome, e-mail, senha do root), fechar a conta, restaurar permissões de IAM de um administrador que se trancou para fora, alguns casos de faturamento."
+     ]
+    },
+    {
+     "h": "Identidades e políticas",
+     "table": [
+      [
+       "Elemento",
+       "O que é"
+      ],
+      [
+       "IAM User",
+       "Identidade de pessoa ou app com credencial de longo prazo (senha/access key)"
+      ],
+      [
+       "IAM Group",
+       "Coleção de usuários; anexa policy uma vez para todos (grupo não tem credencial)"
+      ],
+      [
+       "IAM Role",
+       "Identidade assumida, com <b>credenciais temporárias</b> (STS). Para EC2, Lambda, outras contas, federação"
+      ],
+      [
+       "Policy",
+       "Documento JSON com Effect, Action, Resource, Condition. Negação explícita sempre vence"
+      ],
+      [
+       "Identity-based x Resource-based",
+       "Anexada à identidade x anexada ao recurso (ex.: bucket policy)"
+      ]
+     ]
+    },
+    {
+     "code": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [{\n    \"Effect\": \"Allow\",\n    \"Action\": [\"s3:GetObject\"],\n    \"Resource\": \"arn:aws:s3:::relatorios/*\"\n  }]\n}"
+    },
+    {
+     "h": "Ferramentas",
+     "list": [
+      "<b>IAM Identity Center</b> (sucessor do AWS SSO): login único para várias contas e apps, integra com AD/IdP externo.",
+      "<b>MFA</b>: app autenticador, chave FIDO2/passkey, token físico.",
+      "<b>Password policy</b>: complexidade, rotação, reuso.",
+      "<b>IAM Access Analyzer</b>: acha recursos compartilhados com entidades externas e permissões não usadas.",
+      "<b>Credential report</b>: lista usuários e o status de senha, MFA e chaves.",
+      "<b>Secrets Manager</b>: guarda e <b>rotaciona</b> segredos (senha de banco). <b>Systems Manager Parameter Store</b>: parâmetros e segredos simples.",
+      "<b>Amazon Cognito</b>: login de usuários finais em apps web/mobile."
+     ]
+    },
+    {
+     "red": [
+      "Access keys vazadas (GitHub, .env) são a porta de entrada nº 1. O atacante roda <code>aws sts get-caller-identity</code> e enumera permissões.",
+      "Policy com <code>\"Action\": \"*\"</code> e <code>\"Resource\": \"*\"</code> transforma qualquer vazamento em comprometimento total.",
+      "Escalada de privilégio: quem tem <code>iam:PassRole</code> ou <code>iam:CreatePolicyVersion</code> pode virar admin."
+     ],
+     "blue": [
+      "Prefira <b>roles</b> e credenciais temporárias; sem access keys de longo prazo.",
+      "MFA obrigatório (inclusive root); revise o <b>credential report</b> e chaves sem uso.",
+      "Use <b>Access Analyzer</b> para reduzir para least privilege e <b>SCPs</b> como teto."
+     ]
+    },
+    {
+     "tip": "\"Aplicação em EC2 precisa acessar S3\" → crie uma <b>IAM role</b> e anexe à instância (instance profile). Nunca guarde access key na instância."
+    },
+    {
+     "warn": "Grupos não podem ser aninhados e não são identidade (não dá para \"logar como grupo\" nem usar grupo em Principal)."
+    },
+    {
+     "h": "Federação e diretórios",
+     "list": [
+      "<b>Federação</b>: usuários de um IdP externo (SAML 2.0 ou OIDC) acessam a AWS com credenciais temporárias, sem criar usuário IAM.",
+      "<b>AWS Directory Service</b> (AWS Managed Microsoft AD): Active Directory gerenciado na AWS ou conector para o AD on-prem.",
+      "<b>AWS Resource Access Manager (RAM)</b>: compartilha recursos (subnets, Transit Gateway, licenças) entre contas sem duplicá-los."
+     ]
+    },
+    {
+     "h": "🔴 Escalada de privilégio em IAM (por que least privilege importa)",
+     "list": [
+      "Quem pode <code>CreatePolicyVersion</code>, <code>AttachUserPolicy</code>, <code>PutUserPolicy</code> (e variações de group/role) pode se dar admin.",
+      "<code>iam:PassRole</code> com <code>Resource: *</code> + criar EC2/Lambda = assumir qualquer role da conta.",
+      "Sessões de role chaining duram no máximo 1 hora."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Proteção de dados e criptografia",
+   "blocks": [
+    {
+     "h": "Criptografia em repouso e em trânsito",
+     "table": [
+      [
+       "Serviço",
+       "Para quê"
+      ],
+      [
+       "AWS KMS",
+       "Criar e gerenciar chaves; integrado a S3, EBS, RDS, etc. Uso auditado no CloudTrail"
+      ],
+      [
+       "AWS CloudHSM",
+       "HSM dedicado, single-tenant; você controla totalmente as chaves (exigência regulatória)"
+      ],
+      [
+       "AWS Certificate Manager (ACM)",
+       "Certificados SSL/TLS públicos grátis com renovação automática (ELB, CloudFront, API Gateway)"
+      ],
+      [
+       "AWS Secrets Manager",
+       "Segredos com rotação automática"
+      ],
+      [
+       "Amazon Macie",
+       "Descobre e classifica dados sensíveis (PII) em buckets S3, com ML"
+      ]
+     ]
+    },
+    {
+     "h": "Proteção de dados no S3",
+     "list": [
+      "<b>Block Public Access</b> (conta e bucket).",
+      "Criptografia padrão (SSE-S3 é padrão; SSE-KMS para controle e auditoria de chave).",
+      "<b>Versionamento</b> e <b>MFA Delete</b>: recupera objetos apagados/sobrescritos.",
+      "<b>Object Lock</b> (WORM): impede apagar/alterar por um período. Ótimo contra ransomware.",
+      "Bucket policies, acesso via VPC endpoint e logs de acesso."
+     ]
+    },
+    {
+     "red": [
+      "Ransomware em nuvem: com credencial roubada, o atacante cifra ou apaga objetos do S3 e snapshots.",
+      "Exfiltração: copia dados para um bucket de outra conta."
+     ],
+     "blue": [
+      "<b>Object Lock</b> + versionamento + <b>AWS Backup</b> em outra conta (vault lock).",
+      "Chaves KMS com policy restrita e monitoramento de uso no CloudTrail.",
+      "Macie para saber ONDE estão os dados sensíveis antes de protegê-los."
+     ]
+    },
+    {
+     "tip": "KMS = AWS gerencia o hardware, multi-tenant, fácil. CloudHSM = você gerencia as chaves num HSM dedicado. Se a pergunta diz \"single-tenant\" ou \"controle total das chaves no hardware\", é CloudHSM."
+    }
+   ]
+  },
+  {
+   "title": "Segurança de rede e proteção",
+   "blocks": [
+    {
+     "h": "Security Group x Network ACL",
+     "table": [
+      [
+       "",
+       "Security Group",
+       "Network ACL"
+      ],
+      [
+       "Nível",
+       "Instância (ENI)",
+       "Subnet"
+      ],
+      [
+       "Estado",
+       "<b>Stateful</b> (resposta liberada automaticamente)",
+       "<b>Stateless</b> (precisa regra de ida e volta)"
+      ],
+      [
+       "Regras",
+       "Só ALLOW",
+       "ALLOW e DENY, avaliadas por número"
+      ],
+      [
+       "Padrão",
+       "Nega entrada, libera saída",
+       "NACL padrão libera tudo"
+      ]
+     ]
+    },
+    {
+     "h": "Proteção de borda e aplicação",
+     "list": [
+      "<b>AWS Shield Standard</b>: grátis e automático para todos, protege contra DDoS comuns (camadas 3/4).",
+      "<b>AWS Shield Advanced</b>: pago; proteção avançada, <b>Shield Response Team (SRT)</b> 24/7 e <b>proteção de custo</b> (créditos por escala causada por DDoS).",
+      "<b>AWS WAF</b>: firewall de aplicação web (camada 7) para CloudFront, ALB, API Gateway: SQL injection, XSS, bloqueio por IP/país, rate limiting.",
+      "<b>AWS Firewall Manager</b>: administra WAF, Shield, SG e Network Firewall em várias contas (Organizations).",
+      "<b>AWS Network Firewall</b>: firewall gerenciado com estado/IDS-IPS na VPC.",
+      "Rede: subnets privadas, NAT gateway, <b>VPC endpoints</b> (acesso a S3/DynamoDB sem passar pela internet)."
+     ]
+    },
+    {
+     "red": [
+      "SG com 0.0.0.0/0 na porta 22/3389 é varrido por bots em minutos.",
+      "Ataques de camada 7 (SQLi, credential stuffing) passam direto por SG e NACL."
+     ],
+     "blue": [
+      "Bloquear um IP específico → <b>NACL</b> (SG não tem DENY) ou WAF.",
+      "Acesso admin via <b>Systems Manager Session Manager</b>, sem abrir porta 22.",
+      "WAF com regras gerenciadas + Shield na frente de CloudFront/ALB."
+     ]
+    },
+    {
+     "warn": "Para <b>negar</b> um IP, Security Group não serve (só permite). Use <b>Network ACL</b> ou <b>WAF</b>."
+    },
+    {
+     "h": "Mais controles de rede",
+     "list": [
+      "<b>Route 53 Resolver DNS Firewall</b>: bloqueia resolução de domínios maliciosos (exfiltração via DNS, C2).",
+      "<b>AWS PrivateLink</b> / VPC endpoints: acesso a serviços sem internet.",
+      "Produtos de segurança de <b>terceiros</b> (firewalls, EDR, SIEM) estão no <b>AWS Marketplace</b>."
+     ]
+    },
+    {
+     "tip": "WAF fica na frente de <b>CloudFront, ALB, API Gateway e AppSync</b>. Não se aplica direto a uma instância EC2."
+    }
+   ]
+  },
+  {
+   "title": "Detecção e monitoramento",
+   "blocks": [
+    {
+     "h": "Quem faz o quê",
+     "table": [
+      [
+       "Serviço",
+       "Pergunta que responde"
+      ],
+      [
+       "AWS CloudTrail",
+       "<b>Quem</b> fez <b>qual</b> chamada de API, quando e de onde?"
+      ],
+      [
+       "Amazon CloudWatch",
+       "Como está a performance? Métricas, logs, alarmes, dashboards"
+      ],
+      [
+       "AWS Config",
+       "Como a configuração do recurso estava/mudou? Está em conformidade?"
+      ],
+      [
+       "Amazon GuardDuty",
+       "Há atividade maliciosa? (ML sobre CloudTrail, VPC Flow Logs, DNS)"
+      ],
+      [
+       "Amazon Inspector",
+       "Há vulnerabilidades (CVE) ou exposição de rede em EC2/ECR/Lambda?"
+      ],
+      [
+       "Amazon Detective",
+       "Qual a causa raiz e o escopo de um achado? (investigação/grafos)"
+      ],
+      [
+       "AWS Security Hub",
+       "Visão única de achados + checagens de boas práticas (CIS, AWS FSBP)"
+      ],
+      [
+       "VPC Flow Logs",
+       "Que tráfego IP entrou/saiu das interfaces?"
+      ]
+     ]
+    },
+    {
+     "code": "{\n  \"eventName\": \"ConsoleLogin\",\n  \"userIdentity\": {\"type\": \"Root\"},\n  \"sourceIPAddress\": \"185.220.101.7\",\n  \"responseElements\": {\"ConsoleLogin\": \"Success\"},\n  \"additionalEventData\": {\"MFAUsed\": \"No\"}\n}"
+    },
+    {
+     "red": [
+      "Depois de entrar, o atacante tenta <code>StopLogging</code>/<code>DeleteTrail</code> no CloudTrail e desativa o GuardDuty para ficar invisível.",
+      "Recon: <code>ListBuckets</code>, <code>DescribeInstances</code>, <code>GetCallerIdentity</code> em sequência a partir de IP estranho."
+     ],
+     "blue": [
+      "Trail <b>multi-região</b>, com validação de integridade, enviando para bucket em conta de log separada.",
+      "GuardDuty em todas as contas/regiões; alerta para <code>StopLogging</code> via EventBridge.",
+      "Security Hub para centralizar e priorizar. Detective para investigar."
+     ]
+    },
+    {
+     "tip": "\"Quem apagou a instância?\" → <b>CloudTrail</b>. \"A CPU passou de 80%\" → <b>CloudWatch</b>. \"A configuração do SG mudou e saiu do padrão\" → <b>Config</b>. \"Instância falando com IP de botnet\" → <b>GuardDuty</b>."
+    },
+    {
+     "h": "Atualização: Security Hub e Security Hub CSPM",
+     "p": "Em 2025 a AWS separou o produto em dois: o <b>AWS Security Hub</b> (novo) correlaciona achados de GuardDuty, Inspector, Macie e outros, mostrando <b>exposições e caminhos de ataque</b> (formato OCSF); o antigo virou <b>Security Hub CSPM</b>, que roda as checagens de conformidade contra padrões (AWS Foundational Security Best Practices, CIS, PCI DSS, NIST). Na prova, \"Security Hub\" = <b>visão central de achados + checagens de boas práticas</b>."
+    },
+    {
+     "h": "GuardDuty além do básico",
+     "list": [
+      "Fontes: CloudTrail (gerenciamento), VPC Flow Logs, logs de DNS; planos de proteção opcionais para <b>S3</b>, <b>EKS</b>, <b>RDS</b> (logins), <b>Lambda</b>, <b>Runtime Monitoring</b> e <b>Malware Protection</b> (EBS/S3).",
+      "<b>Attack Sequences</b>: achados críticos que correlacionam vários sinais num ataque em várias etapas.",
+      "Ativa em minutos, sem agente e sem impacto de performance; delegated admin no Organizations para todas as contas."
+     ]
+    },
+    {
+     "h": "Amazon Security Lake",
+     "p": "Centraliza logs de segurança (CloudTrail, VPC Flow Logs, DNS do Route 53, WAF, achados) em formato <b>OCSF</b> num data lake no S3 da sua conta, para análise com Athena ou SIEM."
+    },
+    {
+     "red": "Primeira coisa que um atacante tenta depois de entrar: desligar GuardDuty, CloudTrail e Security Hub. Por isso eles devem ser administrados de uma conta separada (delegated admin).",
+     "blue": "Prioridade de triagem: Attack Sequences do GuardDuty e exposições do Security Hub primeiro; depois por severidade."
+    }
+   ]
+  },
+  {
+   "title": "Compliance e governança",
+   "blocks": [
+    {
+     "h": "Compliance",
+     "list": [
+      "<b>AWS Artifact</b>: portal self-service com relatórios de auditoria da AWS (SOC 1/2/3, PCI DSS, ISO 27001) e acordos (ex.: BAA para HIPAA).",
+      "<b>AWS Compliance Programs</b>: AWS é certificada em vários padrões, mas <b>você</b> precisa configurar sua carga para cumprir.",
+      "<b>AWS Audit Manager</b>: coleta evidências contínuas para auditorias (frameworks prontos).",
+      "<b>AWS Config</b> + conformance packs: regras de conformidade e remediação."
+     ]
+    },
+    {
+     "h": "Governança multi-conta",
+     "list": [
+      "<b>AWS Organizations</b>: agrupa contas em OUs, faturamento consolidado.",
+      "<b>Service Control Policies (SCPs)</b>: definem o <b>máximo</b> de permissão nas contas membro (não concedem nada, só limitam). Afetam até o root da conta membro.",
+      "<b>AWS Control Tower</b>: cria uma landing zone multi-conta segura com guardrails (preventivos e detectivos).",
+      "<b>AWS Trusted Advisor</b>: checagens de segurança (MFA no root, SG abertos, buckets públicos), custo, performance, tolerância a falhas e limites.",
+      "<b>AWS Service Catalog</b>: catálogo de produtos aprovados para os times implantarem.",
+      "<b>Tags</b> e políticas de tag para organizar e controlar acesso."
+     ]
+    },
+    {
+     "red": "Contas \"esquecidas\" sem guardrails viram ponto de entrada; o atacante procura a conta de dev mais fraca.",
+     "blue": "SCP negando desativar CloudTrail/GuardDuty e uso de regiões não aprovadas em todas as contas; Control Tower para padronizar contas novas."
+    },
+    {
+     "warn": "SCP <b>não concede</b> permissão. Se o usuário não tem a permissão no IAM, a SCP liberando não adianta."
+    },
+    {
+     "h": "Onde achar informação de segurança e compliance",
+     "list": [
+      "<b>AWS Artifact</b>: relatórios e acordos.",
+      "<b>AWS Security Center</b>, <b>Security Blog</b> e <b>Security Bulletins</b>.",
+      "<b>AWS Compliance Center / Compliance Programs</b>: quais padrões cada serviço atende (compliance varia por serviço e Região).",
+      "<b>Trusted Advisor</b>: checagens de segurança (MFA no root, SG abertos, chaves expostas, permissões de bucket)."
+     ]
+    }
+   ]
+  }
+ ]
+}

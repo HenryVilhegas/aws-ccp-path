@@ -1,0 +1,1189 @@
+{
+ "level": "Domínio 1",
+ "name": "1 · Conceitos de Nuvem",
+ "description": "Domínio 1 (24%): benefícios da nuvem, modelos de serviço/implantação, Well-Architected, migração (CAF, 7 Rs) e economia da nuvem.",
+ "flashcards": [
+  {
+   "id": "d1-fc-1",
+   "topic": "Benefícios da nuvem",
+   "front": "Elasticidade",
+   "back": "Aumentar e <b>diminuir automaticamente</b> a capacidade conforme a demanda."
+  },
+  {
+   "id": "d1-fc-2",
+   "topic": "Benefícios da nuvem",
+   "front": "Escalabilidade vertical x horizontal",
+   "back": "Vertical: máquina maior (scale up). Horizontal: mais máquinas (scale out)."
+  },
+  {
+   "id": "d1-fc-3",
+   "topic": "Benefícios da nuvem",
+   "front": "Alta disponibilidade",
+   "back": "Sistema continua acessível com o mínimo de interrupção, normalmente usando várias AZs."
+  },
+  {
+   "id": "d1-fc-4",
+   "topic": "Benefícios da nuvem",
+   "front": "Tolerância a falhas",
+   "back": "Continuar funcionando mesmo quando um componente falha (redundância)."
+  },
+  {
+   "id": "d1-fc-5",
+   "topic": "Benefícios da nuvem",
+   "front": "\"Stop guessing capacity\"",
+   "back": "Não precisa adivinhar a capacidade: escala conforme a demanda real."
+  },
+  {
+   "id": "d1-fc-6",
+   "topic": "Benefícios da nuvem",
+   "front": "Economia de escala",
+   "back": "A AWS compra em volume enorme e repassa preços menores por unidade."
+  },
+  {
+   "id": "d1-fc-7",
+   "topic": "Benefícios da nuvem",
+   "front": "Agilidade",
+   "back": "Recursos disponíveis em minutos: experimentar e inovar fica rápido e barato."
+  },
+  {
+   "id": "d1-fc-8",
+   "topic": "Modelos de serviço e implantação",
+   "front": "IaaS / PaaS / SaaS na AWS",
+   "back": "IaaS: EC2. PaaS: Elastic Beanstalk, RDS. SaaS: WorkMail, Amazon Connect."
+  },
+  {
+   "id": "d1-fc-9",
+   "topic": "Modelos de serviço e implantação",
+   "front": "Implantação híbrida",
+   "back": "Parte on-premises e parte na AWS, conectadas (Direct Connect, VPN, Outposts)."
+  },
+  {
+   "id": "d1-fc-10",
+   "topic": "Modelos de serviço e implantação",
+   "front": "AWS Outposts",
+   "back": "Rack de hardware AWS instalado no SEU datacenter, para rodar serviços AWS localmente."
+  },
+  {
+   "id": "d1-fc-11",
+   "topic": "Well-Architected Framework",
+   "front": "6 pilares do Well-Architected",
+   "back": "Excelência Operacional, Segurança, Confiabilidade, Eficiência de Performance, Otimização de Custos, Sustentabilidade."
+  },
+  {
+   "id": "d1-fc-12",
+   "topic": "Well-Architected Framework",
+   "front": "Pilar da Confiabilidade",
+   "back": "Recuperar de falhas e atender à demanda: Multi-AZ, backups, escalar horizontalmente."
+  },
+  {
+   "id": "d1-fc-13",
+   "topic": "Well-Architected Framework",
+   "front": "Pilar da Eficiência de Performance",
+   "back": "Usar recursos de forma eficiente e manter isso conforme a demanda muda (escolher o tipo certo, serverless)."
+  },
+  {
+   "id": "d1-fc-14",
+   "topic": "Well-Architected Framework",
+   "front": "AWS Well-Architected Tool",
+   "back": "Serviço gratuito que revisa sua carga de trabalho contra os 6 pilares."
+  },
+  {
+   "id": "d1-fc-15",
+   "topic": "Migração e CAF",
+   "front": "6 perspectivas do AWS CAF",
+   "back": "Negócio: Business, People, Governance. Técnicas: Platform, Security, Operations."
+  },
+  {
+   "id": "d1-fc-16",
+   "topic": "Migração e CAF",
+   "front": "Rehost",
+   "back": "Lift-and-shift: mover sem mudanças (AWS MGN)."
+  },
+  {
+   "id": "d1-fc-17",
+   "topic": "Migração e CAF",
+   "front": "Replatform",
+   "back": "Mudança pequena para ganhar benefício (ex.: banco em EC2 → RDS)."
+  },
+  {
+   "id": "d1-fc-18",
+   "topic": "Migração e CAF",
+   "front": "Refactor",
+   "back": "Reescrever para nativo de nuvem (serverless, microsserviços). Mais esforço, mais benefício."
+  },
+  {
+   "id": "d1-fc-19",
+   "topic": "Migração e CAF",
+   "front": "Repurchase / Retire / Retain",
+   "back": "Trocar por SaaS / desligar / manter on-prem por enquanto."
+  },
+  {
+   "id": "d1-fc-20",
+   "topic": "Migração e CAF",
+   "front": "AWS Snowball",
+   "back": "Dispositivo físico para transferir dezenas de TB a PB offline e para edge computing."
+  },
+  {
+   "id": "d1-fc-21",
+   "topic": "Migração e CAF",
+   "front": "AWS DMS + SCT",
+   "back": "DMS migra bancos com pouco downtime. SCT converte o schema entre motores diferentes."
+  },
+  {
+   "id": "d1-fc-22",
+   "topic": "Economia da nuvem",
+   "front": "CapEx x OpEx",
+   "back": "CapEx: investimento antecipado (comprar servidor). OpEx: despesa variável conforme uso (nuvem)."
+  },
+  {
+   "id": "d1-fc-23",
+   "topic": "Economia da nuvem",
+   "front": "TCO",
+   "back": "Custo total de propriedade: inclui custos indiretos (energia, espaço, pessoal, licenças)."
+  },
+  {
+   "id": "d1-fc-24",
+   "topic": "Economia da nuvem",
+   "front": "BYOL",
+   "back": "Bring Your Own License: usar licença que você já tem (pode exigir Dedicated Host)."
+  },
+  {
+   "id": "d1-fc-25",
+   "topic": "Economia da nuvem",
+   "front": "Rightsizing",
+   "back": "Ajustar o tamanho do recurso ao uso real para não pagar por capacidade ociosa."
+  },
+  {
+   "id": "d1-fc-26",
+   "topic": "Migração e CAF",
+   "front": "AWS Application Discovery Service",
+   "back": "Descobre servidores on-prem, configuração e dependências para planejar a migração."
+  },
+  {
+   "id": "d1-fc-27",
+   "topic": "Migração e CAF",
+   "front": "Migration Evaluator",
+   "back": "Gera o caso de negócio (TCO) da migração a partir do uso real."
+  },
+  {
+   "id": "d1-fc-28",
+   "topic": "Migração e CAF",
+   "front": "Benefícios do AWS CAF",
+   "back": "Menos risco de negócio, melhor ESG, mais receita, mais eficiência operacional."
+  },
+  {
+   "id": "d1-fc-29",
+   "topic": "Economia da nuvem",
+   "front": "AWS License Manager",
+   "back": "Gerencia e controla o uso de licenças de software na AWS e on-prem."
+  }
+ ],
+ "questions": [
+  {
+   "id": "d1-q-1",
+   "topic": "Benefícios da nuvem",
+   "difficulty": "facil",
+   "question": "Uma empresa quer parar de comprar servidores para o pico de fim de ano e pagar só pelo que usar. Qual vantagem da nuvem descreve isso?",
+   "options": [
+    "Trocar despesa fixa por despesa variável",
+    "Ir global em minutos",
+    "Economia de escala",
+    "Aumentar a tolerância a falhas"
+   ],
+   "answer": 0,
+   "explanation": "Pagar conforme o uso, em vez de investir antes em hardware, é trocar CapEx (fixo) por OpEx (variável)."
+  },
+  {
+   "id": "d1-q-2",
+   "topic": "Benefícios da nuvem",
+   "difficulty": "facil",
+   "question": "Um site aumenta automaticamente o número de servidores durante uma promoção e reduz quando o tráfego cai. Esse é um exemplo de:",
+   "options": [
+    "Alta disponibilidade",
+    "Elasticidade",
+    "Tolerância a falhas",
+    "Agilidade"
+   ],
+   "answer": 1,
+   "explanation": "Elasticidade é ajustar a capacidade para cima E para baixo automaticamente conforme a demanda."
+  },
+  {
+   "id": "d1-q-3",
+   "topic": "Benefícios da nuvem",
+   "difficulty": "medio",
+   "question": "Qual afirmação diferencia corretamente escalabilidade vertical de horizontal?",
+   "options": [
+    "Vertical adiciona mais instâncias; horizontal aumenta o tamanho da instância",
+    "Vertical só existe on-premises",
+    "Vertical aumenta o tamanho da instância; horizontal adiciona mais instâncias",
+    "As duas são sinônimos de elasticidade"
+   ],
+   "answer": 2,
+   "explanation": "Scale up (vertical) = máquina maior. Scale out (horizontal) = mais máquinas. Horizontal combina melhor com alta disponibilidade."
+  },
+  {
+   "id": "d1-q-4",
+   "topic": "Benefícios da nuvem",
+   "difficulty": "medio",
+   "question": "Uma aplicação roda em instâncias em duas Availability Zones. Quando uma AZ falha, a aplicação continua no ar. Isso demonstra principalmente:",
+   "options": [
+    "Economia de escala",
+    "Elasticidade",
+    "Agilidade",
+    "Alta disponibilidade"
+   ],
+   "answer": 3,
+   "explanation": "Distribuir em várias AZs mantém o serviço disponível mesmo com falha de um datacenter."
+  },
+  {
+   "id": "d1-q-5",
+   "topic": "Benefícios da nuvem",
+   "difficulty": "facil",
+   "question": "Por que a AWS consegue oferecer preços menores por unidade do que uma empresa teria no próprio datacenter?",
+   "options": [
+    "Economia de escala",
+    "Ela não paga energia",
+    "Usa apenas hardware usado",
+    "Não oferece redundância"
+   ],
+   "answer": 0,
+   "explanation": "Com centenas de milhares de clientes, a AWS compra em volume e repassa preço menor."
+  },
+  {
+   "id": "d1-q-6",
+   "topic": "Benefícios da nuvem",
+   "difficulty": "medio",
+   "question": "Uma startup precisa testar uma ideia nova hoje e desligar tudo se não der certo, sem prejuízo de hardware parado. Qual benefício da nuvem ela aproveita?",
+   "options": [
+    "Tolerância a falhas",
+    "Aumentar velocidade e agilidade",
+    "Conformidade automática",
+    "Licenciamento BYOL"
+   ],
+   "answer": 1,
+   "explanation": "Recursos em minutos e sem compromisso deixam experimentar barato: agilidade."
+  },
+  {
+   "id": "d1-q-7",
+   "topic": "Benefícios da nuvem",
+   "difficulty": "dificil",
+   "question": "Quais DUAS opções são benefícios diretos de migrar para a AWS Cloud?",
+   "options": [
+    "Eliminar toda a responsabilidade de segurança do cliente",
+    "Parar de adivinhar a necessidade de capacidade",
+    "Garantir 100% de disponibilidade sem configuração",
+    "Reduzir o trabalho pesado indiferenciado de manter datacenters",
+    "Pagar adiantado por 3 anos de hardware"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "explanation": "Não adivinhar capacidade e parar de gastar com datacenter são vantagens clássicas. Segurança continua compartilhada e disponibilidade depende da sua arquitetura."
+  },
+  {
+   "id": "d1-q-8",
+   "topic": "Benefícios da nuvem",
+   "difficulty": "medio",
+   "question": "Uma empresa brasileira quer atender usuários no Japão com baixa latência sem construir datacenter lá. Qual vantagem da nuvem se aplica?",
+   "options": [
+    "Economia de escala",
+    "Trocar CapEx por OpEx",
+    "Ir global em minutos",
+    "Elasticidade"
+   ],
+   "answer": 2,
+   "explanation": "Implantar em uma Região próxima do usuário em minutos é \"go global in minutes\"."
+  },
+  {
+   "id": "d1-q-9",
+   "topic": "Modelos de serviço e implantação",
+   "difficulty": "facil",
+   "question": "Em qual modelo de serviço o cliente é responsável por aplicar patches no sistema operacional?",
+   "options": [
+    "SaaS",
+    "PaaS",
+    "IaaS",
+    "Serverless"
+   ],
+   "answer": 2,
+   "explanation": "Em IaaS (ex.: EC2) o SO é seu: patch, hardening e antivírus são responsabilidade do cliente."
+  },
+  {
+   "id": "d1-q-10",
+   "topic": "Modelos de serviço e implantação",
+   "difficulty": "facil",
+   "question": "Amazon EC2 é melhor classificado como:",
+   "options": [
+    "IaaS",
+    "PaaS",
+    "SaaS",
+    "On-premises"
+   ],
+   "answer": 0,
+   "explanation": "EC2 entrega máquinas virtuais: infraestrutura como serviço."
+  },
+  {
+   "id": "d1-q-11",
+   "topic": "Modelos de serviço e implantação",
+   "difficulty": "medio",
+   "question": "Um desenvolvedor quer só enviar o código de uma aplicação web e deixar a AWS cuidar de capacidade, balanceamento, escala e monitoramento. Qual serviço atende melhor?",
+   "options": [
+    "Amazon EC2",
+    "AWS Elastic Beanstalk",
+    "AWS Outposts",
+    "Amazon S3 Glacier"
+   ],
+   "answer": 1,
+   "explanation": "Elastic Beanstalk é PaaS: você envia o código e ele provisiona e gerencia a infraestrutura."
+  },
+  {
+   "id": "d1-q-12",
+   "topic": "Modelos de serviço e implantação",
+   "difficulty": "medio",
+   "question": "Uma empresa precisa manter dados em seu datacenter por regulação, mas quer usar as mesmas APIs e serviços da AWS localmente. O que usar?",
+   "options": [
+    "AWS Local Zones",
+    "AWS Wavelength",
+    "Amazon CloudFront",
+    "AWS Outposts"
+   ],
+   "answer": 3,
+   "explanation": "Outposts leva hardware e serviços AWS para o datacenter do cliente: implantação híbrida."
+  },
+  {
+   "id": "d1-q-13",
+   "topic": "Modelos de serviço e implantação",
+   "difficulty": "dificil",
+   "question": "Quais DOIS itens caracterizam uma implantação híbrida?",
+   "options": [
+    "Toda a carga roda em uma única Região da AWS",
+    "Conectar o datacenter à VPC com AWS Direct Connect",
+    "Usar só SaaS de terceiros",
+    "Manter servidores on-premises integrados a recursos na AWS",
+    "Usar apenas o AWS Free Tier"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "explanation": "Híbrido = on-prem + nuvem conectados (Direct Connect, VPN, Outposts, Storage Gateway)."
+  },
+  {
+   "id": "d1-q-14",
+   "topic": "Modelos de serviço e implantação",
+   "difficulty": "medio",
+   "question": "Qual opção é um exemplo de SaaS fornecido pela AWS?",
+   "options": [
+    "Amazon EC2",
+    "Amazon VPC",
+    "Amazon WorkMail",
+    "Amazon EBS"
+   ],
+   "answer": 2,
+   "explanation": "WorkMail é e-mail corporativo pronto para uso: software como serviço."
+  },
+  {
+   "id": "d1-q-15",
+   "topic": "Well-Architected Framework",
+   "difficulty": "facil",
+   "question": "Quantos pilares tem o AWS Well-Architected Framework?",
+   "options": [
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "answer": 2,
+   "explanation": "São 6: Excelência Operacional, Segurança, Confiabilidade, Eficiência de Performance, Otimização de Custos e Sustentabilidade."
+  },
+  {
+   "id": "d1-q-16",
+   "topic": "Well-Architected Framework",
+   "difficulty": "medio",
+   "question": "Qual pilar do Well-Architected trata de recuperar-se de falhas e atender à demanda?",
+   "options": [
+    "Confiabilidade",
+    "Eficiência de Performance",
+    "Excelência Operacional",
+    "Sustentabilidade"
+   ],
+   "answer": 0,
+   "explanation": "Confiabilidade: Multi-AZ, backups testados, recuperação automática."
+  },
+  {
+   "id": "d1-q-17",
+   "topic": "Well-Architected Framework",
+   "difficulty": "medio",
+   "question": "\"Manter rastreabilidade\" e \"aplicar segurança em todas as camadas\" são princípios de qual pilar?",
+   "options": [
+    "Excelência Operacional",
+    "Segurança",
+    "Confiabilidade",
+    "Otimização de Custos"
+   ],
+   "answer": 1,
+   "explanation": "São princípios de design do pilar Segurança."
+  },
+  {
+   "id": "d1-q-18",
+   "topic": "Well-Architected Framework",
+   "difficulty": "facil",
+   "question": "Qual serviço gratuito revisa uma carga de trabalho contra as boas práticas dos pilares?",
+   "options": [
+    "AWS Trusted Advisor",
+    "AWS Config",
+    "AWS Well-Architected Tool",
+    "Amazon Inspector"
+   ],
+   "answer": 2,
+   "explanation": "A Well-Architected Tool faz a revisão por pilar e gera um plano de melhoria."
+  },
+  {
+   "id": "d1-q-19",
+   "topic": "Well-Architected Framework",
+   "difficulty": "dificil",
+   "question": "Uma equipe usa infraestrutura como código, faz mudanças pequenas e reversíveis e aprende com falhas operacionais. Isso se alinha a qual pilar?",
+   "options": [
+    "Excelência Operacional",
+    "Confiabilidade",
+    "Eficiência de Performance",
+    "Segurança"
+   ],
+   "answer": 0,
+   "explanation": "Operations as code, mudanças pequenas e reversíveis e aprender com falhas são princípios da Excelência Operacional."
+  },
+  {
+   "id": "d1-q-20",
+   "topic": "Well-Architected Framework",
+   "difficulty": "medio",
+   "question": "Escolher uma Região com energia renovável e maximizar a utilização dos recursos se relaciona a qual pilar?",
+   "options": [
+    "Otimização de Custos",
+    "Eficiência de Performance",
+    "Confiabilidade",
+    "Sustentabilidade"
+   ],
+   "answer": 3,
+   "explanation": "Reduzir o impacto ambiental é o foco do pilar Sustentabilidade."
+  },
+  {
+   "id": "d1-q-21",
+   "topic": "Well-Architected Framework",
+   "difficulty": "dificil",
+   "question": "Quais DOIS são pilares do AWS Well-Architected Framework?",
+   "options": [
+    "Escalabilidade",
+    "Otimização de Custos",
+    "Elasticidade",
+    "Eficiência de Performance",
+    "Disponibilidade"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "explanation": "Escalabilidade, elasticidade e disponibilidade são características, não pilares."
+  },
+  {
+   "id": "d1-q-22",
+   "topic": "Migração e CAF",
+   "difficulty": "facil",
+   "question": "Qual estratégia de migração move a aplicação para a AWS sem alterações?",
+   "options": [
+    "Refactor",
+    "Rehost",
+    "Repurchase",
+    "Retire"
+   ],
+   "answer": 1,
+   "explanation": "Rehost é o lift-and-shift."
+  },
+  {
+   "id": "d1-q-23",
+   "topic": "Migração e CAF",
+   "difficulty": "medio",
+   "question": "Uma empresa troca o CRM instalado on-premises por um CRM SaaS. Qual dos 7 Rs é esse?",
+   "options": [
+    "Replatform",
+    "Retain",
+    "Repurchase",
+    "Relocate"
+   ],
+   "answer": 2,
+   "explanation": "Repurchase (drop-and-shop) troca o produto por outro, geralmente SaaS."
+  },
+  {
+   "id": "d1-q-24",
+   "topic": "Migração e CAF",
+   "difficulty": "medio",
+   "question": "Uma equipe move o banco de dados de uma VM para o Amazon RDS, sem mudar o código da aplicação. Qual estratégia é essa?",
+   "options": [
+    "Replatform",
+    "Rehost",
+    "Refactor",
+    "Retire"
+   ],
+   "answer": 0,
+   "explanation": "Pequena otimização (banco gerenciado) sem reescrever: replatform."
+  },
+  {
+   "id": "d1-q-25",
+   "topic": "Migração e CAF",
+   "difficulty": "medio",
+   "question": "Qual perspectiva do AWS CAF trata de confidencialidade, integridade e disponibilidade de dados e cargas?",
+   "options": [
+    "Governance",
+    "Operations",
+    "Platform",
+    "Security"
+   ],
+   "answer": 3,
+   "explanation": "A perspectiva Security cobre IAM, detecção, proteção de dados/infra e resposta a incidentes."
+  },
+  {
+   "id": "d1-q-26",
+   "topic": "Migração e CAF",
+   "difficulty": "medio",
+   "question": "Quais perspectivas do AWS CAF são de negócio?",
+   "options": [
+    "Platform, Security e Operations",
+    "Business, People e Governance",
+    "Business, Security e Platform",
+    "People, Operations e Governance"
+   ],
+   "answer": 1,
+   "explanation": "Negócio: Business, People, Governance. Técnicas: Platform, Security, Operations."
+  },
+  {
+   "id": "d1-q-27",
+   "topic": "Migração e CAF",
+   "difficulty": "medio",
+   "question": "Uma empresa tem 500 TB para mover e um link de internet lento. Qual é a opção mais rápida?",
+   "options": [
+    "AWS DataSync pela internet",
+    "Amazon S3 Transfer Acceleration",
+    "AWS Snowball Edge",
+    "AWS Site-to-Site VPN"
+   ],
+   "answer": 2,
+   "explanation": "Com muito volume e rede lenta, transferir fisicamente com Snowball é mais rápido."
+  },
+  {
+   "id": "d1-q-28",
+   "topic": "Migração e CAF",
+   "difficulty": "dificil",
+   "question": "Uma empresa quer migrar um banco Oracle para o Amazon Aurora PostgreSQL com o mínimo de downtime. Quais DOIS serviços/ferramentas ela deve usar?",
+   "options": [
+    "AWS Database Migration Service (DMS)",
+    "AWS Schema Conversion Tool (SCT)",
+    "AWS Snowcone",
+    "Amazon Athena",
+    "AWS Glue DataBrew"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explanation": "Motores diferentes exigem converter o schema (SCT) e migrar os dados com replicação contínua (DMS)."
+  },
+  {
+   "id": "d1-q-29",
+   "topic": "Migração e CAF",
+   "difficulty": "facil",
+   "question": "Qual serviço é usado para fazer rehost (lift-and-shift) de servidores para a AWS?",
+   "options": [
+    "AWS Application Migration Service (MGN)",
+    "AWS Glue",
+    "Amazon Lightsail",
+    "AWS Backup"
+   ],
+   "answer": 0,
+   "explanation": "MGN replica servidores e faz o cutover para EC2."
+  },
+  {
+   "id": "d1-q-30",
+   "topic": "Economia da nuvem",
+   "difficulty": "facil",
+   "question": "Comprar servidores para os próximos 5 anos é um exemplo de:",
+   "options": [
+    "Despesa operacional (OpEx)",
+    "Despesa de capital (CapEx)",
+    "Custo variável",
+    "Pay-as-you-go"
+   ],
+   "answer": 1,
+   "explanation": "Investimento antecipado em bens físicos é CapEx."
+  },
+  {
+   "id": "d1-q-31",
+   "topic": "Economia da nuvem",
+   "difficulty": "medio",
+   "question": "Ao calcular o TCO de um datacenter próprio para comparar com a AWS, quais custos devem ser incluídos?",
+   "options": [
+    "Só o preço dos servidores",
+    "Só a conta de energia",
+    "Hardware, energia, refrigeração, espaço físico, pessoal e licenças",
+    "Só o salário da equipe"
+   ],
+   "answer": 2,
+   "explanation": "TCO inclui custos diretos e indiretos de manter a infraestrutura."
+  },
+  {
+   "id": "d1-q-32",
+   "topic": "Economia da nuvem",
+   "difficulty": "medio",
+   "question": "Uma empresa já possui licenças de Windows Server e quer usá-las na AWS. Qual modelo de licenciamento ela usará?",
+   "options": [
+    "License-included",
+    "Savings Plans",
+    "Free Tier",
+    "BYOL (Bring Your Own License)"
+   ],
+   "answer": 3,
+   "explanation": "BYOL permite reaproveitar licenças existentes (em alguns casos exige Dedicated Hosts)."
+  },
+  {
+   "id": "d1-q-33",
+   "topic": "Economia da nuvem",
+   "difficulty": "medio",
+   "question": "Qual prática reduz custo ao ajustar instâncias superdimensionadas ao uso real?",
+   "options": [
+    "Rightsizing",
+    "Rehost",
+    "Multi-AZ",
+    "Sharding"
+   ],
+   "answer": 0,
+   "explanation": "Rightsizing = escolher o tamanho certo; o AWS Compute Optimizer recomenda."
+  },
+  {
+   "id": "d1-q-34",
+   "topic": "Economia da nuvem",
+   "difficulty": "dificil",
+   "question": "Quais DOIS fatores reduzem o custo operacional ao migrar para a AWS?",
+   "options": [
+    "Comprar hardware para o pico",
+    "Usar serviços gerenciados que cuidam de patches e backups",
+    "Automatizar a infraestrutura com IaC",
+    "Manter servidores ociosos ligados",
+    "Aumentar o número de licenças"
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "explanation": "Serviços gerenciados e automação reduzem trabalho manual, erros e custo de operação."
+  },
+  {
+   "id": "d1-q-35",
+   "topic": "Benefícios da nuvem",
+   "difficulty": "medio",
+   "question": "Uma loja on-line compra servidores para aguentar a Black Friday e eles ficam ociosos o resto do ano. Qual benefício da nuvem resolve isso?",
+   "options": [
+    "Parar de adivinhar capacidade",
+    "Licenciamento BYOL",
+    "Segurança física",
+    "Compliance automática"
+   ],
+   "answer": 0,
+   "explanation": "Com a nuvem você escala para o pico e reduz depois, sem superdimensionar."
+  },
+  {
+   "id": "d1-q-36",
+   "topic": "Benefícios da nuvem",
+   "difficulty": "medio",
+   "question": "Qual afirmação descreve tolerância a falhas?",
+   "options": [
+    "O sistema cresce automaticamente com a demanda",
+    "O sistema continua funcionando mesmo quando um componente falha",
+    "O custo cai com o volume",
+    "Os recursos ficam prontos em minutos"
+   ],
+   "answer": 1,
+   "explanation": "Tolerância a falhas = redundância que mantém o serviço sem interrupção quando algo falha."
+  },
+  {
+   "id": "d1-q-37",
+   "topic": "Benefícios da nuvem",
+   "difficulty": "medio",
+   "question": "Um time de dados sobe 200 servidores por 2 horas para um processamento e depois desliga tudo, pagando só pelas 2 horas. Quais características da nuvem isso mostra?",
+   "options": [
+    "Elasticidade e pagamento por uso",
+    "Alta disponibilidade e BYOL",
+    "Soberania de dados e CapEx",
+    "Tolerância a falhas e Dedicated Hosts"
+   ],
+   "answer": 0,
+   "explanation": "Escalar e desescalar sob demanda pagando só pelo uso."
+  },
+  {
+   "id": "d1-q-38",
+   "topic": "Benefícios da nuvem",
+   "difficulty": "facil",
+   "question": "O que significa \"trabalho pesado indiferenciado\" (undifferentiated heavy lifting)?",
+   "options": [
+    "Programar a lógica de negócio",
+    "Tarefas de infraestrutura que não diferenciam o negócio, como trocar discos e manter racks",
+    "Treinar a equipe de vendas",
+    "Criar campanhas de marketing"
+   ],
+   "answer": 1,
+   "explanation": "A AWS assume esse trabalho para você focar no que diferencia o negócio."
+  },
+  {
+   "id": "d1-q-39",
+   "topic": "Benefícios da nuvem",
+   "difficulty": "dificil",
+   "question": "Quais DUAS afirmações sobre alta disponibilidade na AWS estão corretas?",
+   "options": [
+    "Distribuir a aplicação em várias Availability Zones aumenta a disponibilidade",
+    "Uma única instância grande é altamente disponível por padrão",
+    "Load balancer + Auto Scaling em várias AZs ajuda a manter o serviço no ar",
+    "A AWS garante disponibilidade da sua aplicação sem configuração",
+    "Alta disponibilidade exige comprar hardware próprio"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "explanation": "Disponibilidade depende da sua arquitetura: várias AZs, ELB e Auto Scaling."
+  },
+  {
+   "id": "d1-q-40",
+   "topic": "Benefícios da nuvem",
+   "difficulty": "medio",
+   "question": "Qual vantagem permite a uma empresa criar um ambiente de testes em minutos, testar uma hipótese e apagá-lo no mesmo dia?",
+   "options": [
+    "Agilidade",
+    "Economia de escala",
+    "Soberania",
+    "Compliance"
+   ],
+   "answer": 0,
+   "explanation": "Agilidade: reduzir o tempo e o custo de experimentar."
+  },
+  {
+   "id": "d1-q-41",
+   "topic": "Modelos de serviço e implantação",
+   "difficulty": "medio",
+   "question": "Em qual modelo de serviço o cliente se preocupa APENAS em usar o software e configurar seus dados?",
+   "options": [
+    "IaaS",
+    "PaaS",
+    "SaaS",
+    "Bare metal"
+   ],
+   "answer": 2,
+   "explanation": "Em SaaS o provedor gerencia tudo; o cliente só usa."
+  },
+  {
+   "id": "d1-q-42",
+   "topic": "Modelos de serviço e implantação",
+   "difficulty": "medio",
+   "question": "Uma empresa mantém o ERP no seu datacenter e conecta-o a análises na AWS via Direct Connect. Qual modelo de implantação?",
+   "options": [
+    "Cloud (all-in)",
+    "Híbrido",
+    "On-premises puro",
+    "SaaS"
+   ],
+   "answer": 1,
+   "explanation": "On-prem + nuvem integrados = híbrido."
+  },
+  {
+   "id": "d1-q-43",
+   "topic": "Modelos de serviço e implantação",
+   "difficulty": "medio",
+   "question": "Uma empresa constrói tudo nativamente na AWS, sem datacenter próprio. Qual modelo de implantação?",
+   "options": [
+    "Híbrido",
+    "Cloud (nuvem)",
+    "On-premises",
+    "Colocation"
+   ],
+   "answer": 1,
+   "explanation": "Todas as partes da aplicação na nuvem: modelo cloud."
+  },
+  {
+   "id": "d1-q-44",
+   "topic": "Modelos de serviço e implantação",
+   "difficulty": "dificil",
+   "question": "Quais DOIS serviços são exemplos de PaaS/gerenciado em que a AWS cuida do SO?",
+   "options": [
+    "Amazon EC2",
+    "AWS Elastic Beanstalk",
+    "Amazon RDS",
+    "AWS Outposts",
+    "Instance store"
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "explanation": "Beanstalk e RDS gerenciam a plataforma; no EC2 o SO é seu."
+  },
+  {
+   "id": "d1-q-45",
+   "topic": "Modelos de serviço e implantação",
+   "difficulty": "medio",
+   "question": "Para que serve o AWS Outposts?",
+   "options": [
+    "CDN global",
+    "Rodar infraestrutura e serviços AWS no datacenter do cliente",
+    "Migrar bancos de dados",
+    "Treinar modelos de IA"
+   ],
+   "answer": 1,
+   "explanation": "Outposts estende a AWS para o local do cliente (híbrido)."
+  },
+  {
+   "id": "d1-q-46",
+   "topic": "Well-Architected Framework",
+   "difficulty": "medio",
+   "question": "Uma empresa usa Spot, rightsizing e desliga ambientes de dev à noite. Qual pilar do Well-Architected está aplicando?",
+   "options": [
+    "Otimização de Custos",
+    "Confiabilidade",
+    "Segurança",
+    "Excelência Operacional"
+   ],
+   "answer": 0,
+   "explanation": "Evitar gastos desnecessários é o pilar de Otimização de Custos."
+  },
+  {
+   "id": "d1-q-47",
+   "topic": "Well-Architected Framework",
+   "difficulty": "medio",
+   "question": "Testar procedimentos de recuperação e escalar horizontalmente para evitar ponto único de falha são princípios de qual pilar?",
+   "options": [
+    "Confiabilidade",
+    "Eficiência de Performance",
+    "Otimização de Custos",
+    "Sustentabilidade"
+   ],
+   "answer": 0,
+   "explanation": "Ambos são princípios de design da Confiabilidade."
+  },
+  {
+   "id": "d1-q-48",
+   "topic": "Well-Architected Framework",
+   "difficulty": "medio",
+   "question": "\"Democratizar tecnologias avançadas\" e \"usar arquiteturas serverless\" são princípios de qual pilar?",
+   "options": [
+    "Eficiência de Performance",
+    "Segurança",
+    "Excelência Operacional",
+    "Confiabilidade"
+   ],
+   "answer": 0,
+   "explanation": "Usar serviços gerenciados/serverless e tecnologia avançada como serviço é Eficiência de Performance."
+  },
+  {
+   "id": "d1-q-49",
+   "topic": "Well-Architected Framework",
+   "difficulty": "dificil",
+   "question": "Quais DOIS são princípios de design do pilar de Segurança?",
+   "options": [
+    "Manter pessoas longe dos dados",
+    "Comprar capacidade para o pico",
+    "Preparar-se para eventos de segurança",
+    "Usar só instâncias grandes",
+    "Evitar automação"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "explanation": "Os princípios incluem manter pessoas longe dos dados e preparar-se para incidentes."
+  },
+  {
+   "id": "d1-q-50",
+   "topic": "Well-Architected Framework",
+   "difficulty": "medio",
+   "question": "Um time faz pequenas mudanças frequentes e reversíveis, com runbooks e análise pós-incidente. Qual pilar?",
+   "options": [
+    "Excelência Operacional",
+    "Otimização de Custos",
+    "Sustentabilidade",
+    "Eficiência de Performance"
+   ],
+   "answer": 0,
+   "explanation": "Operar e melhorar continuamente é Excelência Operacional."
+  },
+  {
+   "id": "d1-q-51",
+   "topic": "Well-Architected Framework",
+   "difficulty": "medio",
+   "question": "Qual pilar sugere usar o mínimo de recursos necessários e preferir serviços gerenciados para reduzir o impacto ambiental?",
+   "options": [
+    "Sustentabilidade",
+    "Confiabilidade",
+    "Segurança",
+    "Excelência Operacional"
+   ],
+   "answer": 0,
+   "explanation": "Sustentabilidade foca em reduzir o impacto ambiental das cargas."
+  },
+  {
+   "id": "d1-q-52",
+   "topic": "Migração e CAF",
+   "difficulty": "medio",
+   "question": "Antes de migrar, uma empresa precisa descobrir quais servidores existem on-prem e como eles dependem uns dos outros. Qual serviço?",
+   "options": [
+    "AWS Application Discovery Service",
+    "AWS Artifact",
+    "Amazon Macie",
+    "AWS Backup"
+   ],
+   "answer": 0,
+   "explanation": "Discovery Service coleta inventário e dependências."
+  },
+  {
+   "id": "d1-q-53",
+   "topic": "Migração e CAF",
+   "difficulty": "medio",
+   "question": "Qual serviço ajuda a montar o caso de negócio (custo projetado na AWS) a partir do uso real dos servidores atuais?",
+   "options": [
+    "Migration Evaluator",
+    "AWS Pricing Calculator apenas",
+    "AWS Budgets",
+    "AWS Config"
+   ],
+   "answer": 0,
+   "explanation": "Migration Evaluator analisa o uso real e projeta o TCO."
+  },
+  {
+   "id": "d1-q-54",
+   "topic": "Migração e CAF",
+   "difficulty": "medio",
+   "question": "Qual serviço centraliza o acompanhamento do progresso de várias migrações?",
+   "options": [
+    "AWS Migration Hub",
+    "AWS Control Tower",
+    "Amazon CloudWatch",
+    "AWS Service Catalog"
+   ],
+   "answer": 0,
+   "explanation": "Migration Hub mostra o status das migrações num lugar só."
+  },
+  {
+   "id": "d1-q-55",
+   "topic": "Migração e CAF",
+   "difficulty": "medio",
+   "question": "Uma aplicação legada não traz mais valor e ninguém a usa. Qual dos 7 Rs aplicar?",
+   "options": [
+    "Retire",
+    "Rehost",
+    "Replatform",
+    "Relocate"
+   ],
+   "answer": 0,
+   "explanation": "Retire: desligar o que não é mais necessário."
+  },
+  {
+   "id": "d1-q-56",
+   "topic": "Migração e CAF",
+   "difficulty": "dificil",
+   "question": "Uma empresa quer migrar para microsserviços em contêineres para ganhar escala e agilidade, aceitando reescrever o código. Qual estratégia?",
+   "options": [
+    "Rehost",
+    "Refactor / re-architect",
+    "Retain",
+    "Repurchase"
+   ],
+   "answer": 1,
+   "explanation": "Mudar a arquitetura e o código é refactor."
+  },
+  {
+   "id": "d1-q-57",
+   "topic": "Migração e CAF",
+   "difficulty": "medio",
+   "question": "Qual dos benefícios abaixo é citado pela AWS para o uso do CAF?",
+   "options": [
+    "Garantir compliance automática",
+    "Reduzir o risco de negócio",
+    "Eliminar a necessidade de treinamento",
+    "Dispensar segurança"
+   ],
+   "answer": 1,
+   "explanation": "Os benefícios do CAF: menos risco, ESG, receita, eficiência operacional."
+  },
+  {
+   "id": "d1-q-58",
+   "topic": "Migração e CAF",
+   "difficulty": "medio",
+   "question": "Qual perspectiva do AWS CAF trata de cultura organizacional, treinamento e gestão de mudança?",
+   "options": [
+    "People",
+    "Platform",
+    "Operations",
+    "Security"
+   ],
+   "answer": 0,
+   "explanation": "People cuida de pessoas, cultura e habilidades."
+  },
+  {
+   "id": "d1-q-59",
+   "topic": "Migração e CAF",
+   "difficulty": "dificil",
+   "question": "Quais DUAS ferramentas transferem dados para a AWS?",
+   "options": [
+    "AWS DataSync",
+    "AWS Snowball Edge",
+    "AWS Artifact",
+    "Amazon Inspector",
+    "AWS Budgets"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explanation": "DataSync (online) e Snowball (offline) movem dados."
+  },
+  {
+   "id": "d1-q-60",
+   "topic": "Migração e CAF",
+   "difficulty": "medio",
+   "question": "Uma empresa quer manter servidores replicados continuamente na AWS para recuperar rapidamente em caso de desastre no datacenter. Qual serviço?",
+   "options": [
+    "AWS Elastic Disaster Recovery",
+    "AWS Artifact",
+    "Amazon Athena",
+    "AWS Service Catalog"
+   ],
+   "answer": 0,
+   "explanation": "Elastic Disaster Recovery replica servidores e faz recuperação na AWS."
+  },
+  {
+   "id": "d1-q-61",
+   "topic": "Economia da nuvem",
+   "difficulty": "medio",
+   "question": "Qual serviço ajuda a controlar o uso de licenças Oracle e Microsoft para não violar contratos?",
+   "options": [
+    "AWS License Manager",
+    "AWS Artifact",
+    "AWS Secrets Manager",
+    "AWS KMS"
+   ],
+   "answer": 0,
+   "explanation": "License Manager rastreia e aplica regras de licenças."
+  },
+  {
+   "id": "d1-q-62",
+   "topic": "Economia da nuvem",
+   "difficulty": "medio",
+   "question": "Ao migrar, qual custo DEIXA de existir para a empresa?",
+   "options": [
+    "Custo do código da aplicação",
+    "Refrigeração e energia do datacenter próprio",
+    "Custo de treinamento da equipe",
+    "Custo de licenças de SaaS"
+   ],
+   "answer": 1,
+   "explanation": "Energia, refrigeração e espaço físico passam a ser problema da AWS."
+  },
+  {
+   "id": "d1-q-63",
+   "topic": "Economia da nuvem",
+   "difficulty": "medio",
+   "question": "Por que serviços gerenciados como RDS reduzem o custo total?",
+   "options": [
+    "São sempre mais baratos por hora",
+    "Eliminam tarefas como patch, backup e configuração de alta disponibilidade",
+    "Não cobram armazenamento",
+    "Dispensam qualquer configuração de segurança"
+   ],
+   "answer": 1,
+   "explanation": "Menos trabalho operacional = menor TCO, mesmo que a hora pareça mais cara."
+  },
+  {
+   "id": "d1-q-64",
+   "topic": "Economia da nuvem",
+   "difficulty": "dificil",
+   "question": "Quais DUAS opções mostram economia ao usar automação na AWS?",
+   "options": [
+    "CloudFormation recriando ambientes iguais sem trabalho manual",
+    "Comprar mais servidores físicos",
+    "Auto Scaling desligando instâncias quando a demanda cai",
+    "Manter instâncias ligadas 24/7 por precaução",
+    "Usar só o console para cada mudança"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "explanation": "IaC e escala automática reduzem trabalho e desperdício."
+  },
+  {
+   "id": "d1-q-65",
+   "topic": "Economia da nuvem",
+   "difficulty": "medio",
+   "question": "Qual dos itens abaixo é um custo de CapEx típico de um datacenter próprio?",
+   "options": [
+    "Compra de servidores e storage",
+    "Conta mensal de uma instância On-Demand",
+    "Taxa de transferência de dados",
+    "Assinatura SaaS"
+   ],
+   "answer": 0,
+   "explanation": "Compra antecipada de ativos físicos é CapEx."
+  },
+  {
+   "id": "d1-q-66",
+   "topic": "Economia da nuvem",
+   "difficulty": "medio",
+   "question": "Uma empresa quer usar suas licenças de Windows Server já pagas em instâncias com núcleos físicos dedicados. Qual combinação?",
+   "options": [
+    "BYOL + Dedicated Hosts",
+    "License-included + Spot",
+    "SaaS + Lambda",
+    "BYOL + S3"
+   ],
+   "answer": 0,
+   "explanation": "Algumas licenças exigem hardware dedicado: Dedicated Hosts."
+  },
+  {
+   "id": "d1-q-67",
+   "topic": "Benefícios da nuvem",
+   "difficulty": "medio",
+   "question": "Qual opção descreve o \"valor\" de ir global em minutos?",
+   "options": [
+    "Implantar a aplicação em várias Regiões perto dos usuários sem construir datacenters",
+    "Ter um único datacenter maior",
+    "Aumentar o tamanho da instância",
+    "Pagar adiantado"
+   ],
+   "answer": 0,
+   "explanation": "Regiões no mundo todo permitem baixa latência sem investimento físico."
+  },
+  {
+   "id": "d1-q-68",
+   "topic": "Modelos de serviço e implantação",
+   "difficulty": "facil",
+   "question": "Amazon RDS é melhor classificado como:",
+   "options": [
+    "IaaS",
+    "Serviço gerenciado (PaaS)",
+    "SaaS",
+    "On-premises"
+   ],
+   "answer": 1,
+   "explanation": "RDS gerencia SO, motor e backups: plataforma gerenciada."
+  },
+  {
+   "id": "d1-q-69",
+   "topic": "Well-Architected Framework",
+   "difficulty": "facil",
+   "question": "Qual pilar trata de proteger dados, sistemas e ativos?",
+   "options": [
+    "Segurança",
+    "Confiabilidade",
+    "Sustentabilidade",
+    "Otimização de Custos"
+   ],
+   "answer": 0,
+   "explanation": "O pilar de Segurança."
+  }
+ ]
+}

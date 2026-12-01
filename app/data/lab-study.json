@@ -1,0 +1,115 @@
+{
+ "level": "Laboratórios",
+ "sections": [
+  {
+   "title": "Lab 0 · Antes de começar",
+   "blocks": [
+    {
+     "list": [
+      "Crie uma conta só para estudo. Nunca use a conta da empresa.",
+      "MFA no root e alerta de gasto ANTES de qualquer outra coisa.",
+      "Use a Região us-east-1 (mais barata) ou sa-east-1, sempre a mesma."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Lab 1 · Protegendo a identidade",
+   "blocks": [
+    {
+     "list": [
+      "MFA no root, usuário de dia a dia pelo IAM Identity Center, password policy e credential report.",
+      "Liga com: Domínio 2 (IAM, root, MFA, least privilege)."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Lab 2 · Alarme de custo",
+   "blocks": [
+    {
+     "list": [
+      "Zero spend budget, budget mensal de US$ 5 e Cost Anomaly Detection.",
+      "Liga com: Domínio 4 (Budgets, Cost Explorer, anomalias) e com segurança (cryptojacking)."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Lab 3 · CloudTrail multi-região",
+   "blocks": [
+    {
+     "list": [
+      "Trail de todas as Regiões, com validação de integridade, gravando num bucket S3.",
+      "Liga com: Domínio 2 (auditoria, quem fez o quê)."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Lab 4 · GuardDuty e alerta por e-mail",
+   "blocks": [
+    {
+     "list": [
+      "Ativar GuardDuty, gerar achados de exemplo e mandar alerta por e-mail com EventBridge + SNS.",
+      "Liga com: Domínio 2 (detecção) e Domínio 3 (EventBridge, SNS)."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Lab 5 · Bucket S3 blindado",
+   "blocks": [
+    {
+     "list": [
+      "Block Public Access, criptografia, versionamento, lifecycle para Glacier e Access Analyzer.",
+      "Liga com: Domínio 2 (proteção de dados) e Domínio 3 (classes do S3)."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Lab 6 · EC2 sem porta 22",
+   "blocks": [
+    {
+     "list": [
+      "Instância com IMDSv2, role do Systems Manager e acesso pelo Session Manager, sem SSH.",
+      "Liga com: Domínio 3 (EC2, Systems Manager) e Domínio 2 (Security Groups, roles)."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Lab 7 · Simulando uma chave vazada",
+   "blocks": [
+    {
+     "list": [
+      "Criar um usuário de teste com acesso somente leitura, usar a chave, investigar no CloudTrail e conter.",
+      "Liga com: Domínio 2 (IAM, CloudTrail, resposta a incidente)."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Lab 8 · Postura: Security Hub CSPM e Trusted Advisor",
+   "blocks": [
+    {
+     "list": [
+      "Ativar o padrão AWS Foundational Security Best Practices e ver as checagens; comparar com o Trusted Advisor.",
+      "Liga com: Domínio 2 (governança) e Domínio 4 (Trusted Advisor)."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Lab 9 · Limpeza final",
+   "blocks": [
+    {
+     "list": [
+      "Checklist para zerar custos quando terminar os labs."
+     ]
+    }
+   ]
+  }
+ ]
+}

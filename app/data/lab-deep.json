@@ -1,0 +1,406 @@
+{
+ "level": "Laboratórios",
+ "sections": [
+  {
+   "title": "Lab 0 · Antes de começar",
+   "blocks": [
+    {
+     "p": "<b>Objetivo:</b> Preparar uma conta de laboratório segura e barata."
+    },
+    {
+     "p": "<b>Custo:</b> zero, se seguir os passos e fizer a limpeza de cada lab. Contas criadas desde jul/2025 recebem créditos do Free Tier por 6 meses; confira em aws.amazon.com/free."
+    },
+    {
+     "h": "Passo a passo (console)",
+     "list": [
+      "Crie a conta AWS com um e-mail só para estudo (ex.: seuemail+awslab@...).",
+      "Entre como root e ative o <b>MFA</b> (app autenticador ou chave de segurança).",
+      "Escolha uma Região fixa para todos os labs (canto superior direito do console).",
+      "Abra o <b>CloudShell</b> (ícone de terminal no topo do console): já vem com a AWS CLI autenticada."
+     ]
+    },
+    {
+     "h": "Pela AWS CLI (CloudShell)",
+     "code": "aws sts get-caller-identity\naws configure list"
+    },
+    {
+     "h": "Como verificar",
+     "list": [
+      "get-caller-identity mostra o ID da conta e o ARN de quem está logado."
+     ]
+    },
+    {
+     "tip": "Root: MFA, sem access keys, só para tarefas que exigem root. CloudShell = terminal no navegador já autenticado."
+    },
+    {
+     "clean": "nada a limpar."
+    }
+   ]
+  },
+  {
+   "title": "Lab 1 · Protegendo a identidade",
+   "blocks": [
+    {
+     "p": "<b>Objetivo:</b> Parar de usar o root e ter um login próprio com least privilege."
+    },
+    {
+     "p": "<b>Custo:</b> grátis (IAM e Identity Center não cobram)."
+    },
+    {
+     "h": "Passo a passo (console)",
+     "list": [
+      "Console → <b>IAM Identity Center</b> → Enable (cria a instância da organização).",
+      "Crie um usuário (seu nome) e um grupo <b>Admins</b>; atribua o permission set <b>AdministratorAccess</b> à sua conta.",
+      "Faça login pelo <b>AWS access portal</b> (URL que aparece no Identity Center) e ative MFA para esse usuário.",
+      "IAM → Account settings → configure a <b>password policy</b>.",
+      "IAM → <b>Credential report</b> → baixe e veja: root com MFA, sem access keys."
+     ]
+    },
+    {
+     "h": "Pela AWS CLI (CloudShell)",
+     "code": "aws iam get-account-summary\naws iam generate-credential-report\naws iam get-credential-report --query Content --output text | base64 -d | cut -d, -f1,4,8,9"
+    },
+    {
+     "h": "Como verificar",
+     "list": [
+      "No credential report, a linha &lt;root_account&gt; mostra mfa_active=true e access_key_1_active=false."
+     ]
+    },
+    {
+     "red": "Contas sem MFA no root são tomadas por phishing ou senha vazada, e o root não pode ser limitado por IAM.",
+     "blue": "Root guardado com MFA, ninguém usa no dia a dia; alerta (EventBridge) para qualquer login de root."
+    },
+    {
+     "tip": "Identity Center = SSO com credenciais temporárias. Credential report = auditoria de senhas, MFA e chaves."
+    },
+    {
+     "clean": "mantenha (é sua base para os outros labs). A partir daqui, use o login do Identity Center, não o root."
+    }
+   ]
+  },
+  {
+   "title": "Lab 2 · Alarme de custo",
+   "blocks": [
+    {
+     "p": "<b>Objetivo:</b> Ser avisado por e-mail se qualquer centavo for gasto, e detectar gasto anormal."
+    },
+    {
+     "p": "<b>Custo:</b> grátis (budgets de monitoramento e Cost Anomaly Detection não cobram)."
+    },
+    {
+     "h": "Passo a passo (console)",
+     "list": [
+      "Billing and Cost Management → <b>Budgets</b> → Create budget → template <b>Zero spend budget</b> → seu e-mail.",
+      "Crie outro: <b>Monthly cost budget</b> de US$ 5 com alerta em 80% do previsto (forecasted).",
+      "Billing → <b>Cost Anomaly Detection</b> → crie um monitor de serviços AWS com alerta por e-mail.",
+      "Billing → <b>Cost Explorer</b>: habilite e veja o gasto por serviço (pode levar 24 h para aparecer)."
+     ]
+    },
+    {
+     "h": "Pela AWS CLI (CloudShell)",
+     "code": "aws budgets describe-budgets --account-id $(aws sts get-caller-identity --query Account --output text)\naws ce get-cost-and-usage --time-period Start=$(date -d \"$(date +%Y-%m-01)\" +%F),End=$(date -d tomorrow +%F) --granularity MONTHLY --metrics UnblendedCost --group-by Type=DIMENSION,Key=SERVICE"
+    },
+    {
+     "h": "Como verificar",
+     "list": [
+      "Os dois budgets aparecem em describe-budgets.",
+      "Você recebe o e-mail de confirmação do monitor de anomalias."
+     ]
+    },
+    {
+     "red": "Credencial roubada → instâncias GPU em Região que você não usa → fatura de milhares de dólares em horas.",
+     "blue": "Zero spend budget + Anomaly Detection funcionam como alarme de incidente."
+    },
+    {
+     "tip": "Budgets = alerta de limite (real ou previsto). Cost Explorer = análise. Pricing Calculator = estimativa antes. Anomaly Detection = ML."
+    },
+    {
+     "clean": "mantenha os budgets ligados enquanto a conta existir."
+    }
+   ]
+  },
+  {
+   "title": "Lab 3 · CloudTrail multi-região",
+   "blocks": [
+    {
+     "p": "<b>Objetivo:</b> Ter auditoria de todas as chamadas de API e saber consultá-la."
+    },
+    {
+     "p": "<b>Custo:</b> a primeira cópia dos eventos de gerenciamento é grátis; paga só o S3 (centavos)."
+    },
+    {
+     "h": "Passo a passo (console)",
+     "list": [
+      "CloudTrail → <b>Event history</b>: veja os últimos 90 dias de eventos, mesmo sem trail criado.",
+      "CloudTrail → Create trail → nome <b>lab-trail</b> → bucket novo → marque <b>Log file validation</b> (o trail do console já é multi-região).",
+      "Faça algumas ações (crie e apague um bucket) e procure-as no Event history filtrando por Event name.",
+      "Abra o bucket do trail e veja a estrutura AWSLogs/&lt;conta&gt;/CloudTrail/&lt;região&gt;/AAAA/MM/DD."
+     ]
+    },
+    {
+     "h": "Pela AWS CLI (CloudShell)",
+     "code": "aws cloudtrail describe-trails\naws cloudtrail get-trail-status --name lab-trail\naws cloudtrail lookup-events --lookup-attributes AttributeKey=EventName,AttributeValue=CreateBucket --max-results 5"
+    },
+    {
+     "h": "Como verificar",
+     "list": [
+      "get-trail-status mostra IsLogging: true.",
+      "lookup-events retorna o CreateBucket com seu usuário e IP."
+     ]
+    },
+    {
+     "red": "Atacante roda StopLogging/DeleteTrail logo depois de entrar.",
+     "blue": "Alerta para StopLogging; logs em conta separada; validação de integridade para provar que não foram alterados."
+    },
+    {
+     "tip": "CloudTrail = quem/qual API/quando/de onde. Event history guarda 90 dias de eventos de gerenciamento sem configurar nada."
+    },
+    {
+     "clean": "pode manter o trail (custo mínimo). Se apagar: delete o trail e esvazie/apague o bucket."
+    }
+   ]
+  },
+  {
+   "title": "Lab 4 · GuardDuty e alerta por e-mail",
+   "blocks": [
+    {
+     "p": "<b>Objetivo:</b> Ver como é um achado de ameaça e automatizar o aviso."
+    },
+    {
+     "p": "<b>Custo:</b> GuardDuty tem 30 dias de teste grátis. Desative depois para não ser cobrado. SNS por e-mail é praticamente grátis nesse volume."
+    },
+    {
+     "h": "Passo a passo (console)",
+     "list": [
+      "GuardDuty → Get started → <b>Enable GuardDuty</b>.",
+      "Settings → <b>Generate sample findings</b>. Abra alguns: veja tipo, severidade, recurso e recomendação.",
+      "SNS → Create topic <b>alertas-seguranca</b> → subscription por e-mail → confirme no e-mail.",
+      "EventBridge → Rules → Create rule → event pattern: source <b>aws.guardduty</b>, detail-type <b>GuardDuty Finding</b> → target: o tópico SNS.",
+      "Gere os sample findings de novo e veja os e-mails chegarem."
+     ]
+    },
+    {
+     "h": "Pela AWS CLI (CloudShell)",
+     "code": "aws guardduty list-detectors\nDET=$(aws guardduty list-detectors --query 'DetectorIds[0]' --output text)\naws guardduty create-sample-findings --detector-id $DET\naws guardduty list-findings --detector-id $DET --max-results 5"
+    },
+    {
+     "h": "Como verificar",
+     "list": [
+      "list-findings retorna IDs; os e-mails do SNS chegam em poucos minutos."
+     ]
+    },
+    {
+     "blue": "Esse é o esqueleto de uma resposta automatizada: achado → EventBridge → SNS/Lambda (ex.: isolar a instância trocando o Security Group)."
+    },
+    {
+     "tip": "GuardDuty = ameaça (ML sobre CloudTrail, Flow Logs, DNS). EventBridge reage a eventos; SNS notifica vários assinantes."
+    },
+    {
+     "clean": "GuardDuty → Settings → <b>Disable</b> (ou Suspend) antes de acabar o teste; apague a regra do EventBridge e o tópico SNS."
+    }
+   ]
+  },
+  {
+   "title": "Lab 5 · Bucket S3 blindado",
+   "blocks": [
+    {
+     "p": "<b>Objetivo:</b> Criar um bucket que não vaza e entender versionamento e lifecycle."
+    },
+    {
+     "p": "<b>Custo:</b> centavos (poucos KB armazenados)."
+    },
+    {
+     "h": "Passo a passo (console)",
+     "list": [
+      "S3 → Create bucket (nome único) → mantenha <b>Block all public access</b> ligado.",
+      "Confirme a criptografia padrão (SSE-S3) e ative <b>Bucket Versioning</b>.",
+      "Envie um arquivo, envie de novo com conteúdo diferente e veja as duas versões (Show versions). Apague e veja o delete marker.",
+      "Management → <b>Lifecycle rule</b>: mover para Glacier Flexible Retrieval após 30 dias e expirar versões antigas após 90.",
+      "Tente abrir a URL do objeto no navegador: <b>AccessDenied</b> (como deve ser).",
+      "IAM → <b>Access Analyzer</b> → crie um analyzer da conta e veja se algo está compartilhado para fora."
+     ]
+    },
+    {
+     "h": "Pela AWS CLI (CloudShell)",
+     "code": "B=lab-s3-$(date +%s)\naws s3 mb s3://$B\naws s3api put-bucket-versioning --bucket $B --versioning-configuration Status=Enabled\necho v1 > a.txt && aws s3 cp a.txt s3://$B/\necho v2 > a.txt && aws s3 cp a.txt s3://$B/\naws s3api list-object-versions --bucket $B --query 'Versions[].VersionId'\naws s3api get-public-access-block --bucket $B"
+    },
+    {
+     "h": "Como verificar",
+     "list": [
+      "list-object-versions mostra 2 versões.",
+      "get-public-access-block mostra as 4 opções true."
+     ]
+    },
+    {
+     "red": "Bucket público e snapshot público são os vazamentos mais comuns em nuvem.",
+     "blue": "Block Public Access na conta inteira + Object Lock para backups."
+    },
+    {
+     "tip": "Block Public Access, versionamento/MFA Delete, Object Lock (WORM), lifecycle entre classes. Macie acha PII; Access Analyzer acha acesso externo."
+    },
+    {
+     "clean": "apague todas as versões e o bucket: <code>aws s3 rm s3://$B --recursive</code> não apaga versões; use o console (Empty bucket) e depois Delete."
+    }
+   ]
+  },
+  {
+   "title": "Lab 6 · EC2 sem porta 22",
+   "blocks": [
+    {
+     "p": "<b>Objetivo:</b> Administrar um servidor sem abrir porta nem usar chave SSH."
+    },
+    {
+     "p": "<b>Custo:</b> instância pequena (t3.micro/t4g.micro) por 1 hora: centavos ou coberto pelos créditos. <b>Termine no fim.</b>"
+    },
+    {
+     "h": "Passo a passo (console)",
+     "list": [
+      "IAM → Roles → Create role → EC2 → policy <b>AmazonSSMManagedInstanceCore</b> → nome <b>lab-ssm-role</b>.",
+      "EC2 → Launch instance → Amazon Linux → t3.micro → <b>sem key pair</b> → Security Group <b>sem nenhuma regra de entrada</b>.",
+      "Advanced details → IAM instance profile: lab-ssm-role; Metadata version: <b>V2 only (token required)</b>.",
+      "Aguarde 2–3 min → Connect → <b>Session Manager</b> → Connect. Rode <code>whoami</code> e <code>curl http://169.254.169.254/latest/meta-data/</code> (falha sem token: é o IMDSv2 protegendo).",
+      "Veja no CloudTrail o evento <b>StartSession</b>."
+     ]
+    },
+    {
+     "h": "Pela AWS CLI (CloudShell)",
+     "code": "aws ssm describe-instance-information --query 'InstanceInformationList[].{id:InstanceId,ping:PingStatus}'\naws ec2 describe-instances --query 'Reservations[].Instances[].{id:InstanceId,imds:MetadataOptions.HttpTokens,state:State.Name}'"
+    },
+    {
+     "h": "Como verificar",
+     "list": [
+      "describe-instance-information mostra a instância Online.",
+      "HttpTokens = required (IMDSv2)."
+     ]
+    },
+    {
+     "red": "SSRF + IMDSv1 permite roubar as credenciais da role da instância.",
+     "blue": "IMDSv2 obrigatório + role mínima + sem portas de entrada."
+    },
+    {
+     "tip": "Session Manager: acesso sem porta 22, auditado. Roles em EC2 (instance profile) em vez de access keys. SG é stateful e só permite."
+    },
+    {
+     "clean": "EC2 → <b>Terminate instance</b>. Apague a role se não for usar mais."
+    }
+   ]
+  },
+  {
+   "title": "Lab 7 · Simulando uma chave vazada",
+   "blocks": [
+    {
+     "p": "<b>Objetivo:</b> Praticar o ciclo de resposta: detectar → conter → investigar → erradicar."
+    },
+    {
+     "p": "<b>Custo:</b> grátis. <b>Nunca publique a chave em lugar nenhum</b>; o \"vazamento\" é só simulado no CloudShell."
+    },
+    {
+     "h": "Passo a passo (console)",
+     "list": [
+      "IAM → Users → Create user <b>lab-vazado</b> (sem acesso ao console) → policy <b>ReadOnlyAccess</b>.",
+      "Security credentials → Create access key (CLI) → copie as chaves (só para este lab).",
+      "No CloudShell, configure um perfil separado com essas chaves e faça reconhecimento como um atacante faria.",
+      "CloudTrail → Event history → filtre por User name = lab-vazado: veja o IP, os eventos e o horário.",
+      "Contenha: <b>inative</b> a access key. Rode de novo o comando e veja o AccessDenied/InvalidClientTokenId.",
+      "Erradique: apague a chave e o usuário."
+     ]
+    },
+    {
+     "h": "Pela AWS CLI (CloudShell)",
+     "code": "aws configure --profile vazado      # cole as chaves do lab-vazado\naws sts get-caller-identity --profile vazado\naws s3 ls --profile vazado\naws ec2 describe-instances --profile vazado --query 'Reservations[].Instances[].InstanceId'\n# como admin:\naws cloudtrail lookup-events --lookup-attributes AttributeKey=Username,AttributeValue=lab-vazado --max-results 10\naws iam list-access-keys --user-name lab-vazado\naws iam update-access-key --user-name lab-vazado --access-key-id AKIA... --status Inactive\naws sts get-caller-identity --profile vazado   # agora falha"
+    },
+    {
+     "h": "Como verificar",
+     "list": [
+      "O CloudTrail mostra GetCallerIdentity, ListBuckets e DescribeInstances do lab-vazado.",
+      "Depois de inativar, o perfil vazado recebe erro."
+     ]
+    },
+    {
+     "red": "É exatamente a sequência de um atacante com chave roubada: quem sou eu → o que existe → o que dá para levar.",
+     "blue": "Se o GuardDuty estiver ligado, ele pode gerar achados sobre esse uso anômalo: compare com o que você viu no CloudTrail."
+    },
+    {
+     "tip": "Ordem de resposta: conter (inativar) → escopo (CloudTrail) → erradicar → recuperar → lições aprendidas. Prefira roles a access keys."
+    },
+    {
+     "clean": "apague a access key e o usuário lab-vazado; rode <code>aws configure --profile vazado</code> e limpe, ou apague a seção [vazado] de ~/.aws/credentials."
+    }
+   ]
+  },
+  {
+   "title": "Lab 8 · Postura: Security Hub CSPM e Trusted Advisor",
+   "blocks": [
+    {
+     "p": "<b>Objetivo:</b> Ver a nota de segurança da conta e o que corrigir primeiro."
+    },
+    {
+     "p": "<b>Custo:</b> Security Hub tem 30 dias de teste grátis; depende do AWS Config ligado (cobrado por item gravado). Desative ao terminar."
+    },
+    {
+     "h": "Passo a passo (console)",
+     "list": [
+      "Security Hub → ative com o padrão <b>AWS Foundational Security Best Practices</b> (ele pede para ligar o AWS Config).",
+      "Aguarde algumas horas e veja o <b>security score</b> e os controles que falharam (ex.: root com MFA, CloudTrail, bucket logging).",
+      "Trusted Advisor → Security: veja as checagens disponíveis no seu plano (Basic tem as checagens core).",
+      "Corrija 1 ou 2 itens e veja o controle passar na próxima avaliação."
+     ]
+    },
+    {
+     "h": "Pela AWS CLI (CloudShell)",
+     "code": "aws securityhub get-enabled-standards\naws securityhub get-findings --filters '{\"ComplianceStatus\":[{\"Value\":\"FAILED\",\"Comparison\":\"EQUALS\"}]}' --max-items 5 --query 'Findings[].Title'"
+    },
+    {
+     "h": "Como verificar",
+     "list": [
+      "Aparecem controles PASSED e FAILED com o motivo."
+     ]
+    },
+    {
+     "tip": "Security Hub CSPM = checagens de padrões (FSBP, CIS, PCI). Trusted Advisor = recomendações de segurança, custo, performance, limites. Config = base para as regras."
+    },
+    {
+     "clean": "Security Hub → Settings → <b>Disable</b>; AWS Config → pare o recorder e apague o delivery channel se não for usar."
+    }
+   ]
+  },
+  {
+   "title": "Lab 9 · Limpeza final",
+   "blocks": [
+    {
+     "p": "<b>Objetivo:</b> Não pagar nada depois dos estudos."
+    },
+    {
+     "p": "<b>Custo:</b> —"
+    },
+    {
+     "h": "Passo a passo (console)",
+     "list": [
+      "EC2: nenhuma instância running; apague volumes EBS soltos, snapshots e Elastic IPs não associados.",
+      "S3: esvazie e apague os buckets dos labs (mantenha o do CloudTrail só se o trail ficar).",
+      "GuardDuty, Security Hub e AWS Config: desativados.",
+      "NAT gateways (se criou algum): apagados, pois cobram por hora.",
+      "Billing → <b>Bills</b> do mês: confira que está zerado (ou só centavos).",
+      "Mantenha: MFA no root, usuário do Identity Center, budgets."
+     ]
+    },
+    {
+     "h": "Pela AWS CLI (CloudShell)",
+     "code": "aws ec2 describe-instances --filters Name=instance-state-name,Values=running --query 'Reservations[].Instances[].InstanceId'\naws ec2 describe-addresses --query 'Addresses[?AssociationId==null].PublicIp'\naws ec2 describe-volumes --filters Name=status,Values=available --query 'Volumes[].VolumeId'\naws s3 ls"
+    },
+    {
+     "h": "Como verificar",
+     "list": [
+      "Todos os comandos retornam listas vazias (exceto buckets que você decidiu manter)."
+     ]
+    },
+    {
+     "tip": "Elastic IP sem uso, NAT gateway e volumes EBS soltos são as \"cobranças surpresa\" clássicas."
+    },
+    {
+     "clean": "esta é a limpeza :)"
+    }
+   ]
+  }
+ ]
+}

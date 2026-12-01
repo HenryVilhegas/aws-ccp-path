@@ -1,0 +1,2039 @@
+{
+ "level": "Domínio 3",
+ "name": "3 · Tecnologia e Serviços",
+ "description": "Domínio 3 (34%): infraestrutura global, formas de implantação, computação, storage, bancos de dados, redes, IA/analytics e integração.",
+ "flashcards": [
+  {
+   "id": "d3-fc-1",
+   "topic": "Infraestrutura global",
+   "front": "Região x AZ",
+   "back": "Região: área geográfica com várias AZs. AZ: um ou mais datacenters isolados dentro da Região."
+  },
+  {
+   "id": "d3-fc-2",
+   "topic": "Infraestrutura global",
+   "front": "4 fatores para escolher Região",
+   "back": "Compliance/soberania, proximidade (latência), serviços disponíveis, preço."
+  },
+  {
+   "id": "d3-fc-3",
+   "topic": "Infraestrutura global",
+   "front": "Edge location",
+   "back": "Ponto de presença usado por CloudFront, Route 53 e Global Accelerator."
+  },
+  {
+   "id": "d3-fc-4",
+   "topic": "Infraestrutura global",
+   "front": "Local Zones x Wavelength",
+   "back": "Local Zone: AWS numa cidade grande. Wavelength: AWS dentro da rede 5G da operadora."
+  },
+  {
+   "id": "d3-fc-5",
+   "topic": "Implantação e operação",
+   "front": "AWS CloudFormation",
+   "back": "Infraestrutura como código com templates JSON/YAML (stacks)."
+  },
+  {
+   "id": "d3-fc-6",
+   "topic": "Implantação e operação",
+   "front": "AWS Systems Manager Session Manager",
+   "back": "Acesso shell a instâncias sem SSH/porta 22 aberta, com log."
+  },
+  {
+   "id": "d3-fc-7",
+   "topic": "Implantação e operação",
+   "front": "AWS CloudShell",
+   "back": "Terminal no navegador, já autenticado com suas credenciais."
+  },
+  {
+   "id": "d3-fc-8",
+   "topic": "Computação",
+   "front": "Lambda: limite de execução",
+   "back": "Até 15 minutos por invocação."
+  },
+  {
+   "id": "d3-fc-9",
+   "topic": "Computação",
+   "front": "AWS Fargate",
+   "back": "Executa contêineres sem gerenciar servidores (ECS/EKS)."
+  },
+  {
+   "id": "d3-fc-10",
+   "topic": "Computação",
+   "front": "ECS x EKS",
+   "back": "ECS: orquestrador da AWS. EKS: Kubernetes gerenciado."
+  },
+  {
+   "id": "d3-fc-11",
+   "topic": "Computação",
+   "front": "ALB x NLB",
+   "back": "ALB: camada 7 (HTTP, roteia por caminho/host). NLB: camada 4 (TCP/UDP, altíssima performance)."
+  },
+  {
+   "id": "d3-fc-12",
+   "topic": "Computação",
+   "front": "EC2 Auto Scaling",
+   "back": "Ajusta o número de instâncias pela demanda e substitui instâncias com falha."
+  },
+  {
+   "id": "d3-fc-13",
+   "topic": "Computação",
+   "front": "Amazon Lightsail",
+   "back": "VPS simples com preço mensal fixo, para projetos pequenos."
+  },
+  {
+   "id": "d3-fc-14",
+   "topic": "Armazenamento",
+   "front": "S3 x EBS x EFS",
+   "back": "S3: objeto. EBS: bloco de UMA instância (mesma AZ). EFS: arquivo NFS compartilhado entre muitas instâncias."
+  },
+  {
+   "id": "d3-fc-15",
+   "topic": "Armazenamento",
+   "front": "Instance store",
+   "back": "Disco local temporário: dados somem ao parar/terminar a instância."
+  },
+  {
+   "id": "d3-fc-16",
+   "topic": "Armazenamento",
+   "front": "S3 Glacier Deep Archive",
+   "back": "Classe mais barata; recuperação em até 12–48 horas."
+  },
+  {
+   "id": "d3-fc-17",
+   "topic": "Armazenamento",
+   "front": "S3 Intelligent-Tiering",
+   "back": "Move objetos entre camadas automaticamente quando o padrão de acesso muda."
+  },
+  {
+   "id": "d3-fc-18",
+   "topic": "Armazenamento",
+   "front": "AWS Storage Gateway",
+   "back": "Liga storage on-premises ao armazenamento da AWS (File, Volume, Tape)."
+  },
+  {
+   "id": "d3-fc-19",
+   "topic": "Armazenamento",
+   "front": "Amazon FSx for Windows File Server",
+   "back": "Compartilhamento de arquivos SMB integrado ao Active Directory."
+  },
+  {
+   "id": "d3-fc-20",
+   "topic": "Bancos de dados",
+   "front": "RDS Multi-AZ x Read Replica",
+   "back": "Multi-AZ: disponibilidade (failover). Read replica: escala de leitura."
+  },
+  {
+   "id": "d3-fc-21",
+   "topic": "Bancos de dados",
+   "front": "Amazon DynamoDB",
+   "back": "NoSQL chave-valor serverless, latência de milissegundos em qualquer escala."
+  },
+  {
+   "id": "d3-fc-22",
+   "topic": "Bancos de dados",
+   "front": "Amazon Redshift",
+   "back": "Data warehouse para analytics em petabytes."
+  },
+  {
+   "id": "d3-fc-23",
+   "topic": "Bancos de dados",
+   "front": "Amazon Aurora",
+   "back": "Relacional compatível com MySQL/PostgreSQL, alta performance, storage replicado em 3 AZs."
+  },
+  {
+   "id": "d3-fc-24",
+   "topic": "Bancos de dados",
+   "front": "Amazon ElastiCache",
+   "back": "Cache em memória (Redis/Valkey, Memcached) para reduzir latência."
+  },
+  {
+   "id": "d3-fc-25",
+   "topic": "Bancos de dados",
+   "front": "Amazon Neptune",
+   "back": "Banco de grafos."
+  },
+  {
+   "id": "d3-fc-26",
+   "topic": "Redes e entrega de conteúdo",
+   "front": "Subnet pública x privada",
+   "back": "Pública tem rota para o Internet Gateway. Privada não; sai pela NAT gateway."
+  },
+  {
+   "id": "d3-fc-27",
+   "topic": "Redes e entrega de conteúdo",
+   "front": "NAT gateway",
+   "back": "Permite que instâncias em subnet privada acessem a internet, sem receber conexões de entrada."
+  },
+  {
+   "id": "d3-fc-28",
+   "topic": "Redes e entrega de conteúdo",
+   "front": "Direct Connect x Site-to-Site VPN",
+   "back": "Direct Connect: link dedicado privado. VPN: túnel IPsec pela internet, rápido de criar."
+  },
+  {
+   "id": "d3-fc-29",
+   "topic": "Redes e entrega de conteúdo",
+   "front": "Amazon CloudFront",
+   "back": "CDN: cache de conteúdo nas edge locations."
+  },
+  {
+   "id": "d3-fc-30",
+   "topic": "Redes e entrega de conteúdo",
+   "front": "AWS Global Accelerator",
+   "back": "IPs anycast estáticos; leva o tráfego pela rede da AWS (sem cache)."
+  },
+  {
+   "id": "d3-fc-31",
+   "topic": "Redes e entrega de conteúdo",
+   "front": "Amazon Route 53",
+   "back": "DNS gerenciado, registro de domínios, health checks e políticas de roteamento."
+  },
+  {
+   "id": "d3-fc-32",
+   "topic": "Redes e entrega de conteúdo",
+   "front": "AWS Transit Gateway",
+   "back": "Hub central para conectar muitas VPCs e redes on-prem."
+  },
+  {
+   "id": "d3-fc-33",
+   "topic": "IA/ML e analytics",
+   "front": "Amazon Athena",
+   "back": "SQL direto sobre dados no S3, serverless, paga por consulta."
+  },
+  {
+   "id": "d3-fc-34",
+   "topic": "IA/ML e analytics",
+   "front": "Rekognition / Comprehend / Polly / Transcribe",
+   "back": "Imagem e vídeo / NLP e sentimento / texto→voz / voz→texto."
+  },
+  {
+   "id": "d3-fc-35",
+   "topic": "IA/ML e analytics",
+   "front": "Amazon Lex",
+   "back": "Chatbots de voz e texto."
+  },
+  {
+   "id": "d3-fc-36",
+   "topic": "IA/ML e analytics",
+   "front": "Amazon Textract",
+   "back": "Extrai texto e dados de documentos escaneados."
+  },
+  {
+   "id": "d3-fc-37",
+   "topic": "IA/ML e analytics",
+   "front": "SageMaker AI x Bedrock",
+   "back": "SageMaker: criar e treinar seus modelos. Bedrock: usar foundation models (GenAI) via API."
+  },
+  {
+   "id": "d3-fc-38",
+   "topic": "IA/ML e analytics",
+   "front": "Amazon Kinesis",
+   "back": "Ingestão e processamento de dados em streaming, em tempo real."
+  },
+  {
+   "id": "d3-fc-39",
+   "topic": "IA/ML e analytics",
+   "front": "Amazon QuickSight",
+   "back": "BI: dashboards e visualizações."
+  },
+  {
+   "id": "d3-fc-40",
+   "topic": "Integração e outros serviços",
+   "front": "SQS x SNS",
+   "back": "SQS: fila (consumidor puxa). SNS: pub/sub (empurra para vários assinantes)."
+  },
+  {
+   "id": "d3-fc-41",
+   "topic": "Integração e outros serviços",
+   "front": "Amazon EventBridge",
+   "back": "Barramento de eventos: regras que reagem a eventos e agendamentos."
+  },
+  {
+   "id": "d3-fc-42",
+   "topic": "Integração e outros serviços",
+   "front": "AWS Step Functions",
+   "back": "Orquestra fluxos de trabalho com várias etapas."
+  },
+  {
+   "id": "d3-fc-43",
+   "topic": "Integração e outros serviços",
+   "front": "Amazon Connect",
+   "back": "Contact center na nuvem."
+  },
+  {
+   "id": "d3-fc-44",
+   "topic": "Integração e outros serviços",
+   "front": "Amazon WorkSpaces",
+   "back": "Desktops virtuais gerenciados (DaaS)."
+  },
+  {
+   "id": "d3-fc-45",
+   "topic": "Implantação e operação",
+   "front": "Service Quotas",
+   "back": "Ver e pedir aumento de limites dos serviços AWS."
+  },
+  {
+   "id": "d3-fc-46",
+   "topic": "Implantação e operação",
+   "front": "AWS CodePipeline x CodeBuild",
+   "back": "CodePipeline orquestra o CI/CD; CodeBuild compila e testa."
+  },
+  {
+   "id": "d3-fc-47",
+   "topic": "Implantação e operação",
+   "front": "AWS X-Ray",
+   "back": "Rastreia requisições entre serviços para achar gargalos e erros."
+  },
+  {
+   "id": "d3-fc-48",
+   "topic": "Armazenamento",
+   "front": "S3 Express One Zone",
+   "back": "Classe S3 de latência de um dígito de ms, em uma única AZ."
+  },
+  {
+   "id": "d3-fc-49",
+   "topic": "Armazenamento",
+   "front": "AWS Elastic Disaster Recovery",
+   "back": "Replica servidores continuamente para recuperar na AWS."
+  },
+  {
+   "id": "d3-fc-50",
+   "topic": "Redes e entrega de conteúdo",
+   "front": "AWS PrivateLink",
+   "back": "Acesso privado a serviços entre VPCs/contas via interface endpoints."
+  },
+  {
+   "id": "d3-fc-51",
+   "topic": "Bancos de dados",
+   "front": "Amazon MemoryDB",
+   "back": "Banco em memória durável compatível com Redis/Valkey."
+  },
+  {
+   "id": "d3-fc-52",
+   "topic": "Integração e outros serviços",
+   "front": "WorkSpaces Secure Browser",
+   "back": "Navegador gerenciado e seguro para acessar apps internos."
+  }
+ ],
+ "questions": [
+  {
+   "id": "d3-q-1",
+   "topic": "Infraestrutura global",
+   "difficulty": "facil",
+   "question": "O que é uma Availability Zone?",
+   "options": [
+    "Uma Região inteira",
+    "Um ou mais datacenters isolados dentro de uma Região",
+    "Uma edge location do CloudFront",
+    "Uma conta AWS"
+   ],
+   "answer": 1,
+   "explanation": "AZs são datacenters com energia e rede independentes dentro da Região."
+  },
+  {
+   "id": "d3-q-2",
+   "topic": "Infraestrutura global",
+   "difficulty": "medio",
+   "question": "Para tornar uma aplicação altamente disponível, a AWS recomenda implantá-la em:",
+   "options": [
+    "Uma única AZ com instâncias grandes",
+    "Várias AZs na mesma Região",
+    "Uma edge location",
+    "Apenas em Local Zones"
+   ],
+   "answer": 1,
+   "explanation": "Multi-AZ protege contra a falha de um datacenter."
+  },
+  {
+   "id": "d3-q-3",
+   "topic": "Infraestrutura global",
+   "difficulty": "medio",
+   "question": "Uma empresa precisa que os dados de clientes fiquem no Brasil por exigência legal. Qual fator de escolha de Região é esse?",
+   "options": [
+    "Preço",
+    "Latência",
+    "Compliance e soberania de dados",
+    "Quantidade de AZs"
+   ],
+   "answer": 2,
+   "explanation": "Requisitos legais de residência de dados decidem a Região antes de preço e latência."
+  },
+  {
+   "id": "d3-q-4",
+   "topic": "Infraestrutura global",
+   "difficulty": "medio",
+   "question": "Qual componente da infraestrutura global o CloudFront usa para entregar conteúdo com baixa latência?",
+   "options": [
+    "Availability Zones",
+    "Edge locations",
+    "Outposts",
+    "Regiões"
+   ],
+   "answer": 1,
+   "explanation": "CloudFront faz cache em edge locations perto dos usuários."
+  },
+  {
+   "id": "d3-q-5",
+   "topic": "Infraestrutura global",
+   "difficulty": "dificil",
+   "question": "Quais DOIS fatores influenciam a escolha de uma Região AWS?",
+   "options": [
+    "Disponibilidade do serviço desejado na Região",
+    "Número de usuários IAM da conta",
+    "Requisitos de residência de dados",
+    "Tamanho do bucket S3",
+    "Tipo do plano de suporte"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "explanation": "Os 4 fatores: compliance, latência, serviços disponíveis e preço."
+  },
+  {
+   "id": "d3-q-6",
+   "topic": "Infraestrutura global",
+   "difficulty": "medio",
+   "question": "Uma empresa de games quer latência de um dígito de milissegundo para jogadores em uma cidade grande que não tem Região AWS. O que usar?",
+   "options": [
+    "AWS Local Zones",
+    "AWS Outposts",
+    "Amazon S3 Glacier",
+    "AWS Direct Connect"
+   ],
+   "answer": 0,
+   "explanation": "Local Zones levam computação e storage para perto de grandes centros urbanos."
+  },
+  {
+   "id": "d3-q-7",
+   "topic": "Implantação e operação",
+   "difficulty": "facil",
+   "question": "Qual serviço permite criar infraestrutura a partir de templates em YAML ou JSON?",
+   "options": [
+    "AWS CloudFormation",
+    "AWS Config",
+    "Amazon CloudWatch",
+    "AWS Elastic Beanstalk"
+   ],
+   "answer": 0,
+   "explanation": "CloudFormation é infraestrutura como código."
+  },
+  {
+   "id": "d3-q-8",
+   "topic": "Implantação e operação",
+   "difficulty": "medio",
+   "question": "Um administrador quer acessar o terminal de instâncias EC2 sem abrir a porta 22 nem gerenciar chaves SSH. O que usar?",
+   "options": [
+    "EC2 Instance Connect com porta 22 aberta",
+    "AWS Systems Manager Session Manager",
+    "Amazon Inspector",
+    "AWS Direct Connect"
+   ],
+   "answer": 1,
+   "explanation": "Session Manager usa o agente SSM, não exige portas de entrada e registra as sessões."
+  },
+  {
+   "id": "d3-q-9",
+   "topic": "Implantação e operação",
+   "difficulty": "facil",
+   "question": "Qual opção permite automatizar tarefas na AWS por scripts na linha de comando?",
+   "options": [
+    "AWS Management Console",
+    "AWS CLI",
+    "AWS Artifact",
+    "Amazon QuickSight"
+   ],
+   "answer": 1,
+   "explanation": "A CLI chama as APIs da AWS por linha de comando."
+  },
+  {
+   "id": "d3-q-10",
+   "topic": "Implantação e operação",
+   "difficulty": "medio",
+   "question": "Um desenvolvedor quer escrever a infraestrutura em Python em vez de YAML, gerando CloudFormation. Qual ferramenta?",
+   "options": [
+    "AWS CDK",
+    "AWS SDK for Python apenas",
+    "AWS CloudShell",
+    "AWS Amplify"
+   ],
+   "answer": 0,
+   "explanation": "O CDK define IaC em linguagens de programação e sintetiza templates CloudFormation."
+  },
+  {
+   "id": "d3-q-11",
+   "topic": "Implantação e operação",
+   "difficulty": "medio",
+   "question": "Qual ferramenta abre um terminal no navegador já autenticado com as credenciais do usuário logado no console?",
+   "options": [
+    "AWS CloudShell",
+    "AWS Cloud9",
+    "Amazon WorkSpaces",
+    "AWS CLI local"
+   ],
+   "answer": 0,
+   "explanation": "CloudShell é um shell baseado em navegador, sem instalar nada."
+  },
+  {
+   "id": "d3-q-12",
+   "topic": "Computação",
+   "difficulty": "facil",
+   "question": "Qual serviço executa código em resposta a eventos sem provisionar servidores?",
+   "options": [
+    "Amazon EC2",
+    "AWS Lambda",
+    "Amazon Lightsail",
+    "AWS Batch"
+   ],
+   "answer": 1,
+   "explanation": "Lambda é computação serverless orientada a eventos."
+  },
+  {
+   "id": "d3-q-13",
+   "topic": "Computação",
+   "difficulty": "medio",
+   "question": "Uma tarefa de processamento leva 3 horas. Por que Lambda NÃO é a melhor escolha?",
+   "options": [
+    "Lambda não roda Python",
+    "Lambda tem limite de 15 minutos por execução",
+    "Lambda é sempre mais caro",
+    "Lambda só roda em uma AZ"
+   ],
+   "answer": 1,
+   "explanation": "O tempo máximo de execução de uma função Lambda é 15 minutos."
+  },
+  {
+   "id": "d3-q-14",
+   "topic": "Computação",
+   "difficulty": "medio",
+   "question": "Uma empresa quer rodar contêineres sem gerenciar instâncias EC2. Qual serviço?",
+   "options": [
+    "AWS Fargate",
+    "Amazon EC2 Auto Scaling",
+    "Amazon Lightsail",
+    "AWS Outposts"
+   ],
+   "answer": 0,
+   "explanation": "Fargate é o motor serverless para ECS e EKS."
+  },
+  {
+   "id": "d3-q-15",
+   "topic": "Computação",
+   "difficulty": "medio",
+   "question": "Qual load balancer roteia requisições HTTP com base no caminho da URL (/api, /imagens)?",
+   "options": [
+    "Network Load Balancer",
+    "Gateway Load Balancer",
+    "Application Load Balancer",
+    "Classic Route Table"
+   ],
+   "answer": 2,
+   "explanation": "ALB opera na camada 7 e entende HTTP."
+  },
+  {
+   "id": "d3-q-16",
+   "topic": "Computação",
+   "difficulty": "medio",
+   "question": "Qual família de instâncias EC2 é mais indicada para um banco de dados em memória?",
+   "options": [
+    "Otimizada para computação (C)",
+    "Otimizada para memória (R/X)",
+    "Uso geral (T)",
+    "Computação acelerada (P)"
+   ],
+   "answer": 1,
+   "explanation": "Famílias R e X têm alta proporção de memória por vCPU."
+  },
+  {
+   "id": "d3-q-17",
+   "topic": "Computação",
+   "difficulty": "dificil",
+   "question": "Quais DOIS serviços juntos permitem que uma aplicação web em EC2 aumente a capacidade automaticamente e distribua o tráfego entre as instâncias?",
+   "options": [
+    "Amazon EC2 Auto Scaling",
+    "Elastic Load Balancing",
+    "AWS Snowball",
+    "Amazon Athena",
+    "AWS Artifact"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explanation": "Auto Scaling ajusta o número de instâncias; ELB distribui as requisições e checa a saúde delas."
+  },
+  {
+   "id": "d3-q-18",
+   "topic": "Computação",
+   "difficulty": "facil",
+   "question": "Uma empresa quer rodar Kubernetes gerenciado na AWS. Qual serviço?",
+   "options": [
+    "Amazon ECS",
+    "Amazon EKS",
+    "Amazon ECR",
+    "AWS Batch"
+   ],
+   "answer": 1,
+   "explanation": "EKS é Kubernetes gerenciado."
+  },
+  {
+   "id": "d3-q-19",
+   "topic": "Computação",
+   "difficulty": "medio",
+   "question": "Um pequeno blog precisa de um servidor virtual simples com preço mensal fixo e previsível. Qual serviço?",
+   "options": [
+    "Amazon Lightsail",
+    "Amazon EKS",
+    "AWS Outposts",
+    "Amazon EMR"
+   ],
+   "answer": 0,
+   "explanation": "Lightsail empacota VM, storage e transferência com preço fixo."
+  },
+  {
+   "id": "d3-q-20",
+   "topic": "Armazenamento",
+   "difficulty": "facil",
+   "question": "Qual serviço oferece armazenamento de objetos com 11 noves de durabilidade?",
+   "options": [
+    "Amazon EBS",
+    "Amazon S3",
+    "Instance store",
+    "Amazon EFS"
+   ],
+   "answer": 1,
+   "explanation": "S3 foi projetado para 99,999999999% de durabilidade."
+  },
+  {
+   "id": "d3-q-21",
+   "topic": "Armazenamento",
+   "difficulty": "medio",
+   "question": "Várias instâncias EC2 Linux em AZs diferentes precisam montar o mesmo sistema de arquivos ao mesmo tempo. Qual serviço?",
+   "options": [
+    "Amazon EBS",
+    "Amazon EFS",
+    "Instance store",
+    "S3 Glacier"
+   ],
+   "answer": 1,
+   "explanation": "EFS é NFS gerenciado, multi-AZ e compartilhado."
+  },
+  {
+   "id": "d3-q-22",
+   "topic": "Armazenamento",
+   "difficulty": "medio",
+   "question": "Dados de compliance precisam ser guardados por 10 anos, quase nunca acessados, e podem levar até 48 h para recuperar. Qual a classe mais barata?",
+   "options": [
+    "S3 Standard-IA",
+    "S3 Glacier Instant Retrieval",
+    "S3 Glacier Deep Archive",
+    "S3 One Zone-IA"
+   ],
+   "answer": 2,
+   "explanation": "Deep Archive é a mais barata para retenção longa com recuperação em horas."
+  },
+  {
+   "id": "d3-q-23",
+   "topic": "Armazenamento",
+   "difficulty": "medio",
+   "question": "O que acontece com os dados de um instance store quando a instância é parada?",
+   "options": [
+    "São replicados para o S3",
+    "São perdidos",
+    "São movidos para o EBS",
+    "Ficam disponíveis por 7 dias"
+   ],
+   "answer": 1,
+   "explanation": "Instance store é efêmero."
+  },
+  {
+   "id": "d3-q-24",
+   "topic": "Armazenamento",
+   "difficulty": "medio",
+   "question": "Um volume EBS está na AZ sa-east-1a. Como usá-lo numa instância em sa-east-1b?",
+   "options": [
+    "Anexar diretamente",
+    "Criar um snapshot e restaurar um novo volume na outra AZ",
+    "Usar o Route 53",
+    "Não é possível de forma alguma"
+   ],
+   "answer": 1,
+   "explanation": "EBS fica preso à AZ; snapshot permite recriar em outra AZ."
+  },
+  {
+   "id": "d3-q-25",
+   "topic": "Armazenamento",
+   "difficulty": "medio",
+   "question": "O padrão de acesso a certos objetos é imprevisível e a empresa quer otimizar custo automaticamente. Qual classe?",
+   "options": [
+    "S3 Standard",
+    "S3 Intelligent-Tiering",
+    "S3 Glacier Deep Archive",
+    "S3 One Zone-IA"
+   ],
+   "answer": 1,
+   "explanation": "Intelligent-Tiering move objetos entre camadas conforme o acesso, sem impacto de performance."
+  },
+  {
+   "id": "d3-q-26",
+   "topic": "Armazenamento",
+   "difficulty": "dificil",
+   "question": "Quais DOIS serviços oferecem armazenamento de arquivos (file storage) gerenciado?",
+   "options": [
+    "Amazon EFS",
+    "Amazon FSx",
+    "Amazon EBS",
+    "Amazon S3",
+    "Amazon ElastiCache"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explanation": "EFS (NFS) e FSx (Windows, Lustre, NetApp, OpenZFS) são file storage. EBS é bloco e S3 é objeto."
+  },
+  {
+   "id": "d3-q-27",
+   "topic": "Armazenamento",
+   "difficulty": "medio",
+   "question": "Uma empresa quer que servidores on-premises usem storage na nuvem como se fosse local, para backup em fita virtual. Qual serviço?",
+   "options": [
+    "AWS Storage Gateway",
+    "AWS DataSync",
+    "Amazon EFS",
+    "AWS Snowcone"
+   ],
+   "answer": 0,
+   "explanation": "Storage Gateway oferece File, Volume e Tape Gateway para cenários híbridos."
+  },
+  {
+   "id": "d3-q-28",
+   "topic": "Bancos de dados",
+   "difficulty": "facil",
+   "question": "Qual serviço é um banco NoSQL chave-valor totalmente gerenciado e serverless?",
+   "options": [
+    "Amazon RDS",
+    "Amazon DynamoDB",
+    "Amazon Redshift",
+    "Amazon Neptune"
+   ],
+   "answer": 1,
+   "explanation": "DynamoDB é NoSQL serverless com latência de milissegundos."
+  },
+  {
+   "id": "d3-q-29",
+   "topic": "Bancos de dados",
+   "difficulty": "medio",
+   "question": "Qual recurso do RDS fornece failover automático para outra AZ?",
+   "options": [
+    "Read replica",
+    "Multi-AZ",
+    "Snapshot manual",
+    "Parameter group"
+   ],
+   "answer": 1,
+   "explanation": "Multi-AZ mantém uma standby síncrona e faz failover automático."
+  },
+  {
+   "id": "d3-q-30",
+   "topic": "Bancos de dados",
+   "difficulty": "medio",
+   "question": "Uma equipe de BI precisa rodar consultas analíticas complexas em petabytes de dados. Qual serviço?",
+   "options": [
+    "Amazon Redshift",
+    "Amazon DynamoDB",
+    "Amazon ElastiCache",
+    "Amazon RDS for MySQL"
+   ],
+   "answer": 0,
+   "explanation": "Redshift é o data warehouse colunar da AWS."
+  },
+  {
+   "id": "d3-q-31",
+   "topic": "Bancos de dados",
+   "difficulty": "medio",
+   "question": "Uma aplicação sofre com leituras repetidas no banco. Qual serviço reduz a latência com cache em memória?",
+   "options": [
+    "Amazon ElastiCache",
+    "Amazon S3",
+    "AWS Backup",
+    "Amazon Athena"
+   ],
+   "answer": 0,
+   "explanation": "ElastiCache (Redis/Valkey, Memcached) guarda respostas frequentes em memória."
+  },
+  {
+   "id": "d3-q-32",
+   "topic": "Bancos de dados",
+   "difficulty": "medio",
+   "question": "Uma empresa de detecção de fraude precisa analisar relações entre contas, cartões e dispositivos. Qual banco é mais adequado?",
+   "options": [
+    "Amazon Neptune",
+    "Amazon Redshift",
+    "Amazon Timestream",
+    "Amazon RDS"
+   ],
+   "answer": 0,
+   "explanation": "Neptune é banco de grafos, ideal para relacionamentos."
+  },
+  {
+   "id": "d3-q-33",
+   "topic": "Bancos de dados",
+   "difficulty": "dificil",
+   "question": "Qual afirmação sobre rodar um banco em EC2 versus RDS está correta?",
+   "options": [
+    "No RDS o cliente aplica patches no SO",
+    "No EC2 o cliente tem mais controle, mas cuida de patch, backup e alta disponibilidade",
+    "O EC2 faz backup automático do banco",
+    "O RDS dá acesso root ao SO"
+   ],
+   "answer": 1,
+   "explanation": "Banco em EC2 = mais controle e mais responsabilidade. RDS transfere essas tarefas para a AWS."
+  },
+  {
+   "id": "d3-q-34",
+   "topic": "Bancos de dados",
+   "difficulty": "medio",
+   "question": "Qual banco relacional da AWS é compatível com MySQL e PostgreSQL e replica o storage em 3 AZs?",
+   "options": [
+    "Amazon Aurora",
+    "Amazon DocumentDB",
+    "Amazon Keyspaces",
+    "Amazon DynamoDB"
+   ],
+   "answer": 0,
+   "explanation": "Aurora mantém 6 cópias dos dados em 3 AZs."
+  },
+  {
+   "id": "d3-q-35",
+   "topic": "Redes e entrega de conteúdo",
+   "difficulty": "facil",
+   "question": "Qual componente permite que recursos em uma VPC se comuniquem com a internet?",
+   "options": [
+    "NAT gateway apenas",
+    "Internet Gateway",
+    "VPC endpoint",
+    "Security Group"
+   ],
+   "answer": 1,
+   "explanation": "O Internet Gateway conecta a VPC à internet; a subnet precisa de rota para ele."
+  },
+  {
+   "id": "d3-q-36",
+   "topic": "Redes e entrega de conteúdo",
+   "difficulty": "medio",
+   "question": "Instâncias em uma subnet privada precisam baixar atualizações da internet, mas não podem receber conexões de entrada. O que usar?",
+   "options": [
+    "Internet Gateway diretamente",
+    "NAT gateway",
+    "Direct Connect",
+    "CloudFront"
+   ],
+   "answer": 1,
+   "explanation": "NAT gateway permite apenas conexões iniciadas de dentro para fora."
+  },
+  {
+   "id": "d3-q-37",
+   "topic": "Redes e entrega de conteúdo",
+   "difficulty": "medio",
+   "question": "Uma empresa precisa de uma conexão privada e dedicada, com banda consistente, entre seu datacenter e a AWS. O que usar?",
+   "options": [
+    "AWS Site-to-Site VPN",
+    "AWS Direct Connect",
+    "Amazon CloudFront",
+    "AWS Global Accelerator"
+   ],
+   "answer": 1,
+   "explanation": "Direct Connect é um link físico dedicado que não passa pela internet."
+  },
+  {
+   "id": "d3-q-38",
+   "topic": "Redes e entrega de conteúdo",
+   "difficulty": "medio",
+   "question": "Qual serviço faz o DNS de um domínio e pode rotear usuários para a Região de menor latência?",
+   "options": [
+    "Amazon Route 53",
+    "Amazon CloudFront",
+    "AWS Transit Gateway",
+    "Elastic Load Balancing"
+   ],
+   "answer": 0,
+   "explanation": "Route 53 tem políticas de roteamento por latência, geolocalização, failover e peso."
+  },
+  {
+   "id": "d3-q-39",
+   "topic": "Redes e entrega de conteúdo",
+   "difficulty": "medio",
+   "question": "Um site precisa entregar imagens e vídeos com baixa latência para usuários do mundo todo, com cache. Qual serviço?",
+   "options": [
+    "Amazon CloudFront",
+    "AWS Direct Connect",
+    "Amazon VPC",
+    "AWS Global Accelerator"
+   ],
+   "answer": 0,
+   "explanation": "CloudFront é CDN com cache em edge locations."
+  },
+  {
+   "id": "d3-q-40",
+   "topic": "Redes e entrega de conteúdo",
+   "difficulty": "dificil",
+   "question": "Qual a diferença principal entre CloudFront e Global Accelerator?",
+   "options": [
+    "Os dois fazem cache",
+    "CloudFront faz cache de conteúdo; Global Accelerator otimiza o caminho pela rede da AWS com IPs estáticos, sem cache",
+    "Global Accelerator é um DNS",
+    "CloudFront só funciona dentro da VPC"
+   ],
+   "answer": 1,
+   "explanation": "Global Accelerator usa IPs anycast e a rede da AWS para TCP/UDP; não faz cache."
+  },
+  {
+   "id": "d3-q-41",
+   "topic": "Redes e entrega de conteúdo",
+   "difficulty": "medio",
+   "question": "Qual recurso permite que instâncias acessem o S3 sem passar pela internet?",
+   "options": [
+    "VPC endpoint (gateway endpoint)",
+    "Internet Gateway",
+    "Elastic IP",
+    "AWS Client VPN"
+   ],
+   "answer": 0,
+   "explanation": "Endpoints mantêm o tráfego na rede da AWS, sem IGW/NAT."
+  },
+  {
+   "id": "d3-q-42",
+   "topic": "Redes e entrega de conteúdo",
+   "difficulty": "medio",
+   "question": "Uma empresa tem 40 VPCs e quer conectá-las entre si e ao datacenter por um hub central. O que usar?",
+   "options": [
+    "VPC peering entre todas",
+    "AWS Transit Gateway",
+    "Amazon Route 53",
+    "NAT gateway"
+   ],
+   "answer": 1,
+   "explanation": "Transit Gateway é o hub que simplifica malhas de VPC peering."
+  },
+  {
+   "id": "d3-q-43",
+   "topic": "IA/ML e analytics",
+   "difficulty": "facil",
+   "question": "Qual serviço permite consultar dados no S3 com SQL padrão, sem servidores?",
+   "options": [
+    "Amazon Athena",
+    "Amazon Redshift",
+    "Amazon RDS",
+    "AWS Glue DataBrew"
+   ],
+   "answer": 0,
+   "explanation": "Athena é serverless e cobra por dados lidos."
+  },
+  {
+   "id": "d3-q-44",
+   "topic": "IA/ML e analytics",
+   "difficulty": "medio",
+   "question": "Uma empresa quer identificar se os comentários dos clientes são positivos ou negativos. Qual serviço?",
+   "options": [
+    "Amazon Comprehend",
+    "Amazon Polly",
+    "Amazon Rekognition",
+    "Amazon Textract"
+   ],
+   "answer": 0,
+   "explanation": "Comprehend faz análise de sentimento e outras tarefas de NLP."
+  },
+  {
+   "id": "d3-q-45",
+   "topic": "IA/ML e analytics",
+   "difficulty": "medio",
+   "question": "Qual serviço converte texto em fala realista?",
+   "options": [
+    "Amazon Transcribe",
+    "Amazon Polly",
+    "Amazon Lex",
+    "Amazon Translate"
+   ],
+   "answer": 1,
+   "explanation": "Polly: texto → voz. Transcribe: voz → texto."
+  },
+  {
+   "id": "d3-q-46",
+   "topic": "IA/ML e analytics",
+   "difficulty": "medio",
+   "question": "Uma empresa quer usar foundation models de IA generativa via API, sem gerenciar infraestrutura. Qual serviço?",
+   "options": [
+    "Amazon SageMaker AI",
+    "Amazon Bedrock",
+    "Amazon Rekognition",
+    "AWS Glue"
+   ],
+   "answer": 1,
+   "explanation": "Bedrock dá acesso gerenciado a vários foundation models."
+  },
+  {
+   "id": "d3-q-47",
+   "topic": "IA/ML e analytics",
+   "difficulty": "medio",
+   "question": "Qual serviço captura e processa dados de streaming em tempo real (ex.: cliques, telemetria)?",
+   "options": [
+    "Amazon Kinesis",
+    "Amazon S3 Glacier",
+    "Amazon Redshift",
+    "AWS Backup"
+   ],
+   "answer": 0,
+   "explanation": "Kinesis é a família de streaming da AWS."
+  },
+  {
+   "id": "d3-q-48",
+   "topic": "IA/ML e analytics",
+   "difficulty": "dificil",
+   "question": "Quais DOIS serviços extraem informações de mídia ou documentos sem você treinar modelos?",
+   "options": [
+    "Amazon Rekognition",
+    "Amazon Textract",
+    "Amazon SageMaker AI",
+    "Amazon EMR",
+    "AWS Glue"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explanation": "Rekognition (imagem/vídeo) e Textract (documentos) são serviços de IA prontos. SageMaker é para treinar seus modelos."
+  },
+  {
+   "id": "d3-q-49",
+   "topic": "IA/ML e analytics",
+   "difficulty": "medio",
+   "question": "Qual serviço cria dashboards de BI interativos?",
+   "options": [
+    "Amazon QuickSight",
+    "Amazon Athena",
+    "Amazon Kinesis",
+    "AWS Glue"
+   ],
+   "answer": 0,
+   "explanation": "QuickSight é o serviço de business intelligence."
+  },
+  {
+   "id": "d3-q-50",
+   "topic": "Integração e outros serviços",
+   "difficulty": "medio",
+   "question": "Uma aplicação precisa desacoplar o front-end do processamento de pedidos, guardando mensagens até o consumidor processá-las. Qual serviço?",
+   "options": [
+    "Amazon SNS",
+    "Amazon SQS",
+    "Amazon EventBridge",
+    "AWS Step Functions"
+   ],
+   "answer": 1,
+   "explanation": "SQS é fila: o consumidor puxa as mensagens no seu ritmo."
+  },
+  {
+   "id": "d3-q-51",
+   "topic": "Integração e outros serviços",
+   "difficulty": "medio",
+   "question": "Um evento precisa notificar ao mesmo tempo uma equipe por e-mail, um sistema via HTTP e uma função Lambda. Qual serviço?",
+   "options": [
+    "Amazon SQS",
+    "Amazon SNS",
+    "Amazon MQ",
+    "AWS Batch"
+   ],
+   "answer": 1,
+   "explanation": "SNS é pub/sub: um tópico empurra para vários assinantes."
+  },
+  {
+   "id": "d3-q-52",
+   "topic": "Integração e outros serviços",
+   "difficulty": "dificil",
+   "question": "Sempre que o GuardDuty gerar um achado de alta severidade, uma função Lambda deve isolar a instância automaticamente. Qual serviço conecta o achado à função?",
+   "options": [
+    "Amazon EventBridge",
+    "Amazon SQS",
+    "AWS Config",
+    "Amazon Athena"
+   ],
+   "answer": 0,
+   "explanation": "EventBridge recebe eventos dos serviços AWS e aciona alvos por regras."
+  },
+  {
+   "id": "d3-q-53",
+   "topic": "Integração e outros serviços",
+   "difficulty": "facil",
+   "question": "Qual serviço oferece um contact center na nuvem?",
+   "options": [
+    "Amazon Connect",
+    "Amazon SES",
+    "Amazon Chime SDK",
+    "Amazon Pinpoint"
+   ],
+   "answer": 0,
+   "explanation": "Amazon Connect é o contact center omnicanal da AWS."
+  },
+  {
+   "id": "d3-q-54",
+   "topic": "Integração e outros serviços",
+   "difficulty": "medio",
+   "question": "Uma empresa quer fornecer desktops Windows virtuais para funcionários remotos. Qual serviço?",
+   "options": [
+    "Amazon WorkSpaces",
+    "Amazon AppStream 2.0",
+    "Amazon Lightsail",
+    "AWS Outposts"
+   ],
+   "answer": 0,
+   "explanation": "WorkSpaces é desktop como serviço."
+  },
+  {
+   "id": "d3-q-55",
+   "topic": "Infraestrutura global",
+   "difficulty": "medio",
+   "question": "Quantas Availability Zones, no mínimo, uma Região AWS nova costuma ter?",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "10"
+   ],
+   "answer": 2,
+   "explanation": "As Regiões são projetadas com pelo menos 3 AZs."
+  },
+  {
+   "id": "d3-q-56",
+   "topic": "Infraestrutura global",
+   "difficulty": "medio",
+   "question": "Uma aplicação precisa continuar funcionando mesmo se uma Região inteira ficar indisponível. O que fazer?",
+   "options": [
+    "Usar mais instâncias na mesma AZ",
+    "Implantar em várias Regiões (ex.: com Route 53 failover)",
+    "Usar instâncias maiores",
+    "Usar Spot"
+   ],
+   "answer": 1,
+   "explanation": "Desastre regional exige arquitetura multi-Região."
+  },
+  {
+   "id": "d3-q-57",
+   "topic": "Infraestrutura global",
+   "difficulty": "medio",
+   "question": "Uma operadora quer rodar uma aplicação de realidade aumentada com latência ultrabaixa para celulares 5G. Qual opção?",
+   "options": [
+    "AWS Wavelength",
+    "AWS Outposts",
+    "S3 Glacier",
+    "AWS Direct Connect"
+   ],
+   "answer": 0,
+   "explanation": "Wavelength coloca computação dentro da rede 5G."
+  },
+  {
+   "id": "d3-q-58",
+   "topic": "Infraestrutura global",
+   "difficulty": "dificil",
+   "question": "Quais DUAS afirmações sobre edge locations estão corretas?",
+   "options": [
+    "São usadas pelo CloudFront para cache",
+    "Existem em menor número que as Regiões",
+    "Também atendem o DNS do Route 53",
+    "Hospedam bancos RDS",
+    "São iguais às Availability Zones"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "explanation": "Edge locations servem CloudFront, Route 53 e Global Accelerator; são centenas."
+  },
+  {
+   "id": "d3-q-59",
+   "topic": "Infraestrutura global",
+   "difficulty": "medio",
+   "question": "Os dados gravados no S3 em sa-east-1 vão automaticamente para outra Região?",
+   "options": [
+    "Sim, sempre",
+    "Não, só se você configurar replicação",
+    "Só os arquivos grandes",
+    "Só no plano Enterprise"
+   ],
+   "answer": 1,
+   "explanation": "Os dados ficam na Região escolhida, salvo replicação configurada."
+  },
+  {
+   "id": "d3-q-60",
+   "topic": "Infraestrutura global",
+   "difficulty": "medio",
+   "question": "Por que a escolha da Região pode afetar o preço?",
+   "options": [
+    "O preço dos serviços varia por Região",
+    "Todas as Regiões têm o mesmo preço",
+    "Só a Região dos EUA cobra",
+    "O preço depende do idioma"
+   ],
+   "answer": 0,
+   "explanation": "Preço é um dos 4 fatores de escolha da Região."
+  },
+  {
+   "id": "d3-q-61",
+   "topic": "Implantação e operação",
+   "difficulty": "medio",
+   "question": "Uma tarefa feita uma única vez pode ser feita no console. Mas criar o mesmo ambiente em 20 contas de forma idêntica pede:",
+   "options": [
+    "Clicar em cada conta",
+    "Infraestrutura como código (CloudFormation/StackSets)",
+    "Enviar um e-mail ao suporte",
+    "Comprar Dedicated Hosts"
+   ],
+   "answer": 1,
+   "explanation": "Tarefas repetíveis devem ser automatizadas com IaC."
+  },
+  {
+   "id": "d3-q-62",
+   "topic": "Implantação e operação",
+   "difficulty": "medio",
+   "question": "Qual serviço orquestra um pipeline de CI/CD (código → build → testes → deploy)?",
+   "options": [
+    "AWS CodePipeline",
+    "AWS CodeBuild",
+    "AWS X-Ray",
+    "Amazon Inspector"
+   ],
+   "answer": 0,
+   "explanation": "CodePipeline orquestra; CodeBuild compila e testa."
+  },
+  {
+   "id": "d3-q-63",
+   "topic": "Implantação e operação",
+   "difficulty": "medio",
+   "question": "Qual serviço ajuda a encontrar qual microsserviço está deixando uma requisição lenta?",
+   "options": [
+    "AWS X-Ray",
+    "AWS Artifact",
+    "AWS Budgets",
+    "Amazon Macie"
+   ],
+   "answer": 0,
+   "explanation": "X-Ray faz tracing distribuído."
+  },
+  {
+   "id": "d3-q-64",
+   "topic": "Implantação e operação",
+   "difficulty": "medio",
+   "question": "Ao tentar criar mais instâncias, a conta recebe erro de limite de vCPUs. Onde pedir aumento?",
+   "options": [
+    "Service Quotas",
+    "AWS Artifact",
+    "AWS Marketplace",
+    "Amazon Route 53"
+   ],
+   "answer": 0,
+   "explanation": "Quotas são gerenciadas no Service Quotas."
+  },
+  {
+   "id": "d3-q-65",
+   "topic": "Implantação e operação",
+   "difficulty": "dificil",
+   "question": "Quais DUAS formas permitem acessar a AWS de maneira programática?",
+   "options": [
+    "AWS CLI",
+    "AWS SDKs",
+    "AWS Artifact",
+    "AWS Snowball",
+    "Amazon WorkSpaces"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explanation": "CLI e SDKs chamam as APIs da AWS."
+  },
+  {
+   "id": "d3-q-66",
+   "topic": "Implantação e operação",
+   "difficulty": "medio",
+   "question": "Qual serviço aplica patches em centenas de instâncias EC2 e servidores on-prem de forma centralizada?",
+   "options": [
+    "AWS Systems Manager Patch Manager",
+    "Amazon Inspector",
+    "AWS Config",
+    "AWS Backup"
+   ],
+   "answer": 0,
+   "explanation": "Patch Manager faz parte do Systems Manager."
+  },
+  {
+   "id": "d3-q-67",
+   "topic": "Implantação e operação",
+   "difficulty": "medio",
+   "question": "Qual vantagem do CloudFormation em segurança?",
+   "options": [
+    "Mudanças versionadas e revisáveis, ambientes idênticos e detecção de drift",
+    "Criptografa dados automaticamente",
+    "Substitui o IAM",
+    "Bloqueia DDoS"
+   ],
+   "answer": 0,
+   "explanation": "IaC permite revisão, padronização e detectar desvios."
+  },
+  {
+   "id": "d3-q-68",
+   "topic": "Computação",
+   "difficulty": "medio",
+   "question": "Uma instância EC2 com instance store é PARADA e depois iniciada. O que acontece com os dados do instance store?",
+   "options": [
+    "São preservados",
+    "São perdidos",
+    "Vão para o S3",
+    "Viram um snapshot"
+   ],
+   "answer": 1,
+   "explanation": "Instance store só sobrevive a reboot."
+  },
+  {
+   "id": "d3-q-69",
+   "topic": "Computação",
+   "difficulty": "medio",
+   "question": "Qual família de EC2 é indicada para treinar modelos de machine learning com GPU?",
+   "options": [
+    "Computação acelerada (P, G, Trn)",
+    "Uso geral (T)",
+    "Otimizada para storage (I)",
+    "Otimizada para memória (R)"
+   ],
+   "answer": 0,
+   "explanation": "Instâncias aceleradas têm GPUs ou chips de ML."
+  },
+  {
+   "id": "d3-q-70",
+   "topic": "Computação",
+   "difficulty": "medio",
+   "question": "Um servidor web tem picos de CPU curtos e uso baixo na maior parte do tempo. Qual família costuma ser mais econômica?",
+   "options": [
+    "Burstable (T)",
+    "Computação (C)",
+    "Memória (X)",
+    "Acelerada (P)"
+   ],
+   "answer": 0,
+   "explanation": "Instâncias T acumulam créditos para picos."
+  },
+  {
+   "id": "d3-q-71",
+   "topic": "Computação",
+   "difficulty": "medio",
+   "question": "Qual serviço roda jobs em lote de forma gerenciada, escolhendo a capacidade de computação automaticamente?",
+   "options": [
+    "AWS Batch",
+    "Amazon Lightsail",
+    "AWS Outposts",
+    "Amazon AppStream 2.0"
+   ],
+   "answer": 0,
+   "explanation": "AWS Batch gerencia filas e capacidade de jobs em lote."
+  },
+  {
+   "id": "d3-q-72",
+   "topic": "Computação",
+   "difficulty": "dificil",
+   "question": "Quais DUAS opções executam contêineres na AWS?",
+   "options": [
+    "Amazon ECS",
+    "Amazon EKS",
+    "Amazon Athena",
+    "Amazon Macie",
+    "AWS Artifact"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explanation": "ECS e EKS (com EC2 ou Fargate)."
+  },
+  {
+   "id": "d3-q-73",
+   "topic": "Computação",
+   "difficulty": "medio",
+   "question": "Onde guardar imagens de contêiner com varredura de vulnerabilidades integrada?",
+   "options": [
+    "Amazon ECR",
+    "Amazon EFS",
+    "AWS Artifact",
+    "Amazon SQS"
+   ],
+   "answer": 0,
+   "explanation": "ECR é o registro; o Inspector varre as imagens."
+  },
+  {
+   "id": "d3-q-74",
+   "topic": "Computação",
+   "difficulty": "medio",
+   "question": "Qual load balancer é indicado para tráfego TCP/UDP com altíssima performance e IP estático?",
+   "options": [
+    "Network Load Balancer",
+    "Application Load Balancer",
+    "Gateway Load Balancer",
+    "CloudFront"
+   ],
+   "answer": 0,
+   "explanation": "NLB opera na camada 4."
+  },
+  {
+   "id": "d3-q-75",
+   "topic": "Computação",
+   "difficulty": "medio",
+   "question": "Qual load balancer é usado para inserir appliances de segurança de terceiros (firewalls virtuais) no caminho do tráfego?",
+   "options": [
+    "Gateway Load Balancer",
+    "Application Load Balancer",
+    "Network Load Balancer",
+    "Route 53"
+   ],
+   "answer": 0,
+   "explanation": "GWLB distribui tráfego para appliances."
+  },
+  {
+   "id": "d3-q-76",
+   "topic": "Computação",
+   "difficulty": "medio",
+   "question": "Uma função Lambda é cobrada por:",
+   "options": [
+    "Hora de servidor ligado",
+    "Número de requisições e duração da execução",
+    "Tamanho do disco",
+    "Quantidade de usuários IAM"
+   ],
+   "answer": 1,
+   "explanation": "Lambda: requisições + duração (GB-segundo)."
+  },
+  {
+   "id": "d3-q-77",
+   "topic": "Computação",
+   "difficulty": "dificil",
+   "question": "Uma aplicação web em EC2 precisa aguentar falha de uma AZ e picos de tráfego automaticamente. Quais DUAS ações?",
+   "options": [
+    "Auto Scaling group distribuído em várias AZs",
+    "Uma única instância maior",
+    "Application Load Balancer na frente",
+    "Instance store para os dados da sessão",
+    "Desligar o health check"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "explanation": "ASG multi-AZ + ALB = disponibilidade e elasticidade."
+  },
+  {
+   "id": "d3-q-78",
+   "topic": "Armazenamento",
+   "difficulty": "medio",
+   "question": "Qual classe do S3 armazena dados em uma única AZ com custo menor, para dados infrequentes que podem ser recriados?",
+   "options": [
+    "S3 One Zone-IA",
+    "S3 Standard",
+    "S3 Glacier Deep Archive",
+    "S3 Intelligent-Tiering"
+   ],
+   "answer": 0,
+   "explanation": "One Zone-IA guarda em 1 AZ: mais barato e menos resiliente."
+  },
+  {
+   "id": "d3-q-79",
+   "topic": "Armazenamento",
+   "difficulty": "medio",
+   "question": "Dados de auditoria são acessados uma vez por trimestre, mas quando acessados precisam vir em milissegundos. Qual classe?",
+   "options": [
+    "S3 Glacier Instant Retrieval",
+    "S3 Glacier Deep Archive",
+    "S3 Glacier Flexible Retrieval",
+    "S3 Express One Zone"
+   ],
+   "answer": 0,
+   "explanation": "Glacier Instant Retrieval: arquivo com acesso em ms."
+  },
+  {
+   "id": "d3-q-80",
+   "topic": "Armazenamento",
+   "difficulty": "medio",
+   "question": "Qual recurso move objetos automaticamente para classes mais baratas depois de X dias?",
+   "options": [
+    "S3 Lifecycle policy",
+    "S3 Transfer Acceleration",
+    "S3 Object Lock",
+    "S3 Select"
+   ],
+   "answer": 0,
+   "explanation": "Lifecycle configura transições e expiração."
+  },
+  {
+   "id": "d3-q-81",
+   "topic": "Armazenamento",
+   "difficulty": "medio",
+   "question": "Qual serviço centraliza e automatiza backups de EBS, RDS, DynamoDB, EFS e outros, com políticas?",
+   "options": [
+    "AWS Backup",
+    "AWS Artifact",
+    "Amazon Macie",
+    "AWS DataSync"
+   ],
+   "answer": 0,
+   "explanation": "AWS Backup cria planos de backup centralizados."
+  },
+  {
+   "id": "d3-q-82",
+   "topic": "Armazenamento",
+   "difficulty": "dificil",
+   "question": "Quais DOIS serviços são armazenamento em bloco?",
+   "options": [
+    "Amazon EBS",
+    "Instance store",
+    "Amazon S3",
+    "Amazon EFS",
+    "Amazon S3 Glacier"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explanation": "EBS e instance store são bloco."
+  },
+  {
+   "id": "d3-q-83",
+   "topic": "Armazenamento",
+   "difficulty": "medio",
+   "question": "Um cluster de HPC precisa de um sistema de arquivos paralelo de altíssima performance. Qual serviço?",
+   "options": [
+    "Amazon FSx for Lustre",
+    "Amazon S3 Glacier",
+    "Amazon EBS gp3",
+    "AWS Storage Gateway Tape"
+   ],
+   "answer": 0,
+   "explanation": "FSx for Lustre é para HPC/ML."
+  },
+  {
+   "id": "d3-q-84",
+   "topic": "Armazenamento",
+   "difficulty": "medio",
+   "question": "Qual classe do S3 oferece latência de um dígito de milissegundo para dados muito acessados, numa única AZ?",
+   "options": [
+    "S3 Express One Zone",
+    "S3 Standard-IA",
+    "S3 Glacier Flexible Retrieval",
+    "S3 One Zone-IA"
+   ],
+   "answer": 0,
+   "explanation": "Express One Zone é a classe de alta performance."
+  },
+  {
+   "id": "d3-q-85",
+   "topic": "Armazenamento",
+   "difficulty": "medio",
+   "question": "Escritórios precisam de acesso local rápido aos arquivos mais usados, com os dados guardados no S3. Qual serviço?",
+   "options": [
+    "AWS Storage Gateway (File Gateway)",
+    "Amazon EBS",
+    "Amazon Macie",
+    "AWS Shield"
+   ],
+   "answer": 0,
+   "explanation": "File Gateway mantém cache local e guarda no S3."
+  },
+  {
+   "id": "d3-q-86",
+   "topic": "Bancos de dados",
+   "difficulty": "medio",
+   "question": "Qual a diferença entre ElastiCache e MemoryDB?",
+   "options": [
+    "Nenhuma",
+    "ElastiCache é cache; MemoryDB é banco em memória durável",
+    "MemoryDB é relacional",
+    "ElastiCache é data warehouse"
+   ],
+   "answer": 1,
+   "explanation": "MemoryDB persiste os dados com durabilidade multi-AZ."
+  },
+  {
+   "id": "d3-q-87",
+   "topic": "Bancos de dados",
+   "difficulty": "medio",
+   "question": "Uma aplicação precisa de banco relacional que escale automaticamente para cima e para baixo conforme o uso, sem gerenciar instâncias. O que usar?",
+   "options": [
+    "Aurora Serverless",
+    "Amazon Redshift",
+    "DynamoDB Accelerator",
+    "Amazon Neptune"
+   ],
+   "answer": 0,
+   "explanation": "Aurora Serverless ajusta capacidade automaticamente."
+  },
+  {
+   "id": "d3-q-88",
+   "topic": "Bancos de dados",
+   "difficulty": "dificil",
+   "question": "Quais DOIS bancos são NoSQL?",
+   "options": [
+    "Amazon DynamoDB",
+    "Amazon DocumentDB",
+    "Amazon RDS for PostgreSQL",
+    "Amazon Aurora MySQL",
+    "Amazon Redshift"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explanation": "DynamoDB (chave-valor) e DocumentDB (documentos)."
+  },
+  {
+   "id": "d3-q-89",
+   "topic": "Bancos de dados",
+   "difficulty": "medio",
+   "question": "Um app de IoT grava milhões de leituras de sensores por tempo e precisa consultar por intervalo de tempo. Qual banco é mais adequado?",
+   "options": [
+    "Amazon Timestream",
+    "Amazon Neptune",
+    "Amazon RDS for SQL Server",
+    "AWS Artifact"
+   ],
+   "answer": 0,
+   "explanation": "Timestream é banco de séries temporais."
+  },
+  {
+   "id": "d3-q-90",
+   "topic": "Bancos de dados",
+   "difficulty": "medio",
+   "question": "Qual recurso do DynamoDB reduz a latência de leitura para microssegundos com cache em memória?",
+   "options": [
+    "DynamoDB Accelerator (DAX)",
+    "Read replica do RDS",
+    "S3 Select",
+    "Global Accelerator"
+   ],
+   "answer": 0,
+   "explanation": "DAX é o cache gerenciado do DynamoDB."
+  },
+  {
+   "id": "d3-q-91",
+   "topic": "Bancos de dados",
+   "difficulty": "medio",
+   "question": "Uma empresa quer manter um banco Oracle com acesso total ao SO para customizações. Qual opção?",
+   "options": [
+    "Oracle instalado em EC2",
+    "Amazon DynamoDB",
+    "Amazon Neptune",
+    "Amazon Athena"
+   ],
+   "answer": 0,
+   "explanation": "Controle total do SO exige banco autogerenciado em EC2 (ou RDS Custom)."
+  },
+  {
+   "id": "d3-q-92",
+   "topic": "Bancos de dados",
+   "difficulty": "medio",
+   "question": "Qual ferramenta converte o schema de um banco Oracle para PostgreSQL?",
+   "options": [
+    "AWS SCT / DMS Schema Conversion",
+    "AWS Backup",
+    "Amazon Macie",
+    "AWS Glue DataBrew"
+   ],
+   "answer": 0,
+   "explanation": "Conversão de schema é feita pelo SCT (ou DMS Schema Conversion)."
+  },
+  {
+   "id": "d3-q-93",
+   "topic": "Redes e entrega de conteúdo",
+   "difficulty": "medio",
+   "question": "Qual serviço permite que uma VPC consuma um serviço de outra conta de forma privada, sem peering nem internet?",
+   "options": [
+    "AWS PrivateLink",
+    "Internet Gateway",
+    "NAT gateway",
+    "Amazon CloudFront"
+   ],
+   "answer": 0,
+   "explanation": "PrivateLink expõe serviços via interface endpoints."
+  },
+  {
+   "id": "d3-q-94",
+   "topic": "Redes e entrega de conteúdo",
+   "difficulty": "medio",
+   "question": "Funcionários remotos precisam se conectar à VPC de casa com segurança. Qual serviço?",
+   "options": [
+    "AWS Client VPN",
+    "AWS Direct Connect",
+    "Amazon CloudFront",
+    "AWS Global Accelerator"
+   ],
+   "answer": 0,
+   "explanation": "Client VPN conecta usuários individuais."
+  },
+  {
+   "id": "d3-q-95",
+   "topic": "Redes e entrega de conteúdo",
+   "difficulty": "medio",
+   "question": "Uma empresa usa Direct Connect e quer uma conexão de backup barata para quando o link cair. O que usar?",
+   "options": [
+    "AWS Site-to-Site VPN",
+    "Outro Snowball",
+    "Amazon S3",
+    "AWS Artifact"
+   ],
+   "answer": 0,
+   "explanation": "VPN pela internet é o backup comum do Direct Connect."
+  },
+  {
+   "id": "d3-q-96",
+   "topic": "Redes e entrega de conteúdo",
+   "difficulty": "medio",
+   "question": "Qual política de roteamento do Route 53 envia 10% do tráfego para a versão nova da aplicação?",
+   "options": [
+    "Weighted (ponderada)",
+    "Failover",
+    "Geolocation",
+    "Simple"
+   ],
+   "answer": 0,
+   "explanation": "Roteamento ponderado distribui por peso."
+  },
+  {
+   "id": "d3-q-97",
+   "topic": "Redes e entrega de conteúdo",
+   "difficulty": "medio",
+   "question": "Qual política do Route 53 manda o usuário para um site secundário quando o health check do principal falha?",
+   "options": [
+    "Failover",
+    "Weighted",
+    "Latency",
+    "Multivalue"
+   ],
+   "answer": 0,
+   "explanation": "Failover usa health checks."
+  },
+  {
+   "id": "d3-q-98",
+   "topic": "Redes e entrega de conteúdo",
+   "difficulty": "dificil",
+   "question": "Quais DOIS componentes são necessários para que uma instância em subnet pública seja acessível pela internet?",
+   "options": [
+    "Internet Gateway anexado à VPC com rota na route table",
+    "IP público (ou Elastic IP) na instância",
+    "NAT gateway",
+    "VPC endpoint",
+    "Direct Connect"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explanation": "Rota para o IGW + IP público; SG/NACL também precisam permitir."
+  },
+  {
+   "id": "d3-q-99",
+   "topic": "Redes e entrega de conteúdo",
+   "difficulty": "medio",
+   "question": "Um site de conteúdo estático no S3 precisa ser entregue no mundo todo com HTTPS e baixa latência. Qual combinação?",
+   "options": [
+    "Amazon S3 + Amazon CloudFront",
+    "Amazon EBS + NAT gateway",
+    "AWS Direct Connect + Glacier",
+    "Amazon RDS + VPN"
+   ],
+   "answer": 0,
+   "explanation": "CloudFront distribui conteúdo do S3 com cache e HTTPS."
+  },
+  {
+   "id": "d3-q-100",
+   "topic": "Redes e entrega de conteúdo",
+   "difficulty": "medio",
+   "question": "Um jogo multiplayer usa UDP e precisa de IPs estáticos com tráfego roteado pela rede da AWS para reduzir latência. Qual serviço?",
+   "options": [
+    "AWS Global Accelerator",
+    "Amazon CloudFront",
+    "Amazon Route 53 Simple",
+    "AWS Client VPN"
+   ],
+   "answer": 0,
+   "explanation": "Global Accelerator suporta TCP/UDP com IPs anycast."
+  },
+  {
+   "id": "d3-q-101",
+   "topic": "IA/ML e analytics",
+   "difficulty": "medio",
+   "question": "Uma empresa quer uma busca inteligente em linguagem natural nos documentos internos (PDFs, wikis). Qual serviço?",
+   "options": [
+    "Amazon Kendra",
+    "Amazon Polly",
+    "Amazon Lightsail",
+    "AWS Batch"
+   ],
+   "answer": 0,
+   "explanation": "Kendra é busca corporativa com ML."
+  },
+  {
+   "id": "d3-q-102",
+   "topic": "IA/ML e analytics",
+   "difficulty": "medio",
+   "question": "Qual serviço traduz textos automaticamente entre idiomas?",
+   "options": [
+    "Amazon Translate",
+    "Amazon Transcribe",
+    "Amazon Polly",
+    "Amazon Lex"
+   ],
+   "answer": 0,
+   "explanation": "Translate faz tradução automática."
+  },
+  {
+   "id": "d3-q-103",
+   "topic": "IA/ML e analytics",
+   "difficulty": "medio",
+   "question": "Qual serviço faz ETL serverless e mantém um catálogo de dados para o Athena?",
+   "options": [
+    "AWS Glue",
+    "Amazon Kinesis",
+    "Amazon QuickSight",
+    "Amazon Neptune"
+   ],
+   "answer": 0,
+   "explanation": "Glue faz ETL e mantém o Data Catalog."
+  },
+  {
+   "id": "d3-q-104",
+   "topic": "IA/ML e analytics",
+   "difficulty": "medio",
+   "question": "Uma equipe precisa processar grandes volumes com Apache Spark e Hadoop gerenciados. Qual serviço?",
+   "options": [
+    "Amazon EMR",
+    "Amazon Athena",
+    "Amazon Lex",
+    "AWS Glue DataBrew"
+   ],
+   "answer": 0,
+   "explanation": "EMR roda frameworks de big data."
+  },
+  {
+   "id": "d3-q-105",
+   "topic": "IA/ML e analytics",
+   "difficulty": "medio",
+   "question": "Qual serviço é usado para busca e análise de logs, compatível com OpenSearch/Elasticsearch?",
+   "options": [
+    "Amazon OpenSearch Service",
+    "Amazon Redshift",
+    "Amazon Polly",
+    "AWS Batch"
+   ],
+   "answer": 0,
+   "explanation": "OpenSearch Service."
+  },
+  {
+   "id": "d3-q-106",
+   "topic": "IA/ML e analytics",
+   "difficulty": "dificil",
+   "question": "Quais DOIS serviços são de IA generativa?",
+   "options": [
+    "Amazon Bedrock",
+    "Amazon Q",
+    "Amazon Kinesis",
+    "AWS Glue",
+    "Amazon EMR"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explanation": "Bedrock (foundation models) e Amazon Q (assistente)."
+  },
+  {
+   "id": "d3-q-107",
+   "topic": "IA/ML e analytics",
+   "difficulty": "medio",
+   "question": "Um desenvolvedor quer um assistente de IA que gere código, explique erros e responda dúvidas sobre a AWS. Qual serviço?",
+   "options": [
+    "Amazon Q Developer",
+    "Amazon Polly",
+    "Amazon Rekognition",
+    "AWS Artifact"
+   ],
+   "answer": 0,
+   "explanation": "Amazon Q Developer."
+  },
+  {
+   "id": "d3-q-108",
+   "topic": "IA/ML e analytics",
+   "difficulty": "medio",
+   "question": "Qual serviço de IA identifica conteúdo impróprio em imagens enviadas pelos usuários?",
+   "options": [
+    "Amazon Rekognition",
+    "Amazon Comprehend",
+    "Amazon Textract",
+    "Amazon Translate"
+   ],
+   "answer": 0,
+   "explanation": "Rekognition tem moderação de conteúdo."
+  },
+  {
+   "id": "d3-q-109",
+   "topic": "Integração e outros serviços",
+   "difficulty": "medio",
+   "question": "Uma aplicação precisa executar etapas em sequência (validar, cobrar, enviar e-mail) com retentativas e controle de erro visual. Qual serviço?",
+   "options": [
+    "AWS Step Functions",
+    "Amazon SQS",
+    "Amazon SNS",
+    "Amazon Kinesis"
+   ],
+   "answer": 0,
+   "explanation": "Step Functions orquestra fluxos com estados."
+  },
+  {
+   "id": "d3-q-110",
+   "topic": "Integração e outros serviços",
+   "difficulty": "medio",
+   "question": "Qual serviço agenda a execução de uma função Lambda todo dia às 2h?",
+   "options": [
+    "Amazon EventBridge Scheduler",
+    "Amazon SQS",
+    "AWS Artifact",
+    "Amazon Macie"
+   ],
+   "answer": 0,
+   "explanation": "EventBridge (Scheduler) agenda eventos."
+  },
+  {
+   "id": "d3-q-111",
+   "topic": "Integração e outros serviços",
+   "difficulty": "medio",
+   "question": "Qual serviço envia e-mails transacionais (confirmação de pedido) em grande volume?",
+   "options": [
+    "Amazon SES",
+    "Amazon Connect",
+    "Amazon SNS SMS",
+    "Amazon WorkMail"
+   ],
+   "answer": 0,
+   "explanation": "Simple Email Service."
+  },
+  {
+   "id": "d3-q-112",
+   "topic": "Integração e outros serviços",
+   "difficulty": "medio",
+   "question": "Uma empresa quer que funcionários terceirizados acessem um app interno por um navegador gerenciado e seguro, sem VPN nem desktop virtual completo. Qual serviço?",
+   "options": [
+    "Amazon WorkSpaces Secure Browser",
+    "Amazon WorkSpaces",
+    "AWS Direct Connect",
+    "Amazon AppStream 2.0"
+   ],
+   "answer": 0,
+   "explanation": "Secure Browser entrega acesso web isolado."
+  },
+  {
+   "id": "d3-q-113",
+   "topic": "Integração e outros serviços",
+   "difficulty": "medio",
+   "question": "Qual serviço transmite uma aplicação desktop específica para o navegador do usuário?",
+   "options": [
+    "Amazon AppStream 2.0",
+    "Amazon WorkSpaces",
+    "AWS Amplify",
+    "Amazon Connect"
+   ],
+   "answer": 0,
+   "explanation": "AppStream 2.0 faz streaming de apps."
+  },
+  {
+   "id": "d3-q-114",
+   "topic": "Integração e outros serviços",
+   "difficulty": "medio",
+   "question": "Uma startup quer criar e hospedar rapidamente um app web/mobile full-stack com autenticação e backend. Qual serviço?",
+   "options": [
+    "AWS Amplify",
+    "AWS Batch",
+    "Amazon EMR",
+    "AWS Outposts"
+   ],
+   "answer": 0,
+   "explanation": "Amplify acelera apps web/mobile."
+  },
+  {
+   "id": "d3-q-115",
+   "topic": "Integração e outros serviços",
+   "difficulty": "medio",
+   "question": "Qual serviço conecta milhões de dispositivos IoT com segurança à AWS?",
+   "options": [
+    "AWS IoT Core",
+    "Amazon Connect",
+    "Amazon Lightsail",
+    "AWS RAM"
+   ],
+   "answer": 0,
+   "explanation": "IoT Core."
+  },
+  {
+   "id": "d3-q-116",
+   "topic": "Integração e outros serviços",
+   "difficulty": "dificil",
+   "question": "Quais DOIS serviços desacoplam componentes de uma aplicação?",
+   "options": [
+    "Amazon SQS",
+    "Amazon SNS",
+    "Amazon EBS",
+    "Amazon Route 53",
+    "AWS Artifact"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explanation": "Filas e pub/sub desacoplam produtores e consumidores."
+  },
+  {
+   "id": "d3-q-117",
+   "topic": "Integração e outros serviços",
+   "difficulty": "medio",
+   "question": "Qual serviço cria, publica e protege APIs REST e WebSocket, com throttling e autenticação?",
+   "options": [
+    "Amazon API Gateway",
+    "AWS AppSync",
+    "Amazon CloudFront",
+    "AWS Global Accelerator"
+   ],
+   "answer": 0,
+   "explanation": "API Gateway."
+  },
+  {
+   "id": "d3-q-118",
+   "topic": "Integração e outros serviços",
+   "difficulty": "medio",
+   "question": "Qual serviço gerencia APIs GraphQL?",
+   "options": [
+    "AWS AppSync",
+    "Amazon API Gateway REST",
+    "Amazon SQS",
+    "AWS Glue"
+   ],
+   "answer": 0,
+   "explanation": "AppSync é GraphQL gerenciado."
+  },
+  {
+   "id": "d3-q-119",
+   "topic": "Armazenamento",
+   "difficulty": "medio",
+   "question": "Um servidor crítico precisa ser recuperado na AWS em minutos se o datacenter falhar, com replicação contínua. Qual serviço?",
+   "options": [
+    "AWS Elastic Disaster Recovery",
+    "AWS Backup semanal",
+    "S3 Glacier Deep Archive",
+    "AWS Snowball"
+   ],
+   "answer": 0,
+   "explanation": "Elastic Disaster Recovery replica continuamente e recupera rápido."
+  }
+ ]
+}

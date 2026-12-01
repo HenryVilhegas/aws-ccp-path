@@ -1,0 +1,123 @@
+[
+ {
+  "id": "d3-t-1",
+  "topic": "Infraestrutura",
+  "q": "Liste as Availability Zones da região atual.",
+  "a": [
+   "^aws\\s+ec2\\s+describe-availability-zones$"
+  ],
+  "ex": "aws ec2 describe-availability-zones",
+  "out": "{\"AvailabilityZones\": [{\"ZoneName\": \"sa-east-1a\"}, {\"ZoneName\": \"sa-east-1b\"}, {\"ZoneName\": \"sa-east-1c\"}]}",
+  "why": "São Paulo tem 3 AZs: base para Multi-AZ.",
+  "hint": "aws ec2 describe-availability-..."
+ },
+ {
+  "id": "d3-t-2",
+  "topic": "Computação",
+  "q": "Liste as instâncias EC2 da região.",
+  "a": [
+   "^aws\\s+ec2\\s+describe-instances$"
+  ],
+  "ex": "aws ec2 describe-instances",
+  "out": "{\"Reservations\": [{\"Instances\": [{\"InstanceId\": \"i-0abc123\", \"State\": {\"Name\": \"running\"}}]}]}",
+  "why": "Inventário de computação. Em incidente, procure instâncias que você não criou.",
+  "hint": "aws ec2 describe-..."
+ },
+ {
+  "id": "d3-t-3",
+  "topic": "Computação",
+  "q": "Pare a instância i-0abc123.",
+  "a": [
+   "^aws\\s+ec2\\s+stop-instances\\s+--instance-ids\\s+i-0abc123$"
+  ],
+  "ex": "aws ec2 stop-instances --instance-ids i-0abc123",
+  "out": "{\"StoppingInstances\": [{\"InstanceId\": \"i-0abc123\", \"CurrentState\": {\"Name\": \"stopping\"}}]}",
+  "why": "Parar preserva o EBS (bom para forense). Terminate apagaria a instância.",
+  "hint": "aws ec2 stop-instances --instance-ids ..."
+ },
+ {
+  "id": "d3-t-4",
+  "topic": "Computação",
+  "q": "Exija IMDSv2 (tokens obrigatórios) na instância i-0abc123.",
+  "a": [
+   "^aws\\s+ec2\\s+modify-instance-metadata-options\\s+--instance-id\\s+i-0abc123\\s+--http-tokens\\s+required$"
+  ],
+  "ex": "aws ec2 modify-instance-metadata-options --instance-id i-0abc123 --http-tokens required",
+  "out": "{\"InstanceMetadataOptions\": {\"HttpTokens\": \"required\"}}",
+  "why": "IMDSv2 dificulta o roubo de credenciais da role via SSRF.",
+  "hint": "aws ec2 modify-instance-metadata-options --instance-id ... --http-tokens ..."
+ },
+ {
+  "id": "d3-t-5",
+  "topic": "Storage",
+  "q": "Liste os buckets S3.",
+  "a": [
+   "^aws\\s+s3\\s+ls$",
+   "^aws\\s+s3api\\s+list-buckets$"
+  ],
+  "ex": "aws s3 ls",
+  "out": "2026-03-01 10:22:11 logs-cloudtrail-123\n2026-05-14 08:03:40 relatorios-2026",
+  "why": "'aws s3' são comandos de alto nível; 'aws s3api' expõe a API completa.",
+  "hint": "aws s3 ..."
+ },
+ {
+  "id": "d3-t-6",
+  "topic": "Storage",
+  "q": "Copie o arquivo backup.tar.gz para o bucket relatorios-2026.",
+  "a": [
+   "^aws\\s+s3\\s+cp\\s+backup\\.tar\\.gz\\s+s3://relatorios-2026/?$"
+  ],
+  "ex": "aws s3 cp backup.tar.gz s3://relatorios-2026/",
+  "out": "upload: ./backup.tar.gz to s3://relatorios-2026/backup.tar.gz",
+  "why": "Upload simples. Para pastas use 'aws s3 sync'.",
+  "hint": "aws s3 cp arquivo s3://bucket/"
+ },
+ {
+  "id": "d3-t-7",
+  "topic": "Storage",
+  "q": "Crie um snapshot do volume vol-0123abcd (preservar evidência).",
+  "a": [
+   "^aws\\s+ec2\\s+create-snapshot\\s+--volume-id\\s+vol-0123abcd(\\s+--description\\s+.+)?$"
+  ],
+  "ex": "aws ec2 create-snapshot --volume-id vol-0123abcd",
+  "out": "{\"SnapshotId\": \"snap-0f1e2d3c\", \"State\": \"pending\"}",
+  "why": "Snapshot do disco é o primeiro passo de forense em EC2.",
+  "hint": "aws ec2 create-snapshot --volume-id ..."
+ },
+ {
+  "id": "d3-t-8",
+  "topic": "Rede",
+  "q": "Liste os Security Groups da região.",
+  "a": [
+   "^aws\\s+ec2\\s+describe-security-groups$"
+  ],
+  "ex": "aws ec2 describe-security-groups",
+  "out": "{\"SecurityGroups\": [{\"GroupId\": \"sg-0aa11\", \"IpPermissions\": [{\"FromPort\": 22, \"IpRanges\": [{\"CidrIp\": \"0.0.0.0/0\"}]}]}]}",
+  "why": "Porta 22 aberta para 0.0.0.0/0: achado clássico de auditoria.",
+  "hint": "aws ec2 describe-security-..."
+ },
+ {
+  "id": "d3-t-9",
+  "topic": "Rede",
+  "q": "Remova a regra que libera SSH (porta 22) para 0.0.0.0/0 no SG sg-0aa11.",
+  "a": [
+   "^aws\\s+ec2\\s+revoke-security-group-ingress\\s+--group-id\\s+sg-0aa11\\s+--protocol\\s+tcp\\s+--port\\s+22\\s+--cidr\\s+0\\.0\\.0\\.0/0$"
+  ],
+  "ex": "aws ec2 revoke-security-group-ingress --group-id sg-0aa11 --protocol tcp --port 22 --cidr 0.0.0.0/0",
+  "out": "{\"Return\": true}",
+  "why": "Prefira Session Manager a SSH aberto.",
+  "hint": "aws ec2 revoke-security-group-ingress --group-id ... --protocol tcp --port 22 --cidr ..."
+ },
+ {
+  "id": "d3-t-10",
+  "topic": "Rede",
+  "q": "Liste as VPCs da conta.",
+  "a": [
+   "^aws\\s+ec2\\s+describe-vpcs$"
+  ],
+  "ex": "aws ec2 describe-vpcs",
+  "out": "{\"Vpcs\": [{\"VpcId\": \"vpc-0d1\", \"CidrBlock\": \"10.0.0.0/16\", \"IsDefault\": true}]}",
+  "why": "A VPC padrão tem subnets públicas: cuidado ao lançar recursos nela.",
+  "hint": "aws ec2 describe-..."
+ }
+]

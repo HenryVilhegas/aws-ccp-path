@@ -1,0 +1,148 @@
+[
+ {
+  "id": "d3-p-1",
+  "type": "match",
+  "title": "Escolha o storage",
+  "intro": "Ligue a necessidade ao serviço.",
+  "pairs": [
+   [
+    "Disco de boot de uma instância EC2",
+    "Amazon EBS"
+   ],
+   [
+    "Arquivos NFS compartilhados entre instâncias Linux",
+    "Amazon EFS"
+   ],
+   [
+    "Compartilhamento SMB com Active Directory",
+    "Amazon FSx for Windows File Server"
+   ],
+   [
+    "Objetos ilimitados para site estático",
+    "Amazon S3"
+   ],
+   [
+    "Arquivo por 10 anos, recuperação em horas",
+    "S3 Glacier Deep Archive"
+   ],
+   [
+    "Backup on-prem em fitas virtuais",
+    "AWS Storage Gateway"
+   ]
+  ],
+  "why": "Bloco, arquivo e objeto: identifique o tipo pela forma de acesso."
+ },
+ {
+  "id": "d3-p-2",
+  "type": "match",
+  "title": "Escolha o banco",
+  "intro": "Ligue o cenário ao banco.",
+  "pairs": [
+   [
+    "ERP com SQL e transações",
+    "Amazon RDS"
+   ],
+   [
+    "Carrinho de compras com milhões de req/s",
+    "Amazon DynamoDB"
+   ],
+   [
+    "Data warehouse para BI",
+    "Amazon Redshift"
+   ],
+   [
+    "Rede de relacionamentos para fraude",
+    "Amazon Neptune"
+   ],
+   [
+    "Cache de sessões",
+    "Amazon ElastiCache"
+   ],
+   [
+    "Documentos JSON compatível MongoDB",
+    "Amazon DocumentDB"
+   ]
+  ],
+  "why": "A prova descreve o padrão de dados; você escolhe o motor."
+ },
+ {
+  "id": "d3-p-3",
+  "type": "match",
+  "title": "Rede e conectividade",
+  "intro": "Ligue a necessidade ao serviço.",
+  "pairs": [
+   [
+    "Link privado dedicado ao datacenter",
+    "AWS Direct Connect"
+   ],
+   [
+    "Túnel IPsec rápido pela internet",
+    "AWS Site-to-Site VPN"
+   ],
+   [
+    "Cache de conteúdo global",
+    "Amazon CloudFront"
+   ],
+   [
+    "DNS com failover",
+    "Amazon Route 53"
+   ],
+   [
+    "Hub para dezenas de VPCs",
+    "AWS Transit Gateway"
+   ],
+   [
+    "Saída à internet de subnet privada",
+    "NAT gateway"
+   ]
+  ],
+  "why": "Conectividade híbrida, entrega de conteúdo e DNS aparecem muito no domínio 3."
+ },
+ {
+  "id": "d3-p-4",
+  "type": "match",
+  "title": "IA e analytics",
+  "intro": "Ligue a tarefa ao serviço.",
+  "pairs": [
+   [
+    "SQL em logs do CloudTrail no S3",
+    "Amazon Athena"
+   ],
+   [
+    "Transcrever ligações",
+    "Amazon Transcribe"
+   ],
+   [
+    "Detectar rostos em fotos",
+    "Amazon Rekognition"
+   ],
+   [
+    "Chatbot de atendimento",
+    "Amazon Lex"
+   ],
+   [
+    "Extrair dados de notas fiscais escaneadas",
+    "Amazon Textract"
+   ],
+   [
+    "Usar foundation models via API",
+    "Amazon Bedrock"
+   ]
+  ],
+  "why": "Os serviços de IA prontos têm nomes que lembram a função: decore pelos pares."
+ },
+ {
+  "id": "d3-p-5",
+  "type": "order",
+  "title": "Requisição até um site na AWS",
+  "intro": "Ordene o caminho de um usuário acessando www.loja.com.br hospedado em EC2 atrás de um ALB.",
+  "items": [
+   "Route 53 resolve o nome para o CloudFront",
+   "CloudFront atende do cache ou encaminha à origem",
+   "WAF avalia a requisição",
+   "Application Load Balancer escolhe uma instância saudável",
+   "Instância EC2 (Auto Scaling) processa e responde"
+  ],
+  "why": "DNS → borda (CDN + WAF) → balanceador → computação. Cada camada tem um controle de segurança."
+ }
+]

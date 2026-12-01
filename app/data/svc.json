@@ -1,0 +1,1851 @@
+{
+ "level": "Mapa",
+ "name": "📌 Mapa de Serviços",
+ "description": "Referência rápida \"preciso de X → serviço Y\" por categoria. Use os flashcards todo dia: a prova cobra muito reconhecer o serviço certo.",
+ "flashcards": [
+  {
+   "id": "svc-fc-1",
+   "topic": "Segurança e identidade",
+   "front": "Preciso de: Detectar ameaças e atividade maliciosa na conta",
+   "back": "Amazon GuardDuty"
+  },
+  {
+   "id": "svc-fc-2",
+   "topic": "Segurança e identidade",
+   "front": "Preciso de: Achar vulnerabilidades em EC2, ECR e Lambda",
+   "back": "Amazon Inspector"
+  },
+  {
+   "id": "svc-fc-3",
+   "topic": "Segurança e identidade",
+   "front": "Preciso de: Achar dados sensíveis (PII) no S3",
+   "back": "Amazon Macie"
+  },
+  {
+   "id": "svc-fc-4",
+   "topic": "Segurança e identidade",
+   "front": "Preciso de: Painel central de achados de segurança",
+   "back": "AWS Security Hub"
+  },
+  {
+   "id": "svc-fc-5",
+   "topic": "Segurança e identidade",
+   "front": "Preciso de: Investigar causa raiz de um achado",
+   "back": "Amazon Detective"
+  },
+  {
+   "id": "svc-fc-6",
+   "topic": "Segurança e identidade",
+   "front": "Preciso de: Gerenciar chaves de criptografia",
+   "back": "AWS KMS"
+  },
+  {
+   "id": "svc-fc-7",
+   "topic": "Segurança e identidade",
+   "front": "Preciso de: HSM dedicado",
+   "back": "AWS CloudHSM"
+  },
+  {
+   "id": "svc-fc-8",
+   "topic": "Segurança e identidade",
+   "front": "Preciso de: Certificados SSL/TLS",
+   "back": "AWS Certificate Manager"
+  },
+  {
+   "id": "svc-fc-9",
+   "topic": "Segurança e identidade",
+   "front": "Preciso de: Guardar e rotacionar segredos",
+   "back": "AWS Secrets Manager"
+  },
+  {
+   "id": "svc-fc-10",
+   "topic": "Segurança e identidade",
+   "front": "Preciso de: Firewall de aplicação web (camada 7)",
+   "back": "AWS WAF"
+  },
+  {
+   "id": "svc-fc-11",
+   "topic": "Segurança e identidade",
+   "front": "Preciso de: Proteção contra DDoS",
+   "back": "AWS Shield"
+  },
+  {
+   "id": "svc-fc-12",
+   "topic": "Segurança e identidade",
+   "front": "Preciso de: Regras de firewall em várias contas",
+   "back": "AWS Firewall Manager"
+  },
+  {
+   "id": "svc-fc-13",
+   "topic": "Segurança e identidade",
+   "front": "Preciso de: SSO para várias contas",
+   "back": "IAM Identity Center"
+  },
+  {
+   "id": "svc-fc-14",
+   "topic": "Segurança e identidade",
+   "front": "Preciso de: Login de usuários finais em apps",
+   "back": "Amazon Cognito"
+  },
+  {
+   "id": "svc-fc-15",
+   "topic": "Segurança e identidade",
+   "front": "Preciso de: Relatórios de compliance da AWS",
+   "back": "AWS Artifact"
+  },
+  {
+   "id": "svc-fc-16",
+   "topic": "Segurança e identidade",
+   "front": "Preciso de: Evidências para auditoria",
+   "back": "AWS Audit Manager"
+  },
+  {
+   "id": "svc-fc-17",
+   "topic": "Segurança e identidade",
+   "front": "Preciso de: Centralizar dados de segurança num data lake (formato OCSF)",
+   "back": "Amazon Security Lake"
+  },
+  {
+   "id": "svc-fc-18",
+   "topic": "Computação e contêineres",
+   "front": "Preciso de: Máquinas virtuais",
+   "back": "Amazon EC2"
+  },
+  {
+   "id": "svc-fc-19",
+   "topic": "Computação e contêineres",
+   "front": "Preciso de: Código por evento, sem servidor",
+   "back": "AWS Lambda"
+  },
+  {
+   "id": "svc-fc-20",
+   "topic": "Computação e contêineres",
+   "front": "Preciso de: Contêineres sem gerenciar servidores",
+   "back": "AWS Fargate"
+  },
+  {
+   "id": "svc-fc-21",
+   "topic": "Computação e contêineres",
+   "front": "Preciso de: Kubernetes gerenciado",
+   "back": "Amazon EKS"
+  },
+  {
+   "id": "svc-fc-22",
+   "topic": "Computação e contêineres",
+   "front": "Preciso de: Orquestrador de contêineres da AWS",
+   "back": "Amazon ECS"
+  },
+  {
+   "id": "svc-fc-23",
+   "topic": "Computação e contêineres",
+   "front": "Preciso de: Registro de imagens de contêiner",
+   "back": "Amazon ECR"
+  },
+  {
+   "id": "svc-fc-24",
+   "topic": "Computação e contêineres",
+   "front": "Preciso de: Enviar código e deixar a AWS provisionar (PaaS)",
+   "back": "AWS Elastic Beanstalk"
+  },
+  {
+   "id": "svc-fc-25",
+   "topic": "Computação e contêineres",
+   "front": "Preciso de: VPS simples com preço fixo",
+   "back": "Amazon Lightsail"
+  },
+  {
+   "id": "svc-fc-26",
+   "topic": "Computação e contêineres",
+   "front": "Preciso de: Jobs em lote",
+   "back": "AWS Batch"
+  },
+  {
+   "id": "svc-fc-27",
+   "topic": "Computação e contêineres",
+   "front": "Preciso de: Hardware AWS no seu datacenter",
+   "back": "AWS Outposts"
+  },
+  {
+   "id": "svc-fc-28",
+   "topic": "Storage e banco de dados",
+   "front": "Preciso de: Armazenamento de objetos",
+   "back": "Amazon S3"
+  },
+  {
+   "id": "svc-fc-29",
+   "topic": "Storage e banco de dados",
+   "front": "Preciso de: Disco em bloco para EC2",
+   "back": "Amazon EBS"
+  },
+  {
+   "id": "svc-fc-30",
+   "topic": "Storage e banco de dados",
+   "front": "Preciso de: Arquivos NFS compartilhados (Linux)",
+   "back": "Amazon EFS"
+  },
+  {
+   "id": "svc-fc-31",
+   "topic": "Storage e banco de dados",
+   "front": "Preciso de: Arquivos Windows/SMB, Lustre",
+   "back": "Amazon FSx"
+  },
+  {
+   "id": "svc-fc-32",
+   "topic": "Storage e banco de dados",
+   "front": "Preciso de: Arquivamento de longo prazo barato",
+   "back": "S3 Glacier Deep Archive"
+  },
+  {
+   "id": "svc-fc-33",
+   "topic": "Storage e banco de dados",
+   "front": "Preciso de: Storage híbrido (on-prem ↔ AWS)",
+   "back": "AWS Storage Gateway"
+  },
+  {
+   "id": "svc-fc-34",
+   "topic": "Storage e banco de dados",
+   "front": "Preciso de: Backup centralizado",
+   "back": "AWS Backup"
+  },
+  {
+   "id": "svc-fc-35",
+   "topic": "Storage e banco de dados",
+   "front": "Preciso de: Banco relacional gerenciado",
+   "back": "Amazon RDS"
+  },
+  {
+   "id": "svc-fc-36",
+   "topic": "Storage e banco de dados",
+   "front": "Preciso de: Relacional de alta performance (MySQL/PostgreSQL)",
+   "back": "Amazon Aurora"
+  },
+  {
+   "id": "svc-fc-37",
+   "topic": "Storage e banco de dados",
+   "front": "Preciso de: NoSQL chave-valor serverless",
+   "back": "Amazon DynamoDB"
+  },
+  {
+   "id": "svc-fc-38",
+   "topic": "Storage e banco de dados",
+   "front": "Preciso de: Cache em memória",
+   "back": "Amazon ElastiCache"
+  },
+  {
+   "id": "svc-fc-39",
+   "topic": "Storage e banco de dados",
+   "front": "Preciso de: Data warehouse",
+   "back": "Amazon Redshift"
+  },
+  {
+   "id": "svc-fc-40",
+   "topic": "Storage e banco de dados",
+   "front": "Preciso de: Banco de grafos",
+   "back": "Amazon Neptune"
+  },
+  {
+   "id": "svc-fc-41",
+   "topic": "Storage e banco de dados",
+   "front": "Preciso de: Banco de documentos (MongoDB)",
+   "back": "Amazon DocumentDB"
+  },
+  {
+   "id": "svc-fc-42",
+   "topic": "Rede e entrega",
+   "front": "Preciso de: Rede privada isolada",
+   "back": "Amazon VPC"
+  },
+  {
+   "id": "svc-fc-43",
+   "topic": "Rede e entrega",
+   "front": "Preciso de: DNS e registro de domínio",
+   "back": "Amazon Route 53"
+  },
+  {
+   "id": "svc-fc-44",
+   "topic": "Rede e entrega",
+   "front": "Preciso de: CDN com cache",
+   "back": "Amazon CloudFront"
+  },
+  {
+   "id": "svc-fc-45",
+   "topic": "Rede e entrega",
+   "front": "Preciso de: IPs estáticos anycast pela rede da AWS",
+   "back": "AWS Global Accelerator"
+  },
+  {
+   "id": "svc-fc-46",
+   "topic": "Rede e entrega",
+   "front": "Preciso de: Link dedicado com o datacenter",
+   "back": "AWS Direct Connect"
+  },
+  {
+   "id": "svc-fc-47",
+   "topic": "Rede e entrega",
+   "front": "Preciso de: Túnel IPsec com o datacenter",
+   "back": "AWS Site-to-Site VPN"
+  },
+  {
+   "id": "svc-fc-48",
+   "topic": "Rede e entrega",
+   "front": "Preciso de: Hub para muitas VPCs",
+   "back": "AWS Transit Gateway"
+  },
+  {
+   "id": "svc-fc-49",
+   "topic": "Rede e entrega",
+   "front": "Preciso de: Criar e proteger APIs",
+   "back": "Amazon API Gateway"
+  },
+  {
+   "id": "svc-fc-50",
+   "topic": "Rede e entrega",
+   "front": "Preciso de: Distribuir tráfego entre instâncias",
+   "back": "Elastic Load Balancing"
+  },
+  {
+   "id": "svc-fc-51",
+   "topic": "Gerenciamento e governança",
+   "front": "Preciso de: Log de chamadas de API",
+   "back": "AWS CloudTrail"
+  },
+  {
+   "id": "svc-fc-52",
+   "topic": "Gerenciamento e governança",
+   "front": "Preciso de: Métricas, logs e alarmes",
+   "back": "Amazon CloudWatch"
+  },
+  {
+   "id": "svc-fc-53",
+   "topic": "Gerenciamento e governança",
+   "front": "Preciso de: Histórico e conformidade de configuração",
+   "back": "AWS Config"
+  },
+  {
+   "id": "svc-fc-54",
+   "topic": "Gerenciamento e governança",
+   "front": "Preciso de: Infraestrutura como código",
+   "back": "AWS CloudFormation"
+  },
+  {
+   "id": "svc-fc-55",
+   "topic": "Gerenciamento e governança",
+   "front": "Preciso de: Operar frota: patch, Session Manager",
+   "back": "AWS Systems Manager"
+  },
+  {
+   "id": "svc-fc-56",
+   "topic": "Gerenciamento e governança",
+   "front": "Preciso de: Várias contas, SCP, fatura única",
+   "back": "AWS Organizations"
+  },
+  {
+   "id": "svc-fc-57",
+   "topic": "Gerenciamento e governança",
+   "front": "Preciso de: Landing zone multi-conta",
+   "back": "AWS Control Tower"
+  },
+  {
+   "id": "svc-fc-58",
+   "topic": "Gerenciamento e governança",
+   "front": "Preciso de: Recomendações de custo, segurança e limites",
+   "back": "AWS Trusted Advisor"
+  },
+  {
+   "id": "svc-fc-59",
+   "topic": "Gerenciamento e governança",
+   "front": "Preciso de: Eventos da AWS que afetam sua conta",
+   "back": "AWS Health Dashboard"
+  },
+  {
+   "id": "svc-fc-60",
+   "topic": "Gerenciamento e governança",
+   "front": "Preciso de: Revisão pelos 6 pilares",
+   "back": "AWS Well-Architected Tool"
+  },
+  {
+   "id": "svc-fc-61",
+   "topic": "Gerenciamento e governança",
+   "front": "Preciso de: Catálogo de produtos aprovados",
+   "back": "AWS Service Catalog"
+  },
+  {
+   "id": "svc-fc-62",
+   "topic": "Gerenciamento e governança",
+   "front": "Preciso de: Rightsizing com ML",
+   "back": "AWS Compute Optimizer"
+  },
+  {
+   "id": "svc-fc-63",
+   "topic": "Analytics, IA e integração",
+   "front": "Preciso de: SQL sobre dados no S3",
+   "back": "Amazon Athena"
+  },
+  {
+   "id": "svc-fc-64",
+   "topic": "Analytics, IA e integração",
+   "front": "Preciso de: ETL e catálogo de dados",
+   "back": "AWS Glue"
+  },
+  {
+   "id": "svc-fc-65",
+   "topic": "Analytics, IA e integração",
+   "front": "Preciso de: Streaming em tempo real",
+   "back": "Amazon Kinesis"
+  },
+  {
+   "id": "svc-fc-66",
+   "topic": "Analytics, IA e integração",
+   "front": "Preciso de: Hadoop/Spark gerenciado",
+   "back": "Amazon EMR"
+  },
+  {
+   "id": "svc-fc-67",
+   "topic": "Analytics, IA e integração",
+   "front": "Preciso de: Dashboards de BI",
+   "back": "Amazon QuickSight"
+  },
+  {
+   "id": "svc-fc-68",
+   "topic": "Analytics, IA e integração",
+   "front": "Preciso de: Treinar e implantar modelos de ML",
+   "back": "Amazon SageMaker AI"
+  },
+  {
+   "id": "svc-fc-69",
+   "topic": "Analytics, IA e integração",
+   "front": "Preciso de: IA generativa via API (foundation models)",
+   "back": "Amazon Bedrock"
+  },
+  {
+   "id": "svc-fc-70",
+   "topic": "Analytics, IA e integração",
+   "front": "Preciso de: Imagem e vídeo",
+   "back": "Amazon Rekognition"
+  },
+  {
+   "id": "svc-fc-71",
+   "topic": "Analytics, IA e integração",
+   "front": "Preciso de: Sentimento e NLP",
+   "back": "Amazon Comprehend"
+  },
+  {
+   "id": "svc-fc-72",
+   "topic": "Analytics, IA e integração",
+   "front": "Preciso de: Voz → texto",
+   "back": "Amazon Transcribe"
+  },
+  {
+   "id": "svc-fc-73",
+   "topic": "Analytics, IA e integração",
+   "front": "Preciso de: Texto → voz",
+   "back": "Amazon Polly"
+  },
+  {
+   "id": "svc-fc-74",
+   "topic": "Analytics, IA e integração",
+   "front": "Preciso de: Chatbot",
+   "back": "Amazon Lex"
+  },
+  {
+   "id": "svc-fc-75",
+   "topic": "Analytics, IA e integração",
+   "front": "Preciso de: Texto de documentos escaneados",
+   "back": "Amazon Textract"
+  },
+  {
+   "id": "svc-fc-76",
+   "topic": "Analytics, IA e integração",
+   "front": "Preciso de: Fila de mensagens",
+   "back": "Amazon SQS"
+  },
+  {
+   "id": "svc-fc-77",
+   "topic": "Analytics, IA e integração",
+   "front": "Preciso de: Notificações pub/sub",
+   "back": "Amazon SNS"
+  },
+  {
+   "id": "svc-fc-78",
+   "topic": "Analytics, IA e integração",
+   "front": "Preciso de: Barramento de eventos",
+   "back": "Amazon EventBridge"
+  },
+  {
+   "id": "svc-fc-79",
+   "topic": "Analytics, IA e integração",
+   "front": "Preciso de: Orquestrar fluxos",
+   "back": "AWS Step Functions"
+  },
+  {
+   "id": "svc-fc-80",
+   "topic": "Migração, custo e usuário final",
+   "front": "Preciso de: Migrar servidores (rehost)",
+   "back": "AWS Application Migration Service"
+  },
+  {
+   "id": "svc-fc-81",
+   "topic": "Migração, custo e usuário final",
+   "front": "Preciso de: Migrar bancos de dados",
+   "back": "AWS Database Migration Service"
+  },
+  {
+   "id": "svc-fc-82",
+   "topic": "Migração, custo e usuário final",
+   "front": "Preciso de: Transferir petabytes offline",
+   "back": "AWS Snowball"
+  },
+  {
+   "id": "svc-fc-83",
+   "topic": "Migração, custo e usuário final",
+   "front": "Preciso de: Transferir arquivos online",
+   "back": "AWS DataSync"
+  },
+  {
+   "id": "svc-fc-84",
+   "topic": "Migração, custo e usuário final",
+   "front": "Preciso de: Estimar custo antes",
+   "back": "AWS Pricing Calculator"
+  },
+  {
+   "id": "svc-fc-85",
+   "topic": "Migração, custo e usuário final",
+   "front": "Preciso de: Analisar e prever gasto",
+   "back": "AWS Cost Explorer"
+  },
+  {
+   "id": "svc-fc-86",
+   "topic": "Migração, custo e usuário final",
+   "front": "Preciso de: Alerta de orçamento",
+   "back": "AWS Budgets"
+  },
+  {
+   "id": "svc-fc-87",
+   "topic": "Migração, custo e usuário final",
+   "front": "Preciso de: Desktop virtual",
+   "back": "Amazon WorkSpaces"
+  },
+  {
+   "id": "svc-fc-88",
+   "topic": "Migração, custo e usuário final",
+   "front": "Preciso de: Contact center",
+   "back": "Amazon Connect"
+  },
+  {
+   "id": "svc-fc-89",
+   "topic": "Migração, custo e usuário final",
+   "front": "Preciso de: Envio de e-mail em massa",
+   "back": "Amazon SES"
+  },
+  {
+   "id": "svc-fc-90",
+   "topic": "Migração, custo e usuário final",
+   "front": "Preciso de: Software de terceiros",
+   "back": "AWS Marketplace"
+  },
+  {
+   "id": "svc-fc-91",
+   "topic": "Segurança e identidade",
+   "front": "Preciso de: Active Directory gerenciado",
+   "back": "AWS Directory Service"
+  },
+  {
+   "id": "svc-fc-92",
+   "topic": "Segurança e identidade",
+   "front": "Preciso de: Compartilhar recursos entre contas",
+   "back": "AWS Resource Access Manager"
+  },
+  {
+   "id": "svc-fc-93",
+   "topic": "Segurança e identidade",
+   "front": "Preciso de: Firewall gerenciado da VPC (IPS)",
+   "back": "AWS Network Firewall"
+  },
+  {
+   "id": "svc-fc-94",
+   "topic": "Segurança e identidade",
+   "front": "Preciso de: Achar acesso externo e permissões não usadas",
+   "back": "IAM Access Analyzer"
+  },
+  {
+   "id": "svc-fc-95",
+   "topic": "Rede e entrega",
+   "front": "Preciso de: Acesso privado a serviços entre VPCs/contas",
+   "back": "AWS PrivateLink"
+  },
+  {
+   "id": "svc-fc-96",
+   "topic": "Rede e entrega",
+   "front": "Preciso de: VPN para usuários remotos",
+   "back": "AWS Client VPN"
+  },
+  {
+   "id": "svc-fc-97",
+   "topic": "Rede e entrega",
+   "front": "Preciso de: Bloquear domínios maliciosos no DNS",
+   "back": "Route 53 Resolver DNS Firewall"
+  },
+  {
+   "id": "svc-fc-98",
+   "topic": "Gerenciamento e governança",
+   "front": "Preciso de: Ver e aumentar limites dos serviços",
+   "back": "Service Quotas"
+  },
+  {
+   "id": "svc-fc-99",
+   "topic": "Gerenciamento e governança",
+   "front": "Preciso de: Controlar licenças de software",
+   "back": "AWS License Manager"
+  },
+  {
+   "id": "svc-fc-100",
+   "topic": "Gerenciamento e governança",
+   "front": "Preciso de: Recomendações de economia num lugar só",
+   "back": "Cost Optimization Hub"
+  },
+  {
+   "id": "svc-fc-101",
+   "topic": "Migração, custo e usuário final",
+   "front": "Preciso de: Descobrir servidores e dependências on-prem",
+   "back": "AWS Application Discovery Service"
+  },
+  {
+   "id": "svc-fc-102",
+   "topic": "Migração, custo e usuário final",
+   "front": "Preciso de: Caso de negócio da migração",
+   "back": "Migration Evaluator"
+  },
+  {
+   "id": "svc-fc-103",
+   "topic": "Migração, custo e usuário final",
+   "front": "Preciso de: Acompanhar migrações",
+   "back": "AWS Migration Hub"
+  },
+  {
+   "id": "svc-fc-104",
+   "topic": "Migração, custo e usuário final",
+   "front": "Preciso de: Recuperação de desastre com replicação contínua",
+   "back": "AWS Elastic Disaster Recovery"
+  },
+  {
+   "id": "svc-fc-105",
+   "topic": "Migração, custo e usuário final",
+   "front": "Preciso de: Navegador seguro gerenciado",
+   "back": "Amazon WorkSpaces Secure Browser"
+  },
+  {
+   "id": "svc-fc-106",
+   "topic": "Migração, custo e usuário final",
+   "front": "Preciso de: Streaming de aplicativos",
+   "back": "Amazon AppStream 2.0"
+  },
+  {
+   "id": "svc-fc-107",
+   "topic": "Migração, custo e usuário final",
+   "front": "Preciso de: Refaturar custos por cliente",
+   "back": "AWS Billing Conductor"
+  },
+  {
+   "id": "svc-fc-108",
+   "topic": "Analytics, IA e integração",
+   "front": "Preciso de: Busca inteligente em documentos",
+   "back": "Amazon Kendra"
+  },
+  {
+   "id": "svc-fc-109",
+   "topic": "Analytics, IA e integração",
+   "front": "Preciso de: Tradução",
+   "back": "Amazon Translate"
+  },
+  {
+   "id": "svc-fc-110",
+   "topic": "Analytics, IA e integração",
+   "front": "Preciso de: Assistente de IA generativa",
+   "back": "Amazon Q"
+  },
+  {
+   "id": "svc-fc-111",
+   "topic": "Analytics, IA e integração",
+   "front": "Preciso de: Busca e análise de logs",
+   "back": "Amazon OpenSearch Service"
+  },
+  {
+   "id": "svc-fc-112",
+   "topic": "Analytics, IA e integração",
+   "front": "Preciso de: Rastrear requisições entre serviços",
+   "back": "AWS X-Ray"
+  },
+  {
+   "id": "svc-fc-113",
+   "topic": "Analytics, IA e integração",
+   "front": "Preciso de: Pipeline de CI/CD",
+   "back": "AWS CodePipeline"
+  },
+  {
+   "id": "svc-fc-114",
+   "topic": "Analytics, IA e integração",
+   "front": "Preciso de: Compilar e testar código",
+   "back": "AWS CodeBuild"
+  },
+  {
+   "id": "svc-fc-115",
+   "topic": "Analytics, IA e integração",
+   "front": "Preciso de: Dispositivos IoT",
+   "back": "AWS IoT Core"
+  },
+  {
+   "id": "svc-fc-116",
+   "topic": "Analytics, IA e integração",
+   "front": "Preciso de: APIs GraphQL",
+   "back": "AWS AppSync"
+  },
+  {
+   "id": "svc-fc-117",
+   "topic": "Analytics, IA e integração",
+   "front": "Preciso de: Apps web/mobile full-stack",
+   "back": "AWS Amplify"
+  }
+ ],
+ "questions": [
+  {
+   "id": "svc-q-1",
+   "topic": "Segurança e identidade",
+   "difficulty": "medio",
+   "question": "Qual serviço atende esta necessidade: <b>Detectar ameaças e atividade maliciosa na conta</b>?",
+   "options": [
+    "Amazon Detective",
+    "AWS Secrets Manager",
+    "Amazon GuardDuty",
+    "AWS Certificate Manager"
+   ],
+   "answer": 2,
+   "explanation": "Amazon GuardDuty: detectar ameaças e atividade maliciosa na conta."
+  },
+  {
+   "id": "svc-q-2",
+   "topic": "Segurança e identidade",
+   "difficulty": "facil",
+   "question": "Qual serviço atende esta necessidade: <b>Achar vulnerabilidades em EC2, ECR e Lambda</b>?",
+   "options": [
+    "Amazon Inspector",
+    "Amazon GuardDuty",
+    "IAM Identity Center",
+    "AWS Shield"
+   ],
+   "answer": 0,
+   "explanation": "Amazon Inspector: achar vulnerabilidades em ec2, ecr e lambda."
+  },
+  {
+   "id": "svc-q-3",
+   "topic": "Segurança e identidade",
+   "difficulty": "medio",
+   "question": "Qual serviço atende esta necessidade: <b>Painel central de achados de segurança</b>?",
+   "options": [
+    "AWS Security Hub",
+    "Amazon Inspector",
+    "Amazon Macie",
+    "AWS Firewall Manager"
+   ],
+   "answer": 0,
+   "explanation": "AWS Security Hub: painel central de achados de segurança."
+  },
+  {
+   "id": "svc-q-4",
+   "topic": "Segurança e identidade",
+   "difficulty": "facil",
+   "question": "Qual serviço atende esta necessidade: <b>Investigar causa raiz de um achado</b>?",
+   "options": [
+    "Amazon GuardDuty",
+    "Amazon Detective",
+    "AWS Security Hub",
+    "Amazon Cognito"
+   ],
+   "answer": 1,
+   "explanation": "Amazon Detective: investigar causa raiz de um achado."
+  },
+  {
+   "id": "svc-q-5",
+   "topic": "Segurança e identidade",
+   "difficulty": "medio",
+   "question": "Qual serviço atende esta necessidade: <b>HSM dedicado</b>?",
+   "options": [
+    "AWS Shield",
+    "AWS KMS",
+    "AWS CloudHSM",
+    "Amazon Inspector"
+   ],
+   "answer": 2,
+   "explanation": "AWS CloudHSM: hsm dedicado."
+  },
+  {
+   "id": "svc-q-6",
+   "topic": "Segurança e identidade",
+   "difficulty": "facil",
+   "question": "Qual serviço atende esta necessidade: <b>Certificados SSL/TLS</b>?",
+   "options": [
+    "Amazon Macie",
+    "Amazon GuardDuty",
+    "AWS Certificate Manager",
+    "AWS Shield"
+   ],
+   "answer": 2,
+   "explanation": "AWS Certificate Manager: certificados ssl/tls."
+  },
+  {
+   "id": "svc-q-7",
+   "topic": "Segurança e identidade",
+   "difficulty": "medio",
+   "question": "Qual serviço atende esta necessidade: <b>Firewall de aplicação web (camada 7)</b>?",
+   "options": [
+    "Amazon Macie",
+    "AWS WAF",
+    "AWS Security Hub",
+    "AWS Audit Manager"
+   ],
+   "answer": 1,
+   "explanation": "AWS WAF: firewall de aplicação web (camada 7)."
+  },
+  {
+   "id": "svc-q-8",
+   "topic": "Segurança e identidade",
+   "difficulty": "facil",
+   "question": "Qual serviço atende esta necessidade: <b>Proteção contra DDoS</b>?",
+   "options": [
+    "AWS KMS",
+    "AWS Secrets Manager",
+    "AWS Certificate Manager",
+    "AWS Shield"
+   ],
+   "answer": 3,
+   "explanation": "AWS Shield: proteção contra ddos."
+  },
+  {
+   "id": "svc-q-9",
+   "topic": "Segurança e identidade",
+   "difficulty": "medio",
+   "question": "Qual serviço atende esta necessidade: <b>SSO para várias contas</b>?",
+   "options": [
+    "IAM Identity Center",
+    "AWS CloudHSM",
+    "Amazon GuardDuty",
+    "Amazon Security Lake"
+   ],
+   "answer": 0,
+   "explanation": "IAM Identity Center: sso para várias contas."
+  },
+  {
+   "id": "svc-q-10",
+   "topic": "Segurança e identidade",
+   "difficulty": "facil",
+   "question": "Qual serviço atende esta necessidade: <b>Login de usuários finais em apps</b>?",
+   "options": [
+    "AWS Shield",
+    "AWS Firewall Manager",
+    "AWS KMS",
+    "Amazon Cognito"
+   ],
+   "answer": 3,
+   "explanation": "Amazon Cognito: login de usuários finais em apps."
+  },
+  {
+   "id": "svc-q-11",
+   "topic": "Segurança e identidade",
+   "difficulty": "medio",
+   "question": "Qual serviço atende esta necessidade: <b>Evidências para auditoria</b>?",
+   "options": [
+    "Amazon Inspector",
+    "AWS Firewall Manager",
+    "AWS Audit Manager",
+    "AWS Artifact"
+   ],
+   "answer": 2,
+   "explanation": "AWS Audit Manager: evidências para auditoria."
+  },
+  {
+   "id": "svc-q-12",
+   "topic": "Segurança e identidade",
+   "difficulty": "facil",
+   "question": "Qual serviço atende esta necessidade: <b>Centralizar dados de segurança num data lake (formato OCSF)</b>?",
+   "options": [
+    "Amazon Security Lake",
+    "IAM Identity Center",
+    "AWS KMS",
+    "AWS Certificate Manager"
+   ],
+   "answer": 0,
+   "explanation": "Amazon Security Lake: centralizar dados de segurança num data lake (formato ocsf)."
+  },
+  {
+   "id": "svc-q-13",
+   "topic": "Computação e contêineres",
+   "difficulty": "medio",
+   "question": "Qual serviço atende esta necessidade: <b>Código por evento, sem servidor</b>?",
+   "options": [
+    "Amazon ECS",
+    "AWS Fargate",
+    "AWS Lambda",
+    "Amazon ECR"
+   ],
+   "answer": 2,
+   "explanation": "AWS Lambda: código por evento, sem servidor."
+  },
+  {
+   "id": "svc-q-14",
+   "topic": "Computação e contêineres",
+   "difficulty": "facil",
+   "question": "Qual serviço atende esta necessidade: <b>Contêineres sem gerenciar servidores</b>?",
+   "options": [
+    "AWS Outposts",
+    "Amazon EC2",
+    "AWS Fargate",
+    "AWS Elastic Beanstalk"
+   ],
+   "answer": 2,
+   "explanation": "AWS Fargate: contêineres sem gerenciar servidores."
+  },
+  {
+   "id": "svc-q-15",
+   "topic": "Computação e contêineres",
+   "difficulty": "medio",
+   "question": "Qual serviço atende esta necessidade: <b>Orquestrador de contêineres da AWS</b>?",
+   "options": [
+    "AWS Elastic Beanstalk",
+    "Amazon ECR",
+    "AWS Batch",
+    "Amazon ECS"
+   ],
+   "answer": 3,
+   "explanation": "Amazon ECS: orquestrador de contêineres da aws."
+  },
+  {
+   "id": "svc-q-16",
+   "topic": "Computação e contêineres",
+   "difficulty": "facil",
+   "question": "Qual serviço atende esta necessidade: <b>Registro de imagens de contêiner</b>?",
+   "options": [
+    "Amazon ECR",
+    "AWS Lambda",
+    "AWS Outposts",
+    "AWS Fargate"
+   ],
+   "answer": 0,
+   "explanation": "Amazon ECR: registro de imagens de contêiner."
+  },
+  {
+   "id": "svc-q-17",
+   "topic": "Computação e contêineres",
+   "difficulty": "medio",
+   "question": "Qual serviço atende esta necessidade: <b>VPS simples com preço fixo</b>?",
+   "options": [
+    "Amazon EC2",
+    "AWS Lambda",
+    "Amazon Lightsail",
+    "Amazon EKS"
+   ],
+   "answer": 2,
+   "explanation": "Amazon Lightsail: vps simples com preço fixo."
+  },
+  {
+   "id": "svc-q-18",
+   "topic": "Computação e contêineres",
+   "difficulty": "facil",
+   "question": "Qual serviço atende esta necessidade: <b>Jobs em lote</b>?",
+   "options": [
+    "AWS Fargate",
+    "Amazon EKS",
+    "Amazon EC2",
+    "AWS Batch"
+   ],
+   "answer": 3,
+   "explanation": "AWS Batch: jobs em lote."
+  },
+  {
+   "id": "svc-q-19",
+   "topic": "Storage e banco de dados",
+   "difficulty": "medio",
+   "question": "Qual serviço atende esta necessidade: <b>Armazenamento de objetos</b>?",
+   "options": [
+    "Amazon DynamoDB",
+    "Amazon S3",
+    "Amazon EFS",
+    "AWS Storage Gateway"
+   ],
+   "answer": 1,
+   "explanation": "Amazon S3: armazenamento de objetos."
+  },
+  {
+   "id": "svc-q-20",
+   "topic": "Storage e banco de dados",
+   "difficulty": "facil",
+   "question": "Qual serviço atende esta necessidade: <b>Disco em bloco para EC2</b>?",
+   "options": [
+    "Amazon S3",
+    "Amazon EBS",
+    "Amazon EFS",
+    "Amazon ElastiCache"
+   ],
+   "answer": 1,
+   "explanation": "Amazon EBS: disco em bloco para ec2."
+  },
+  {
+   "id": "svc-q-21",
+   "topic": "Storage e banco de dados",
+   "difficulty": "medio",
+   "question": "Qual serviço atende esta necessidade: <b>Arquivos Windows/SMB, Lustre</b>?",
+   "options": [
+    "Amazon Redshift",
+    "Amazon FSx",
+    "Amazon Aurora",
+    "S3 Glacier Deep Archive"
+   ],
+   "answer": 1,
+   "explanation": "Amazon FSx: arquivos windows/smb, lustre."
+  },
+  {
+   "id": "svc-q-22",
+   "topic": "Storage e banco de dados",
+   "difficulty": "facil",
+   "question": "Qual serviço atende esta necessidade: <b>Arquivamento de longo prazo barato</b>?",
+   "options": [
+    "Amazon DynamoDB",
+    "Amazon Neptune",
+    "Amazon EFS",
+    "S3 Glacier Deep Archive"
+   ],
+   "answer": 3,
+   "explanation": "S3 Glacier Deep Archive: arquivamento de longo prazo barato."
+  },
+  {
+   "id": "svc-q-23",
+   "topic": "Storage e banco de dados",
+   "difficulty": "medio",
+   "question": "Qual serviço atende esta necessidade: <b>Backup centralizado</b>?",
+   "options": [
+    "AWS Backup",
+    "Amazon Neptune",
+    "Amazon Aurora",
+    "S3 Glacier Deep Archive"
+   ],
+   "answer": 0,
+   "explanation": "AWS Backup: backup centralizado."
+  },
+  {
+   "id": "svc-q-24",
+   "topic": "Storage e banco de dados",
+   "difficulty": "facil",
+   "question": "Qual serviço atende esta necessidade: <b>Banco relacional gerenciado</b>?",
+   "options": [
+    "Amazon RDS",
+    "Amazon FSx",
+    "AWS Storage Gateway",
+    "Amazon ElastiCache"
+   ],
+   "answer": 0,
+   "explanation": "Amazon RDS: banco relacional gerenciado."
+  },
+  {
+   "id": "svc-q-25",
+   "topic": "Storage e banco de dados",
+   "difficulty": "medio",
+   "question": "Qual serviço atende esta necessidade: <b>NoSQL chave-valor serverless</b>?",
+   "options": [
+    "AWS Storage Gateway",
+    "Amazon EFS",
+    "Amazon DynamoDB",
+    "Amazon FSx"
+   ],
+   "answer": 2,
+   "explanation": "Amazon DynamoDB: nosql chave-valor serverless."
+  },
+  {
+   "id": "svc-q-26",
+   "topic": "Storage e banco de dados",
+   "difficulty": "facil",
+   "question": "Qual serviço atende esta necessidade: <b>Cache em memória</b>?",
+   "options": [
+    "Amazon FSx",
+    "Amazon DynamoDB",
+    "Amazon Neptune",
+    "Amazon ElastiCache"
+   ],
+   "answer": 3,
+   "explanation": "Amazon ElastiCache: cache em memória."
+  },
+  {
+   "id": "svc-q-27",
+   "topic": "Storage e banco de dados",
+   "difficulty": "medio",
+   "question": "Qual serviço atende esta necessidade: <b>Banco de grafos</b>?",
+   "options": [
+    "Amazon Neptune",
+    "S3 Glacier Deep Archive",
+    "Amazon S3",
+    "Amazon RDS"
+   ],
+   "answer": 0,
+   "explanation": "Amazon Neptune: banco de grafos."
+  },
+  {
+   "id": "svc-q-28",
+   "topic": "Storage e banco de dados",
+   "difficulty": "facil",
+   "question": "Qual serviço atende esta necessidade: <b>Banco de documentos (MongoDB)</b>?",
+   "options": [
+    "Amazon Redshift",
+    "Amazon DocumentDB",
+    "Amazon RDS",
+    "AWS Storage Gateway"
+   ],
+   "answer": 1,
+   "explanation": "Amazon DocumentDB: banco de documentos (mongodb)."
+  },
+  {
+   "id": "svc-q-29",
+   "topic": "Rede e entrega",
+   "difficulty": "medio",
+   "question": "Qual serviço atende esta necessidade: <b>DNS e registro de domínio</b>?",
+   "options": [
+    "Amazon Route 53",
+    "Amazon API Gateway",
+    "AWS Site-to-Site VPN",
+    "Elastic Load Balancing"
+   ],
+   "answer": 0,
+   "explanation": "Amazon Route 53: dns e registro de domínio."
+  },
+  {
+   "id": "svc-q-30",
+   "topic": "Rede e entrega",
+   "difficulty": "facil",
+   "question": "Qual serviço atende esta necessidade: <b>CDN com cache</b>?",
+   "options": [
+    "Amazon VPC",
+    "Amazon CloudFront",
+    "Amazon API Gateway",
+    "Elastic Load Balancing"
+   ],
+   "answer": 1,
+   "explanation": "Amazon CloudFront: cdn com cache."
+  },
+  {
+   "id": "svc-q-31",
+   "topic": "Rede e entrega",
+   "difficulty": "medio",
+   "question": "Qual serviço atende esta necessidade: <b>Link dedicado com o datacenter</b>?",
+   "options": [
+    "AWS Global Accelerator",
+    "AWS Direct Connect",
+    "AWS Transit Gateway",
+    "Elastic Load Balancing"
+   ],
+   "answer": 1,
+   "explanation": "AWS Direct Connect: link dedicado com o datacenter."
+  },
+  {
+   "id": "svc-q-32",
+   "topic": "Rede e entrega",
+   "difficulty": "facil",
+   "question": "Qual serviço atende esta necessidade: <b>Túnel IPsec com o datacenter</b>?",
+   "options": [
+    "Amazon CloudFront",
+    "AWS Site-to-Site VPN",
+    "Amazon VPC",
+    "Amazon Route 53"
+   ],
+   "answer": 1,
+   "explanation": "AWS Site-to-Site VPN: túnel ipsec com o datacenter."
+  },
+  {
+   "id": "svc-q-33",
+   "topic": "Rede e entrega",
+   "difficulty": "medio",
+   "question": "Qual serviço atende esta necessidade: <b>Criar e proteger APIs</b>?",
+   "options": [
+    "Amazon API Gateway",
+    "AWS Transit Gateway",
+    "Amazon CloudFront",
+    "AWS Direct Connect"
+   ],
+   "answer": 0,
+   "explanation": "Amazon API Gateway: criar e proteger apis."
+  },
+  {
+   "id": "svc-q-34",
+   "topic": "Rede e entrega",
+   "difficulty": "facil",
+   "question": "Qual serviço atende esta necessidade: <b>Distribuir tráfego entre instâncias</b>?",
+   "options": [
+    "Amazon VPC",
+    "Amazon API Gateway",
+    "Elastic Load Balancing",
+    "AWS Transit Gateway"
+   ],
+   "answer": 2,
+   "explanation": "Elastic Load Balancing: distribuir tráfego entre instâncias."
+  },
+  {
+   "id": "svc-q-35",
+   "topic": "Gerenciamento e governança",
+   "difficulty": "medio",
+   "question": "Qual serviço atende esta necessidade: <b>Métricas, logs e alarmes</b>?",
+   "options": [
+    "AWS Control Tower",
+    "AWS Organizations",
+    "AWS Service Catalog",
+    "Amazon CloudWatch"
+   ],
+   "answer": 3,
+   "explanation": "Amazon CloudWatch: métricas, logs e alarmes."
+  },
+  {
+   "id": "svc-q-36",
+   "topic": "Gerenciamento e governança",
+   "difficulty": "facil",
+   "question": "Qual serviço atende esta necessidade: <b>Histórico e conformidade de configuração</b>?",
+   "options": [
+    "AWS Health Dashboard",
+    "AWS Control Tower",
+    "AWS Well-Architected Tool",
+    "AWS Config"
+   ],
+   "answer": 3,
+   "explanation": "AWS Config: histórico e conformidade de configuração."
+  },
+  {
+   "id": "svc-q-37",
+   "topic": "Gerenciamento e governança",
+   "difficulty": "medio",
+   "question": "Qual serviço atende esta necessidade: <b>Operar frota: patch, Session Manager</b>?",
+   "options": [
+    "AWS Config",
+    "AWS Systems Manager",
+    "AWS Service Catalog",
+    "AWS CloudTrail"
+   ],
+   "answer": 1,
+   "explanation": "AWS Systems Manager: operar frota: patch, session manager."
+  },
+  {
+   "id": "svc-q-38",
+   "topic": "Gerenciamento e governança",
+   "difficulty": "facil",
+   "question": "Qual serviço atende esta necessidade: <b>Várias contas, SCP, fatura única</b>?",
+   "options": [
+    "AWS Compute Optimizer",
+    "Amazon CloudWatch",
+    "AWS Organizations",
+    "AWS CloudTrail"
+   ],
+   "answer": 2,
+   "explanation": "AWS Organizations: várias contas, scp, fatura única."
+  },
+  {
+   "id": "svc-q-39",
+   "topic": "Gerenciamento e governança",
+   "difficulty": "medio",
+   "question": "Qual serviço atende esta necessidade: <b>Recomendações de custo, segurança e limites</b>?",
+   "options": [
+    "AWS Health Dashboard",
+    "Amazon CloudWatch",
+    "AWS Trusted Advisor",
+    "AWS CloudTrail"
+   ],
+   "answer": 2,
+   "explanation": "AWS Trusted Advisor: recomendações de custo, segurança e limites."
+  },
+  {
+   "id": "svc-q-40",
+   "topic": "Gerenciamento e governança",
+   "difficulty": "facil",
+   "question": "Qual serviço atende esta necessidade: <b>Eventos da AWS que afetam sua conta</b>?",
+   "options": [
+    "AWS Organizations",
+    "AWS Health Dashboard",
+    "AWS Well-Architected Tool",
+    "AWS Service Catalog"
+   ],
+   "answer": 1,
+   "explanation": "AWS Health Dashboard: eventos da aws que afetam sua conta."
+  },
+  {
+   "id": "svc-q-41",
+   "topic": "Gerenciamento e governança",
+   "difficulty": "medio",
+   "question": "Qual serviço atende esta necessidade: <b>Catálogo de produtos aprovados</b>?",
+   "options": [
+    "AWS Compute Optimizer",
+    "AWS Health Dashboard",
+    "AWS Service Catalog",
+    "AWS Systems Manager"
+   ],
+   "answer": 2,
+   "explanation": "AWS Service Catalog: catálogo de produtos aprovados."
+  },
+  {
+   "id": "svc-q-42",
+   "topic": "Gerenciamento e governança",
+   "difficulty": "facil",
+   "question": "Qual serviço atende esta necessidade: <b>Rightsizing com ML</b>?",
+   "options": [
+    "AWS Service Catalog",
+    "AWS Control Tower",
+    "Amazon CloudWatch",
+    "AWS Compute Optimizer"
+   ],
+   "answer": 3,
+   "explanation": "AWS Compute Optimizer: rightsizing com ml."
+  },
+  {
+   "id": "svc-q-43",
+   "topic": "Analytics, IA e integração",
+   "difficulty": "medio",
+   "question": "Qual serviço atende esta necessidade: <b>ETL e catálogo de dados</b>?",
+   "options": [
+    "Amazon QuickSight",
+    "AWS Glue",
+    "Amazon SQS",
+    "Amazon EventBridge"
+   ],
+   "answer": 1,
+   "explanation": "AWS Glue: etl e catálogo de dados."
+  },
+  {
+   "id": "svc-q-44",
+   "topic": "Analytics, IA e integração",
+   "difficulty": "facil",
+   "question": "Qual serviço atende esta necessidade: <b>Streaming em tempo real</b>?",
+   "options": [
+    "AWS Step Functions",
+    "Amazon EMR",
+    "Amazon SageMaker AI",
+    "Amazon Kinesis"
+   ],
+   "answer": 3,
+   "explanation": "Amazon Kinesis: streaming em tempo real."
+  },
+  {
+   "id": "svc-q-45",
+   "topic": "Analytics, IA e integração",
+   "difficulty": "medio",
+   "question": "Qual serviço atende esta necessidade: <b>Dashboards de BI</b>?",
+   "options": [
+    "Amazon Bedrock",
+    "Amazon Rekognition",
+    "Amazon Textract",
+    "Amazon QuickSight"
+   ],
+   "answer": 3,
+   "explanation": "Amazon QuickSight: dashboards de bi."
+  },
+  {
+   "id": "svc-q-46",
+   "topic": "Analytics, IA e integração",
+   "difficulty": "facil",
+   "question": "Qual serviço atende esta necessidade: <b>Treinar e implantar modelos de ML</b>?",
+   "options": [
+    "Amazon SageMaker AI",
+    "Amazon Bedrock",
+    "Amazon EventBridge",
+    "Amazon Rekognition"
+   ],
+   "answer": 0,
+   "explanation": "Amazon SageMaker AI: treinar e implantar modelos de ml."
+  },
+  {
+   "id": "svc-q-47",
+   "topic": "Analytics, IA e integração",
+   "difficulty": "medio",
+   "question": "Qual serviço atende esta necessidade: <b>Imagem e vídeo</b>?",
+   "options": [
+    "Amazon SageMaker AI",
+    "Amazon SQS",
+    "Amazon Rekognition",
+    "Amazon Transcribe"
+   ],
+   "answer": 2,
+   "explanation": "Amazon Rekognition: imagem e vídeo."
+  },
+  {
+   "id": "svc-q-48",
+   "topic": "Analytics, IA e integração",
+   "difficulty": "facil",
+   "question": "Qual serviço atende esta necessidade: <b>Sentimento e NLP</b>?",
+   "options": [
+    "Amazon EMR",
+    "Amazon SNS",
+    "Amazon Comprehend",
+    "AWS Glue"
+   ],
+   "answer": 2,
+   "explanation": "Amazon Comprehend: sentimento e nlp."
+  },
+  {
+   "id": "svc-q-49",
+   "topic": "Analytics, IA e integração",
+   "difficulty": "medio",
+   "question": "Qual serviço atende esta necessidade: <b>Texto → voz</b>?",
+   "options": [
+    "Amazon Polly",
+    "Amazon SNS",
+    "AWS Step Functions",
+    "Amazon Lex"
+   ],
+   "answer": 0,
+   "explanation": "Amazon Polly: texto → voz."
+  },
+  {
+   "id": "svc-q-50",
+   "topic": "Analytics, IA e integração",
+   "difficulty": "facil",
+   "question": "Qual serviço atende esta necessidade: <b>Chatbot</b>?",
+   "options": [
+    "Amazon Transcribe",
+    "AWS Step Functions",
+    "Amazon Polly",
+    "Amazon Lex"
+   ],
+   "answer": 3,
+   "explanation": "Amazon Lex: chatbot."
+  },
+  {
+   "id": "svc-q-51",
+   "topic": "Analytics, IA e integração",
+   "difficulty": "medio",
+   "question": "Qual serviço atende esta necessidade: <b>Fila de mensagens</b>?",
+   "options": [
+    "Amazon Polly",
+    "Amazon SQS",
+    "Amazon Athena",
+    "Amazon Comprehend"
+   ],
+   "answer": 1,
+   "explanation": "Amazon SQS: fila de mensagens."
+  },
+  {
+   "id": "svc-q-52",
+   "topic": "Analytics, IA e integração",
+   "difficulty": "facil",
+   "question": "Qual serviço atende esta necessidade: <b>Notificações pub/sub</b>?",
+   "options": [
+    "Amazon QuickSight",
+    "Amazon SNS",
+    "AWS Glue",
+    "Amazon Rekognition"
+   ],
+   "answer": 1,
+   "explanation": "Amazon SNS: notificações pub/sub."
+  },
+  {
+   "id": "svc-q-53",
+   "topic": "Analytics, IA e integração",
+   "difficulty": "medio",
+   "question": "Qual serviço atende esta necessidade: <b>Orquestrar fluxos</b>?",
+   "options": [
+    "AWS Step Functions",
+    "Amazon Lex",
+    "AWS Glue",
+    "Amazon Comprehend"
+   ],
+   "answer": 0,
+   "explanation": "AWS Step Functions: orquestrar fluxos."
+  },
+  {
+   "id": "svc-q-54",
+   "topic": "Migração, custo e usuário final",
+   "difficulty": "facil",
+   "question": "Qual serviço atende esta necessidade: <b>Migrar servidores (rehost)</b>?",
+   "options": [
+    "AWS Cost Explorer",
+    "AWS DataSync",
+    "AWS Application Migration Service",
+    "AWS Database Migration Service"
+   ],
+   "answer": 2,
+   "explanation": "AWS Application Migration Service: migrar servidores (rehost)."
+  },
+  {
+   "id": "svc-q-55",
+   "topic": "Migração, custo e usuário final",
+   "difficulty": "medio",
+   "question": "Qual serviço atende esta necessidade: <b>Transferir petabytes offline</b>?",
+   "options": [
+    "Amazon Connect",
+    "AWS Snowball",
+    "Amazon WorkSpaces",
+    "AWS Budgets"
+   ],
+   "answer": 1,
+   "explanation": "AWS Snowball: transferir petabytes offline."
+  },
+  {
+   "id": "svc-q-56",
+   "topic": "Migração, custo e usuário final",
+   "difficulty": "facil",
+   "question": "Qual serviço atende esta necessidade: <b>Transferir arquivos online</b>?",
+   "options": [
+    "AWS Application Migration Service",
+    "AWS DataSync",
+    "Amazon WorkSpaces",
+    "AWS Marketplace"
+   ],
+   "answer": 1,
+   "explanation": "AWS DataSync: transferir arquivos online."
+  },
+  {
+   "id": "svc-q-57",
+   "topic": "Migração, custo e usuário final",
+   "difficulty": "medio",
+   "question": "Qual serviço atende esta necessidade: <b>Analisar e prever gasto</b>?",
+   "options": [
+    "AWS Pricing Calculator",
+    "AWS Cost Explorer",
+    "Amazon SES",
+    "Amazon WorkSpaces"
+   ],
+   "answer": 1,
+   "explanation": "AWS Cost Explorer: analisar e prever gasto."
+  },
+  {
+   "id": "svc-q-58",
+   "topic": "Migração, custo e usuário final",
+   "difficulty": "facil",
+   "question": "Qual serviço atende esta necessidade: <b>Alerta de orçamento</b>?",
+   "options": [
+    "AWS Snowball",
+    "AWS Budgets",
+    "AWS DataSync",
+    "Amazon WorkSpaces"
+   ],
+   "answer": 1,
+   "explanation": "AWS Budgets: alerta de orçamento."
+  },
+  {
+   "id": "svc-q-59",
+   "topic": "Migração, custo e usuário final",
+   "difficulty": "medio",
+   "question": "Qual serviço atende esta necessidade: <b>Contact center</b>?",
+   "options": [
+    "AWS Database Migration Service",
+    "Amazon Connect",
+    "AWS Pricing Calculator",
+    "AWS Budgets"
+   ],
+   "answer": 1,
+   "explanation": "Amazon Connect: contact center."
+  },
+  {
+   "id": "svc-q-60",
+   "topic": "Migração, custo e usuário final",
+   "difficulty": "facil",
+   "question": "Qual serviço atende esta necessidade: <b>Envio de e-mail em massa</b>?",
+   "options": [
+    "AWS Application Migration Service",
+    "AWS Snowball",
+    "Amazon SES",
+    "Amazon WorkSpaces"
+   ],
+   "answer": 2,
+   "explanation": "Amazon SES: envio de e-mail em massa."
+  },
+  {
+   "id": "svc-q-61",
+   "topic": "Segurança e identidade",
+   "difficulty": "dificil",
+   "question": "Um time de segurança quer: (1) saber se há instâncias falando com IPs de botnet e (2) saber quais instâncias têm CVEs críticos. Quais DOIS serviços?",
+   "options": [
+    "Amazon GuardDuty",
+    "Amazon Inspector",
+    "Amazon Macie",
+    "AWS Artifact",
+    "Amazon Kendra"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explanation": "Ameaça ativa = GuardDuty. Vulnerabilidade = Inspector."
+  },
+  {
+   "id": "svc-q-62",
+   "topic": "Segurança e identidade",
+   "difficulty": "medio",
+   "question": "Um auditor pede o relatório ISO 27001 da AWS e, separadamente, evidências automáticas de que SUA conta cumpre o PCI. Quais serviços, respectivamente?",
+   "options": [
+    "AWS Artifact e AWS Audit Manager",
+    "AWS Config e AWS Artifact",
+    "Amazon Macie e AWS Shield",
+    "AWS Budgets e AWS Artifact"
+   ],
+   "answer": 0,
+   "explanation": "Relatório da AWS = Artifact. Evidências da sua conta = Audit Manager."
+  },
+  {
+   "id": "svc-q-63",
+   "topic": "Segurança e identidade",
+   "difficulty": "medio",
+   "question": "Um app usa senha de banco no código-fonte. A equipe quer tirar a senha do código e trocá-la a cada 30 dias automaticamente. Qual serviço?",
+   "options": [
+    "AWS Secrets Manager",
+    "AWS KMS",
+    "AWS Certificate Manager",
+    "Amazon Cognito"
+   ],
+   "answer": 0,
+   "explanation": "Secrets Manager guarda e rotaciona segredos."
+  },
+  {
+   "id": "svc-q-64",
+   "topic": "Segurança e identidade",
+   "difficulty": "dificil",
+   "question": "Um site sofre SQL injection e, ao mesmo tempo, um ataque volumétrico de camada 4. Quais DOIS serviços ajudam?",
+   "options": [
+    "AWS WAF",
+    "AWS Shield",
+    "Amazon Inspector",
+    "AWS Artifact",
+    "Amazon Macie"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explanation": "WAF para camada 7 (SQLi); Shield para DDoS de rede."
+  },
+  {
+   "id": "svc-q-65",
+   "topic": "Computação e contêineres",
+   "difficulty": "medio",
+   "question": "Uma empresa quer rodar contêineres Docker sem gerenciar servidores e sem aprender Kubernetes. Qual combinação?",
+   "options": [
+    "Amazon ECS com AWS Fargate",
+    "Amazon EKS com EC2",
+    "Amazon Lightsail",
+    "AWS Batch com Outposts"
+   ],
+   "answer": 0,
+   "explanation": "ECS é o orquestrador da AWS; Fargate tira os servidores."
+  },
+  {
+   "id": "svc-q-66",
+   "topic": "Computação e contêineres",
+   "difficulty": "medio",
+   "question": "Um script roda 30 segundos sempre que um arquivo chega no S3. Qual serviço é mais simples e barato?",
+   "options": [
+    "AWS Lambda",
+    "Amazon EC2 On-Demand 24/7",
+    "Amazon EKS",
+    "AWS Outposts"
+   ],
+   "answer": 0,
+   "explanation": "Evento curto e esporádico = Lambda."
+  },
+  {
+   "id": "svc-q-67",
+   "topic": "Storage e banco de dados",
+   "difficulty": "medio",
+   "question": "Um app precisa de um banco com milhões de leituras por segundo, chave-valor, e de um cache para respostas repetidas em microssegundos. Qual combinação?",
+   "options": [
+    "DynamoDB + DAX",
+    "RDS + Glacier",
+    "Redshift + EBS",
+    "Neptune + S3"
+   ],
+   "answer": 0,
+   "explanation": "DynamoDB com o cache DAX."
+  },
+  {
+   "id": "svc-q-68",
+   "topic": "Storage e banco de dados",
+   "difficulty": "dificil",
+   "question": "Quais DOIS serviços são ideais para análise de dados em grande volume (analytics)?",
+   "options": [
+    "Amazon Redshift",
+    "Amazon Athena",
+    "Amazon ElastiCache",
+    "Amazon EBS",
+    "AWS Backup"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explanation": "Redshift (data warehouse) e Athena (SQL no S3)."
+  },
+  {
+   "id": "svc-q-69",
+   "topic": "Storage e banco de dados",
+   "difficulty": "medio",
+   "question": "Logs precisam ficar 7 anos guardados por lei e quase nunca serão lidos. Qual a opção mais barata?",
+   "options": [
+    "S3 Glacier Deep Archive",
+    "Amazon EBS io2",
+    "S3 Standard",
+    "Amazon EFS Standard"
+   ],
+   "answer": 0,
+   "explanation": "Retenção longa e rara = Deep Archive."
+  },
+  {
+   "id": "svc-q-70",
+   "topic": "Rede e entrega",
+   "difficulty": "medio",
+   "question": "Uma empresa precisa de: DNS com failover entre Regiões e CDN para o site. Quais serviços?",
+   "options": [
+    "Route 53 e CloudFront",
+    "Direct Connect e VPN",
+    "Transit Gateway e NAT",
+    "Global Accelerator e EBS"
+   ],
+   "answer": 0,
+   "explanation": "Route 53 (DNS/failover) + CloudFront (CDN)."
+  },
+  {
+   "id": "svc-q-71",
+   "topic": "Rede e entrega",
+   "difficulty": "medio",
+   "question": "Instâncias em subnets privadas precisam gravar no S3 sem passar pela internet nem por NAT. O que usar?",
+   "options": [
+    "Gateway VPC endpoint para S3",
+    "Internet Gateway",
+    "Elastic IP",
+    "Client VPN"
+   ],
+   "answer": 0,
+   "explanation": "Endpoints mantêm o tráfego na rede da AWS."
+  },
+  {
+   "id": "svc-q-72",
+   "topic": "Gerenciamento e governança",
+   "difficulty": "dificil",
+   "question": "Quais DOIS serviços respondem \"o que mudou e quem mudou\" num Security Group?",
+   "options": [
+    "AWS Config (o que mudou na configuração)",
+    "AWS CloudTrail (quem chamou a API)",
+    "Amazon Polly",
+    "AWS Budgets",
+    "Amazon Kendra"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explanation": "Config mostra o histórico da configuração; CloudTrail mostra a chamada e o autor."
+  },
+  {
+   "id": "svc-q-73",
+   "topic": "Gerenciamento e governança",
+   "difficulty": "medio",
+   "question": "Uma empresa quer criar contas novas já com CloudTrail, guardrails e SSO configurados, seguindo boas práticas. Qual serviço?",
+   "options": [
+    "AWS Control Tower",
+    "AWS Artifact",
+    "Amazon Inspector",
+    "AWS Batch"
+   ],
+   "answer": 0,
+   "explanation": "Control Tower automatiza a landing zone."
+  },
+  {
+   "id": "svc-q-74",
+   "topic": "Gerenciamento e governança",
+   "difficulty": "medio",
+   "question": "A equipe recebe erro de limite ao criar mais VPCs. Onde ver o limite atual e pedir aumento?",
+   "options": [
+    "Service Quotas",
+    "AWS Budgets",
+    "AWS Artifact",
+    "Amazon Macie"
+   ],
+   "answer": 0,
+   "explanation": "Limites ficam no Service Quotas."
+  },
+  {
+   "id": "svc-q-75",
+   "topic": "Analytics, IA e integração",
+   "difficulty": "medio",
+   "question": "Um call center quer transcrever as ligações e depois analisar o sentimento dos clientes. Quais serviços, em ordem?",
+   "options": [
+    "Amazon Transcribe e Amazon Comprehend",
+    "Amazon Polly e Amazon Rekognition",
+    "Amazon Lex e Amazon Textract",
+    "Amazon Translate e Amazon Kendra"
+   ],
+   "answer": 0,
+   "explanation": "Voz→texto (Transcribe), depois sentimento (Comprehend)."
+  },
+  {
+   "id": "svc-q-76",
+   "topic": "Analytics, IA e integração",
+   "difficulty": "medio",
+   "question": "Um sistema precisa enfileirar pedidos e, ao processar cada um, avisar e-mail, SMS e outra aplicação. Quais serviços?",
+   "options": [
+    "SQS para a fila e SNS para os avisos",
+    "SNS para a fila e SQS para os avisos",
+    "Kinesis e Athena",
+    "EventBridge e Glacier"
+   ],
+   "answer": 0,
+   "explanation": "SQS enfileira; SNS faz fan-out de notificações."
+  },
+  {
+   "id": "svc-q-77",
+   "topic": "Analytics, IA e integração",
+   "difficulty": "dificil",
+   "question": "Quais DOIS serviços de IA trabalham com áudio?",
+   "options": [
+    "Amazon Transcribe",
+    "Amazon Polly",
+    "Amazon Rekognition",
+    "Amazon Textract",
+    "Amazon Kendra"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explanation": "Transcribe (voz→texto) e Polly (texto→voz)."
+  },
+  {
+   "id": "svc-q-78",
+   "topic": "Migração, custo e usuário final",
+   "difficulty": "medio",
+   "question": "Uma empresa quer saber o que tem on-prem, quanto custaria na AWS e depois acompanhar a migração. Quais serviços, em ordem?",
+   "options": [
+    "Application Discovery Service, Migration Evaluator, Migration Hub",
+    "Snowball, Artifact, Budgets",
+    "DMS, Macie, Shield",
+    "Outposts, Glacier, Lex"
+   ],
+   "answer": 0,
+   "explanation": "Descobrir → caso de negócio → acompanhar."
+  },
+  {
+   "id": "svc-q-79",
+   "topic": "Migração, custo e usuário final",
+   "difficulty": "medio",
+   "question": "Uma empresa quer receber alerta quando o gasto previsto do mês passar de US$ 1.000. Qual serviço?",
+   "options": [
+    "AWS Budgets",
+    "AWS Pricing Calculator",
+    "AWS Artifact",
+    "Service Quotas"
+   ],
+   "answer": 0,
+   "explanation": "Budgets alerta por gasto real ou previsto."
+  },
+  {
+   "id": "svc-q-80",
+   "topic": "Migração, custo e usuário final",
+   "difficulty": "medio",
+   "question": "Funcionários precisam de um desktop Windows completo acessível de qualquer lugar. Qual serviço?",
+   "options": [
+    "Amazon WorkSpaces",
+    "Amazon WorkSpaces Secure Browser",
+    "AWS Client VPN",
+    "Amazon Connect"
+   ],
+   "answer": 0,
+   "explanation": "WorkSpaces entrega o desktop virtual completo."
+  }
+ ]
+}
