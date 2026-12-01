@@ -179,7 +179,12 @@
     "Dedicated Hosts"
    ],
    "answer": 2,
-   "explanation": "Spot dá até 90% de desconto para cargas tolerantes a interrupção."
+   "explanation": "Spot dá até 90% de desconto para cargas tolerantes a interrupção.",
+   "wrong": {
+    "On-Demand": "sem compromisso, paga por segundo/hora; não tem desconto.",
+    "Reserved Instances": "desconto por compromisso de 1 ou 3 anos para carga estável.",
+    "Dedicated Hosts": "servidor físico dedicado, usado para licenças por socket/núcleo."
+   }
   },
   {
    "id": "d4-q-2",
@@ -193,7 +198,12 @@
     "Dedicated Instances On-Demand"
    ],
    "answer": 2,
-   "explanation": "Compromisso longo + pagamento antecipado = maior desconto."
+   "explanation": "Compromisso longo + pagamento antecipado = maior desconto.",
+   "wrong": {
+    "On-Demand": "sem compromisso, paga por segundo/hora; não tem desconto.",
+    "Spot": "capacidade ociosa com até 90% off, mas pode ser interrompida.",
+    "Dedicated Instances On-Demand": "On-Demand não tem desconto de compromisso."
+   }
   },
   {
    "id": "d4-q-3",
@@ -207,7 +217,12 @@
     "Spot Instances"
    ],
    "answer": 1,
-   "explanation": "Compute Savings Plans valem para EC2 (qualquer família/região), Fargate e Lambda."
+   "explanation": "Compute Savings Plans valem para EC2 (qualquer família/região), Fargate e Lambda.",
+   "wrong": {
+    "Standard Reserved Instances": "maior desconto de RI, mas sem flexibilidade de trocar família/serviço.",
+    "EC2 Instance Savings Plans": "até ~72%, preso a uma família e Região, só EC2.",
+    "Spot Instances": "até 90% off, mas podem ser interrompidas com aviso de 2 minutos."
+   }
   },
   {
    "id": "d4-q-4",
@@ -221,7 +236,12 @@
     "Instâncias T"
    ],
    "answer": 0,
-   "explanation": "Dedicated Hosts dão visibilidade de sockets/núcleos para BYOL."
+   "explanation": "Dedicated Hosts dão visibilidade de sockets/núcleos para BYOL.",
+   "wrong": {
+    "Spot Instances": "até 90% off, mas podem ser interrompidas com aviso de 2 minutos.",
+    "Savings Plans": "desconto por compromisso de US$/hora por 1 ou 3 anos.",
+    "Instâncias T": "burstable, não específicas para licença por núcleo."
+   }
   },
   {
    "id": "d4-q-5",
@@ -235,7 +255,12 @@
     "Saída do CloudFront"
    ],
    "answer": 2,
-   "explanation": "Inbound para a AWS é geralmente gratuito."
+   "explanation": "Inbound para a AWS é geralmente gratuito.",
+   "wrong": {
+    "Saída da AWS para a internet": "é cobrada.",
+    "Entre Regiões": "é cobrada.",
+    "Saída do CloudFront": "é cobrada."
+   }
   },
   {
    "id": "d4-q-6",
@@ -249,7 +274,12 @@
     "Não há diferença"
    ],
    "answer": 2,
-   "explanation": "Mais flexibilidade = menos desconto."
+   "explanation": "Mais flexibilidade = menos desconto.",
+   "wrong": {
+    "Convertible tem desconto maior": "Standard tem o maior desconto.",
+    "Standard permite trocar a família da instância": "é a Convertible que permite.",
+    "Não há diferença": "há: flexibilidade x desconto."
+   }
   },
   {
    "id": "d4-q-7",
@@ -267,7 +297,12 @@
     0,
     2
    ],
-   "explanation": "IAM e CloudFormation são gratuitos. NAT gateway, GuardDuty e Shield Advanced cobram."
+   "explanation": "IAM e CloudFormation são gratuitos. NAT gateway, GuardDuty e Shield Advanced cobram.",
+   "wrong": {
+    "NAT gateway": "saída à internet a partir de subnet privada, sem entrada.",
+    "Amazon GuardDuty": "detecção de ameaças com ML (CloudTrail, Flow Logs, DNS).",
+    "AWS Shield Advanced": "DDoS avançado pago, com SRT e proteção de custo."
+   }
   },
   {
    "id": "d4-q-8",
@@ -281,7 +316,12 @@
     "Ela migra para outra Região sozinha"
    ],
    "answer": 1,
-   "explanation": "Spot pode ser recuperada com aviso de 2 minutos."
+   "explanation": "Spot pode ser recuperada com aviso de 2 minutos.",
+   "wrong": {
+    "Ela é cobrada como On-Demand": "ela é interrompida.",
+    "Ela vira uma Reserved Instance": "não vira.",
+    "Ela migra para outra Região sozinha": "não migra."
+   }
   },
   {
    "id": "d4-q-9",
@@ -295,7 +335,12 @@
     "Dedicated Hosts reservados"
    ],
    "answer": 0,
-   "explanation": "Curto prazo, imprevisível e sem tolerância a interrupção: On-Demand."
+   "explanation": "Curto prazo, imprevisível e sem tolerância a interrupção: On-Demand.",
+   "wrong": {
+    "Spot": "capacidade ociosa com até 90% off, mas pode ser interrompida.",
+    "Reserved Instances de 3 anos": "compromisso longo para uso curto e imprevisível.",
+    "Dedicated Hosts reservados": "compromisso e custo desnecessários."
+   }
   },
   {
    "id": "d4-q-10",
@@ -309,7 +354,12 @@
     "AWS Cost and Usage Report"
    ],
    "answer": 1,
-   "explanation": "A Pricing Calculator faz estimativas prévias."
+   "explanation": "A Pricing Calculator faz estimativas prévias.",
+   "wrong": {
+    "AWS Cost Explorer": "analisa e prevê gastos que já aconteceram.",
+    "AWS Budgets": "define orçamento de custo/uso e alerta quando passa do limite.",
+    "AWS Cost and Usage Report": "dados de cobrança detalhados (linha a linha) no S3."
+   }
   },
   {
    "id": "d4-q-11",
@@ -323,7 +373,12 @@
     "Amazon Inspector"
    ],
    "answer": 0,
-   "explanation": "Budgets define limites e envia alertas (e pode executar ações)."
+   "explanation": "Budgets define limites e envia alertas (e pode executar ações).",
+   "wrong": {
+    "AWS Pricing Calculator": "estima custo ANTES de criar a arquitetura.",
+    "AWS Artifact": "portal para baixar relatórios de compliance da AWS (SOC, PCI, ISO) e acordos.",
+    "Amazon Inspector": "varredura de vulnerabilidades (CVEs) em EC2, ECR e Lambda."
+   }
   },
   {
    "id": "d4-q-12",
@@ -337,7 +392,12 @@
     "AWS Health Dashboard"
    ],
    "answer": 0,
-   "explanation": "Cost Explorer analisa histórico e faz previsões."
+   "explanation": "Cost Explorer analisa histórico e faz previsões.",
+   "wrong": {
+    "AWS Pricing Calculator": "estima custo ANTES de criar a arquitetura.",
+    "AWS Trusted Advisor": "recomendações de custo, segurança, performance, tolerância a falhas e limites.",
+    "AWS Health Dashboard": "eventos da AWS que afetam sua conta."
+   }
   },
   {
    "id": "d4-q-13",
@@ -351,7 +411,12 @@
     "AWS Compute Optimizer"
    ],
    "answer": 1,
-   "explanation": "Cost Anomaly Detection aprende o padrão e alerta sobre anomalias."
+   "explanation": "Cost Anomaly Detection aprende o padrão e alerta sobre anomalias.",
+   "wrong": {
+    "AWS Budgets": "define orçamento de custo/uso e alerta quando passa do limite.",
+    "AWS Config": "histórico de configuração dos recursos e regras de conformidade.",
+    "AWS Compute Optimizer": "recomenda rightsizing com ML."
+   }
   },
   {
    "id": "d4-q-14",
@@ -365,7 +430,12 @@
     "Route tables"
    ],
    "answer": 0,
-   "explanation": "Tags de alocação de custo agrupam o gasto por projeto, time ou centro de custo."
+   "explanation": "Tags de alocação de custo agrupam o gasto por projeto, time ou centro de custo.",
+   "wrong": {
+    "Security Groups": "firewalls de instância stateful (só ALLOW).",
+    "IAM roles": "identidades assumidas; não são para clientes finais de apps.",
+    "Route tables": "definem rotas; não são firewall."
+   }
   },
   {
    "id": "d4-q-15",
@@ -379,7 +449,12 @@
     "Trusted Advisor"
    ],
    "answer": 0,
-   "explanation": "O CUR traz dados linha a linha para análise com Athena/QuickSight."
+   "explanation": "O CUR traz dados linha a linha para análise com Athena/QuickSight.",
+   "wrong": {
+    "Billing Dashboard": "resumo da fatura, não linha a linha no S3.",
+    "AWS Budgets report": "relatório de orçamentos, não detalhe completo.",
+    "Trusted Advisor": "recomendações; não guarda dados de cobrança para SQL."
+   }
   },
   {
    "id": "d4-q-16",
@@ -397,7 +472,12 @@
     0,
     2
    ],
-   "explanation": "Consolidated billing junta as faturas e soma o uso para atingir faixas de desconto."
+   "explanation": "Consolidated billing junta as faturas e soma o uso para atingir faixas de desconto.",
+   "wrong": {
+    "Suporte Enterprise gratuito": "faturamento consolidado não dá suporte grátis.",
+    "Instâncias EC2 grátis": "não dá recursos grátis.",
+    "Criptografia automática de dados": "não é recurso de faturamento."
+   }
   },
   {
    "id": "d4-q-17",
@@ -411,7 +491,12 @@
     "Amazon Macie"
    ],
    "answer": 0,
-   "explanation": "Compute Optimizer usa ML para rightsizing."
+   "explanation": "Compute Optimizer usa ML para rightsizing.",
+   "wrong": {
+    "AWS Pricing Calculator": "estima custo ANTES de criar a arquitetura.",
+    "AWS Artifact": "portal para baixar relatórios de compliance da AWS (SOC, PCI, ISO) e acordos.",
+    "Amazon Macie": "descobre dados sensíveis (PII) no S3."
+   }
   },
   {
    "id": "d4-q-18",
@@ -425,7 +510,12 @@
     "Unified Operations"
    ],
    "answer": 0,
-   "explanation": "O Basic inclui suporte de conta/faturamento, documentação, re:Post e Health Dashboard."
+   "explanation": "O Basic inclui suporte de conta/faturamento, documentação, re:Post e Health Dashboard.",
+   "wrong": {
+    "Business Support+": "plano pago de entrada: 24/7 com IA e engenheiros, sem TAM designado.",
+    "Enterprise": "é pago.",
+    "Unified Operations": "plano máximo, equipe dedicada para missão crítica (mais caro do que o necessário)."
+   }
   },
   {
    "id": "d4-q-19",
@@ -439,7 +529,12 @@
     "Nenhum plano tem TAM"
    ],
    "answer": 2,
-   "explanation": "TAM designado é marca registrada do Enterprise."
+   "explanation": "TAM designado é marca registrada do Enterprise.",
+   "wrong": {
+    "Basic": "plano gratuito: sem suporte técnico 24/7 nem TAM.",
+    "Business Support+": "plano pago de entrada: 24/7 com IA e engenheiros, sem TAM designado.",
+    "Nenhum plano tem TAM": "o Enterprise tem."
+   }
   },
   {
    "id": "d4-q-20",
@@ -453,7 +548,12 @@
     "Amazon CloudWatch Logs"
    ],
    "answer": 0,
-   "explanation": "O Health Dashboard mostra eventos personalizados para a conta."
+   "explanation": "O Health Dashboard mostra eventos personalizados para a conta.",
+   "wrong": {
+    "AWS Artifact": "portal para baixar relatórios de compliance da AWS (SOC, PCI, ISO) e acordos.",
+    "AWS Marketplace": "catálogo de software e serviços de terceiros.",
+    "Amazon CloudWatch Logs": "armazena e consulta logs."
+   }
   },
   {
    "id": "d4-q-21",
@@ -467,7 +567,12 @@
     "O seu TAM"
    ],
    "answer": 0,
-   "explanation": "Uso abusivo de recursos AWS é reportado ao Trust & Safety."
+   "explanation": "Uso abusivo de recursos AWS é reportado ao Trust & Safety.",
+   "wrong": {
+    "AWS Professional Services": "consultoria da própria AWS.",
+    "AWS Marketplace": "catálogo de software e serviços de terceiros.",
+    "O seu TAM": "abuso é reportado ao Trust & Safety."
+   }
   },
   {
    "id": "d4-q-22",
@@ -481,7 +586,12 @@
     "AWS Partner Central"
    ],
    "answer": 0,
-   "explanation": "Marketplace é o catálogo de software de terceiros."
+   "explanation": "Marketplace é o catálogo de software de terceiros.",
+   "wrong": {
+    "AWS Artifact": "portal para baixar relatórios de compliance da AWS (SOC, PCI, ISO) e acordos.",
+    "AWS re:Post": "comunidade de perguntas e respostas.",
+    "AWS Partner Central": "portal para empresas parceiras gerenciarem a parceria, não para clientes."
+   }
   },
   {
    "id": "d4-q-23",
@@ -495,7 +605,12 @@
     "Concierge"
    ],
    "answer": 0,
-   "explanation": "re:Post substituiu os antigos fóruns da AWS."
+   "explanation": "re:Post substituiu os antigos fóruns da AWS.",
+   "wrong": {
+    "AWS IQ": "marketplace de freelancers certificados (não é ferramenta técnica).",
+    "AWS Professional Services": "consultoria da própria AWS.",
+    "Concierge": "time de faturamento do Enterprise, não comunidade gratuita."
+   }
   },
   {
    "id": "d4-q-24",
@@ -513,7 +628,12 @@
     0,
     2
    ],
-   "explanation": "Trusted Advisor cobre custo, performance, segurança, tolerância a falhas, limites de serviço e excelência operacional."
+   "explanation": "Trusted Advisor cobre custo, performance, segurança, tolerância a falhas, limites de serviço e excelência operacional.",
+   "wrong": {
+    "Marketing": "não é categoria.",
+    "Recursos humanos": "não é categoria.",
+    "Design de interface": "não é categoria."
+   }
   },
   {
    "id": "d4-q-25",
@@ -527,7 +647,12 @@
     "Amazon Connect"
    ],
    "answer": 0,
-   "explanation": "A APN reúne consultorias e fornecedores parceiros."
+   "explanation": "A APN reúne consultorias e fornecedores parceiros.",
+   "wrong": {
+    "AWS Artifact": "portal para baixar relatórios de compliance da AWS (SOC, PCI, ISO) e acordos.",
+    "AWS Budgets": "define orçamento de custo/uso e alerta quando passa do limite.",
+    "Amazon Connect": "contact center na nuvem."
+   }
   },
   {
    "id": "d4-q-26",
@@ -541,7 +666,12 @@
     "On-Demand compartilhada"
    ],
    "answer": 1,
-   "explanation": "Dedicated Hosts mostram sockets/núcleos físicos, o que permite BYOL por núcleo."
+   "explanation": "Dedicated Hosts mostram sockets/núcleos físicos, o que permite BYOL por núcleo.",
+   "wrong": {
+    "Spot Instances": "até 90% off, mas podem ser interrompidas com aviso de 2 minutos.",
+    "Compute Savings Plans": "compromisso flexível (EC2, Fargate, Lambda), até ~66%.",
+    "On-Demand compartilhada": "não dá visibilidade de núcleos físicos."
+   }
   },
   {
    "id": "d4-q-27",
@@ -555,7 +685,12 @@
     "Mensal sem compromisso"
    ],
    "answer": 2,
-   "explanation": "Pagar tudo adiantado (All Upfront) dá o maior desconto."
+   "explanation": "Pagar tudo adiantado (All Upfront) dá o maior desconto.",
+   "wrong": {
+    "No Upfront": "sem pagamento adiantado: menor desconto entre as opções de RI.",
+    "Partial Upfront": "parte adiantada: desconto intermediário.",
+    "Mensal sem compromisso": "isso é On-Demand, sem desconto."
+   }
   },
   {
    "id": "d4-q-28",
@@ -569,7 +704,12 @@
     "On-Demand"
    ],
    "answer": 1,
-   "explanation": "EC2 Instance SP (até ~72%) troca flexibilidade por desconto maior quando família e Região são fixas."
+   "explanation": "EC2 Instance SP (até ~72%) troca flexibilidade por desconto maior quando família e Região são fixas.",
+   "wrong": {
+    "Compute Savings Plans": "compromisso flexível (EC2, Fargate, Lambda), até ~66%.",
+    "Spot Instances": "até 90% off, mas podem ser interrompidas com aviso de 2 minutos.",
+    "On-Demand": "sem compromisso, paga por segundo/hora; não tem desconto."
+   }
   },
   {
    "id": "d4-q-29",
@@ -583,7 +723,12 @@
     "Transferência entre Regiões é sempre gratuita"
    ],
    "answer": 1,
-   "explanation": "Data transfer out é cobrado; inbound geralmente não."
+   "explanation": "Data transfer out é cobrado; inbound geralmente não.",
+   "wrong": {
+    "Toda transferência é gratuita": "saída é cobrada.",
+    "Entrada é cobrada; saída é gratuita": "está invertido.",
+    "Transferência entre Regiões é sempre gratuita": "é cobrada."
+   }
   },
   {
    "id": "d4-q-30",
@@ -597,7 +742,12 @@
     "Spot Fleet"
    ],
    "answer": 1,
-   "explanation": "Compute SP se aplica automaticamente a EC2, Fargate e Lambda."
+   "explanation": "Compute SP se aplica automaticamente a EC2, Fargate e Lambda.",
+   "wrong": {
+    "Standard Reserved Instances": "maior desconto de RI, mas sem flexibilidade de trocar família/serviço.",
+    "Dedicated Hosts": "servidor físico dedicado, usado para licenças por socket/núcleo.",
+    "Spot Fleet": "conjunto de Spot Instances: interrompível, ruim para carga que não pode parar."
+   }
   },
   {
    "id": "d4-q-31",
@@ -611,7 +761,12 @@
     "Dedicated Instances"
    ],
    "answer": 0,
-   "explanation": "Capacity Reservations reservam capacidade numa AZ e podem ser canceladas a qualquer momento."
+   "explanation": "Capacity Reservations reservam capacidade numa AZ e podem ser canceladas a qualquer momento.",
+   "wrong": {
+    "Spot Instances": "até 90% off, mas podem ser interrompidas com aviso de 2 minutos.",
+    "Savings Plans": "desconto por compromisso de US$/hora por 1 ou 3 anos.",
+    "Dedicated Instances": "hardware não compartilhado, mas sem visibilidade de sockets/núcleos."
+   }
   },
   {
    "id": "d4-q-32",
@@ -629,7 +784,12 @@
     1,
     2
    ],
-   "explanation": "Spot serve para cargas tolerantes a interrupção e sem estado: lote, CI, big data."
+   "explanation": "Spot serve para cargas tolerantes a interrupção e sem estado: lote, CI, big data.",
+   "wrong": {
+    "Banco de dados de produção que não pode parar": "Spot pode ser interrompida.",
+    "Servidor de autenticação único da empresa": "crítico e único: não pode ser interrompido.",
+    "Controlador de domínio Active Directory": "crítico: não pode ser interrompido."
+   }
   },
   {
    "id": "d4-q-33",
@@ -643,7 +803,12 @@
     "Uso ilimitado de S3 por 1 ano"
    ],
    "answer": 1,
-   "explanation": "Desde 15/07/2025 contas novas recebem créditos por 6 meses; os serviços Always Free continuam."
+   "explanation": "Desde 15/07/2025 contas novas recebem créditos por 6 meses; os serviços Always Free continuam.",
+   "wrong": {
+    "12 meses de EC2 t2.micro grátis, sem créditos": "esse era o modelo antigo (antes de jul/2025).",
+    "Nenhum benefício gratuito": "há créditos e serviços Always Free.",
+    "Uso ilimitado de S3 por 1 ano": "nunca existiu uso ilimitado."
+   }
   },
   {
    "id": "d4-q-34",
@@ -657,7 +822,12 @@
     "Dedicated Host reservado"
    ],
    "answer": 0,
-   "explanation": "On-Demand: paga o que usar, sem compromisso."
+   "explanation": "On-Demand: paga o que usar, sem compromisso.",
+   "wrong": {
+    "Reserved Instances": "desconto por compromisso de 1 ou 3 anos para carga estável.",
+    "Savings Plans": "desconto por compromisso de US$/hora por 1 ou 3 anos.",
+    "Dedicated Host reservado": "tem compromisso."
+   }
   },
   {
    "id": "d4-q-35",
@@ -671,7 +841,12 @@
     "AWS Cost Anomaly Detection"
    ],
    "answer": 0,
-   "explanation": "Billing Conductor personaliza e refatura custos por grupo de contas."
+   "explanation": "Billing Conductor personaliza e refatura custos por grupo de contas.",
+   "wrong": {
+    "AWS Budgets": "define orçamento de custo/uso e alerta quando passa do limite.",
+    "AWS Pricing Calculator": "estima custo ANTES de criar a arquitetura.",
+    "AWS Cost Anomaly Detection": "detecta gasto fora do padrão com ML."
+   }
   },
   {
    "id": "d4-q-36",
@@ -685,7 +860,12 @@
     "Amazon Inspector"
    ],
    "answer": 0,
-   "explanation": "Cost Optimization Hub agrega recomendações de economia."
+   "explanation": "Cost Optimization Hub agrega recomendações de economia.",
+   "wrong": {
+    "AWS Artifact": "portal para baixar relatórios de compliance da AWS (SOC, PCI, ISO) e acordos.",
+    "AWS Config": "histórico de configuração dos recursos e regras de conformidade.",
+    "Amazon Inspector": "varredura de vulnerabilidades (CVEs) em EC2, ECR e Lambda."
+   }
   },
   {
    "id": "d4-q-37",
@@ -703,7 +883,12 @@
     0,
     1
    ],
-   "explanation": "Tags de alocação e contas separadas (com faturamento consolidado) mostram o custo de cada time."
+   "explanation": "Tags de alocação e contas separadas (com faturamento consolidado) mostram o custo de cada time.",
+   "wrong": {
+    "Usar Security Groups por time": "SG é firewall, não alocação de custo.",
+    "Comprar Spot Instances": "reduz custo, não atribui por time.",
+    "Ativar o Shield Advanced": "DDoS, não custo."
+   }
   },
   {
    "id": "d4-q-38",
@@ -717,7 +902,12 @@
     "AWS Health Dashboard"
    ],
    "answer": 0,
-   "explanation": "Budgets pode executar ações (aplicar IAM/SCP, parar instâncias) ao atingir o limite."
+   "explanation": "Budgets pode executar ações (aplicar IAM/SCP, parar instâncias) ao atingir o limite.",
+   "wrong": {
+    "AWS Cost Explorer": "analisa e prevê gastos que já aconteceram.",
+    "AWS Pricing Calculator": "estima custo ANTES de criar a arquitetura.",
+    "AWS Health Dashboard": "eventos da AWS que afetam sua conta."
+   }
   },
   {
    "id": "d4-q-39",
@@ -731,7 +921,12 @@
     "Só valem na conta de gerenciamento"
    ],
    "answer": 1,
-   "explanation": "Com faturamento consolidado, RIs e Savings Plans são compartilhados (pode desativar)."
+   "explanation": "Com faturamento consolidado, RIs e Savings Plans são compartilhados (pode desativar).",
+   "wrong": {
+    "Não beneficiam": "são compartilhadas por padrão.",
+    "Precisam ser transferidas manualmente toda semana": "o compartilhamento é automático.",
+    "Só valem na conta de gerenciamento": "valem para todas as contas."
+   }
   },
   {
    "id": "d4-q-40",
@@ -745,7 +940,12 @@
     "AWS Budgets"
    ],
    "answer": 0,
-   "explanation": "Pricing Calculator: estimativa antes de criar."
+   "explanation": "Pricing Calculator: estimativa antes de criar.",
+   "wrong": {
+    "AWS Cost Explorer": "analisa e prevê gastos que já aconteceram.",
+    "AWS CUR": "dados de cobrança detalhados no S3; não estima custo futuro de arquitetura nova.",
+    "AWS Budgets": "define orçamento de custo/uso e alerta quando passa do limite."
+   }
   },
   {
    "id": "d4-q-41",
@@ -759,7 +959,12 @@
     "Trusted Advisor + CloudTrail"
    ],
    "answer": 0,
-   "explanation": "O CUR entrega os dados no S3 e o Athena consulta com SQL."
+   "explanation": "O CUR entrega os dados no S3 e o Athena consulta com SQL.",
+   "wrong": {
+    "AWS Budgets + SNS": "alertas, não consulta SQL.",
+    "Pricing Calculator + Excel": "estimativa, não dados reais.",
+    "Trusted Advisor + CloudTrail": "recomendações e auditoria, não fatura linha a linha."
+   }
   },
   {
    "id": "d4-q-42",
@@ -777,7 +982,12 @@
     0,
     2
    ],
-   "explanation": "Cost Explorer e CUR olham o histórico. A Calculator é estimativa prévia."
+   "explanation": "Cost Explorer e CUR olham o histórico. A Calculator é estimativa prévia.",
+   "wrong": {
+    "AWS Pricing Calculator": "estima custo ANTES de criar a arquitetura.",
+    "AWS Well-Architected Tool": "revisa a carga de trabalho contra os 6 pilares.",
+    "AWS Artifact": "portal para baixar relatórios de compliance da AWS (SOC, PCI, ISO) e acordos."
+   }
   },
   {
    "id": "d4-q-43",
@@ -791,7 +1001,12 @@
     "AWS Organizations"
    ],
    "answer": 0,
-   "explanation": "Service Quotas centraliza os limites e os pedidos de aumento."
+   "explanation": "Service Quotas centraliza os limites e os pedidos de aumento.",
+   "wrong": {
+    "AWS Budgets": "define orçamento de custo/uso e alerta quando passa do limite.",
+    "AWS Artifact": "portal para baixar relatórios de compliance da AWS (SOC, PCI, ISO) e acordos.",
+    "AWS Organizations": "agrupa contas, SCPs e faturamento consolidado."
+   }
   },
   {
    "id": "d4-q-44",
@@ -805,7 +1020,12 @@
     "AWS Health Dashboard"
    ],
    "answer": 0,
-   "explanation": "Prescriptive Guidance reúne padrões e guias práticos."
+   "explanation": "Prescriptive Guidance reúne padrões e guias práticos.",
+   "wrong": {
+    "AWS Artifact": "portal para baixar relatórios de compliance da AWS (SOC, PCI, ISO) e acordos.",
+    "AWS Marketplace": "catálogo de software e serviços de terceiros.",
+    "AWS Health Dashboard": "eventos da AWS que afetam sua conta."
+   }
   },
   {
    "id": "d4-q-45",
@@ -819,7 +1039,12 @@
     "AWS Billing Conductor"
    ],
    "answer": 0,
-   "explanation": "Security Center, Security Blog e Security Bulletins são as fontes de segurança."
+   "explanation": "Security Center, Security Blog e Security Bulletins são as fontes de segurança.",
+   "wrong": {
+    "AWS Cost Explorer": "analisa e prevê gastos que já aconteceram.",
+    "AWS Pricing Calculator": "estima custo ANTES de criar a arquitetura.",
+    "AWS Billing Conductor": "personaliza/refatura custos por grupo de contas."
+   }
   },
   {
    "id": "d4-q-46",
@@ -833,7 +1058,12 @@
     "Developer"
    ],
    "answer": 2,
-   "explanation": "TAM designado e operações proativas são do Enterprise (ou acima, Unified Operations)."
+   "explanation": "TAM designado e operações proativas são do Enterprise (ou acima, Unified Operations).",
+   "wrong": {
+    "Basic": "plano gratuito: sem suporte técnico 24/7 nem TAM.",
+    "Business Support+": "plano pago de entrada: 24/7 com IA e engenheiros, sem TAM designado.",
+    "Developer": "plano antigo (acaba em 01/01/2027): horário comercial, sem 24/7."
+   }
   },
   {
    "id": "d4-q-47",
@@ -847,7 +1077,12 @@
     "AWS Professional Services"
    ],
    "answer": 0,
-   "explanation": "O Health Dashboard está disponível para todos."
+   "explanation": "O Health Dashboard está disponível para todos.",
+   "wrong": {
+    "AWS Trusted Advisor completo": "o completo exige plano pago e não mostra status de serviços.",
+    "Technical Account Manager": "contato técnico designado, só no Enterprise ou acima.",
+    "AWS Professional Services": "consultoria da própria AWS."
+   }
   },
   {
    "id": "d4-q-48",
@@ -861,7 +1096,12 @@
     "AWS Knowledge Center"
    ],
    "answer": 0,
-   "explanation": "Produtos de segurança de terceiros são encontrados no Marketplace."
+   "explanation": "Produtos de segurança de terceiros são encontrados no Marketplace.",
+   "wrong": {
+    "AWS Artifact": "portal para baixar relatórios de compliance da AWS (SOC, PCI, ISO) e acordos.",
+    "AWS re:Post": "comunidade de perguntas e respostas.",
+    "AWS Knowledge Center": "artigos com respostas a dúvidas comuns."
+   }
   },
   {
    "id": "d4-q-49",
@@ -879,7 +1119,12 @@
     1,
     2
    ],
-   "explanation": "Basic: atendimento de conta/faturamento, documentação, re:Post, Health Dashboard e as checagens core do Trusted Advisor."
+   "explanation": "Basic: atendimento de conta/faturamento, documentação, re:Post, Health Dashboard e as checagens core do Trusted Advisor.",
+   "wrong": {
+    "Technical Account Manager designado": "existe só no Enterprise ou acima, não no Basic.",
+    "Resposta em 15 minutos para casos críticos": "isso era do Enterprise.",
+    "Revisões de arquitetura proativas": "isso é do Enterprise."
+   }
   },
   {
    "id": "d4-q-50",
@@ -893,7 +1138,12 @@
     "Somente Enterprise"
    ],
    "answer": 1,
-   "explanation": "A AWS simplificou para Business Support+, Enterprise e Unified Operations; os antigos acabam em 01/01/2027."
+   "explanation": "A AWS simplificou para Business Support+, Enterprise e Unified Operations; os antigos acabam em 01/01/2027.",
+   "wrong": {
+    "Developer, Business e Enterprise On-Ramp": "são os planos antigos que acabam em 01/01/2027.",
+    "Bronze, Prata e Ouro": "não são nomes de planos da AWS.",
+    "Somente Enterprise": "há três planos pagos."
+   }
   },
   {
    "id": "d4-q-51",
@@ -907,7 +1157,248 @@
     "Enterprise Support"
    ],
    "answer": 1,
-   "explanation": "Business Support+ é o plano pago de entrada, com acesso 24/7 e resposta a casos críticos em até 30 minutos."
+   "explanation": "Business Support+ é o plano pago de entrada, com acesso 24/7 e resposta a casos críticos em até 30 minutos.",
+   "wrong": {
+    "Basic": "plano gratuito: sem suporte técnico 24/7 nem TAM.",
+    "Unified Operations": "plano máximo, equipe dedicada para missão crítica (mais caro do que o necessário).",
+    "Enterprise Support": "TAM designado e operações proativas."
+   }
+  },
+  {
+   "id": "d4-q-52",
+   "topic": "Modelos de preço",
+   "difficulty": "dificil",
+   "question": "Uma empresa tem carga base estável 24/7 e picos imprevisíveis de algumas horas. Qual combinação dá o MENOR custo?",
+   "options": [
+    "Tudo On-Demand",
+    "Savings Plans/RI para a base + On-Demand (ou Spot, se tolerar) para os picos",
+    "Tudo Reserved Instances dimensionado para o pico",
+    "Tudo Spot"
+   ],
+   "answer": 1,
+   "explanation": "Compromisso cobre o previsível; o variável fica sob demanda.",
+   "wrong": {
+    "Tudo On-Demand": "paga preço cheio pela base estável.",
+    "Tudo Reserved Instances dimensionado para o pico": "paga capacidade ociosa fora dos picos.",
+    "Tudo Spot": "a base 24/7 pode ser interrompida."
+   }
+  },
+  {
+   "id": "d4-q-53",
+   "topic": "Modelos de preço",
+   "difficulty": "dificil",
+   "question": "Uma empresa não sabe se vai mudar de família de instância ou de Região nos próximos 3 anos, mas quer desconto. Qual é a MELHOR escolha?",
+   "options": [
+    "Standard RI de 3 anos",
+    "Compute Savings Plans",
+    "EC2 Instance Savings Plans",
+    "Spot"
+   ],
+   "answer": 1,
+   "explanation": "Compute SP acompanha mudanças de família, Região, SO e até serviço.",
+   "wrong": {
+    "Standard RI de 3 anos": "presa ao tipo/Região.",
+    "EC2 Instance Savings Plans": "presa à família e Região.",
+    "Spot": "pode ser interrompida e não é compromisso."
+   }
+  },
+  {
+   "id": "d4-q-54",
+   "topic": "Modelos de preço",
+   "difficulty": "dificil",
+   "question": "Um time de ML treina modelos que salvam checkpoints e podem recomeçar. Precisa do menor custo de GPU. Qual opção?",
+   "options": [
+    "On-Demand",
+    "Spot Instances",
+    "Dedicated Hosts",
+    "Reserved Instances de 3 anos"
+   ],
+   "answer": 1,
+   "explanation": "Carga tolerante a interrupção com checkpoint = Spot.",
+   "wrong": {
+    "On-Demand": "preço cheio.",
+    "Dedicated Hosts": "caro, para licenças/compliance.",
+    "Reserved Instances de 3 anos": "compromisso longo para treinos esporádicos."
+   }
+  },
+  {
+   "id": "d4-q-55",
+   "topic": "Modelos de preço",
+   "difficulty": "dificil",
+   "question": "Quais DUAS afirmações sobre custos de transferência estão corretas?",
+   "options": [
+    "Dados entrando na AWS vindos da internet geralmente não são cobrados",
+    "Dados saindo para a internet são cobrados",
+    "Transferência entre Regiões é gratuita",
+    "Transferência entre AZs nunca é cobrada",
+    "Todo tráfego dentro da AWS é gratuito"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explanation": "Inbound grátis; outbound e entre Regiões cobrados.",
+   "wrong": {
+    "Transferência entre Regiões é gratuita": "é cobrada.",
+    "Transferência entre AZs nunca é cobrada": "geralmente há custo pequeno entre AZs.",
+    "Todo tráfego dentro da AWS é gratuito": "entre AZs/Regiões há cobrança."
+   }
+  },
+  {
+   "id": "d4-q-56",
+   "topic": "Ferramentas de custo e cobrança",
+   "difficulty": "dificil",
+   "question": "Um gestor quer: (1) estimar a arquitetura nova, (2) ser alertado se o mês passar de US$ 2.000 e (3) investigar o gasto do trimestre. Quais ferramentas, nessa ordem?",
+   "options": [
+    "Pricing Calculator, Budgets, Cost Explorer",
+    "Cost Explorer, Pricing Calculator, Budgets",
+    "Budgets, Cost Explorer, Pricing Calculator",
+    "Trusted Advisor, Budgets, Artifact"
+   ],
+   "answer": 0,
+   "explanation": "Antes (Calculator), limite (Budgets), análise (Explorer).",
+   "wrong": {
+    "Cost Explorer, Pricing Calculator, Budgets": "ordem trocada: Explorer analisa o passado.",
+    "Budgets, Cost Explorer, Pricing Calculator": "ordem trocada.",
+    "Trusted Advisor, Budgets, Artifact": "Artifact é compliance."
+   }
+  },
+  {
+   "id": "d4-q-57",
+   "topic": "Ferramentas de custo e cobrança",
+   "difficulty": "dificil",
+   "question": "Uma empresa recebeu uma fatura 5x maior que o normal num fim de semana. Qual serviço teria avisado AUTOMATICAMENTE sem precisar definir um valor fixo?",
+   "options": [
+    "AWS Cost Anomaly Detection",
+    "AWS Budgets com limite fixo",
+    "AWS Pricing Calculator",
+    "AWS Artifact"
+   ],
+   "answer": 0,
+   "explanation": "Anomaly Detection aprende o padrão com ML e alerta desvios.",
+   "wrong": {
+    "AWS Budgets com limite fixo": "exige definir o valor; só alerta ao cruzar o limite.",
+    "AWS Pricing Calculator": "estimativa antes de criar.",
+    "AWS Artifact": "relatórios de compliance."
+   }
+  },
+  {
+   "id": "d4-q-58",
+   "topic": "Ferramentas de custo e cobrança",
+   "difficulty": "dificil",
+   "question": "Uma empresa com 20 contas quer UMA fatura, descontos por volume e compartilhar Savings Plans. O que é necessário?",
+   "options": [
+    "AWS Organizations com faturamento consolidado",
+    "Uma conta só para tudo",
+    "AWS Billing Conductor em cada conta",
+    "Cost allocation tags"
+   ],
+   "answer": 0,
+   "explanation": "Consolidated billing do Organizations.",
+   "wrong": {
+    "Uma conta só para tudo": "perde isolamento e governança.",
+    "AWS Billing Conductor em cada conta": "serve para refaturar, não para consolidar.",
+    "Cost allocation tags": "atribuem custo, mas não consolidam fatura."
+   }
+  },
+  {
+   "id": "d4-q-59",
+   "topic": "Ferramentas de custo e cobrança",
+   "difficulty": "dificil",
+   "question": "A equipe de FinOps quer saber quais instâncias estão superdimensionadas, com base no uso real de CPU e memória. Qual a MELHOR ferramenta?",
+   "options": [
+    "AWS Compute Optimizer",
+    "AWS Pricing Calculator",
+    "AWS Budgets",
+    "AWS Artifact"
+   ],
+   "answer": 0,
+   "explanation": "Compute Optimizer recomenda rightsizing com ML.",
+   "wrong": {
+    "AWS Pricing Calculator": "estimativa de arquitetura nova.",
+    "AWS Budgets": "alerta de gasto.",
+    "AWS Artifact": "compliance."
+   }
+  },
+  {
+   "id": "d4-q-60",
+   "topic": "Suporte e recursos",
+   "difficulty": "dificil",
+   "question": "Uma fintech com sistema de pagamentos crítico quer engenheiros que conheçam seu ambiente, revisões proativas e o menor plano que tenha TAM designado. Qual plano?",
+   "options": [
+    "Business Support+",
+    "Enterprise Support",
+    "Unified Operations",
+    "Basic"
+   ],
+   "answer": 1,
+   "explanation": "TAM designado começa no Enterprise; Unified Operations é ainda mais caro.",
+   "wrong": {
+    "Business Support+": "não tem TAM designado.",
+    "Unified Operations": "tem TAM, mas não é o MENOR plano com isso.",
+    "Basic": "sem suporte técnico."
+   }
+  },
+  {
+   "id": "d4-q-61",
+   "topic": "Suporte e recursos",
+   "difficulty": "dificil",
+   "question": "Um IP da AWS está fazendo varredura de portas contra a sua empresa (que NÃO é cliente AWS). O que fazer?",
+   "options": [
+    "Abrir um caso no AWS Support",
+    "Reportar ao AWS Trust & Safety (abuse)",
+    "Postar no re:Post",
+    "Contatar o AWS Marketplace"
+   ],
+   "answer": 1,
+   "explanation": "Qualquer pessoa pode reportar abuso de recursos AWS ao Trust & Safety.",
+   "wrong": {
+    "Abrir um caso no AWS Support": "suporte é para clientes sobre suas contas.",
+    "Postar no re:Post": "comunidade, não canal de abuso.",
+    "Contatar o AWS Marketplace": "catálogo de software."
+   }
+  },
+  {
+   "id": "d4-q-62",
+   "topic": "Suporte e recursos",
+   "difficulty": "dificil",
+   "question": "Uma conta está prestes a estourar o limite de vCPUs e o deploy de sexta vai falhar. Quais DUAS ferramentas ajudam a prever e resolver?",
+   "options": [
+    "AWS Trusted Advisor (checagem de limites)",
+    "Service Quotas (pedir aumento)",
+    "AWS Artifact",
+    "Amazon Macie",
+    "AWS Budgets"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explanation": "Trusted Advisor avisa limites próximos; Service Quotas pede o aumento.",
+   "wrong": {
+    "AWS Artifact": "compliance.",
+    "Amazon Macie": "dados sensíveis.",
+    "AWS Budgets": "custo, não quotas."
+   }
+  },
+  {
+   "id": "d4-q-63",
+   "topic": "Suporte e recursos",
+   "difficulty": "dificil",
+   "question": "Uma empresa precisa de ajuda especializada para migrar e só quer contratar a própria AWS, não terceiros. O que contratar?",
+   "options": [
+    "AWS Professional Services",
+    "AWS Partner Network",
+    "AWS re:Post",
+    "AWS Marketplace"
+   ],
+   "answer": 0,
+   "explanation": "Professional Services é a consultoria da própria AWS.",
+   "wrong": {
+    "AWS Partner Network": "parceiros terceiros.",
+    "AWS re:Post": "comunidade.",
+    "AWS Marketplace": "software de terceiros."
+   }
   }
  ]
 }

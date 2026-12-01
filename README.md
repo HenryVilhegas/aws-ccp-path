@@ -17,7 +17,8 @@ Abrir o `index.html` direto (file://) não funciona: o navegador bloqueia o carr
 - **🧪 Laboratórios**: 10 roteiros para fazer numa conta AWS sua (Free Tier/créditos): proteger a conta, alarme de custo, CloudTrail, GuardDuty + alerta por e-mail, S3 blindado, EC2 sem porta 22, simulação de chave vazada, Security Hub e limpeza final. Cada lab tem custo, passos, CLI, verificação, o que cai na prova e limpeza.
 
 ## Números
-- **420 questões** (340 nos 4 domínios, usadas no Simulado Geral, + 80 no Mapa de Serviços), 47 de múltipla resposta.
+- **510 questões** (430 nos 4 domínios, usadas no Simulado Geral, + 80 no Mapa de Serviços), 151 difíceis no estilo "qual é a MELHOR opção" e 59 de múltipla resposta.
+- **1.530 explicações de "por que não"**: toda alternativa errada de toda questão tem o motivo de estar errada.
 - **267 flashcards**, 28 desafios de terminal, 28 cenários práticos, 10 laboratórios.
 
 ## Como o conteúdo foi revisado
@@ -35,6 +36,9 @@ Abrir o `index.html` direto (file://) não funciona: o navegador bloqueia o carr
 - **Busca no material** (sem diferenciar acentos), **tabelas** comparativas e **sequência de dias 🔥**.
 - Terminal com **AWS CLI** (resposta a incidente: inativar chave, religar CloudTrail, snapshot para forense, Cost Explorer).
 - Cenários práticos com **análise de eventos do CloudTrail** e de **fatura suspeita** (cryptojacking).
+- **"Por que as outras não"** depois de cada resposta, e "por que a sua não serve" na revisão dos erros.
+- **🚩 Reportar questão**: marca questões suspeitas com um comentário; a lista é exportada em .txt na tela 0 · Plano.
+- **🎯 Meta diária** de questões (10/20/40/65) no topo, com histórico dos últimos 7 dias.
 - **Backup do progresso** (Exportar/Importar na tela 0 · Plano): leva o progresso para outro PC ou celular.
 - **Instalável e offline (PWA)**: no Chrome/Edge, abra pelo `iniciar.bat` e clique em "Instalar app" na barra de endereço.
 

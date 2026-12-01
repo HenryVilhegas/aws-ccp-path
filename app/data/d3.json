@@ -329,7 +329,12 @@
     "Uma conta AWS"
    ],
    "answer": 1,
-   "explanation": "AZs são datacenters com energia e rede independentes dentro da Região."
+   "explanation": "AZs são datacenters com energia e rede independentes dentro da Região.",
+   "wrong": {
+    "Uma Região inteira": "Região contém várias AZs.",
+    "Uma edge location do CloudFront": "edge é ponto de presença, não AZ.",
+    "Uma conta AWS": "conta não é infraestrutura física."
+   }
   },
   {
    "id": "d3-q-2",
@@ -343,7 +348,12 @@
     "Apenas em Local Zones"
    ],
    "answer": 1,
-   "explanation": "Multi-AZ protege contra a falha de um datacenter."
+   "explanation": "Multi-AZ protege contra a falha de um datacenter.",
+   "wrong": {
+    "Uma única AZ com instâncias grandes": "uma AZ é ponto único de falha.",
+    "Uma edge location": "edge é ponto de presença para CDN/DNS, não para rodar a aplicação.",
+    "Apenas em Local Zones": "Local Zone é para latência, não alta disponibilidade."
+   }
   },
   {
    "id": "d3-q-3",
@@ -357,7 +367,12 @@
     "Quantidade de AZs"
    ],
    "answer": 2,
-   "explanation": "Requisitos legais de residência de dados decidem a Região antes de preço e latência."
+   "explanation": "Requisitos legais de residência de dados decidem a Região antes de preço e latência.",
+   "wrong": {
+    "Preço": "o requisito é legal (onde ficam os dados).",
+    "Latência": "o requisito é legal, não de performance.",
+    "Quantidade de AZs": "não é um dos 4 fatores principais."
+   }
   },
   {
    "id": "d3-q-4",
@@ -371,7 +386,12 @@
     "Regiões"
    ],
    "answer": 1,
-   "explanation": "CloudFront faz cache em edge locations perto dos usuários."
+   "explanation": "CloudFront faz cache em edge locations perto dos usuários.",
+   "wrong": {
+    "Availability Zones": "datacenters isolados dentro da Região.",
+    "Outposts": "hardware AWS no datacenter do cliente.",
+    "Regiões": "áreas geográficas com várias AZs."
+   }
   },
   {
    "id": "d3-q-5",
@@ -389,7 +409,12 @@
     0,
     2
    ],
-   "explanation": "Os 4 fatores: compliance, latência, serviços disponíveis e preço."
+   "explanation": "Os 4 fatores: compliance, latência, serviços disponíveis e preço.",
+   "wrong": {
+    "Número de usuários IAM da conta": "IAM é global e não influencia a Região.",
+    "Tamanho do bucket S3": "não influencia a Região.",
+    "Tipo do plano de suporte": "suporte vale para todas as Regiões."
+   }
   },
   {
    "id": "d3-q-6",
@@ -403,7 +428,12 @@
     "AWS Direct Connect"
    ],
    "answer": 0,
-   "explanation": "Local Zones levam computação e storage para perto de grandes centros urbanos."
+   "explanation": "Local Zones levam computação e storage para perto de grandes centros urbanos.",
+   "wrong": {
+    "AWS Outposts": "rack de hardware AWS no datacenter do cliente.",
+    "Amazon S3 Glacier": "classes de arquivamento do S3.",
+    "AWS Direct Connect": "link físico dedicado e privado entre o datacenter e a AWS."
+   }
   },
   {
    "id": "d3-q-7",
@@ -417,7 +447,12 @@
     "AWS Elastic Beanstalk"
    ],
    "answer": 0,
-   "explanation": "CloudFormation é infraestrutura como código."
+   "explanation": "CloudFormation é infraestrutura como código.",
+   "wrong": {
+    "AWS Config": "histórico de configuração dos recursos e regras de conformidade.",
+    "Amazon CloudWatch": "métricas, logs e alarmes de desempenho/operação.",
+    "AWS Elastic Beanstalk": "PaaS: você envia o código e ele provisiona a infraestrutura."
+   }
   },
   {
    "id": "d3-q-8",
@@ -431,7 +466,12 @@
     "AWS Direct Connect"
    ],
    "answer": 1,
-   "explanation": "Session Manager usa o agente SSM, não exige portas de entrada e registra as sessões."
+   "explanation": "Session Manager usa o agente SSM, não exige portas de entrada e registra as sessões.",
+   "wrong": {
+    "EC2 Instance Connect com porta 22 aberta": "exige porta 22 aberta.",
+    "Amazon Inspector": "varredura de vulnerabilidades (CVEs) em EC2, ECR e Lambda.",
+    "AWS Direct Connect": "link físico dedicado e privado entre o datacenter e a AWS."
+   }
   },
   {
    "id": "d3-q-9",
@@ -445,7 +485,12 @@
     "Amazon QuickSight"
    ],
    "answer": 1,
-   "explanation": "A CLI chama as APIs da AWS por linha de comando."
+   "explanation": "A CLI chama as APIs da AWS por linha de comando.",
+   "wrong": {
+    "AWS Management Console": "interface web; não é automação por script.",
+    "AWS Artifact": "portal para baixar relatórios de compliance da AWS (SOC, PCI, ISO) e acordos.",
+    "Amazon QuickSight": "BI e dashboards."
+   }
   },
   {
    "id": "d3-q-10",
@@ -459,7 +504,12 @@
     "AWS Amplify"
    ],
    "answer": 0,
-   "explanation": "O CDK define IaC em linguagens de programação e sintetiza templates CloudFormation."
+   "explanation": "O CDK define IaC em linguagens de programação e sintetiza templates CloudFormation.",
+   "wrong": {
+    "AWS SDK for Python apenas": "o SDK chama APIs, não gera CloudFormation.",
+    "AWS CloudShell": "terminal no navegador já autenticado.",
+    "AWS Amplify": "cria e hospeda apps web/mobile full-stack."
+   }
   },
   {
    "id": "d3-q-11",
@@ -473,7 +523,12 @@
     "AWS CLI local"
    ],
    "answer": 0,
-   "explanation": "CloudShell é um shell baseado em navegador, sem instalar nada."
+   "explanation": "CloudShell é um shell baseado em navegador, sem instalar nada.",
+   "wrong": {
+    "AWS Cloud9": "IDE na nuvem (descontinuada para novos clientes); não é o terminal autenticado do console.",
+    "Amazon WorkSpaces": "desktop virtual completo.",
+    "AWS CLI local": "precisa instalar e configurar credenciais."
+   }
   },
   {
    "id": "d3-q-12",
@@ -487,7 +542,12 @@
     "AWS Batch"
    ],
    "answer": 1,
-   "explanation": "Lambda é computação serverless orientada a eventos."
+   "explanation": "Lambda é computação serverless orientada a eventos.",
+   "wrong": {
+    "Amazon EC2": "máquinas virtuais (IaaS): você gerencia o SO.",
+    "Amazon Lightsail": "VPS simples com preço fixo.",
+    "AWS Batch": "executa jobs em lote gerenciando filas e capacidade."
+   }
   },
   {
    "id": "d3-q-13",
@@ -501,7 +561,12 @@
     "Lambda só roda em uma AZ"
    ],
    "answer": 1,
-   "explanation": "O tempo máximo de execução de uma função Lambda é 15 minutos."
+   "explanation": "O tempo máximo de execução de uma função Lambda é 15 minutos.",
+   "wrong": {
+    "Lambda não roda Python": "Lambda roda Python.",
+    "Lambda é sempre mais caro": "não é verdade; o problema é o limite de 15 min.",
+    "Lambda só roda em uma AZ": "Lambda é multi-AZ."
+   }
   },
   {
    "id": "d3-q-14",
@@ -515,7 +580,12 @@
     "AWS Outposts"
    ],
    "answer": 0,
-   "explanation": "Fargate é o motor serverless para ECS e EKS."
+   "explanation": "Fargate é o motor serverless para ECS e EKS.",
+   "wrong": {
+    "Amazon EC2 Auto Scaling": "ajusta o número de instâncias pela demanda.",
+    "Amazon Lightsail": "VPS simples com preço fixo.",
+    "AWS Outposts": "rack de hardware AWS no datacenter do cliente."
+   }
   },
   {
    "id": "d3-q-15",
@@ -529,7 +599,12 @@
     "Classic Route Table"
    ],
    "answer": 2,
-   "explanation": "ALB opera na camada 7 e entende HTTP."
+   "explanation": "ALB opera na camada 7 e entende HTTP.",
+   "wrong": {
+    "Network Load Balancer": "balanceador TCP/UDP (camada 4), alta performance.",
+    "Gateway Load Balancer": "insere appliances de segurança de terceiros no tráfego.",
+    "Classic Route Table": "não existe como balanceador na AWS."
+   }
   },
   {
    "id": "d3-q-16",
@@ -543,7 +618,12 @@
     "Computação acelerada (P)"
    ],
    "answer": 1,
-   "explanation": "Famílias R e X têm alta proporção de memória por vCPU."
+   "explanation": "Famílias R e X têm alta proporção de memória por vCPU.",
+   "wrong": {
+    "Otimizada para computação (C)": "CPU alta, não muita memória.",
+    "Uso geral (T)": "burstable de uso geral; não tem GPU nem foco em memória.",
+    "Computação acelerada (P)": "GPU para ML/gráficos."
+   }
   },
   {
    "id": "d3-q-17",
@@ -561,7 +641,12 @@
     0,
     1
    ],
-   "explanation": "Auto Scaling ajusta o número de instâncias; ELB distribui as requisições e checa a saúde delas."
+   "explanation": "Auto Scaling ajusta o número de instâncias; ELB distribui as requisições e checa a saúde delas.",
+   "wrong": {
+    "AWS Snowball": "dispositivo físico para transferir dezenas de TB a PB offline.",
+    "Amazon Athena": "SQL direto sobre dados no S3, serverless.",
+    "AWS Artifact": "portal para baixar relatórios de compliance da AWS (SOC, PCI, ISO) e acordos."
+   }
   },
   {
    "id": "d3-q-18",
@@ -575,7 +660,12 @@
     "AWS Batch"
    ],
    "answer": 1,
-   "explanation": "EKS é Kubernetes gerenciado."
+   "explanation": "EKS é Kubernetes gerenciado.",
+   "wrong": {
+    "Amazon ECS": "orquestrador de contêineres da AWS.",
+    "Amazon ECR": "registro de imagens de contêiner.",
+    "AWS Batch": "executa jobs em lote gerenciando filas e capacidade."
+   }
   },
   {
    "id": "d3-q-19",
@@ -589,7 +679,12 @@
     "Amazon EMR"
    ],
    "answer": 0,
-   "explanation": "Lightsail empacota VM, storage e transferência com preço fixo."
+   "explanation": "Lightsail empacota VM, storage e transferência com preço fixo.",
+   "wrong": {
+    "Amazon EKS": "Kubernetes gerenciado.",
+    "AWS Outposts": "rack de hardware AWS no datacenter do cliente.",
+    "Amazon EMR": "big data gerenciado (Hadoop/Spark)."
+   }
   },
   {
    "id": "d3-q-20",
@@ -603,7 +698,12 @@
     "Amazon EFS"
    ],
    "answer": 1,
-   "explanation": "S3 foi projetado para 99,999999999% de durabilidade."
+   "explanation": "S3 foi projetado para 99,999999999% de durabilidade.",
+   "wrong": {
+    "Amazon EBS": "disco em bloco de UMA instância, preso à AZ.",
+    "Instance store": "disco local temporário: perde dados ao parar.",
+    "Amazon EFS": "sistema de arquivos NFS compartilhado (Linux)."
+   }
   },
   {
    "id": "d3-q-21",
@@ -617,7 +717,12 @@
     "S3 Glacier"
    ],
    "answer": 1,
-   "explanation": "EFS é NFS gerenciado, multi-AZ e compartilhado."
+   "explanation": "EFS é NFS gerenciado, multi-AZ e compartilhado.",
+   "wrong": {
+    "Amazon EBS": "disco em bloco de UMA instância, preso à AZ.",
+    "Instance store": "disco local temporário: perde dados ao parar.",
+    "S3 Glacier": "arquivamento; não é a classe certa para este caso."
+   }
   },
   {
    "id": "d3-q-22",
@@ -631,7 +736,12 @@
     "S3 One Zone-IA"
    ],
    "answer": 2,
-   "explanation": "Deep Archive é a mais barata para retenção longa com recuperação em horas."
+   "explanation": "Deep Archive é a mais barata para retenção longa com recuperação em horas.",
+   "wrong": {
+    "S3 Standard-IA": "acesso infrequente, mas guarda em várias AZs (mais caro que One Zone-IA).",
+    "S3 Glacier Instant Retrieval": "arquivo acessado raramente com leitura em milissegundos.",
+    "S3 One Zone-IA": "uma única AZ: barato, menos resiliente."
+   }
   },
   {
    "id": "d3-q-23",
@@ -645,7 +755,12 @@
     "Ficam disponíveis por 7 dias"
    ],
    "answer": 1,
-   "explanation": "Instance store é efêmero."
+   "explanation": "Instance store é efêmero.",
+   "wrong": {
+    "São replicados para o S3": "instance store não replica.",
+    "São movidos para o EBS": "instance store não migra dados.",
+    "Ficam disponíveis por 7 dias": "são perdidos na hora."
+   }
   },
   {
    "id": "d3-q-24",
@@ -659,7 +774,12 @@
     "Não é possível de forma alguma"
    ],
    "answer": 1,
-   "explanation": "EBS fica preso à AZ; snapshot permite recriar em outra AZ."
+   "explanation": "EBS fica preso à AZ; snapshot permite recriar em outra AZ.",
+   "wrong": {
+    "Anexar diretamente": "EBS fica preso à AZ.",
+    "Usar o Route 53": "DNS não move volumes.",
+    "Não é possível de forma alguma": "snapshot + novo volume resolve."
+   }
   },
   {
    "id": "d3-q-25",
@@ -673,7 +793,12 @@
     "S3 One Zone-IA"
    ],
    "answer": 1,
-   "explanation": "Intelligent-Tiering move objetos entre camadas conforme o acesso, sem impacto de performance."
+   "explanation": "Intelligent-Tiering move objetos entre camadas conforme o acesso, sem impacto de performance.",
+   "wrong": {
+    "S3 Standard": "acesso frequente: mais caro para dados raros.",
+    "S3 Glacier Deep Archive": "o mais barato, recuperação em 12–48 h.",
+    "S3 One Zone-IA": "uma única AZ: barato, menos resiliente."
+   }
   },
   {
    "id": "d3-q-26",
@@ -691,7 +816,12 @@
     0,
     1
    ],
-   "explanation": "EFS (NFS) e FSx (Windows, Lustre, NetApp, OpenZFS) são file storage. EBS é bloco e S3 é objeto."
+   "explanation": "EFS (NFS) e FSx (Windows, Lustre, NetApp, OpenZFS) são file storage. EBS é bloco e S3 é objeto.",
+   "wrong": {
+    "Amazon EBS": "disco em bloco de UMA instância, preso à AZ.",
+    "Amazon S3": "armazenamento de objetos.",
+    "Amazon ElastiCache": "cache em memória (Redis/Valkey, Memcached)."
+   }
   },
   {
    "id": "d3-q-27",
@@ -705,7 +835,12 @@
     "AWS Snowcone"
    ],
    "answer": 0,
-   "explanation": "Storage Gateway oferece File, Volume e Tape Gateway para cenários híbridos."
+   "explanation": "Storage Gateway oferece File, Volume e Tape Gateway para cenários híbridos.",
+   "wrong": {
+    "AWS DataSync": "transfere arquivos online entre on-prem e AWS.",
+    "Amazon EFS": "sistema de arquivos NFS compartilhado (Linux).",
+    "AWS Snowcone": "dispositivo Snow pequeno (poucos TB), para edge e transferência pequena."
+   }
   },
   {
    "id": "d3-q-28",
@@ -719,7 +854,12 @@
     "Amazon Neptune"
    ],
    "answer": 1,
-   "explanation": "DynamoDB é NoSQL serverless com latência de milissegundos."
+   "explanation": "DynamoDB é NoSQL serverless com latência de milissegundos.",
+   "wrong": {
+    "Amazon RDS": "banco relacional gerenciado.",
+    "Amazon Redshift": "data warehouse para analytics.",
+    "Amazon Neptune": "banco de grafos."
+   }
   },
   {
    "id": "d3-q-29",
@@ -733,7 +873,12 @@
     "Parameter group"
    ],
    "answer": 1,
-   "explanation": "Multi-AZ mantém uma standby síncrona e faz failover automático."
+   "explanation": "Multi-AZ mantém uma standby síncrona e faz failover automático.",
+   "wrong": {
+    "Read replica": "cópia para escalar leitura; não faz failover automático por padrão.",
+    "Snapshot manual": "cópia pontual; não dá failover.",
+    "Parameter group": "configurações do motor do banco."
+   }
   },
   {
    "id": "d3-q-30",
@@ -747,7 +892,12 @@
     "Amazon RDS for MySQL"
    ],
    "answer": 0,
-   "explanation": "Redshift é o data warehouse colunar da AWS."
+   "explanation": "Redshift é o data warehouse colunar da AWS.",
+   "wrong": {
+    "Amazon DynamoDB": "NoSQL chave-valor serverless.",
+    "Amazon ElastiCache": "cache em memória (Redis/Valkey, Memcached).",
+    "Amazon RDS for MySQL": "banco relacional transacional, não data warehouse."
+   }
   },
   {
    "id": "d3-q-31",
@@ -761,7 +911,12 @@
     "Amazon Athena"
    ],
    "answer": 0,
-   "explanation": "ElastiCache (Redis/Valkey, Memcached) guarda respostas frequentes em memória."
+   "explanation": "ElastiCache (Redis/Valkey, Memcached) guarda respostas frequentes em memória.",
+   "wrong": {
+    "Amazon S3": "armazenamento de objetos.",
+    "AWS Backup": "centraliza e agenda backups de vários serviços.",
+    "Amazon Athena": "SQL direto sobre dados no S3, serverless."
+   }
   },
   {
    "id": "d3-q-32",
@@ -775,7 +930,12 @@
     "Amazon RDS"
    ],
    "answer": 0,
-   "explanation": "Neptune é banco de grafos, ideal para relacionamentos."
+   "explanation": "Neptune é banco de grafos, ideal para relacionamentos.",
+   "wrong": {
+    "Amazon Redshift": "data warehouse para analytics.",
+    "Amazon Timestream": "banco de séries temporais.",
+    "Amazon RDS": "banco relacional gerenciado."
+   }
   },
   {
    "id": "d3-q-33",
@@ -789,7 +949,12 @@
     "O RDS dá acesso root ao SO"
    ],
    "answer": 1,
-   "explanation": "Banco em EC2 = mais controle e mais responsabilidade. RDS transfere essas tarefas para a AWS."
+   "explanation": "Banco em EC2 = mais controle e mais responsabilidade. RDS transfere essas tarefas para a AWS.",
+   "wrong": {
+    "No RDS o cliente aplica patches no SO": "no RDS o SO é da AWS.",
+    "O EC2 faz backup automático do banco": "no EC2 o backup é seu.",
+    "O RDS dá acesso root ao SO": "RDS não dá acesso ao SO (exceto RDS Custom)."
+   }
   },
   {
    "id": "d3-q-34",
@@ -803,7 +968,12 @@
     "Amazon DynamoDB"
    ],
    "answer": 0,
-   "explanation": "Aurora mantém 6 cópias dos dados em 3 AZs."
+   "explanation": "Aurora mantém 6 cópias dos dados em 3 AZs.",
+   "wrong": {
+    "Amazon DocumentDB": "banco de documentos compatível com MongoDB (NoSQL).",
+    "Amazon Keyspaces": "banco compatível com Apache Cassandra.",
+    "Amazon DynamoDB": "NoSQL chave-valor serverless."
+   }
   },
   {
    "id": "d3-q-35",
@@ -817,7 +987,12 @@
     "Security Group"
    ],
    "answer": 1,
-   "explanation": "O Internet Gateway conecta a VPC à internet; a subnet precisa de rota para ele."
+   "explanation": "O Internet Gateway conecta a VPC à internet; a subnet precisa de rota para ele.",
+   "wrong": {
+    "NAT gateway apenas": "saída à internet a partir de subnet privada, sem entrada.",
+    "VPC endpoint": "acesso a serviços AWS sem passar pela internet.",
+    "Security Group": "firewall da instância, stateful, só regras de permitir."
+   }
   },
   {
    "id": "d3-q-36",
@@ -831,7 +1006,12 @@
     "CloudFront"
    ],
    "answer": 1,
-   "explanation": "NAT gateway permite apenas conexões iniciadas de dentro para fora."
+   "explanation": "NAT gateway permite apenas conexões iniciadas de dentro para fora.",
+   "wrong": {
+    "Internet Gateway diretamente": "permitiria entrada; subnet privada sai via NAT.",
+    "Direct Connect": "link físico dedicado.",
+    "CloudFront": "CDN com cache."
+   }
   },
   {
    "id": "d3-q-37",
@@ -845,7 +1025,12 @@
     "AWS Global Accelerator"
    ],
    "answer": 1,
-   "explanation": "Direct Connect é um link físico dedicado que não passa pela internet."
+   "explanation": "Direct Connect é um link físico dedicado que não passa pela internet.",
+   "wrong": {
+    "AWS Site-to-Site VPN": "túnel IPsec entre a rede da empresa e a VPC, pela internet.",
+    "Amazon CloudFront": "CDN com cache em edge locations.",
+    "AWS Global Accelerator": "IPs anycast estáticos levando TCP/UDP pela rede da AWS, sem cache."
+   }
   },
   {
    "id": "d3-q-38",
@@ -859,7 +1044,12 @@
     "Elastic Load Balancing"
    ],
    "answer": 0,
-   "explanation": "Route 53 tem políticas de roteamento por latência, geolocalização, failover e peso."
+   "explanation": "Route 53 tem políticas de roteamento por latência, geolocalização, failover e peso.",
+   "wrong": {
+    "Amazon CloudFront": "CDN com cache em edge locations.",
+    "AWS Transit Gateway": "hub central para conectar muitas VPCs e redes on-prem.",
+    "Elastic Load Balancing": "distribui tráfego entre instâncias."
+   }
   },
   {
    "id": "d3-q-39",
@@ -873,7 +1063,12 @@
     "AWS Global Accelerator"
    ],
    "answer": 0,
-   "explanation": "CloudFront é CDN com cache em edge locations."
+   "explanation": "CloudFront é CDN com cache em edge locations.",
+   "wrong": {
+    "AWS Direct Connect": "link físico dedicado e privado entre o datacenter e a AWS.",
+    "Amazon VPC": "rede privada isolada.",
+    "AWS Global Accelerator": "IPs anycast estáticos levando TCP/UDP pela rede da AWS, sem cache."
+   }
   },
   {
    "id": "d3-q-40",
@@ -887,7 +1082,12 @@
     "CloudFront só funciona dentro da VPC"
    ],
    "answer": 1,
-   "explanation": "Global Accelerator usa IPs anycast e a rede da AWS para TCP/UDP; não faz cache."
+   "explanation": "Global Accelerator usa IPs anycast e a rede da AWS para TCP/UDP; não faz cache.",
+   "wrong": {
+    "Os dois fazem cache": "Global Accelerator não faz cache.",
+    "Global Accelerator é um DNS": "ele usa IPs anycast; DNS é Route 53.",
+    "CloudFront só funciona dentro da VPC": "CloudFront é global, na borda."
+   }
   },
   {
    "id": "d3-q-41",
@@ -901,7 +1101,12 @@
     "AWS Client VPN"
    ],
    "answer": 0,
-   "explanation": "Endpoints mantêm o tráfego na rede da AWS, sem IGW/NAT."
+   "explanation": "Endpoints mantêm o tráfego na rede da AWS, sem IGW/NAT.",
+   "wrong": {
+    "Internet Gateway": "liga a VPC à internet (entrada e saída).",
+    "Elastic IP": "IP público fixo; não conecta a VPC à internet sozinho.",
+    "AWS Client VPN": "VPN para usuários individuais (remotos) acessarem a VPC."
+   }
   },
   {
    "id": "d3-q-42",
@@ -915,7 +1120,12 @@
     "NAT gateway"
    ],
    "answer": 1,
-   "explanation": "Transit Gateway é o hub que simplifica malhas de VPC peering."
+   "explanation": "Transit Gateway é o hub que simplifica malhas de VPC peering.",
+   "wrong": {
+    "VPC peering entre todas": "40 VPCs em malha = centenas de conexões; Transit Gateway simplifica.",
+    "Amazon Route 53": "DNS, registro de domínio e roteamento.",
+    "NAT gateway": "saída à internet a partir de subnet privada, sem entrada."
+   }
   },
   {
    "id": "d3-q-43",
@@ -929,7 +1139,12 @@
     "AWS Glue DataBrew"
    ],
    "answer": 0,
-   "explanation": "Athena é serverless e cobra por dados lidos."
+   "explanation": "Athena é serverless e cobra por dados lidos.",
+   "wrong": {
+    "Amazon Redshift": "data warehouse para analytics.",
+    "Amazon RDS": "banco relacional gerenciado.",
+    "AWS Glue DataBrew": "preparação visual de dados para análise."
+   }
   },
   {
    "id": "d3-q-44",
@@ -943,7 +1158,12 @@
     "Amazon Textract"
    ],
    "answer": 0,
-   "explanation": "Comprehend faz análise de sentimento e outras tarefas de NLP."
+   "explanation": "Comprehend faz análise de sentimento e outras tarefas de NLP.",
+   "wrong": {
+    "Amazon Polly": "texto → voz.",
+    "Amazon Rekognition": "análise de imagem e vídeo.",
+    "Amazon Textract": "extrai texto e dados de documentos escaneados."
+   }
   },
   {
    "id": "d3-q-45",
@@ -957,7 +1177,12 @@
     "Amazon Translate"
    ],
    "answer": 1,
-   "explanation": "Polly: texto → voz. Transcribe: voz → texto."
+   "explanation": "Polly: texto → voz. Transcribe: voz → texto.",
+   "wrong": {
+    "Amazon Transcribe": "voz → texto.",
+    "Amazon Lex": "chatbots de voz e texto.",
+    "Amazon Translate": "tradução de texto."
+   }
   },
   {
    "id": "d3-q-46",
@@ -971,7 +1196,12 @@
     "AWS Glue"
    ],
    "answer": 1,
-   "explanation": "Bedrock dá acesso gerenciado a vários foundation models."
+   "explanation": "Bedrock dá acesso gerenciado a vários foundation models.",
+   "wrong": {
+    "Amazon SageMaker AI": "construir, treinar e implantar seus próprios modelos de ML.",
+    "Amazon Rekognition": "análise de imagem e vídeo.",
+    "AWS Glue": "ETL serverless e catálogo de dados."
+   }
   },
   {
    "id": "d3-q-47",
@@ -985,7 +1215,12 @@
     "AWS Backup"
    ],
    "answer": 0,
-   "explanation": "Kinesis é a família de streaming da AWS."
+   "explanation": "Kinesis é a família de streaming da AWS.",
+   "wrong": {
+    "Amazon S3 Glacier": "classes de arquivamento do S3.",
+    "Amazon Redshift": "data warehouse para analytics.",
+    "AWS Backup": "centraliza e agenda backups de vários serviços."
+   }
   },
   {
    "id": "d3-q-48",
@@ -1003,7 +1238,12 @@
     0,
     1
    ],
-   "explanation": "Rekognition (imagem/vídeo) e Textract (documentos) são serviços de IA prontos. SageMaker é para treinar seus modelos."
+   "explanation": "Rekognition (imagem/vídeo) e Textract (documentos) são serviços de IA prontos. SageMaker é para treinar seus modelos.",
+   "wrong": {
+    "Amazon SageMaker AI": "construir, treinar e implantar seus próprios modelos de ML.",
+    "Amazon EMR": "big data gerenciado (Hadoop/Spark).",
+    "AWS Glue": "ETL serverless e catálogo de dados."
+   }
   },
   {
    "id": "d3-q-49",
@@ -1017,7 +1257,12 @@
     "AWS Glue"
    ],
    "answer": 0,
-   "explanation": "QuickSight é o serviço de business intelligence."
+   "explanation": "QuickSight é o serviço de business intelligence.",
+   "wrong": {
+    "Amazon Athena": "SQL direto sobre dados no S3, serverless.",
+    "Amazon Kinesis": "streaming de dados em tempo real.",
+    "AWS Glue": "ETL serverless e catálogo de dados."
+   }
   },
   {
    "id": "d3-q-50",
@@ -1031,7 +1276,12 @@
     "AWS Step Functions"
    ],
    "answer": 1,
-   "explanation": "SQS é fila: o consumidor puxa as mensagens no seu ritmo."
+   "explanation": "SQS é fila: o consumidor puxa as mensagens no seu ritmo.",
+   "wrong": {
+    "Amazon SNS": "pub/sub: empurra notificações a vários assinantes.",
+    "Amazon EventBridge": "barramento de eventos e agendamentos.",
+    "AWS Step Functions": "orquestra fluxos de trabalho com várias etapas."
+   }
   },
   {
    "id": "d3-q-51",
@@ -1045,7 +1295,12 @@
     "AWS Batch"
    ],
    "answer": 1,
-   "explanation": "SNS é pub/sub: um tópico empurra para vários assinantes."
+   "explanation": "SNS é pub/sub: um tópico empurra para vários assinantes.",
+   "wrong": {
+    "Amazon SQS": "fila de mensagens: o consumidor puxa.",
+    "Amazon MQ": "broker ActiveMQ/RabbitMQ gerenciado.",
+    "AWS Batch": "executa jobs em lote gerenciando filas e capacidade."
+   }
   },
   {
    "id": "d3-q-52",
@@ -1059,7 +1314,12 @@
     "Amazon Athena"
    ],
    "answer": 0,
-   "explanation": "EventBridge recebe eventos dos serviços AWS e aciona alvos por regras."
+   "explanation": "EventBridge recebe eventos dos serviços AWS e aciona alvos por regras.",
+   "wrong": {
+    "Amazon SQS": "fila de mensagens: o consumidor puxa.",
+    "AWS Config": "histórico de configuração dos recursos e regras de conformidade.",
+    "Amazon Athena": "SQL direto sobre dados no S3, serverless."
+   }
   },
   {
    "id": "d3-q-53",
@@ -1073,7 +1333,12 @@
     "Amazon Pinpoint"
    ],
    "answer": 0,
-   "explanation": "Amazon Connect é o contact center omnicanal da AWS."
+   "explanation": "Amazon Connect é o contact center omnicanal da AWS.",
+   "wrong": {
+    "Amazon SES": "envio de e-mails em massa/transacionais.",
+    "Amazon Chime SDK": "componentes de áudio/vídeo/chat para apps; não é contact center.",
+    "Amazon Pinpoint": "campanhas de marketing e engajamento (e-mail, SMS, push)."
+   }
   },
   {
    "id": "d3-q-54",
@@ -1087,7 +1352,12 @@
     "AWS Outposts"
    ],
    "answer": 0,
-   "explanation": "WorkSpaces é desktop como serviço."
+   "explanation": "WorkSpaces é desktop como serviço.",
+   "wrong": {
+    "Amazon AppStream 2.0": "streaming de aplicativos específicos para o navegador.",
+    "Amazon Lightsail": "VPS simples com preço fixo.",
+    "AWS Outposts": "rack de hardware AWS no datacenter do cliente."
+   }
   },
   {
    "id": "d3-q-55",
@@ -1101,7 +1371,12 @@
     "10"
    ],
    "answer": 2,
-   "explanation": "As Regiões são projetadas com pelo menos 3 AZs."
+   "explanation": "As Regiões são projetadas com pelo menos 3 AZs.",
+   "wrong": {
+    "1": "Regiões são projetadas com pelo menos 3 AZs.",
+    "2": "Regiões novas têm pelo menos 3 AZs.",
+    "10": "o mínimo é 3."
+   }
   },
   {
    "id": "d3-q-56",
@@ -1115,7 +1390,12 @@
     "Usar Spot"
    ],
    "answer": 1,
-   "explanation": "Desastre regional exige arquitetura multi-Região."
+   "explanation": "Desastre regional exige arquitetura multi-Região.",
+   "wrong": {
+    "Usar mais instâncias na mesma AZ": "não protege nem contra falha da AZ, quanto mais da Região.",
+    "Usar instâncias maiores": "tamanho não protege contra falha regional.",
+    "Usar Spot": "preço, não disponibilidade."
+   }
   },
   {
    "id": "d3-q-57",
@@ -1129,7 +1409,12 @@
     "AWS Direct Connect"
    ],
    "answer": 0,
-   "explanation": "Wavelength coloca computação dentro da rede 5G."
+   "explanation": "Wavelength coloca computação dentro da rede 5G.",
+   "wrong": {
+    "AWS Outposts": "rack de hardware AWS no datacenter do cliente.",
+    "S3 Glacier": "arquivamento; não é a classe certa para este caso.",
+    "AWS Direct Connect": "link físico dedicado e privado entre o datacenter e a AWS."
+   }
   },
   {
    "id": "d3-q-58",
@@ -1147,7 +1432,12 @@
     0,
     2
    ],
-   "explanation": "Edge locations servem CloudFront, Route 53 e Global Accelerator; são centenas."
+   "explanation": "Edge locations servem CloudFront, Route 53 e Global Accelerator; são centenas.",
+   "wrong": {
+    "Existem em menor número que as Regiões": "são centenas, muito mais que as Regiões.",
+    "Hospedam bancos RDS": "RDS roda em AZs.",
+    "São iguais às Availability Zones": "edge ≠ AZ."
+   }
   },
   {
    "id": "d3-q-59",
@@ -1161,7 +1451,12 @@
     "Só no plano Enterprise"
    ],
    "answer": 1,
-   "explanation": "Os dados ficam na Região escolhida, salvo replicação configurada."
+   "explanation": "Os dados ficam na Região escolhida, salvo replicação configurada.",
+   "wrong": {
+    "Sim, sempre": "os dados só saem da Região se você configurar replicação.",
+    "Só os arquivos grandes": "nada sai da Região sem replicação configurada.",
+    "Só no plano Enterprise": "o plano de suporte não muda esse comportamento."
+   }
   },
   {
    "id": "d3-q-60",
@@ -1175,7 +1470,12 @@
     "O preço depende do idioma"
    ],
    "answer": 0,
-   "explanation": "Preço é um dos 4 fatores de escolha da Região."
+   "explanation": "Preço é um dos 4 fatores de escolha da Região.",
+   "wrong": {
+    "Todas as Regiões têm o mesmo preço": "preços variam por Região.",
+    "Só a Região dos EUA cobra": "todas cobram.",
+    "O preço depende do idioma": "não."
+   }
   },
   {
    "id": "d3-q-61",
@@ -1189,7 +1489,12 @@
     "Comprar Dedicated Hosts"
    ],
    "answer": 1,
-   "explanation": "Tarefas repetíveis devem ser automatizadas com IaC."
+   "explanation": "Tarefas repetíveis devem ser automatizadas com IaC.",
+   "wrong": {
+    "Clicar em cada conta": "manual, lento e sujeito a erro.",
+    "Enviar um e-mail ao suporte": "o suporte não cria seu ambiente.",
+    "Comprar Dedicated Hosts": "preço/licença, não automação."
+   }
   },
   {
    "id": "d3-q-62",
@@ -1203,7 +1508,12 @@
     "Amazon Inspector"
    ],
    "answer": 0,
-   "explanation": "CodePipeline orquestra; CodeBuild compila e testa."
+   "explanation": "CodePipeline orquestra; CodeBuild compila e testa.",
+   "wrong": {
+    "AWS CodeBuild": "compila e testa código (CI); não orquestra o pipeline inteiro.",
+    "AWS X-Ray": "rastreia requisições entre microsserviços.",
+    "Amazon Inspector": "varredura de vulnerabilidades (CVEs) em EC2, ECR e Lambda."
+   }
   },
   {
    "id": "d3-q-63",
@@ -1217,7 +1527,12 @@
     "Amazon Macie"
    ],
    "answer": 0,
-   "explanation": "X-Ray faz tracing distribuído."
+   "explanation": "X-Ray faz tracing distribuído.",
+   "wrong": {
+    "AWS Artifact": "portal para baixar relatórios de compliance da AWS (SOC, PCI, ISO) e acordos.",
+    "AWS Budgets": "define orçamento de custo/uso e alerta quando passa do limite.",
+    "Amazon Macie": "descobre dados sensíveis (PII) no S3."
+   }
   },
   {
    "id": "d3-q-64",
@@ -1231,7 +1546,12 @@
     "Amazon Route 53"
    ],
    "answer": 0,
-   "explanation": "Quotas são gerenciadas no Service Quotas."
+   "explanation": "Quotas são gerenciadas no Service Quotas.",
+   "wrong": {
+    "AWS Artifact": "portal para baixar relatórios de compliance da AWS (SOC, PCI, ISO) e acordos.",
+    "AWS Marketplace": "catálogo de software e serviços de terceiros.",
+    "Amazon Route 53": "DNS, registro de domínio e roteamento."
+   }
   },
   {
    "id": "d3-q-65",
@@ -1249,7 +1569,12 @@
     0,
     1
    ],
-   "explanation": "CLI e SDKs chamam as APIs da AWS."
+   "explanation": "CLI e SDKs chamam as APIs da AWS.",
+   "wrong": {
+    "AWS Artifact": "portal para baixar relatórios de compliance da AWS (SOC, PCI, ISO) e acordos.",
+    "AWS Snowball": "dispositivo físico para transferir dezenas de TB a PB offline.",
+    "Amazon WorkSpaces": "desktop virtual completo."
+   }
   },
   {
    "id": "d3-q-66",
@@ -1263,7 +1588,12 @@
     "AWS Backup"
    ],
    "answer": 0,
-   "explanation": "Patch Manager faz parte do Systems Manager."
+   "explanation": "Patch Manager faz parte do Systems Manager.",
+   "wrong": {
+    "Amazon Inspector": "varredura de vulnerabilidades (CVEs) em EC2, ECR e Lambda.",
+    "AWS Config": "histórico de configuração dos recursos e regras de conformidade.",
+    "AWS Backup": "centraliza e agenda backups de vários serviços."
+   }
   },
   {
    "id": "d3-q-67",
@@ -1277,7 +1607,12 @@
     "Bloqueia DDoS"
    ],
    "answer": 0,
-   "explanation": "IaC permite revisão, padronização e detectar desvios."
+   "explanation": "IaC permite revisão, padronização e detectar desvios.",
+   "wrong": {
+    "Criptografa dados automaticamente": "CloudFormation não criptografa.",
+    "Substitui o IAM": "não substitui.",
+    "Bloqueia DDoS": "isso é Shield."
+   }
   },
   {
    "id": "d3-q-68",
@@ -1291,7 +1626,12 @@
     "Viram um snapshot"
    ],
    "answer": 1,
-   "explanation": "Instance store só sobrevive a reboot."
+   "explanation": "Instance store só sobrevive a reboot.",
+   "wrong": {
+    "São preservados": "instance store perde os dados ao parar.",
+    "Vão para o S3": "não vão.",
+    "Viram um snapshot": "não viram."
+   }
   },
   {
    "id": "d3-q-69",
@@ -1305,7 +1645,12 @@
     "Otimizada para memória (R)"
    ],
    "answer": 0,
-   "explanation": "Instâncias aceleradas têm GPUs ou chips de ML."
+   "explanation": "Instâncias aceleradas têm GPUs ou chips de ML.",
+   "wrong": {
+    "Uso geral (T)": "burstable de uso geral; não tem GPU nem foco em memória.",
+    "Otimizada para storage (I)": "I/O de disco local alto, não GPU.",
+    "Otimizada para memória (R)": "muita RAM, não GPU."
+   }
   },
   {
    "id": "d3-q-70",
@@ -1319,7 +1664,12 @@
     "Acelerada (P)"
    ],
    "answer": 0,
-   "explanation": "Instâncias T acumulam créditos para picos."
+   "explanation": "Instâncias T acumulam créditos para picos.",
+   "wrong": {
+    "Computação (C)": "CPU alta, pouca memória/GPU.",
+    "Memória (X)": "muita RAM: caro para picos curtos de CPU.",
+    "Acelerada (P)": "GPU: cara para um servidor web simples."
+   }
   },
   {
    "id": "d3-q-71",
@@ -1333,7 +1683,12 @@
     "Amazon AppStream 2.0"
    ],
    "answer": 0,
-   "explanation": "AWS Batch gerencia filas e capacidade de jobs em lote."
+   "explanation": "AWS Batch gerencia filas e capacidade de jobs em lote.",
+   "wrong": {
+    "Amazon Lightsail": "VPS simples com preço fixo.",
+    "AWS Outposts": "rack de hardware AWS no datacenter do cliente.",
+    "Amazon AppStream 2.0": "streaming de aplicativos específicos para o navegador."
+   }
   },
   {
    "id": "d3-q-72",
@@ -1351,7 +1706,12 @@
     0,
     1
    ],
-   "explanation": "ECS e EKS (com EC2 ou Fargate)."
+   "explanation": "ECS e EKS (com EC2 ou Fargate).",
+   "wrong": {
+    "Amazon Athena": "SQL direto sobre dados no S3, serverless.",
+    "Amazon Macie": "descobre dados sensíveis (PII) no S3.",
+    "AWS Artifact": "portal para baixar relatórios de compliance da AWS (SOC, PCI, ISO) e acordos."
+   }
   },
   {
    "id": "d3-q-73",
@@ -1365,7 +1725,12 @@
     "Amazon SQS"
    ],
    "answer": 0,
-   "explanation": "ECR é o registro; o Inspector varre as imagens."
+   "explanation": "ECR é o registro; o Inspector varre as imagens.",
+   "wrong": {
+    "Amazon EFS": "sistema de arquivos NFS compartilhado (Linux).",
+    "AWS Artifact": "portal para baixar relatórios de compliance da AWS (SOC, PCI, ISO) e acordos.",
+    "Amazon SQS": "fila de mensagens: o consumidor puxa."
+   }
   },
   {
    "id": "d3-q-74",
@@ -1379,7 +1744,12 @@
     "CloudFront"
    ],
    "answer": 0,
-   "explanation": "NLB opera na camada 4."
+   "explanation": "NLB opera na camada 4.",
+   "wrong": {
+    "Application Load Balancer": "balanceador HTTP/HTTPS (camada 7).",
+    "Gateway Load Balancer": "insere appliances de segurança de terceiros no tráfego.",
+    "CloudFront": "CDN com cache."
+   }
   },
   {
    "id": "d3-q-75",
@@ -1393,7 +1763,12 @@
     "Route 53"
    ],
    "answer": 0,
-   "explanation": "GWLB distribui tráfego para appliances."
+   "explanation": "GWLB distribui tráfego para appliances.",
+   "wrong": {
+    "Application Load Balancer": "balanceador HTTP/HTTPS (camada 7).",
+    "Network Load Balancer": "balanceador TCP/UDP (camada 4), alta performance.",
+    "Route 53": "DNS gerenciado."
+   }
   },
   {
    "id": "d3-q-76",
@@ -1407,7 +1782,12 @@
     "Quantidade de usuários IAM"
    ],
    "answer": 1,
-   "explanation": "Lambda: requisições + duração (GB-segundo)."
+   "explanation": "Lambda: requisições + duração (GB-segundo).",
+   "wrong": {
+    "Hora de servidor ligado": "Lambda não tem servidor ligado.",
+    "Tamanho do disco": "não é dimensão de cobrança do Lambda.",
+    "Quantidade de usuários IAM": "IAM é grátis."
+   }
   },
   {
    "id": "d3-q-77",
@@ -1425,7 +1805,12 @@
     0,
     2
    ],
-   "explanation": "ASG multi-AZ + ALB = disponibilidade e elasticidade."
+   "explanation": "ASG multi-AZ + ALB = disponibilidade e elasticidade.",
+   "wrong": {
+    "Uma única instância maior": "ponto único de falha.",
+    "Instance store para os dados da sessão": "perde dados.",
+    "Desligar o health check": "instâncias com falha continuam recebendo tráfego."
+   }
   },
   {
    "id": "d3-q-78",
@@ -1439,7 +1824,12 @@
     "S3 Intelligent-Tiering"
    ],
    "answer": 0,
-   "explanation": "One Zone-IA guarda em 1 AZ: mais barato e menos resiliente."
+   "explanation": "One Zone-IA guarda em 1 AZ: mais barato e menos resiliente.",
+   "wrong": {
+    "S3 Standard": "acesso frequente: mais caro para dados raros.",
+    "S3 Glacier Deep Archive": "o mais barato, recuperação em 12–48 h.",
+    "S3 Intelligent-Tiering": "move entre camadas automaticamente; não protege contra exclusão."
+   }
   },
   {
    "id": "d3-q-79",
@@ -1453,7 +1843,12 @@
     "S3 Express One Zone"
    ],
    "answer": 0,
-   "explanation": "Glacier Instant Retrieval: arquivo com acesso em ms."
+   "explanation": "Glacier Instant Retrieval: arquivo com acesso em ms.",
+   "wrong": {
+    "S3 Glacier Deep Archive": "o mais barato, recuperação em 12–48 h.",
+    "S3 Glacier Flexible Retrieval": "arquivo com recuperação em minutos a horas.",
+    "S3 Express One Zone": "alta performance (ms) numa AZ; não é a mais barata."
+   }
   },
   {
    "id": "d3-q-80",
@@ -1467,7 +1862,12 @@
     "S3 Select"
    ],
    "answer": 0,
-   "explanation": "Lifecycle configura transições e expiração."
+   "explanation": "Lifecycle configura transições e expiração.",
+   "wrong": {
+    "S3 Transfer Acceleration": "acelera uploads; não protege dados.",
+    "S3 Object Lock": "WORM: impede apagar/alterar por um período.",
+    "S3 Select": "lê só parte de um objeto com SQL simples."
+   }
   },
   {
    "id": "d3-q-81",
@@ -1481,7 +1881,12 @@
     "AWS DataSync"
    ],
    "answer": 0,
-   "explanation": "AWS Backup cria planos de backup centralizados."
+   "explanation": "AWS Backup cria planos de backup centralizados.",
+   "wrong": {
+    "AWS Artifact": "portal para baixar relatórios de compliance da AWS (SOC, PCI, ISO) e acordos.",
+    "Amazon Macie": "descobre dados sensíveis (PII) no S3.",
+    "AWS DataSync": "transfere arquivos online entre on-prem e AWS."
+   }
   },
   {
    "id": "d3-q-82",
@@ -1499,7 +1904,12 @@
     0,
     1
    ],
-   "explanation": "EBS e instance store são bloco."
+   "explanation": "EBS e instance store são bloco.",
+   "wrong": {
+    "Amazon S3": "armazenamento de objetos.",
+    "Amazon EFS": "sistema de arquivos NFS compartilhado (Linux).",
+    "Amazon S3 Glacier": "classes de arquivamento do S3."
+   }
   },
   {
    "id": "d3-q-83",
@@ -1513,7 +1923,12 @@
     "AWS Storage Gateway Tape"
    ],
    "answer": 0,
-   "explanation": "FSx for Lustre é para HPC/ML."
+   "explanation": "FSx for Lustre é para HPC/ML.",
+   "wrong": {
+    "Amazon S3 Glacier": "classes de arquivamento do S3.",
+    "Amazon EBS gp3": "disco de uma instância, não sistema de arquivos paralelo.",
+    "AWS Storage Gateway Tape": "backup em fita virtual."
+   }
   },
   {
    "id": "d3-q-84",
@@ -1527,7 +1942,12 @@
     "S3 One Zone-IA"
    ],
    "answer": 0,
-   "explanation": "Express One Zone é a classe de alta performance."
+   "explanation": "Express One Zone é a classe de alta performance.",
+   "wrong": {
+    "S3 Standard-IA": "acesso infrequente, mas guarda em várias AZs (mais caro que One Zone-IA).",
+    "S3 Glacier Flexible Retrieval": "arquivo com recuperação em minutos a horas.",
+    "S3 One Zone-IA": "uma única AZ: barato, menos resiliente."
+   }
   },
   {
    "id": "d3-q-85",
@@ -1541,7 +1961,12 @@
     "AWS Shield"
    ],
    "answer": 0,
-   "explanation": "File Gateway mantém cache local e guarda no S3."
+   "explanation": "File Gateway mantém cache local e guarda no S3.",
+   "wrong": {
+    "Amazon EBS": "disco em bloco de UMA instância, preso à AZ.",
+    "Amazon Macie": "descobre dados sensíveis (PII) no S3.",
+    "AWS Shield": "proteção contra DDoS."
+   }
   },
   {
    "id": "d3-q-86",
@@ -1555,7 +1980,12 @@
     "ElastiCache é data warehouse"
    ],
    "answer": 1,
-   "explanation": "MemoryDB persiste os dados com durabilidade multi-AZ."
+   "explanation": "MemoryDB persiste os dados com durabilidade multi-AZ.",
+   "wrong": {
+    "Nenhuma": "há diferença: cache x banco durável.",
+    "MemoryDB é relacional": "é em memória (Redis/Valkey).",
+    "ElastiCache é data warehouse": "é cache."
+   }
   },
   {
    "id": "d3-q-87",
@@ -1569,7 +1999,12 @@
     "Amazon Neptune"
    ],
    "answer": 0,
-   "explanation": "Aurora Serverless ajusta capacidade automaticamente."
+   "explanation": "Aurora Serverless ajusta capacidade automaticamente.",
+   "wrong": {
+    "Amazon Redshift": "data warehouse para analytics.",
+    "DynamoDB Accelerator": "cache do DynamoDB, não banco relacional.",
+    "Amazon Neptune": "banco de grafos."
+   }
   },
   {
    "id": "d3-q-88",
@@ -1587,7 +2022,12 @@
     0,
     1
    ],
-   "explanation": "DynamoDB (chave-valor) e DocumentDB (documentos)."
+   "explanation": "DynamoDB (chave-valor) e DocumentDB (documentos).",
+   "wrong": {
+    "Amazon RDS for PostgreSQL": "banco relacional (SQL), não NoSQL.",
+    "Amazon Aurora MySQL": "relacional (SQL), não NoSQL.",
+    "Amazon Redshift": "data warehouse para analytics."
+   }
   },
   {
    "id": "d3-q-89",
@@ -1601,7 +2041,12 @@
     "AWS Artifact"
    ],
    "answer": 0,
-   "explanation": "Timestream é banco de séries temporais."
+   "explanation": "Timestream é banco de séries temporais.",
+   "wrong": {
+    "Amazon Neptune": "banco de grafos.",
+    "Amazon RDS for SQL Server": "banco relacional transacional; não é especializado em séries temporais.",
+    "AWS Artifact": "portal para baixar relatórios de compliance da AWS (SOC, PCI, ISO) e acordos."
+   }
   },
   {
    "id": "d3-q-90",
@@ -1615,7 +2060,12 @@
     "Global Accelerator"
    ],
    "answer": 0,
-   "explanation": "DAX é o cache gerenciado do DynamoDB."
+   "explanation": "DAX é o cache gerenciado do DynamoDB.",
+   "wrong": {
+    "Read replica do RDS": "recurso do RDS, não cache do DynamoDB.",
+    "S3 Select": "lê só parte de um objeto com SQL simples.",
+    "Global Accelerator": "otimiza rota pela rede AWS com IPs fixos; não faz cache."
+   }
   },
   {
    "id": "d3-q-91",
@@ -1629,7 +2079,12 @@
     "Amazon Athena"
    ],
    "answer": 0,
-   "explanation": "Controle total do SO exige banco autogerenciado em EC2 (ou RDS Custom)."
+   "explanation": "Controle total do SO exige banco autogerenciado em EC2 (ou RDS Custom).",
+   "wrong": {
+    "Amazon DynamoDB": "NoSQL chave-valor serverless.",
+    "Amazon Neptune": "banco de grafos.",
+    "Amazon Athena": "SQL direto sobre dados no S3, serverless."
+   }
   },
   {
    "id": "d3-q-92",
@@ -1643,7 +2098,12 @@
     "AWS Glue DataBrew"
    ],
    "answer": 0,
-   "explanation": "Conversão de schema é feita pelo SCT (ou DMS Schema Conversion)."
+   "explanation": "Conversão de schema é feita pelo SCT (ou DMS Schema Conversion).",
+   "wrong": {
+    "AWS Backup": "centraliza e agenda backups de vários serviços.",
+    "Amazon Macie": "descobre dados sensíveis (PII) no S3.",
+    "AWS Glue DataBrew": "preparação visual de dados para análise."
+   }
   },
   {
    "id": "d3-q-93",
@@ -1657,7 +2117,12 @@
     "Amazon CloudFront"
    ],
    "answer": 0,
-   "explanation": "PrivateLink expõe serviços via interface endpoints."
+   "explanation": "PrivateLink expõe serviços via interface endpoints.",
+   "wrong": {
+    "Internet Gateway": "liga a VPC à internet (entrada e saída).",
+    "NAT gateway": "saída à internet a partir de subnet privada, sem entrada.",
+    "Amazon CloudFront": "CDN com cache em edge locations."
+   }
   },
   {
    "id": "d3-q-94",
@@ -1671,7 +2136,12 @@
     "AWS Global Accelerator"
    ],
    "answer": 0,
-   "explanation": "Client VPN conecta usuários individuais."
+   "explanation": "Client VPN conecta usuários individuais.",
+   "wrong": {
+    "AWS Direct Connect": "link físico dedicado e privado entre o datacenter e a AWS.",
+    "Amazon CloudFront": "CDN com cache em edge locations.",
+    "AWS Global Accelerator": "IPs anycast estáticos levando TCP/UDP pela rede da AWS, sem cache."
+   }
   },
   {
    "id": "d3-q-95",
@@ -1685,7 +2155,12 @@
     "AWS Artifact"
    ],
    "answer": 0,
-   "explanation": "VPN pela internet é o backup comum do Direct Connect."
+   "explanation": "VPN pela internet é o backup comum do Direct Connect.",
+   "wrong": {
+    "Outro Snowball": "Snowball é transferência offline, não conexão.",
+    "Amazon S3": "armazenamento de objetos.",
+    "AWS Artifact": "portal para baixar relatórios de compliance da AWS (SOC, PCI, ISO) e acordos."
+   }
   },
   {
    "id": "d3-q-96",
@@ -1699,7 +2174,12 @@
     "Simple"
    ],
    "answer": 0,
-   "explanation": "Roteamento ponderado distribui por peso."
+   "explanation": "Roteamento ponderado distribui por peso.",
+   "wrong": {
+    "Failover": "usa health checks para mandar ao site secundário.",
+    "Geolocation": "roteia pela localização do usuário.",
+    "Simple": "um registro sem lógica de roteamento."
+   }
   },
   {
    "id": "d3-q-97",
@@ -1713,7 +2193,12 @@
     "Multivalue"
    ],
    "answer": 0,
-   "explanation": "Failover usa health checks."
+   "explanation": "Failover usa health checks.",
+   "wrong": {
+    "Weighted": "distribui tráfego por peso.",
+    "Latency": "envia para a Região de menor latência.",
+    "Multivalue": "retorna vários IPs saudáveis; não é failover ativo/passivo."
+   }
   },
   {
    "id": "d3-q-98",
@@ -1731,7 +2216,12 @@
     0,
     1
    ],
-   "explanation": "Rota para o IGW + IP público; SG/NACL também precisam permitir."
+   "explanation": "Rota para o IGW + IP público; SG/NACL também precisam permitir.",
+   "wrong": {
+    "NAT gateway": "saída à internet a partir de subnet privada, sem entrada.",
+    "VPC endpoint": "acesso a serviços AWS sem passar pela internet.",
+    "Direct Connect": "link físico dedicado."
+   }
   },
   {
    "id": "d3-q-99",
@@ -1745,7 +2235,12 @@
     "Amazon RDS + VPN"
    ],
    "answer": 0,
-   "explanation": "CloudFront distribui conteúdo do S3 com cache e HTTPS."
+   "explanation": "CloudFront distribui conteúdo do S3 com cache e HTTPS.",
+   "wrong": {
+    "Amazon EBS + NAT gateway": "Amazon EBS: disco em bloco de UMA instância, preso à AZ. NAT gateway: saída à internet a partir de subnet privada, sem entrada.",
+    "AWS Direct Connect + Glacier": "link dedicado e arquivamento não entregam site global.",
+    "Amazon RDS + VPN": "banco e túnel privado não fazem CDN."
+   }
   },
   {
    "id": "d3-q-100",
@@ -1759,7 +2254,12 @@
     "AWS Client VPN"
    ],
    "answer": 0,
-   "explanation": "Global Accelerator suporta TCP/UDP com IPs anycast."
+   "explanation": "Global Accelerator suporta TCP/UDP com IPs anycast.",
+   "wrong": {
+    "Amazon CloudFront": "CDN com cache em edge locations.",
+    "Amazon Route 53 Simple": "DNS não roteia pacotes UDP pela rede da AWS.",
+    "AWS Client VPN": "VPN para usuários individuais (remotos) acessarem a VPC."
+   }
   },
   {
    "id": "d3-q-101",
@@ -1773,7 +2273,12 @@
     "AWS Batch"
    ],
    "answer": 0,
-   "explanation": "Kendra é busca corporativa com ML."
+   "explanation": "Kendra é busca corporativa com ML.",
+   "wrong": {
+    "Amazon Polly": "texto → voz.",
+    "Amazon Lightsail": "VPS simples com preço fixo.",
+    "AWS Batch": "executa jobs em lote gerenciando filas e capacidade."
+   }
   },
   {
    "id": "d3-q-102",
@@ -1787,7 +2292,12 @@
     "Amazon Lex"
    ],
    "answer": 0,
-   "explanation": "Translate faz tradução automática."
+   "explanation": "Translate faz tradução automática.",
+   "wrong": {
+    "Amazon Transcribe": "voz → texto.",
+    "Amazon Polly": "texto → voz.",
+    "Amazon Lex": "chatbots de voz e texto."
+   }
   },
   {
    "id": "d3-q-103",
@@ -1801,7 +2311,12 @@
     "Amazon Neptune"
    ],
    "answer": 0,
-   "explanation": "Glue faz ETL e mantém o Data Catalog."
+   "explanation": "Glue faz ETL e mantém o Data Catalog.",
+   "wrong": {
+    "Amazon Kinesis": "streaming de dados em tempo real.",
+    "Amazon QuickSight": "BI e dashboards.",
+    "Amazon Neptune": "banco de grafos."
+   }
   },
   {
    "id": "d3-q-104",
@@ -1815,7 +2330,12 @@
     "AWS Glue DataBrew"
    ],
    "answer": 0,
-   "explanation": "EMR roda frameworks de big data."
+   "explanation": "EMR roda frameworks de big data.",
+   "wrong": {
+    "Amazon Athena": "SQL direto sobre dados no S3, serverless.",
+    "Amazon Lex": "chatbots de voz e texto.",
+    "AWS Glue DataBrew": "preparação visual de dados para análise."
+   }
   },
   {
    "id": "d3-q-105",
@@ -1829,7 +2349,12 @@
     "AWS Batch"
    ],
    "answer": 0,
-   "explanation": "OpenSearch Service."
+   "explanation": "OpenSearch Service.",
+   "wrong": {
+    "Amazon Redshift": "data warehouse para analytics.",
+    "Amazon Polly": "texto → voz.",
+    "AWS Batch": "executa jobs em lote gerenciando filas e capacidade."
+   }
   },
   {
    "id": "d3-q-106",
@@ -1847,7 +2372,12 @@
     0,
     1
    ],
-   "explanation": "Bedrock (foundation models) e Amazon Q (assistente)."
+   "explanation": "Bedrock (foundation models) e Amazon Q (assistente).",
+   "wrong": {
+    "Amazon Kinesis": "streaming de dados em tempo real.",
+    "AWS Glue": "ETL serverless e catálogo de dados.",
+    "Amazon EMR": "big data gerenciado (Hadoop/Spark)."
+   }
   },
   {
    "id": "d3-q-107",
@@ -1861,7 +2391,12 @@
     "AWS Artifact"
    ],
    "answer": 0,
-   "explanation": "Amazon Q Developer."
+   "explanation": "Amazon Q Developer.",
+   "wrong": {
+    "Amazon Polly": "texto → voz.",
+    "Amazon Rekognition": "análise de imagem e vídeo.",
+    "AWS Artifact": "portal para baixar relatórios de compliance da AWS (SOC, PCI, ISO) e acordos."
+   }
   },
   {
    "id": "d3-q-108",
@@ -1875,7 +2410,12 @@
     "Amazon Translate"
    ],
    "answer": 0,
-   "explanation": "Rekognition tem moderação de conteúdo."
+   "explanation": "Rekognition tem moderação de conteúdo.",
+   "wrong": {
+    "Amazon Comprehend": "NLP: sentimento, entidades e idioma em texto.",
+    "Amazon Textract": "extrai texto e dados de documentos escaneados.",
+    "Amazon Translate": "tradução de texto."
+   }
   },
   {
    "id": "d3-q-109",
@@ -1889,7 +2429,12 @@
     "Amazon Kinesis"
    ],
    "answer": 0,
-   "explanation": "Step Functions orquestra fluxos com estados."
+   "explanation": "Step Functions orquestra fluxos com estados.",
+   "wrong": {
+    "Amazon SQS": "fila de mensagens: o consumidor puxa.",
+    "Amazon SNS": "pub/sub: empurra notificações a vários assinantes.",
+    "Amazon Kinesis": "streaming de dados em tempo real."
+   }
   },
   {
    "id": "d3-q-110",
@@ -1903,7 +2448,12 @@
     "Amazon Macie"
    ],
    "answer": 0,
-   "explanation": "EventBridge (Scheduler) agenda eventos."
+   "explanation": "EventBridge (Scheduler) agenda eventos.",
+   "wrong": {
+    "Amazon SQS": "fila de mensagens: o consumidor puxa.",
+    "AWS Artifact": "portal para baixar relatórios de compliance da AWS (SOC, PCI, ISO) e acordos.",
+    "Amazon Macie": "descobre dados sensíveis (PII) no S3."
+   }
   },
   {
    "id": "d3-q-111",
@@ -1917,7 +2467,12 @@
     "Amazon WorkMail"
    ],
    "answer": 0,
-   "explanation": "Simple Email Service."
+   "explanation": "Simple Email Service.",
+   "wrong": {
+    "Amazon Connect": "contact center na nuvem.",
+    "Amazon SNS SMS": "envio de SMS; não é e-mail transacional.",
+    "Amazon WorkMail": "e-mail corporativo (SaaS)."
+   }
   },
   {
    "id": "d3-q-112",
@@ -1931,7 +2486,12 @@
     "Amazon AppStream 2.0"
    ],
    "answer": 0,
-   "explanation": "Secure Browser entrega acesso web isolado."
+   "explanation": "Secure Browser entrega acesso web isolado.",
+   "wrong": {
+    "Amazon WorkSpaces": "desktop virtual completo.",
+    "AWS Direct Connect": "link físico dedicado e privado entre o datacenter e a AWS.",
+    "Amazon AppStream 2.0": "streaming de aplicativos específicos para o navegador."
+   }
   },
   {
    "id": "d3-q-113",
@@ -1945,7 +2505,12 @@
     "Amazon Connect"
    ],
    "answer": 0,
-   "explanation": "AppStream 2.0 faz streaming de apps."
+   "explanation": "AppStream 2.0 faz streaming de apps.",
+   "wrong": {
+    "Amazon WorkSpaces": "desktop virtual completo.",
+    "AWS Amplify": "cria e hospeda apps web/mobile full-stack.",
+    "Amazon Connect": "contact center na nuvem."
+   }
   },
   {
    "id": "d3-q-114",
@@ -1959,7 +2524,12 @@
     "AWS Outposts"
    ],
    "answer": 0,
-   "explanation": "Amplify acelera apps web/mobile."
+   "explanation": "Amplify acelera apps web/mobile.",
+   "wrong": {
+    "AWS Batch": "executa jobs em lote gerenciando filas e capacidade.",
+    "Amazon EMR": "big data gerenciado (Hadoop/Spark).",
+    "AWS Outposts": "rack de hardware AWS no datacenter do cliente."
+   }
   },
   {
    "id": "d3-q-115",
@@ -1973,7 +2543,12 @@
     "AWS RAM"
    ],
    "answer": 0,
-   "explanation": "IoT Core."
+   "explanation": "IoT Core.",
+   "wrong": {
+    "Amazon Connect": "contact center na nuvem.",
+    "Amazon Lightsail": "VPS simples com preço fixo.",
+    "AWS RAM": "compartilha recursos entre contas."
+   }
   },
   {
    "id": "d3-q-116",
@@ -1991,7 +2566,12 @@
     0,
     1
    ],
-   "explanation": "Filas e pub/sub desacoplam produtores e consumidores."
+   "explanation": "Filas e pub/sub desacoplam produtores e consumidores.",
+   "wrong": {
+    "Amazon EBS": "disco em bloco de UMA instância, preso à AZ.",
+    "Amazon Route 53": "DNS, registro de domínio e roteamento.",
+    "AWS Artifact": "portal para baixar relatórios de compliance da AWS (SOC, PCI, ISO) e acordos."
+   }
   },
   {
    "id": "d3-q-117",
@@ -2005,7 +2585,12 @@
     "AWS Global Accelerator"
    ],
    "answer": 0,
-   "explanation": "API Gateway."
+   "explanation": "API Gateway.",
+   "wrong": {
+    "AWS AppSync": "APIs GraphQL gerenciadas.",
+    "Amazon CloudFront": "CDN com cache em edge locations.",
+    "AWS Global Accelerator": "IPs anycast estáticos levando TCP/UDP pela rede da AWS, sem cache."
+   }
   },
   {
    "id": "d3-q-118",
@@ -2019,7 +2604,12 @@
     "AWS Glue"
    ],
    "answer": 0,
-   "explanation": "AppSync é GraphQL gerenciado."
+   "explanation": "AppSync é GraphQL gerenciado.",
+   "wrong": {
+    "Amazon API Gateway REST": "REST, não GraphQL.",
+    "Amazon SQS": "fila de mensagens: o consumidor puxa.",
+    "AWS Glue": "ETL serverless e catálogo de dados."
+   }
   },
   {
    "id": "d3-q-119",
@@ -2033,7 +2623,594 @@
     "AWS Snowball"
    ],
    "answer": 0,
-   "explanation": "Elastic Disaster Recovery replica continuamente e recupera rápido."
+   "explanation": "Elastic Disaster Recovery replica continuamente e recupera rápido.",
+   "wrong": {
+    "AWS Backup semanal": "backup semanal não recupera em minutos.",
+    "S3 Glacier Deep Archive": "o mais barato, recuperação em 12–48 h.",
+    "AWS Snowball": "dispositivo físico para transferir dezenas de TB a PB offline."
+   }
+  },
+  {
+   "id": "d3-q-120",
+   "topic": "Infraestrutura global",
+   "difficulty": "dificil",
+   "question": "Uma app precisa de alta disponibilidade contra falha de datacenter, mas NÃO precisa sobreviver à queda de uma Região inteira. Qual é a solução MAIS econômica?",
+   "options": [
+    "Multi-Região ativo-ativo",
+    "Várias AZs na mesma Região",
+    "Uma AZ com instâncias maiores",
+    "Edge locations"
+   ],
+   "answer": 1,
+   "explanation": "Multi-AZ resolve falha de datacenter com custo bem menor que multi-Região.",
+   "wrong": {
+    "Multi-Região ativo-ativo": "funciona, mas é mais caro que o necessário.",
+    "Uma AZ com instâncias maiores": "não protege de falha da AZ.",
+    "Edge locations": "servem CDN/DNS, não a aplicação."
+   }
+  },
+  {
+   "id": "d3-q-121",
+   "topic": "Infraestrutura global",
+   "difficulty": "dificil",
+   "question": "Um app de streaming de jogos precisa de latência de um dígito de ms para jogadores em Buenos Aires, onde não há Região AWS. Qual opção é a MAIS adequada?",
+   "options": [
+    "AWS Local Zones (se houver na cidade)",
+    "Região sa-east-1 apenas",
+    "S3 Glacier",
+    "Direct Connect"
+   ],
+   "answer": 0,
+   "explanation": "Local Zones aproximam computação de grandes cidades.",
+   "wrong": {
+    "Região sa-east-1 apenas": "pode não atingir um dígito de ms para outro país.",
+    "S3 Glacier": "arquivamento.",
+    "Direct Connect": "liga datacenter à AWS, não jogadores."
+   }
+  },
+  {
+   "id": "d3-q-122",
+   "topic": "Implantação e operação",
+   "difficulty": "dificil",
+   "question": "Uma empresa recria o mesmo ambiente (VPC, subnets, SGs, instâncias) em 4 Regiões, e erros manuais estão causando falhas. Qual é a MELHOR solução?",
+   "options": [
+    "Documentar os passos num PDF",
+    "Templates do CloudFormation (StackSets)",
+    "Usar o root para ser mais rápido",
+    "Pedir ao suporte"
+   ],
+   "answer": 1,
+   "explanation": "IaC elimina erro manual e garante ambientes idênticos.",
+   "wrong": {
+    "Documentar os passos num PDF": "continua manual.",
+    "Usar o root para ser mais rápido": "inseguro e continua manual.",
+    "Pedir ao suporte": "o suporte não opera seu ambiente."
+   }
+  },
+  {
+   "id": "d3-q-123",
+   "topic": "Implantação e operação",
+   "difficulty": "dificil",
+   "question": "Um administrador precisa acessar instâncias em subnets privadas sem bastion, sem porta 22 e com auditoria. Qual é a MELHOR opção?",
+   "options": [
+    "Bastion host com SSH aberto para 0.0.0.0/0",
+    "Systems Manager Session Manager",
+    "Client VPN para todos",
+    "Elastic IP em cada instância"
+   ],
+   "answer": 1,
+   "explanation": "Session Manager usa o agente SSM, sem portas de entrada, com log.",
+   "wrong": {
+    "Bastion host com SSH aberto para 0.0.0.0/0": "expõe SSH à internet.",
+    "Client VPN para todos": "ainda precisaria de SSH e chaves.",
+    "Elastic IP em cada instância": "expõe as instâncias."
+   }
+  },
+  {
+   "id": "d3-q-124",
+   "topic": "Computação",
+   "difficulty": "dificil",
+   "question": "Um processamento de vídeo leva 40 minutos por arquivo e roda quando chega um upload. Qual é a MELHOR opção serverless?",
+   "options": [
+    "AWS Lambda",
+    "AWS Fargate (tarefa disparada pelo evento)",
+    "Amazon Lightsail",
+    "EC2 Dedicated Host"
+   ],
+   "answer": 1,
+   "explanation": "Lambda tem limite de 15 min; Fargate roda contêineres sem servidor e sem esse limite.",
+   "wrong": {
+    "AWS Lambda": "limite de 15 minutos.",
+    "Amazon Lightsail": "VPS sempre ligado, não é disparado por evento.",
+    "EC2 Dedicated Host": "caro e não é serverless."
+   }
+  },
+  {
+   "id": "d3-q-125",
+   "topic": "Computação",
+   "difficulty": "dificil",
+   "question": "Uma aplicação HTTP com microsserviços precisa rotear /api para um grupo e /img para outro. Qual load balancer é o MAIS adequado?",
+   "options": [
+    "Network Load Balancer",
+    "Application Load Balancer",
+    "Gateway Load Balancer",
+    "Classic Route Table"
+   ],
+   "answer": 1,
+   "explanation": "Roteamento por caminho é recurso de camada 7 (ALB).",
+   "wrong": {
+    "Network Load Balancer": "camada 4: não entende caminhos HTTP.",
+    "Gateway Load Balancer": "para appliances de segurança.",
+    "Classic Route Table": "não existe como balanceador."
+   }
+  },
+  {
+   "id": "d3-q-126",
+   "topic": "Computação",
+   "difficulty": "dificil",
+   "question": "Quais DUAS combinações executam contêineres SEM gerenciar instâncias?",
+   "options": [
+    "Amazon ECS com Fargate",
+    "Amazon EKS com Fargate",
+    "Amazon ECS com EC2",
+    "Amazon EKS com nodes EC2 próprios",
+    "Amazon Lightsail"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explanation": "Fargate remove a gestão de servidores em ECS e EKS.",
+   "wrong": {
+    "Amazon ECS com EC2": "você gerencia as instâncias.",
+    "Amazon EKS com nodes EC2 próprios": "você gerencia os nodes.",
+    "Amazon Lightsail": "VPS, não orquestrador."
+   }
+  },
+  {
+   "id": "d3-q-127",
+   "topic": "Computação",
+   "difficulty": "dificil",
+   "question": "As instâncias de um Auto Scaling group falham no health check do ALB, mas o ASG não as substitui. Qual é a causa MAIS provável?",
+   "options": [
+    "O ASG usa só o health check do EC2 por padrão",
+    "O ALB está em outra Região",
+    "Faltam Reserved Instances",
+    "O S3 está cheio"
+   ],
+   "answer": 0,
+   "explanation": "Sem ativar o health check do ELB no ASG, ele só olha o status do EC2.",
+   "wrong": {
+    "O ALB está em outra Região": "não funcionaria de jeito nenhum.",
+    "Faltam Reserved Instances": "preço não afeta health check.",
+    "O S3 está cheio": "S3 não enche e não tem relação."
+   }
+  },
+  {
+   "id": "d3-q-128",
+   "topic": "Armazenamento",
+   "difficulty": "dificil",
+   "question": "Logs de aplicação são muito acessados nos primeiros 30 dias, raramente até 1 ano e depois só guardados por 7 anos. Qual é a MELHOR estratégia?",
+   "options": [
+    "Tudo em S3 Standard para sempre",
+    "S3 Standard → lifecycle para Standard-IA/Glacier → Deep Archive",
+    "Tudo em EBS",
+    "Tudo em EFS"
+   ],
+   "answer": 1,
+   "explanation": "Lifecycle move os dados para classes mais baratas conforme o acesso cai.",
+   "wrong": {
+    "Tudo em S3 Standard para sempre": "paga caro por dados frios.",
+    "Tudo em EBS": "disco de instância, caro e sem lifecycle.",
+    "Tudo em EFS": "caro para arquivamento."
+   }
+  },
+  {
+   "id": "d3-q-129",
+   "topic": "Armazenamento",
+   "difficulty": "dificil",
+   "question": "Dados recriáveis (thumbnails gerados de originais) são acessados raramente. Qual classe é a MAIS econômica e aceitável?",
+   "options": [
+    "S3 Standard",
+    "S3 One Zone-IA",
+    "S3 Glacier Deep Archive",
+    "S3 Express One Zone"
+   ],
+   "answer": 1,
+   "explanation": "Dados recriáveis toleram uma AZ; acesso infrequente com leitura imediata.",
+   "wrong": {
+    "S3 Standard": "mais caro para acesso raro.",
+    "S3 Glacier Deep Archive": "recuperação em horas não serve para thumbnails sob demanda.",
+    "S3 Express One Zone": "alta performance e mais cara."
+   }
+  },
+  {
+   "id": "d3-q-130",
+   "topic": "Armazenamento",
+   "difficulty": "dificil",
+   "question": "Uma aplicação Windows precisa de um compartilhamento de arquivos SMB integrado ao Active Directory. Qual é o MELHOR serviço?",
+   "options": [
+    "Amazon EFS",
+    "Amazon FSx for Windows File Server",
+    "Amazon EBS",
+    "Amazon S3"
+   ],
+   "answer": 1,
+   "explanation": "FSx for Windows oferece SMB com AD.",
+   "wrong": {
+    "Amazon EFS": "NFS para Linux.",
+    "Amazon EBS": "disco de uma instância.",
+    "Amazon S3": "objetos via HTTP, não SMB."
+   }
+  },
+  {
+   "id": "d3-q-131",
+   "topic": "Armazenamento",
+   "difficulty": "dificil",
+   "question": "Quais DOIS recursos protegem contra exclusão acidental ou maliciosa de objetos no S3?",
+   "options": [
+    "Versionamento (com MFA Delete)",
+    "S3 Object Lock",
+    "S3 Transfer Acceleration",
+    "S3 Intelligent-Tiering",
+    "S3 Select"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explanation": "Versionamento guarda versões; Object Lock impede apagar.",
+   "wrong": {
+    "S3 Transfer Acceleration": "acelera upload.",
+    "S3 Intelligent-Tiering": "otimiza custo.",
+    "S3 Select": "consulta parcial."
+   }
+  },
+  {
+   "id": "d3-q-132",
+   "topic": "Bancos de dados",
+   "difficulty": "dificil",
+   "question": "Um site tem leituras pesadas no RDS e o banco está no limite de CPU, mas as escritas são poucas. Qual é a MELHOR solução?",
+   "options": [
+    "Multi-AZ",
+    "Read replicas (e/ou ElastiCache)",
+    "Instance store",
+    "S3 Glacier"
+   ],
+   "answer": 1,
+   "explanation": "Read replicas e cache absorvem leituras.",
+   "wrong": {
+    "Multi-AZ": "standby para failover; não atende leituras no modelo clássico.",
+    "Instance store": "disco temporário.",
+    "S3 Glacier": "arquivamento."
+   }
+  },
+  {
+   "id": "d3-q-133",
+   "topic": "Bancos de dados",
+   "difficulty": "dificil",
+   "question": "Um banco de produção precisa sobreviver à falha de uma AZ com failover automático. Qual recurso do RDS?",
+   "options": [
+    "Read replica na mesma AZ",
+    "Multi-AZ",
+    "Snapshot diário",
+    "Parameter group"
+   ],
+   "answer": 1,
+   "explanation": "Multi-AZ mantém standby síncrona e faz failover.",
+   "wrong": {
+    "Read replica na mesma AZ": "mesma AZ cai junto; e é para leitura.",
+    "Snapshot diário": "restaurar leva tempo e perde dados recentes.",
+    "Parameter group": "configuração do motor."
+   }
+  },
+  {
+   "id": "d3-q-134",
+   "topic": "Bancos de dados",
+   "difficulty": "dificil",
+   "question": "Um jogo precisa de um placar com milhões de escritas por segundo, latência de ms e escala automática, sem joins complexos. Qual banco?",
+   "options": [
+    "Amazon RDS for MySQL",
+    "Amazon DynamoDB",
+    "Amazon Redshift",
+    "Amazon Neptune"
+   ],
+   "answer": 1,
+   "explanation": "Chave-valor em escala massiva = DynamoDB.",
+   "wrong": {
+    "Amazon RDS for MySQL": "escala vertical limitada para esse volume de escritas.",
+    "Amazon Redshift": "analytics, não OLTP de baixa latência.",
+    "Amazon Neptune": "grafos."
+   }
+  },
+  {
+   "id": "d3-q-135",
+   "topic": "Bancos de dados",
+   "difficulty": "dificil",
+   "question": "Uma empresa quer fazer BI sobre dados do S3 sem carregar num banco e pagando só pelas consultas. Qual é a MELHOR opção?",
+   "options": [
+    "Amazon Redshift provisionado",
+    "Amazon Athena",
+    "Amazon RDS",
+    "Amazon ElastiCache"
+   ],
+   "answer": 1,
+   "explanation": "Athena consulta o S3 direto, serverless, por consulta.",
+   "wrong": {
+    "Amazon Redshift provisionado": "exige cluster e carga dos dados.",
+    "Amazon RDS": "OLTP, exige carregar dados.",
+    "Amazon ElastiCache": "cache."
+   }
+  },
+  {
+   "id": "d3-q-136",
+   "topic": "Redes e entrega de conteúdo",
+   "difficulty": "dificil",
+   "question": "Uma empresa precisa ligar o datacenter à AWS HOJE e, em alguns meses, ter um link dedicado com banda consistente. Qual sequência?",
+   "options": [
+    "Direct Connect hoje, VPN depois",
+    "Site-to-Site VPN agora e Direct Connect depois (VPN como backup)",
+    "Só Client VPN",
+    "Snowball"
+   ],
+   "answer": 1,
+   "explanation": "VPN é rápida de montar; Direct Connect leva semanas.",
+   "wrong": {
+    "Direct Connect hoje, VPN depois": "Direct Connect não fica pronto no mesmo dia.",
+    "Só Client VPN": "para usuários, não rede inteira.",
+    "Snowball": "transferência offline."
+   }
+  },
+  {
+   "id": "d3-q-137",
+   "topic": "Redes e entrega de conteúdo",
+   "difficulty": "dificil",
+   "question": "Instâncias numa subnet privada precisam baixar patches da internet. Qual é a MELHOR combinação?",
+   "options": [
+    "NAT gateway em subnet pública + rota da subnet privada para ele",
+    "Internet Gateway direto na subnet privada",
+    "Elastic IP em cada instância privada",
+    "VPC peering"
+   ],
+   "answer": 0,
+   "explanation": "NAT permite saída sem entrada.",
+   "wrong": {
+    "Internet Gateway direto na subnet privada": "a tornaria pública.",
+    "Elastic IP em cada instância privada": "expõe as instâncias.",
+    "VPC peering": "conecta VPCs, não a internet."
+   }
+  },
+  {
+   "id": "d3-q-138",
+   "topic": "Redes e entrega de conteúdo",
+   "difficulty": "dificil",
+   "question": "Um site global com conteúdo estático e dinâmico quer reduzir latência e proteger a origem. Qual é a MELHOR combinação?",
+   "options": [
+    "CloudFront na frente do ALB/S3, com WAF",
+    "Direct Connect para os usuários",
+    "NAT gateway",
+    "Transit Gateway"
+   ],
+   "answer": 0,
+   "explanation": "CDN global com cache, TLS na borda e WAF.",
+   "wrong": {
+    "Direct Connect para os usuários": "usuários finais não usam Direct Connect.",
+    "NAT gateway": "saída de subnet privada.",
+    "Transit Gateway": "rede interna entre VPCs."
+   }
+  },
+  {
+   "id": "d3-q-139",
+   "topic": "Redes e entrega de conteúdo",
+   "difficulty": "dificil",
+   "question": "Uma aplicação deve continuar respondendo se a Região principal cair, redirecionando automaticamente os usuários. Qual recurso do Route 53?",
+   "options": [
+    "Simple routing",
+    "Failover routing com health checks",
+    "Weighted 50/50 sem health check",
+    "Geolocation sem health check"
+   ],
+   "answer": 1,
+   "explanation": "Failover usa health checks para trocar para a Região secundária.",
+   "wrong": {
+    "Simple routing": "sem lógica de failover.",
+    "Weighted 50/50 sem health check": "continuaria mandando metade para a Região caída.",
+    "Geolocation sem health check": "roteia por local, não por saúde."
+   }
+  },
+  {
+   "id": "d3-q-140",
+   "topic": "IA/ML e analytics",
+   "difficulty": "dificil",
+   "question": "Uma empresa quer um chatbot que responda perguntas sobre os manuais internos usando IA generativa, sem treinar modelos do zero. Qual é a MELHOR opção?",
+   "options": [
+    "Amazon Bedrock (com base de conhecimento)",
+    "Treinar um modelo do zero no SageMaker AI",
+    "Amazon Polly",
+    "Amazon Rekognition"
+   ],
+   "answer": 0,
+   "explanation": "Bedrock usa foundation models com RAG sobre seus documentos.",
+   "wrong": {
+    "Treinar um modelo do zero no SageMaker AI": "caro e desnecessário.",
+    "Amazon Polly": "texto→voz.",
+    "Amazon Rekognition": "imagem/vídeo."
+   }
+  },
+  {
+   "id": "d3-q-141",
+   "topic": "IA/ML e analytics",
+   "difficulty": "dificil",
+   "question": "Um time de segurança quer caçar ameaças consultando 2 anos de logs do CloudTrail guardados no S3, sem montar servidores. Qual é a MELHOR opção?",
+   "options": [
+    "Amazon Athena",
+    "Amazon RDS",
+    "Amazon ElastiCache",
+    "Amazon EBS"
+   ],
+   "answer": 0,
+   "explanation": "Athena consulta os logs no S3 com SQL, por consulta.",
+   "wrong": {
+    "Amazon RDS": "exigiria carregar os logs num banco.",
+    "Amazon ElastiCache": "cache.",
+    "Amazon EBS": "disco."
+   }
+  },
+  {
+   "id": "d3-q-142",
+   "topic": "IA/ML e analytics",
+   "difficulty": "dificil",
+   "question": "Uma empresa recebe milhares de formulários escaneados e quer extrair campos e depois analisar o sentimento dos comentários escritos. Quais serviços, em ordem?",
+   "options": [
+    "Amazon Textract e depois Amazon Comprehend",
+    "Amazon Comprehend e depois Amazon Textract",
+    "Amazon Polly e depois Amazon Lex",
+    "Amazon Rekognition e depois Amazon Translate"
+   ],
+   "answer": 0,
+   "explanation": "Extrair o texto (Textract), depois analisar (Comprehend).",
+   "wrong": {
+    "Amazon Comprehend e depois Amazon Textract": "ordem trocada: precisa do texto antes.",
+    "Amazon Polly e depois Amazon Lex": "voz e chatbot.",
+    "Amazon Rekognition e depois Amazon Translate": "imagem e tradução."
+   }
+  },
+  {
+   "id": "d3-q-143",
+   "topic": "Integração e outros serviços",
+   "difficulty": "dificil",
+   "question": "Um pedido é gravado, e três sistemas (estoque, e-mail, analytics) precisam ser notificados de forma independente, cada um no seu ritmo. Qual é o MELHOR padrão?",
+   "options": [
+    "SNS publicando em três filas SQS (fan-out)",
+    "Uma única fila SQS para os três",
+    "Chamadas HTTP diretas e síncronas",
+    "Glacier"
+   ],
+   "answer": 0,
+   "explanation": "Fan-out: SNS distribui e cada fila guarda até o consumidor processar.",
+   "wrong": {
+    "Uma única fila SQS para os três": "cada mensagem seria consumida por um só sistema.",
+    "Chamadas HTTP diretas e síncronas": "acopla os sistemas; se um cair, falha tudo.",
+    "Glacier": "arquivamento."
+   }
+  },
+  {
+   "id": "d3-q-144",
+   "topic": "Integração e outros serviços",
+   "difficulty": "dificil",
+   "question": "Um processo de abertura de conta tem 6 etapas com regras de retentativa e aprovação humana. Qual é o MELHOR serviço?",
+   "options": [
+    "AWS Step Functions",
+    "Amazon SQS",
+    "Amazon SNS",
+    "Amazon Kinesis"
+   ],
+   "answer": 0,
+   "explanation": "Orquestração de etapas com estados, retentativas e esperas.",
+   "wrong": {
+    "Amazon SQS": "fila; não orquestra etapas.",
+    "Amazon SNS": "notificação.",
+    "Amazon Kinesis": "streaming."
+   }
+  },
+  {
+   "id": "d3-q-145",
+   "topic": "Integração e outros serviços",
+   "difficulty": "dificil",
+   "question": "Quais DOIS serviços permitem automatizar a resposta a um achado de segurança sem servidores?",
+   "options": [
+    "Amazon EventBridge (regra no achado)",
+    "AWS Lambda (ação de resposta)",
+    "Amazon WorkSpaces",
+    "AWS Snowball",
+    "Amazon Lightsail"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explanation": "EventBridge detecta o evento e o Lambda executa a contenção.",
+   "wrong": {
+    "Amazon WorkSpaces": "desktop virtual.",
+    "AWS Snowball": "transferência offline.",
+    "Amazon Lightsail": "VPS."
+   }
+  },
+  {
+   "id": "d3-q-146",
+   "topic": "Implantação e operação",
+   "difficulty": "dificil",
+   "question": "Uma equipe quer saber qual dos 12 microsserviços está deixando o checkout lento. Qual é a MELHOR ferramenta?",
+   "options": [
+    "AWS X-Ray",
+    "AWS CloudTrail",
+    "AWS Config",
+    "AWS Artifact"
+   ],
+   "answer": 0,
+   "explanation": "X-Ray rastreia a requisição ponta a ponta com tempos por serviço.",
+   "wrong": {
+    "AWS CloudTrail": "auditoria de API, não latência da app.",
+    "AWS Config": "configuração.",
+    "AWS Artifact": "compliance."
+   }
+  },
+  {
+   "id": "d3-q-147",
+   "topic": "Infraestrutura global",
+   "difficulty": "dificil",
+   "question": "Por que uma empresa escolheria us-east-1 em vez de sa-east-1 para um ambiente de testes sem dados pessoais?",
+   "options": [
+    "Preço geralmente menor e mais serviços disponíveis",
+    "Exigência da LGPD",
+    "Menor latência para usuários no Brasil",
+    "Mais AZs obrigatórias por lei"
+   ],
+   "answer": 0,
+   "explanation": "Sem restrição de residência, preço e disponibilidade de serviços pesam.",
+   "wrong": {
+    "Exigência da LGPD": "não há dados pessoais e a LGPD não obriga us-east-1.",
+    "Menor latência para usuários no Brasil": "sa-east-1 é que tem menor latência no Brasil.",
+    "Mais AZs obrigatórias por lei": "não existe essa regra."
+   }
+  },
+  {
+   "id": "d3-q-148",
+   "topic": "Armazenamento",
+   "difficulty": "dificil",
+   "question": "Um servidor de arquivos on-prem está sem espaço. A empresa quer manter o acesso local rápido e guardar o grosso dos dados na AWS. Qual é a MELHOR opção?",
+   "options": [
+    "AWS Storage Gateway (File Gateway)",
+    "Amazon EBS",
+    "AWS Snowcone para sempre",
+    "Amazon EFS acessado pela internet"
+   ],
+   "answer": 0,
+   "explanation": "Cache local com armazenamento no S3.",
+   "wrong": {
+    "Amazon EBS": "só se anexa a EC2.",
+    "AWS Snowcone para sempre": "dispositivo de transferência/edge, não solução de capacidade contínua.",
+    "Amazon EFS acessado pela internet": "EFS não é exposto pela internet para on-prem desse jeito."
+   }
+  },
+  {
+   "id": "d3-q-149",
+   "topic": "Bancos de dados",
+   "difficulty": "dificil",
+   "question": "Uma empresa quer reduzir o custo e o esforço de um Oracle on-prem migrando para um motor open source na AWS. Qual é o MELHOR destino e ferramenta?",
+   "options": [
+    "Aurora PostgreSQL com SCT + DMS",
+    "RDS for Oracle com BYOL apenas",
+    "DynamoDB sem conversão",
+    "Oracle em EC2"
+   ],
+   "answer": 0,
+   "explanation": "Aurora PostgreSQL elimina licença Oracle; SCT converte e DMS migra.",
+   "wrong": {
+    "RDS for Oracle com BYOL apenas": "mantém o custo de licença Oracle.",
+    "DynamoDB sem conversão": "NoSQL exige reescrever a aplicação.",
+    "Oracle em EC2": "mantém licença e aumenta o esforço."
+   }
   }
  ]
 }

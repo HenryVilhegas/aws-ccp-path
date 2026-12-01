@@ -191,7 +191,12 @@
     "Aumentar a tolerância a falhas"
    ],
    "answer": 0,
-   "explanation": "Pagar conforme o uso, em vez de investir antes em hardware, é trocar CapEx (fixo) por OpEx (variável)."
+   "explanation": "Pagar conforme o uso, em vez de investir antes em hardware, é trocar CapEx (fixo) por OpEx (variável).",
+   "wrong": {
+    "Ir global em minutos": "implantar perto dos usuários em várias Regiões.",
+    "Economia de escala": "preço menor porque a AWS compra em volume.",
+    "Aumentar a tolerância a falhas": "tolerância a falhas é redundância, não forma de pagamento."
+   }
   },
   {
    "id": "d1-q-2",
@@ -205,7 +210,12 @@
     "Agilidade"
    ],
    "answer": 1,
-   "explanation": "Elasticidade é ajustar a capacidade para cima E para baixo automaticamente conforme a demanda."
+   "explanation": "Elasticidade é ajustar a capacidade para cima E para baixo automaticamente conforme a demanda.",
+   "wrong": {
+    "Alta disponibilidade": "continuar no ar com pouca interrupção (várias AZs).",
+    "Tolerância a falhas": "continuar funcionando quando um componente falha.",
+    "Agilidade": "reduzir o tempo e o custo de experimentar."
+   }
   },
   {
    "id": "d1-q-3",
@@ -219,7 +229,12 @@
     "As duas são sinônimos de elasticidade"
    ],
    "answer": 2,
-   "explanation": "Scale up (vertical) = máquina maior. Scale out (horizontal) = mais máquinas. Horizontal combina melhor com alta disponibilidade."
+   "explanation": "Scale up (vertical) = máquina maior. Scale out (horizontal) = mais máquinas. Horizontal combina melhor com alta disponibilidade.",
+   "wrong": {
+    "Vertical adiciona mais instâncias; horizontal aumenta o tamanho da instância": "está invertido.",
+    "Vertical só existe on-premises": "na AWS você escala verticalmente trocando o tipo da instância.",
+    "As duas são sinônimos de elasticidade": "elasticidade é escalar automaticamente para cima e para baixo; vertical/horizontal são formas de escalar."
+   }
   },
   {
    "id": "d1-q-4",
@@ -233,7 +248,12 @@
     "Alta disponibilidade"
    ],
    "answer": 3,
-   "explanation": "Distribuir em várias AZs mantém o serviço disponível mesmo com falha de um datacenter."
+   "explanation": "Distribuir em várias AZs mantém o serviço disponível mesmo com falha de um datacenter.",
+   "wrong": {
+    "Economia de escala": "preço menor porque a AWS compra em volume.",
+    "Elasticidade": "aumentar e diminuir capacidade automaticamente conforme a demanda.",
+    "Agilidade": "reduzir o tempo e o custo de experimentar."
+   }
   },
   {
    "id": "d1-q-5",
@@ -247,7 +267,12 @@
     "Não oferece redundância"
    ],
    "answer": 0,
-   "explanation": "Com centenas de milhares de clientes, a AWS compra em volume e repassa preço menor."
+   "explanation": "Com centenas de milhares de clientes, a AWS compra em volume e repassa preço menor.",
+   "wrong": {
+    "Ela não paga energia": "a AWS paga energia; o preço cai pelo volume de compra.",
+    "Usa apenas hardware usado": "não é verdade; o ganho vem da escala.",
+    "Não oferece redundância": "a AWS oferece redundância (AZs, Regiões)."
+   }
   },
   {
    "id": "d1-q-6",
@@ -261,7 +286,12 @@
     "Licenciamento BYOL"
    ],
    "answer": 1,
-   "explanation": "Recursos em minutos e sem compromisso deixam experimentar barato: agilidade."
+   "explanation": "Recursos em minutos e sem compromisso deixam experimentar barato: agilidade.",
+   "wrong": {
+    "Tolerância a falhas": "continuar funcionando quando um componente falha.",
+    "Conformidade automática": "compliance não é automático e não tem relação com testar rápido.",
+    "Licenciamento BYOL": "trazer a própria licença; não é benefício de elasticidade/agilidade."
+   }
   },
   {
    "id": "d1-q-7",
@@ -279,7 +309,12 @@
     1,
     3
    ],
-   "explanation": "Não adivinhar capacidade e parar de gastar com datacenter são vantagens clássicas. Segurança continua compartilhada e disponibilidade depende da sua arquitetura."
+   "explanation": "Não adivinhar capacidade e parar de gastar com datacenter são vantagens clássicas. Segurança continua compartilhada e disponibilidade depende da sua arquitetura.",
+   "wrong": {
+    "Eliminar toda a responsabilidade de segurança do cliente": "a responsabilidade é compartilhada; dados, IAM e configuração continuam seus.",
+    "Garantir 100% de disponibilidade sem configuração": "disponibilidade depende da sua arquitetura (várias AZs etc.).",
+    "Pagar adiantado por 3 anos de hardware": "isso é CapEx, o oposto do benefício da nuvem."
+   }
   },
   {
    "id": "d1-q-8",
@@ -293,7 +328,12 @@
     "Elasticidade"
    ],
    "answer": 2,
-   "explanation": "Implantar em uma Região próxima do usuário em minutos é \"go global in minutes\"."
+   "explanation": "Implantar em uma Região próxima do usuário em minutos é \"go global in minutes\".",
+   "wrong": {
+    "Economia de escala": "preço menor porque a AWS compra em volume.",
+    "Trocar CapEx por OpEx": "pagar pelo uso em vez de investir antes.",
+    "Elasticidade": "aumentar e diminuir capacidade automaticamente conforme a demanda."
+   }
   },
   {
    "id": "d1-q-9",
@@ -307,7 +347,12 @@
     "Serverless"
    ],
    "answer": 2,
-   "explanation": "Em IaaS (ex.: EC2) o SO é seu: patch, hardening e antivírus são responsabilidade do cliente."
+   "explanation": "Em IaaS (ex.: EC2) o SO é seu: patch, hardening e antivírus são responsabilidade do cliente.",
+   "wrong": {
+    "SaaS": "software pronto; você só usa e configura seus dados.",
+    "PaaS": "o provedor gerencia a plataforma; você cuida da app e dos dados.",
+    "Serverless": "sem servidores para gerenciar; você cuida do código."
+   }
   },
   {
    "id": "d1-q-10",
@@ -321,7 +366,12 @@
     "On-premises"
    ],
    "answer": 0,
-   "explanation": "EC2 entrega máquinas virtuais: infraestrutura como serviço."
+   "explanation": "EC2 entrega máquinas virtuais: infraestrutura como serviço.",
+   "wrong": {
+    "PaaS": "o provedor gerencia a plataforma; você cuida da app e dos dados.",
+    "SaaS": "software pronto; você só usa e configura seus dados.",
+    "On-premises": "infraestrutura no próprio datacenter, sem nuvem."
+   }
   },
   {
    "id": "d1-q-11",
@@ -335,7 +385,12 @@
     "Amazon S3 Glacier"
    ],
    "answer": 1,
-   "explanation": "Elastic Beanstalk é PaaS: você envia o código e ele provisiona e gerencia a infraestrutura."
+   "explanation": "Elastic Beanstalk é PaaS: você envia o código e ele provisiona e gerencia a infraestrutura.",
+   "wrong": {
+    "Amazon EC2": "máquinas virtuais (IaaS): você gerencia o SO.",
+    "AWS Outposts": "rack de hardware AWS no datacenter do cliente.",
+    "Amazon S3 Glacier": "classes de arquivamento do S3."
+   }
   },
   {
    "id": "d1-q-12",
@@ -349,7 +404,12 @@
     "AWS Outposts"
    ],
    "answer": 3,
-   "explanation": "Outposts leva hardware e serviços AWS para o datacenter do cliente: implantação híbrida."
+   "explanation": "Outposts leva hardware e serviços AWS para o datacenter do cliente: implantação híbrida.",
+   "wrong": {
+    "AWS Local Zones": "extensão de uma Região numa cidade grande para baixa latência.",
+    "AWS Wavelength": "computação AWS dentro da rede 5G de operadoras.",
+    "Amazon CloudFront": "CDN com cache em edge locations."
+   }
   },
   {
    "id": "d1-q-13",
@@ -367,7 +427,12 @@
     1,
     3
    ],
-   "explanation": "Híbrido = on-prem + nuvem conectados (Direct Connect, VPN, Outposts, Storage Gateway)."
+   "explanation": "Híbrido = on-prem + nuvem conectados (Direct Connect, VPN, Outposts, Storage Gateway).",
+   "wrong": {
+    "Toda a carga roda em uma única Região da AWS": "tudo na nuvem é modelo cloud, não híbrido.",
+    "Usar só SaaS de terceiros": "não envolve integrar on-prem com AWS.",
+    "Usar apenas o AWS Free Tier": "Free Tier é preço, não modelo de implantação."
+   }
   },
   {
    "id": "d1-q-14",
@@ -381,7 +446,12 @@
     "Amazon EBS"
    ],
    "answer": 2,
-   "explanation": "WorkMail é e-mail corporativo pronto para uso: software como serviço."
+   "explanation": "WorkMail é e-mail corporativo pronto para uso: software como serviço.",
+   "wrong": {
+    "Amazon EC2": "máquinas virtuais (IaaS): você gerencia o SO.",
+    "Amazon VPC": "rede privada isolada.",
+    "Amazon EBS": "disco em bloco de UMA instância, preso à AZ."
+   }
   },
   {
    "id": "d1-q-15",
@@ -395,7 +465,12 @@
     "7"
    ],
    "answer": 2,
-   "explanation": "São 6: Excelência Operacional, Segurança, Confiabilidade, Eficiência de Performance, Otimização de Custos e Sustentabilidade."
+   "explanation": "São 6: Excelência Operacional, Segurança, Confiabilidade, Eficiência de Performance, Otimização de Custos e Sustentabilidade.",
+   "wrong": {
+    "4": "faltam pilares: são 6.",
+    "5": "faltou Sustentabilidade (incluída em 2021): são 6.",
+    "7": "são 6 pilares."
+   }
   },
   {
    "id": "d1-q-16",
@@ -409,7 +484,12 @@
     "Sustentabilidade"
    ],
    "answer": 0,
-   "explanation": "Confiabilidade: Multi-AZ, backups testados, recuperação automática."
+   "explanation": "Confiabilidade: Multi-AZ, backups testados, recuperação automática.",
+   "wrong": {
+    "Eficiência de Performance": "pilar de usar recursos de forma eficiente (tipo certo, serverless).",
+    "Excelência Operacional": "pilar de operar e melhorar continuamente (IaC, runbooks).",
+    "Sustentabilidade": "pilar de reduzir o impacto ambiental."
+   }
   },
   {
    "id": "d1-q-17",
@@ -423,7 +503,12 @@
     "Otimização de Custos"
    ],
    "answer": 1,
-   "explanation": "São princípios de design do pilar Segurança."
+   "explanation": "São princípios de design do pilar Segurança.",
+   "wrong": {
+    "Excelência Operacional": "pilar de operar e melhorar continuamente (IaC, runbooks).",
+    "Confiabilidade": "pilar de recuperar de falhas e atender a demanda.",
+    "Otimização de Custos": "pilar de evitar gastos desnecessários."
+   }
   },
   {
    "id": "d1-q-18",
@@ -437,7 +522,12 @@
     "Amazon Inspector"
    ],
    "answer": 2,
-   "explanation": "A Well-Architected Tool faz a revisão por pilar e gera um plano de melhoria."
+   "explanation": "A Well-Architected Tool faz a revisão por pilar e gera um plano de melhoria.",
+   "wrong": {
+    "AWS Trusted Advisor": "recomendações de custo, segurança, performance, tolerância a falhas e limites.",
+    "AWS Config": "histórico de configuração dos recursos e regras de conformidade.",
+    "Amazon Inspector": "varredura de vulnerabilidades (CVEs) em EC2, ECR e Lambda."
+   }
   },
   {
    "id": "d1-q-19",
@@ -451,7 +541,12 @@
     "Segurança"
    ],
    "answer": 0,
-   "explanation": "Operations as code, mudanças pequenas e reversíveis e aprender com falhas são princípios da Excelência Operacional."
+   "explanation": "Operations as code, mudanças pequenas e reversíveis e aprender com falhas são princípios da Excelência Operacional.",
+   "wrong": {
+    "Confiabilidade": "pilar de recuperar de falhas e atender a demanda.",
+    "Eficiência de Performance": "pilar de usar recursos de forma eficiente (tipo certo, serverless).",
+    "Segurança": "pilar que protege dados, sistemas e ativos."
+   }
   },
   {
    "id": "d1-q-20",
@@ -465,7 +560,12 @@
     "Sustentabilidade"
    ],
    "answer": 3,
-   "explanation": "Reduzir o impacto ambiental é o foco do pilar Sustentabilidade."
+   "explanation": "Reduzir o impacto ambiental é o foco do pilar Sustentabilidade.",
+   "wrong": {
+    "Otimização de Custos": "pilar de evitar gastos desnecessários.",
+    "Eficiência de Performance": "pilar de usar recursos de forma eficiente (tipo certo, serverless).",
+    "Confiabilidade": "pilar de recuperar de falhas e atender a demanda."
+   }
   },
   {
    "id": "d1-q-21",
@@ -483,7 +583,12 @@
     1,
     3
    ],
-   "explanation": "Escalabilidade, elasticidade e disponibilidade são características, não pilares."
+   "explanation": "Escalabilidade, elasticidade e disponibilidade são características, não pilares.",
+   "wrong": {
+    "Escalabilidade": "capacidade de crescer; é característica, não pilar.",
+    "Elasticidade": "aumentar e diminuir capacidade automaticamente conforme a demanda.",
+    "Disponibilidade": "característica de arquitetura, não pilar do Well-Architected."
+   }
   },
   {
    "id": "d1-q-22",
@@ -497,7 +602,12 @@
     "Retire"
    ],
    "answer": 1,
-   "explanation": "Rehost é o lift-and-shift."
+   "explanation": "Rehost é o lift-and-shift.",
+   "wrong": {
+    "Refactor": "reescrever para nativo de nuvem.",
+    "Repurchase": "trocar por outro produto, geralmente SaaS.",
+    "Retire": "desligar o que não é mais necessário."
+   }
   },
   {
    "id": "d1-q-23",
@@ -511,7 +621,12 @@
     "Relocate"
    ],
    "answer": 2,
-   "explanation": "Repurchase (drop-and-shop) troca o produto por outro, geralmente SaaS."
+   "explanation": "Repurchase (drop-and-shop) troca o produto por outro, geralmente SaaS.",
+   "wrong": {
+    "Replatform": "pequena otimização sem reescrever (ex.: banco para RDS).",
+    "Retain": "manter on-prem por enquanto.",
+    "Relocate": "mover VMs (ex.: VMware Cloud on AWS) sem mudanças."
+   }
   },
   {
    "id": "d1-q-24",
@@ -525,7 +640,12 @@
     "Retire"
    ],
    "answer": 0,
-   "explanation": "Pequena otimização (banco gerenciado) sem reescrever: replatform."
+   "explanation": "Pequena otimização (banco gerenciado) sem reescrever: replatform.",
+   "wrong": {
+    "Rehost": "lift-and-shift: mover sem mudar.",
+    "Refactor": "reescrever para nativo de nuvem.",
+    "Retire": "desligar o que não é mais necessário."
+   }
   },
   {
    "id": "d1-q-25",
@@ -539,7 +659,12 @@
     "Security"
    ],
    "answer": 3,
-   "explanation": "A perspectiva Security cobre IAM, detecção, proteção de dados/infra e resposta a incidentes."
+   "explanation": "A perspectiva Security cobre IAM, detecção, proteção de dados/infra e resposta a incidentes.",
+   "wrong": {
+    "Governance": "perspectiva de negócio do CAF de riscos e portfólio.",
+    "Operations": "perspectiva técnica do CAF de operar os serviços.",
+    "Platform": "perspectiva técnica do CAF de arquitetura e plataforma."
+   }
   },
   {
    "id": "d1-q-26",
@@ -553,7 +678,12 @@
     "People, Operations e Governance"
    ],
    "answer": 1,
-   "explanation": "Negócio: Business, People, Governance. Técnicas: Platform, Security, Operations."
+   "explanation": "Negócio: Business, People, Governance. Técnicas: Platform, Security, Operations.",
+   "wrong": {
+    "Platform, Security e Operations": "essas são as perspectivas técnicas.",
+    "Business, Security e Platform": "Security e Platform são técnicas.",
+    "People, Operations e Governance": "Operations é técnica."
+   }
   },
   {
    "id": "d1-q-27",
@@ -567,7 +697,12 @@
     "AWS Site-to-Site VPN"
    ],
    "answer": 2,
-   "explanation": "Com muito volume e rede lenta, transferir fisicamente com Snowball é mais rápido."
+   "explanation": "Com muito volume e rede lenta, transferir fisicamente com Snowball é mais rápido.",
+   "wrong": {
+    "AWS DataSync pela internet": "com link lento, 500 TB pela internet levariam semanas/meses.",
+    "Amazon S3 Transfer Acceleration": "acelera uploads ao S3 pela rede de borda.",
+    "AWS Site-to-Site VPN": "túnel IPsec entre a rede da empresa e a VPC, pela internet."
+   }
   },
   {
    "id": "d1-q-28",
@@ -585,7 +720,12 @@
     0,
     1
    ],
-   "explanation": "Motores diferentes exigem converter o schema (SCT) e migrar os dados com replicação contínua (DMS)."
+   "explanation": "Motores diferentes exigem converter o schema (SCT) e migrar os dados com replicação contínua (DMS).",
+   "wrong": {
+    "AWS Snowcone": "dispositivo Snow pequeno (poucos TB), para edge e transferência pequena.",
+    "Amazon Athena": "SQL direto sobre dados no S3, serverless.",
+    "AWS Glue DataBrew": "preparação visual de dados para análise."
+   }
   },
   {
    "id": "d1-q-29",
@@ -599,7 +739,12 @@
     "AWS Backup"
    ],
    "answer": 0,
-   "explanation": "MGN replica servidores e faz o cutover para EC2."
+   "explanation": "MGN replica servidores e faz o cutover para EC2.",
+   "wrong": {
+    "AWS Glue": "ETL serverless e catálogo de dados.",
+    "Amazon Lightsail": "VPS simples com preço fixo.",
+    "AWS Backup": "centraliza e agenda backups de vários serviços."
+   }
   },
   {
    "id": "d1-q-30",
@@ -613,7 +758,12 @@
     "Pay-as-you-go"
    ],
    "answer": 1,
-   "explanation": "Investimento antecipado em bens físicos é CapEx."
+   "explanation": "Investimento antecipado em bens físicos é CapEx.",
+   "wrong": {
+    "Despesa operacional (OpEx)": "compra antecipada de ativos é CapEx.",
+    "Custo variável": "varia com o uso: é OpEx.",
+    "Pay-as-you-go": "pagar conforme o uso: é OpEx."
+   }
   },
   {
    "id": "d1-q-31",
@@ -627,7 +777,12 @@
     "Só o salário da equipe"
    ],
    "answer": 2,
-   "explanation": "TCO inclui custos diretos e indiretos de manter a infraestrutura."
+   "explanation": "TCO inclui custos diretos e indiretos de manter a infraestrutura.",
+   "wrong": {
+    "Só o preço dos servidores": "TCO inclui custos indiretos (energia, espaço, pessoal, licenças).",
+    "Só a conta de energia": "é só uma parte do TCO.",
+    "Só o salário da equipe": "é só uma parte do TCO."
+   }
   },
   {
    "id": "d1-q-32",
@@ -641,7 +796,12 @@
     "BYOL (Bring Your Own License)"
    ],
    "answer": 3,
-   "explanation": "BYOL permite reaproveitar licenças existentes (em alguns casos exige Dedicated Hosts)."
+   "explanation": "BYOL permite reaproveitar licenças existentes (em alguns casos exige Dedicated Hosts).",
+   "wrong": {
+    "License-included": "licença já no preço da instância.",
+    "Savings Plans": "desconto por compromisso de US$/hora por 1 ou 3 anos.",
+    "Free Tier": "nível gratuito; não descreve este modelo de pagamento."
+   }
   },
   {
    "id": "d1-q-33",
@@ -655,7 +815,12 @@
     "Sharding"
    ],
    "answer": 0,
-   "explanation": "Rightsizing = escolher o tamanho certo; o AWS Compute Optimizer recomenda."
+   "explanation": "Rightsizing = escolher o tamanho certo; o AWS Compute Optimizer recomenda.",
+   "wrong": {
+    "Rehost": "lift-and-shift: mover sem mudar.",
+    "Multi-AZ": "standby em outra AZ para disponibilidade (failover).",
+    "Sharding": "divide dados entre bancos; não ajusta tamanho de instância."
+   }
   },
   {
    "id": "d1-q-34",
@@ -673,7 +838,12 @@
     1,
     2
    ],
-   "explanation": "Serviços gerenciados e automação reduzem trabalho manual, erros e custo de operação."
+   "explanation": "Serviços gerenciados e automação reduzem trabalho manual, erros e custo de operação.",
+   "wrong": {
+    "Comprar hardware para o pico": "aumenta custo e ociosidade.",
+    "Manter servidores ociosos ligados": "desperdício: paga por capacidade não usada.",
+    "Aumentar o número de licenças": "aumenta custo."
+   }
   },
   {
    "id": "d1-q-35",
@@ -687,7 +857,12 @@
     "Compliance automática"
    ],
    "answer": 0,
-   "explanation": "Com a nuvem você escala para o pico e reduz depois, sem superdimensionar."
+   "explanation": "Com a nuvem você escala para o pico e reduz depois, sem superdimensionar.",
+   "wrong": {
+    "Licenciamento BYOL": "trazer a própria licença; não é benefício de elasticidade/agilidade.",
+    "Segurança física": "é responsabilidade só da AWS; não é vantagem de capacidade nem controle compartilhado.",
+    "Compliance automática": "não existe compliance automática."
+   }
   },
   {
    "id": "d1-q-36",
@@ -701,7 +876,12 @@
     "Os recursos ficam prontos em minutos"
    ],
    "answer": 1,
-   "explanation": "Tolerância a falhas = redundância que mantém o serviço sem interrupção quando algo falha."
+   "explanation": "Tolerância a falhas = redundância que mantém o serviço sem interrupção quando algo falha.",
+   "wrong": {
+    "O sistema cresce automaticamente com a demanda": "isso é elasticidade.",
+    "O custo cai com o volume": "isso é economia de escala.",
+    "Os recursos ficam prontos em minutos": "isso é agilidade."
+   }
   },
   {
    "id": "d1-q-37",
@@ -715,7 +895,12 @@
     "Tolerância a falhas e Dedicated Hosts"
    ],
    "answer": 0,
-   "explanation": "Escalar e desescalar sob demanda pagando só pelo uso."
+   "explanation": "Escalar e desescalar sob demanda pagando só pelo uso.",
+   "wrong": {
+    "Alta disponibilidade e BYOL": "não descrevem escalar e pagar só pelas horas usadas.",
+    "Soberania de dados e CapEx": "CapEx é o oposto de pagar por uso.",
+    "Tolerância a falhas e Dedicated Hosts": "não descrevem subir e desligar sob demanda."
+   }
   },
   {
    "id": "d1-q-38",
@@ -729,7 +914,12 @@
     "Criar campanhas de marketing"
    ],
    "answer": 1,
-   "explanation": "A AWS assume esse trabalho para você focar no que diferencia o negócio."
+   "explanation": "A AWS assume esse trabalho para você focar no que diferencia o negócio.",
+   "wrong": {
+    "Programar a lógica de negócio": "isso é o que DIFERENCIA o negócio.",
+    "Treinar a equipe de vendas": "não é trabalho de infraestrutura.",
+    "Criar campanhas de marketing": "não é trabalho de infraestrutura."
+   }
   },
   {
    "id": "d1-q-39",
@@ -747,7 +937,12 @@
     0,
     2
    ],
-   "explanation": "Disponibilidade depende da sua arquitetura: várias AZs, ELB e Auto Scaling."
+   "explanation": "Disponibilidade depende da sua arquitetura: várias AZs, ELB e Auto Scaling.",
+   "wrong": {
+    "Uma única instância grande é altamente disponível por padrão": "uma instância é ponto único de falha.",
+    "A AWS garante disponibilidade da sua aplicação sem configuração": "a AWS cuida da infraestrutura; a arquitetura é sua.",
+    "Alta disponibilidade exige comprar hardware próprio": "na AWS você usa várias AZs sem comprar hardware."
+   }
   },
   {
    "id": "d1-q-40",
@@ -761,7 +956,12 @@
     "Compliance"
    ],
    "answer": 0,
-   "explanation": "Agilidade: reduzir o tempo e o custo de experimentar."
+   "explanation": "Agilidade: reduzir o tempo e o custo de experimentar.",
+   "wrong": {
+    "Economia de escala": "preço menor porque a AWS compra em volume.",
+    "Soberania": "é sobre onde os dados ficam, não velocidade de experimentar.",
+    "Compliance": "não tem relação com criar ambientes rápido."
+   }
   },
   {
    "id": "d1-q-41",
@@ -775,7 +975,12 @@
     "Bare metal"
    ],
    "answer": 2,
-   "explanation": "Em SaaS o provedor gerencia tudo; o cliente só usa."
+   "explanation": "Em SaaS o provedor gerencia tudo; o cliente só usa.",
+   "wrong": {
+    "IaaS": "você gerencia o SO e o que roda nele (ex.: EC2).",
+    "PaaS": "o provedor gerencia a plataforma; você cuida da app e dos dados.",
+    "Bare metal": "servidor físico sem virtualização; você gerencia tudo."
+   }
   },
   {
    "id": "d1-q-42",
@@ -789,7 +994,12 @@
     "SaaS"
    ],
    "answer": 1,
-   "explanation": "On-prem + nuvem integrados = híbrido."
+   "explanation": "On-prem + nuvem integrados = híbrido.",
+   "wrong": {
+    "Cloud (all-in)": "há um ERP on-prem: é híbrido.",
+    "On-premises puro": "há uso de AWS conectado: é híbrido.",
+    "SaaS": "software pronto; você só usa e configura seus dados."
+   }
   },
   {
    "id": "d1-q-43",
@@ -803,7 +1013,12 @@
     "Colocation"
    ],
    "answer": 1,
-   "explanation": "Todas as partes da aplicação na nuvem: modelo cloud."
+   "explanation": "Todas as partes da aplicação na nuvem: modelo cloud.",
+   "wrong": {
+    "Híbrido": "on-prem e nuvem integrados.",
+    "On-premises": "infraestrutura no próprio datacenter, sem nuvem.",
+    "Colocation": "alugar espaço em datacenter de terceiros com seu hardware."
+   }
   },
   {
    "id": "d1-q-44",
@@ -821,7 +1036,12 @@
     1,
     2
    ],
-   "explanation": "Beanstalk e RDS gerenciam a plataforma; no EC2 o SO é seu."
+   "explanation": "Beanstalk e RDS gerenciam a plataforma; no EC2 o SO é seu.",
+   "wrong": {
+    "Amazon EC2": "máquinas virtuais (IaaS): você gerencia o SO.",
+    "AWS Outposts": "rack de hardware AWS no datacenter do cliente.",
+    "Instance store": "disco local temporário: perde dados ao parar."
+   }
   },
   {
    "id": "d1-q-45",
@@ -835,7 +1055,12 @@
     "Treinar modelos de IA"
    ],
    "answer": 1,
-   "explanation": "Outposts estende a AWS para o local do cliente (híbrido)."
+   "explanation": "Outposts estende a AWS para o local do cliente (híbrido).",
+   "wrong": {
+    "CDN global": "isso é o CloudFront.",
+    "Migrar bancos de dados": "isso é o DMS.",
+    "Treinar modelos de IA": "isso é o SageMaker."
+   }
   },
   {
    "id": "d1-q-46",
@@ -849,7 +1074,12 @@
     "Excelência Operacional"
    ],
    "answer": 0,
-   "explanation": "Evitar gastos desnecessários é o pilar de Otimização de Custos."
+   "explanation": "Evitar gastos desnecessários é o pilar de Otimização de Custos.",
+   "wrong": {
+    "Confiabilidade": "pilar de recuperar de falhas e atender a demanda.",
+    "Segurança": "pilar que protege dados, sistemas e ativos.",
+    "Excelência Operacional": "pilar de operar e melhorar continuamente (IaC, runbooks)."
+   }
   },
   {
    "id": "d1-q-47",
@@ -863,7 +1093,12 @@
     "Sustentabilidade"
    ],
    "answer": 0,
-   "explanation": "Ambos são princípios de design da Confiabilidade."
+   "explanation": "Ambos são princípios de design da Confiabilidade.",
+   "wrong": {
+    "Eficiência de Performance": "pilar de usar recursos de forma eficiente (tipo certo, serverless).",
+    "Otimização de Custos": "pilar de evitar gastos desnecessários.",
+    "Sustentabilidade": "pilar de reduzir o impacto ambiental."
+   }
   },
   {
    "id": "d1-q-48",
@@ -877,7 +1112,12 @@
     "Confiabilidade"
    ],
    "answer": 0,
-   "explanation": "Usar serviços gerenciados/serverless e tecnologia avançada como serviço é Eficiência de Performance."
+   "explanation": "Usar serviços gerenciados/serverless e tecnologia avançada como serviço é Eficiência de Performance.",
+   "wrong": {
+    "Segurança": "pilar que protege dados, sistemas e ativos.",
+    "Excelência Operacional": "pilar de operar e melhorar continuamente (IaC, runbooks).",
+    "Confiabilidade": "pilar de recuperar de falhas e atender a demanda."
+   }
   },
   {
    "id": "d1-q-49",
@@ -895,7 +1135,12 @@
     0,
     2
    ],
-   "explanation": "Os princípios incluem manter pessoas longe dos dados e preparar-se para incidentes."
+   "explanation": "Os princípios incluem manter pessoas longe dos dados e preparar-se para incidentes.",
+   "wrong": {
+    "Comprar capacidade para o pico": "não é princípio de segurança (nem boa prática de custo).",
+    "Usar só instâncias grandes": "não é princípio de segurança.",
+    "Evitar automação": "o pilar recomenda AUTOMATIZAR boas práticas."
+   }
   },
   {
    "id": "d1-q-50",
@@ -909,7 +1154,12 @@
     "Eficiência de Performance"
    ],
    "answer": 0,
-   "explanation": "Operar e melhorar continuamente é Excelência Operacional."
+   "explanation": "Operar e melhorar continuamente é Excelência Operacional.",
+   "wrong": {
+    "Otimização de Custos": "pilar de evitar gastos desnecessários.",
+    "Sustentabilidade": "pilar de reduzir o impacto ambiental.",
+    "Eficiência de Performance": "pilar de usar recursos de forma eficiente (tipo certo, serverless)."
+   }
   },
   {
    "id": "d1-q-51",
@@ -923,7 +1173,12 @@
     "Excelência Operacional"
    ],
    "answer": 0,
-   "explanation": "Sustentabilidade foca em reduzir o impacto ambiental das cargas."
+   "explanation": "Sustentabilidade foca em reduzir o impacto ambiental das cargas.",
+   "wrong": {
+    "Confiabilidade": "pilar de recuperar de falhas e atender a demanda.",
+    "Segurança": "pilar que protege dados, sistemas e ativos.",
+    "Excelência Operacional": "pilar de operar e melhorar continuamente (IaC, runbooks)."
+   }
   },
   {
    "id": "d1-q-52",
@@ -937,7 +1192,12 @@
     "AWS Backup"
    ],
    "answer": 0,
-   "explanation": "Discovery Service coleta inventário e dependências."
+   "explanation": "Discovery Service coleta inventário e dependências.",
+   "wrong": {
+    "AWS Artifact": "portal para baixar relatórios de compliance da AWS (SOC, PCI, ISO) e acordos.",
+    "Amazon Macie": "descobre dados sensíveis (PII) no S3.",
+    "AWS Backup": "centraliza e agenda backups de vários serviços."
+   }
   },
   {
    "id": "d1-q-53",
@@ -951,7 +1211,12 @@
     "AWS Config"
    ],
    "answer": 0,
-   "explanation": "Migration Evaluator analisa o uso real e projeta o TCO."
+   "explanation": "Migration Evaluator analisa o uso real e projeta o TCO.",
+   "wrong": {
+    "AWS Pricing Calculator apenas": "estima custo ANTES de criar a arquitetura.",
+    "AWS Budgets": "define orçamento de custo/uso e alerta quando passa do limite.",
+    "AWS Config": "histórico de configuração dos recursos e regras de conformidade."
+   }
   },
   {
    "id": "d1-q-54",
@@ -965,7 +1230,12 @@
     "AWS Service Catalog"
    ],
    "answer": 0,
-   "explanation": "Migration Hub mostra o status das migrações num lugar só."
+   "explanation": "Migration Hub mostra o status das migrações num lugar só.",
+   "wrong": {
+    "AWS Control Tower": "landing zone multi-conta com guardrails.",
+    "Amazon CloudWatch": "métricas, logs e alarmes de desempenho/operação.",
+    "AWS Service Catalog": "catálogo de produtos aprovados para os times implantarem."
+   }
   },
   {
    "id": "d1-q-55",
@@ -979,7 +1249,12 @@
     "Relocate"
    ],
    "answer": 0,
-   "explanation": "Retire: desligar o que não é mais necessário."
+   "explanation": "Retire: desligar o que não é mais necessário.",
+   "wrong": {
+    "Rehost": "lift-and-shift: mover sem mudar.",
+    "Replatform": "pequena otimização sem reescrever (ex.: banco para RDS).",
+    "Relocate": "mover VMs (ex.: VMware Cloud on AWS) sem mudanças."
+   }
   },
   {
    "id": "d1-q-56",
@@ -993,7 +1268,12 @@
     "Repurchase"
    ],
    "answer": 1,
-   "explanation": "Mudar a arquitetura e o código é refactor."
+   "explanation": "Mudar a arquitetura e o código é refactor.",
+   "wrong": {
+    "Rehost": "lift-and-shift: mover sem mudar.",
+    "Retain": "manter on-prem por enquanto.",
+    "Repurchase": "trocar por outro produto, geralmente SaaS."
+   }
   },
   {
    "id": "d1-q-57",
@@ -1007,7 +1287,12 @@
     "Dispensar segurança"
    ],
    "answer": 1,
-   "explanation": "Os benefícios do CAF: menos risco, ESG, receita, eficiência operacional."
+   "explanation": "Os benefícios do CAF: menos risco, ESG, receita, eficiência operacional.",
+   "wrong": {
+    "Garantir compliance automática": "o CAF não garante compliance.",
+    "Eliminar a necessidade de treinamento": "o CAF tem uma perspectiva inteira de pessoas e treinamento.",
+    "Dispensar segurança": "Security é uma das perspectivas do CAF."
+   }
   },
   {
    "id": "d1-q-58",
@@ -1021,7 +1306,12 @@
     "Security"
    ],
    "answer": 0,
-   "explanation": "People cuida de pessoas, cultura e habilidades."
+   "explanation": "People cuida de pessoas, cultura e habilidades.",
+   "wrong": {
+    "Platform": "perspectiva técnica do CAF de arquitetura e plataforma.",
+    "Operations": "perspectiva técnica do CAF de operar os serviços.",
+    "Security": "perspectiva técnica do CAF de segurança."
+   }
   },
   {
    "id": "d1-q-59",
@@ -1039,7 +1329,12 @@
     0,
     1
    ],
-   "explanation": "DataSync (online) e Snowball (offline) movem dados."
+   "explanation": "DataSync (online) e Snowball (offline) movem dados.",
+   "wrong": {
+    "AWS Artifact": "portal para baixar relatórios de compliance da AWS (SOC, PCI, ISO) e acordos.",
+    "Amazon Inspector": "varredura de vulnerabilidades (CVEs) em EC2, ECR e Lambda.",
+    "AWS Budgets": "define orçamento de custo/uso e alerta quando passa do limite."
+   }
   },
   {
    "id": "d1-q-60",
@@ -1053,7 +1348,12 @@
     "AWS Service Catalog"
    ],
    "answer": 0,
-   "explanation": "Elastic Disaster Recovery replica servidores e faz recuperação na AWS."
+   "explanation": "Elastic Disaster Recovery replica servidores e faz recuperação na AWS.",
+   "wrong": {
+    "AWS Artifact": "portal para baixar relatórios de compliance da AWS (SOC, PCI, ISO) e acordos.",
+    "Amazon Athena": "SQL direto sobre dados no S3, serverless.",
+    "AWS Service Catalog": "catálogo de produtos aprovados para os times implantarem."
+   }
   },
   {
    "id": "d1-q-61",
@@ -1067,7 +1367,12 @@
     "AWS KMS"
    ],
    "answer": 0,
-   "explanation": "License Manager rastreia e aplica regras de licenças."
+   "explanation": "License Manager rastreia e aplica regras de licenças.",
+   "wrong": {
+    "AWS Artifact": "portal para baixar relatórios de compliance da AWS (SOC, PCI, ISO) e acordos.",
+    "AWS Secrets Manager": "guarda segredos e os rotaciona automaticamente.",
+    "AWS KMS": "cria e gerencia chaves de criptografia (multi-tenant, gerenciado pela AWS)."
+   }
   },
   {
    "id": "d1-q-62",
@@ -1081,7 +1386,12 @@
     "Custo de licenças de SaaS"
    ],
    "answer": 1,
-   "explanation": "Energia, refrigeração e espaço físico passam a ser problema da AWS."
+   "explanation": "Energia, refrigeração e espaço físico passam a ser problema da AWS.",
+   "wrong": {
+    "Custo do código da aplicação": "o desenvolvimento continua.",
+    "Custo de treinamento da equipe": "a equipe ainda precisa de treinamento (talvez mais).",
+    "Custo de licenças de SaaS": "assinaturas SaaS continuam."
+   }
   },
   {
    "id": "d1-q-63",
@@ -1095,7 +1405,12 @@
     "Dispensam qualquer configuração de segurança"
    ],
    "answer": 1,
-   "explanation": "Menos trabalho operacional = menor TCO, mesmo que a hora pareça mais cara."
+   "explanation": "Menos trabalho operacional = menor TCO, mesmo que a hora pareça mais cara.",
+   "wrong": {
+    "São sempre mais baratos por hora": "a hora pode ser mais cara; a economia vem do trabalho que deixa de existir.",
+    "Não cobram armazenamento": "armazenamento é cobrado.",
+    "Dispensam qualquer configuração de segurança": "acesso, rede e criptografia continuam seus."
+   }
   },
   {
    "id": "d1-q-64",
@@ -1113,7 +1428,12 @@
     0,
     2
    ],
-   "explanation": "IaC e escala automática reduzem trabalho e desperdício."
+   "explanation": "IaC e escala automática reduzem trabalho e desperdício.",
+   "wrong": {
+    "Comprar mais servidores físicos": "é CapEx, não automação.",
+    "Manter instâncias ligadas 24/7 por precaução": "desperdício.",
+    "Usar só o console para cada mudança": "trabalho manual: é o contrário de automação."
+   }
   },
   {
    "id": "d1-q-65",
@@ -1127,7 +1447,12 @@
     "Assinatura SaaS"
    ],
    "answer": 0,
-   "explanation": "Compra antecipada de ativos físicos é CapEx."
+   "explanation": "Compra antecipada de ativos físicos é CapEx.",
+   "wrong": {
+    "Conta mensal de uma instância On-Demand": "é OpEx (variável).",
+    "Taxa de transferência de dados": "é custo variável de uso.",
+    "Assinatura SaaS": "é despesa recorrente (OpEx)."
+   }
   },
   {
    "id": "d1-q-66",
@@ -1141,7 +1466,12 @@
     "BYOL + S3"
    ],
    "answer": 0,
-   "explanation": "Algumas licenças exigem hardware dedicado: Dedicated Hosts."
+   "explanation": "Algumas licenças exigem hardware dedicado: Dedicated Hosts.",
+   "wrong": {
+    "License-included + Spot": "License-included: licença já no preço da instância. Spot: capacidade ociosa com até 90% off, mas pode ser interrompida.",
+    "SaaS + Lambda": "não há núcleos físicos dedicados para a licença.",
+    "BYOL + S3": "S3 é storage; não roda Windows Server."
+   }
   },
   {
    "id": "d1-q-67",
@@ -1155,7 +1485,12 @@
     "Pagar adiantado"
    ],
    "answer": 0,
-   "explanation": "Regiões no mundo todo permitem baixa latência sem investimento físico."
+   "explanation": "Regiões no mundo todo permitem baixa latência sem investimento físico.",
+   "wrong": {
+    "Ter um único datacenter maior": "continua num lugar só, longe de usuários globais.",
+    "Aumentar o tamanho da instância": "escala vertical; não aproxima dos usuários.",
+    "Pagar adiantado": "forma de pagamento, não alcance global."
+   }
   },
   {
    "id": "d1-q-68",
@@ -1169,7 +1504,12 @@
     "On-premises"
    ],
    "answer": 1,
-   "explanation": "RDS gerencia SO, motor e backups: plataforma gerenciada."
+   "explanation": "RDS gerencia SO, motor e backups: plataforma gerenciada.",
+   "wrong": {
+    "IaaS": "você gerencia o SO e o que roda nele (ex.: EC2).",
+    "SaaS": "software pronto; você só usa e configura seus dados.",
+    "On-premises": "infraestrutura no próprio datacenter, sem nuvem."
+   }
   },
   {
    "id": "d1-q-69",
@@ -1183,7 +1523,400 @@
     "Otimização de Custos"
    ],
    "answer": 0,
-   "explanation": "O pilar de Segurança."
+   "explanation": "O pilar de Segurança.",
+   "wrong": {
+    "Confiabilidade": "pilar de recuperar de falhas e atender a demanda.",
+    "Sustentabilidade": "pilar de reduzir o impacto ambiental.",
+    "Otimização de Custos": "pilar de evitar gastos desnecessários."
+   }
+  },
+  {
+   "id": "d1-q-70",
+   "topic": "Benefícios da nuvem",
+   "difficulty": "dificil",
+   "question": "Um e-commerce tem tráfego 10x maior por 3 dias na Black Friday. Qual abordagem traz MAIS benefício da nuvem com MENOR custo?",
+   "options": [
+    "Comprar Reserved Instances para a capacidade do pico",
+    "Auto Scaling ajustando instâncias à demanda e reduzindo depois",
+    "Usar uma instância muito grande o ano inteiro",
+    "Dedicated Hosts para ter capacidade garantida"
+   ],
+   "answer": 1,
+   "explanation": "Elasticidade: paga a capacidade extra só nos dias de pico.",
+   "wrong": {
+    "Comprar Reserved Instances para a capacidade do pico": "compromisso de 1–3 anos para uma necessidade de 3 dias: paga ociosidade o ano todo.",
+    "Usar uma instância muito grande o ano inteiro": "superdimensiona o ano inteiro e continua sendo ponto único de falha.",
+    "Dedicated Hosts para ter capacidade garantida": "caro e sem elasticidade; usado por licença/compliance."
+   }
+  },
+  {
+   "id": "d1-q-71",
+   "topic": "Benefícios da nuvem",
+   "difficulty": "dificil",
+   "question": "Uma empresa diz: \"queremos que, se um datacenter inteiro falhar, os clientes nem percebam\". Qual característica e implementação correspondem MELHOR?",
+   "options": [
+    "Escalabilidade vertical com instâncias maiores",
+    "Alta disponibilidade com recursos em várias AZs atrás de um load balancer",
+    "Elasticidade com Spot Instances",
+    "Agilidade com CloudFormation"
+   ],
+   "answer": 1,
+   "explanation": "Falha de datacenter = falha de AZ; o remédio é Multi-AZ com balanceamento.",
+   "wrong": {
+    "Escalabilidade vertical com instâncias maiores": "máquina maior na mesma AZ cai junto com o datacenter.",
+    "Elasticidade com Spot Instances": "Spot reduz custo e pode ser interrompida; não protege de falha de AZ.",
+    "Agilidade com CloudFormation": "IaC recria ambientes, mas não mantém o serviço no ar sozinho."
+   }
+  },
+  {
+   "id": "d1-q-72",
+   "topic": "Benefícios da nuvem",
+   "difficulty": "dificil",
+   "question": "Qual afirmação descreve MELHOR a diferença entre escalabilidade e elasticidade?",
+   "options": [
+    "São a mesma coisa",
+    "Escalabilidade é a capacidade de crescer; elasticidade é crescer e diminuir automaticamente conforme a demanda",
+    "Elasticidade só existe on-premises",
+    "Escalabilidade é sempre automática e elasticidade é manual"
+   ],
+   "answer": 1,
+   "explanation": "Elasticidade é escalabilidade automática nos dois sentidos.",
+   "wrong": {
+    "São a mesma coisa": "a prova diferencia: elasticidade inclui reduzir automaticamente.",
+    "Elasticidade só existe on-premises": "é justamente uma vantagem da nuvem.",
+    "Escalabilidade é sempre automática e elasticidade é manual": "está invertido: elasticidade é a automática."
+   }
+  },
+  {
+   "id": "d1-q-73",
+   "topic": "Modelos de serviço e implantação",
+   "difficulty": "dificil",
+   "question": "Uma empresa quer o MENOR esforço operacional para rodar uma API web, sem gerenciar SO nem servidores. Qual opção atende MELHOR?",
+   "options": [
+    "EC2 com Auto Scaling",
+    "API Gateway + AWS Lambda",
+    "EC2 Dedicated Hosts",
+    "Outposts"
+   ],
+   "answer": 1,
+   "explanation": "Serverless elimina SO, patch e capacidade.",
+   "wrong": {
+    "EC2 com Auto Scaling": "escala, mas o SO, patches e AMIs continuam com você.",
+    "EC2 Dedicated Hosts": "ainda mais gerenciamento e custo.",
+    "Outposts": "hardware AWS no seu datacenter: mais operação, não menos."
+   }
+  },
+  {
+   "id": "d1-q-74",
+   "topic": "Modelos de serviço e implantação",
+   "difficulty": "dificil",
+   "question": "Um banco quer usar serviços AWS, mas a regulação exige que certos dados nunca saiam do datacenter próprio, com latência local. Qual modelo e serviço?",
+   "options": [
+    "Cloud all-in com S3",
+    "Híbrido com AWS Outposts",
+    "SaaS com Amazon WorkMail",
+    "On-premises sem AWS"
+   ],
+   "answer": 1,
+   "explanation": "Outposts roda serviços AWS no local do cliente: híbrido.",
+   "wrong": {
+    "Cloud all-in com S3": "os dados sairiam do datacenter.",
+    "SaaS com Amazon WorkMail": "e-mail SaaS não resolve residência de dados de sistemas.",
+    "On-premises sem AWS": "atende a regra, mas abre mão dos serviços AWS pedidos."
+   }
+  },
+  {
+   "id": "d1-q-75",
+   "topic": "Well-Architected Framework",
+   "difficulty": "dificil",
+   "question": "Uma equipe cria backups diários mas nunca testou restaurar. Segundo o Well-Architected, qual pilar está sendo negligenciado e qual a prática?",
+   "options": [
+    "Otimização de Custos: apagar backups antigos",
+    "Confiabilidade: testar procedimentos de recuperação",
+    "Eficiência de Performance: usar instâncias maiores",
+    "Sustentabilidade: reduzir backups"
+   ],
+   "answer": 1,
+   "explanation": "\"Testar procedimentos de recuperação\" é princípio da Confiabilidade.",
+   "wrong": {
+    "Otimização de Custos: apagar backups antigos": "o problema é não saber se o backup funciona, não custo.",
+    "Eficiência de Performance: usar instâncias maiores": "não tem relação com restauração.",
+    "Sustentabilidade: reduzir backups": "reduzir backups piora a recuperação."
+   }
+  },
+  {
+   "id": "d1-q-76",
+   "topic": "Well-Architected Framework",
+   "difficulty": "dificil",
+   "question": "Uma empresa escolheu instâncias x86 grandes \"por garantia\" e nunca reavalia. Quais DOIS pilares essa decisão prejudica mais?",
+   "options": [
+    "Otimização de Custos",
+    "Eficiência de Performance",
+    "Segurança",
+    "Excelência Operacional",
+    "Confiabilidade"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explanation": "Superdimensionar desperdiça dinheiro; não reavaliar tipos (ex.: Graviton) ignora eficiência.",
+   "wrong": {
+    "Segurança": "tamanho de instância não afeta diretamente a segurança.",
+    "Excelência Operacional": "não é sobre processos de operação.",
+    "Confiabilidade": "instância maior não aumenta disponibilidade."
+   }
+  },
+  {
+   "id": "d1-q-77",
+   "topic": "Well-Architected Framework",
+   "difficulty": "dificil",
+   "question": "Um time quer saber, de forma estruturada e gratuita, quais riscos sua carga tem em relação às boas práticas da AWS. O que usar PRIMEIRO?",
+   "options": [
+    "AWS Well-Architected Tool",
+    "AWS Trusted Advisor",
+    "Amazon Inspector",
+    "AWS Professional Services"
+   ],
+   "answer": 0,
+   "explanation": "A WA Tool faz a revisão por pilar e gera plano de melhoria.",
+   "wrong": {
+    "AWS Trusted Advisor": "checa recursos da conta, não revisa a arquitetura por pilar.",
+    "Amazon Inspector": "vulnerabilidades técnicas, não boas práticas de arquitetura.",
+    "AWS Professional Services": "consultoria paga; não é a primeira opção gratuita."
+   }
+  },
+  {
+   "id": "d1-q-78",
+   "topic": "Well-Architected Framework",
+   "difficulty": "dificil",
+   "question": "Qual prática atende AO MESMO TEMPO Segurança e Excelência Operacional?",
+   "options": [
+    "Fazer mudanças manualmente no console",
+    "Automatizar a infraestrutura com IaC revisada em pull request",
+    "Compartilhar o usuário root com o time",
+    "Desligar logs para economizar"
+   ],
+   "answer": 1,
+   "explanation": "Automação versionada reduz erro humano e mantém rastreabilidade.",
+   "wrong": {
+    "Fazer mudanças manualmente no console": "sem revisão nem rastreabilidade.",
+    "Compartilhar o usuário root com o time": "viola o pilar Segurança.",
+    "Desligar logs para economizar": "elimina rastreabilidade."
+   }
+  },
+  {
+   "id": "d1-q-79",
+   "topic": "Migração e CAF",
+   "difficulty": "dificil",
+   "question": "Uma empresa quer migrar 300 servidores rápido, sem mexer nas aplicações agora, e otimizar depois. Qual estratégia e serviço?",
+   "options": [
+    "Refactor com Lambda",
+    "Rehost com AWS Application Migration Service",
+    "Repurchase com Marketplace",
+    "Retain"
+   ],
+   "answer": 1,
+   "explanation": "Lift-and-shift primeiro, modernizar depois.",
+   "wrong": {
+    "Refactor com Lambda": "reescrever 300 servidores não é rápido.",
+    "Repurchase com Marketplace": "trocar por SaaS muda as aplicações.",
+    "Retain": "significa não migrar agora."
+   }
+  },
+  {
+   "id": "d1-q-80",
+   "topic": "Migração e CAF",
+   "difficulty": "dificil",
+   "question": "Uma empresa tem um banco MySQL em VM e quer reduzir o trabalho de patch e backup sem mudar a aplicação. Qual R e serviço?",
+   "options": [
+    "Rehost para EC2",
+    "Replatform para Amazon RDS for MySQL",
+    "Refactor para DynamoDB",
+    "Retire"
+   ],
+   "answer": 1,
+   "explanation": "Pequena mudança (banco gerenciado) sem reescrever: replatform.",
+   "wrong": {
+    "Rehost para EC2": "continua com patch e backup manuais.",
+    "Refactor para DynamoDB": "exige reescrever a aplicação (NoSQL).",
+    "Retire": "o banco ainda é necessário."
+   }
+  },
+  {
+   "id": "d1-q-81",
+   "topic": "Migração e CAF",
+   "difficulty": "dificil",
+   "question": "Uma empresa precisa transferir 80 TB para a AWS em uma semana. O link é de 100 Mbps. O que é MAIS adequado?",
+   "options": [
+    "AWS DataSync pela internet",
+    "AWS Snowball Edge",
+    "Amazon S3 Transfer Acceleration",
+    "AWS Site-to-Site VPN"
+   ],
+   "answer": 1,
+   "explanation": "100 Mbps levariam ~2 meses para 80 TB; Snowball transfere fisicamente.",
+   "wrong": {
+    "AWS DataSync pela internet": "limitado pela banda: semanas a meses.",
+    "Amazon S3 Transfer Acceleration": "acelera a rota, mas não aumenta os 100 Mbps.",
+    "AWS Site-to-Site VPN": "túnel pela mesma internet lenta."
+   }
+  },
+  {
+   "id": "d1-q-82",
+   "topic": "Migração e CAF",
+   "difficulty": "dificil",
+   "question": "Durante a migração, a diretoria quer garantir que a equipe tenha as habilidades certas e lide bem com a mudança cultural. Qual perspectiva do CAF?",
+   "options": [
+    "Platform",
+    "People",
+    "Operations",
+    "Security"
+   ],
+   "answer": 1,
+   "explanation": "People trata cultura, liderança e capacitação.",
+   "wrong": {
+    "Platform": "arquitetura técnica.",
+    "Operations": "operação dos serviços.",
+    "Security": "controles de segurança."
+   }
+  },
+  {
+   "id": "d1-q-83",
+   "topic": "Migração e CAF",
+   "difficulty": "dificil",
+   "question": "Quais DUAS opções são migrações de banco com motores DIFERENTES que exigem converter o schema?",
+   "options": [
+    "Oracle → Aurora PostgreSQL",
+    "SQL Server → Aurora MySQL",
+    "MySQL em EC2 → RDS for MySQL",
+    "PostgreSQL on-prem → RDS for PostgreSQL",
+    "MySQL → Aurora MySQL"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explanation": "Motor diferente = SCT/DMS Schema Conversion + DMS.",
+   "wrong": {
+    "MySQL em EC2 → RDS for MySQL": "mesmo motor: só DMS (ou dump/restore).",
+    "PostgreSQL on-prem → RDS for PostgreSQL": "mesmo motor.",
+    "MySQL → Aurora MySQL": "Aurora MySQL é compatível; não precisa converter schema."
+   }
+  },
+  {
+   "id": "d1-q-84",
+   "topic": "Economia da nuvem",
+   "difficulty": "dificil",
+   "question": "Um CFO pergunta por que a hora do RDS custa mais que a de uma EC2 do mesmo tamanho. Qual a MELHOR resposta?",
+   "options": [
+    "O RDS é mais lento",
+    "O preço inclui operação gerenciada (patch, backup, failover), que reduz o TCO",
+    "O RDS não tem desconto",
+    "A EC2 não cobra storage"
+   ],
+   "answer": 1,
+   "explanation": "Comparar só preço/hora ignora o custo de pessoas e operação.",
+   "wrong": {
+    "O RDS é mais lento": "não é verdade e não explica preço.",
+    "O RDS não tem desconto": "RDS tem reserved instances e Database Savings Plans.",
+    "A EC2 não cobra storage": "EBS é cobrado."
+   }
+  },
+  {
+   "id": "d1-q-85",
+   "topic": "Economia da nuvem",
+   "difficulty": "dificil",
+   "question": "Qual item NÃO entra num TCO comparativo de forma correta?",
+   "options": [
+    "Energia e refrigeração do datacenter",
+    "Salário da equipe que mantém o hardware",
+    "Custo de licenças",
+    "Preço de uma única hora On-Demand, sem considerar uso real"
+   ],
+   "answer": 3,
+   "explanation": "TCO compara custo total no tempo; uma hora isolada não representa o uso.",
+   "wrong": {
+    "Energia e refrigeração do datacenter": "entra no TCO.",
+    "Salário da equipe que mantém o hardware": "entra no TCO.",
+    "Custo de licenças": "entra no TCO."
+   }
+  },
+  {
+   "id": "d1-q-86",
+   "topic": "Economia da nuvem",
+   "difficulty": "dificil",
+   "question": "Uma empresa migrou e a conta ficou MAIS cara que o datacenter. Qual é a causa MAIS provável?",
+   "options": [
+    "A nuvem é sempre mais cara",
+    "Instâncias superdimensionadas, ligadas 24/7 e sem modelo de preço adequado",
+    "A AWS cobra entrada de dados",
+    "Excesso de segurança"
+   ],
+   "answer": 1,
+   "explanation": "Sem rightsizing, elasticidade e RI/SP, a nuvem perde a vantagem.",
+   "wrong": {
+    "A nuvem é sempre mais cara": "depende de como é usada.",
+    "A AWS cobra entrada de dados": "entrada geralmente é grátis.",
+    "Excesso de segurança": "controles de segurança raramente dominam a fatura."
+   }
+  },
+  {
+   "id": "d1-q-87",
+   "topic": "Benefícios da nuvem",
+   "difficulty": "dificil",
+   "question": "Uma startup brasileira vai expandir para a Europa e precisa cumprir a GDPR. Qual combinação de benefícios da AWS ajuda MAIS?",
+   "options": [
+    "Ir global em minutos e escolher a Região europeia para os dados",
+    "Economia de escala e Spot",
+    "Dedicated Hosts e BYOL",
+    "Snowball e Glacier"
+   ],
+   "answer": 0,
+   "explanation": "Implantar rapidamente numa Região da UE atende latência e residência de dados.",
+   "wrong": {
+    "Economia de escala e Spot": "reduzem custo, não resolvem residência de dados.",
+    "Dedicated Hosts e BYOL": "licenciamento, não localização.",
+    "Snowball e Glacier": "transferência e arquivo, não presença na Europa."
+   }
+  },
+  {
+   "id": "d1-q-88",
+   "topic": "Modelos de serviço e implantação",
+   "difficulty": "dificil",
+   "question": "Uma empresa usa Amazon RDS, Lambda e S3. Como classificar MELHOR o modelo de serviço da arquitetura?",
+   "options": [
+    "Somente IaaS",
+    "Predominantemente serviços gerenciados/serverless (PaaS/FaaS)",
+    "SaaS puro",
+    "On-premises"
+   ],
+   "answer": 1,
+   "explanation": "Nenhum desses exige gerenciar SO.",
+   "wrong": {
+    "Somente IaaS": "IaaS seria EC2 gerenciando o SO.",
+    "SaaS puro": "são blocos para construir aplicações, não software pronto ao usuário final.",
+    "On-premises": "tudo roda na AWS."
+   }
+  },
+  {
+   "id": "d1-q-89",
+   "topic": "Well-Architected Framework",
+   "difficulty": "dificil",
+   "question": "Uma aplicação crítica precisa de RTO de minutos mesmo com falha regional. O que é MAIS alinhado ao pilar Confiabilidade?",
+   "options": [
+    "Backups semanais na mesma Região",
+    "Arquitetura multi-Região com failover do Route 53",
+    "Instâncias maiores",
+    "Reserved Instances"
+   ],
+   "answer": 1,
+   "explanation": "Falha regional exige outra Região pronta e failover automático.",
+   "wrong": {
+    "Backups semanais na mesma Região": "a Região inteira pode estar fora e a restauração leva horas.",
+    "Instâncias maiores": "não protegem de falha regional.",
+    "Reserved Instances": "preço, não recuperação."
+   }
   }
  ]
 }

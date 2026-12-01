@@ -719,7 +719,12 @@
     "AWS Certificate Manager"
    ],
    "answer": 2,
-   "explanation": "Amazon GuardDuty: detectar ameaças e atividade maliciosa na conta."
+   "explanation": "Amazon GuardDuty: detectar ameaças e atividade maliciosa na conta.",
+   "wrong": {
+    "Amazon Detective": "investigação de causa raiz com grafos.",
+    "AWS Secrets Manager": "guarda segredos e os rotaciona automaticamente.",
+    "AWS Certificate Manager": "emite e renova certificados SSL/TLS."
+   }
   },
   {
    "id": "svc-q-2",
@@ -733,7 +738,12 @@
     "AWS Shield"
    ],
    "answer": 0,
-   "explanation": "Amazon Inspector: achar vulnerabilidades em ec2, ecr e lambda."
+   "explanation": "Amazon Inspector: achar vulnerabilidades em ec2, ecr e lambda.",
+   "wrong": {
+    "Amazon GuardDuty": "detecção de ameaças com ML (CloudTrail, Flow Logs, DNS).",
+    "IAM Identity Center": "SSO com permission sets para várias contas.",
+    "AWS Shield": "proteção contra DDoS."
+   }
   },
   {
    "id": "svc-q-3",
@@ -747,7 +757,12 @@
     "AWS Firewall Manager"
    ],
    "answer": 0,
-   "explanation": "AWS Security Hub: painel central de achados de segurança."
+   "explanation": "AWS Security Hub: painel central de achados de segurança.",
+   "wrong": {
+    "Amazon Inspector": "varredura de vulnerabilidades (CVEs) em EC2, ECR e Lambda.",
+    "Amazon Macie": "descobre dados sensíveis (PII) no S3.",
+    "AWS Firewall Manager": "administra WAF, Shield, SG e Network Firewall em várias contas."
+   }
   },
   {
    "id": "svc-q-4",
@@ -761,7 +776,12 @@
     "Amazon Cognito"
    ],
    "answer": 1,
-   "explanation": "Amazon Detective: investigar causa raiz de um achado."
+   "explanation": "Amazon Detective: investigar causa raiz de um achado.",
+   "wrong": {
+    "Amazon GuardDuty": "detecção de ameaças com ML (CloudTrail, Flow Logs, DNS).",
+    "AWS Security Hub": "centraliza achados de segurança e mostra exposições.",
+    "Amazon Cognito": "login de usuários finais em apps web/mobile."
+   }
   },
   {
    "id": "svc-q-5",
@@ -775,7 +795,12 @@
     "Amazon Inspector"
    ],
    "answer": 2,
-   "explanation": "AWS CloudHSM: hsm dedicado."
+   "explanation": "AWS CloudHSM: hsm dedicado.",
+   "wrong": {
+    "AWS Shield": "proteção contra DDoS.",
+    "AWS KMS": "cria e gerencia chaves de criptografia (multi-tenant, gerenciado pela AWS).",
+    "Amazon Inspector": "varredura de vulnerabilidades (CVEs) em EC2, ECR e Lambda."
+   }
   },
   {
    "id": "svc-q-6",
@@ -789,7 +814,12 @@
     "AWS Shield"
    ],
    "answer": 2,
-   "explanation": "AWS Certificate Manager: certificados ssl/tls."
+   "explanation": "AWS Certificate Manager: certificados ssl/tls.",
+   "wrong": {
+    "Amazon Macie": "descobre dados sensíveis (PII) no S3.",
+    "Amazon GuardDuty": "detecção de ameaças com ML (CloudTrail, Flow Logs, DNS).",
+    "AWS Shield": "proteção contra DDoS."
+   }
   },
   {
    "id": "svc-q-7",
@@ -803,7 +833,12 @@
     "AWS Audit Manager"
    ],
    "answer": 1,
-   "explanation": "AWS WAF: firewall de aplicação web (camada 7)."
+   "explanation": "AWS WAF: firewall de aplicação web (camada 7).",
+   "wrong": {
+    "Amazon Macie": "descobre dados sensíveis (PII) no S3.",
+    "AWS Security Hub": "centraliza achados de segurança e mostra exposições.",
+    "AWS Audit Manager": "coleta evidências da SUA conta para auditorias."
+   }
   },
   {
    "id": "svc-q-8",
@@ -817,7 +852,12 @@
     "AWS Shield"
    ],
    "answer": 3,
-   "explanation": "AWS Shield: proteção contra ddos."
+   "explanation": "AWS Shield: proteção contra ddos.",
+   "wrong": {
+    "AWS KMS": "cria e gerencia chaves de criptografia (multi-tenant, gerenciado pela AWS).",
+    "AWS Secrets Manager": "guarda segredos e os rotaciona automaticamente.",
+    "AWS Certificate Manager": "emite e renova certificados SSL/TLS."
+   }
   },
   {
    "id": "svc-q-9",
@@ -831,7 +871,12 @@
     "Amazon Security Lake"
    ],
    "answer": 0,
-   "explanation": "IAM Identity Center: sso para várias contas."
+   "explanation": "IAM Identity Center: sso para várias contas.",
+   "wrong": {
+    "AWS CloudHSM": "HSM dedicado (single-tenant) com chaves controladas pelo cliente.",
+    "Amazon GuardDuty": "detecção de ameaças com ML (CloudTrail, Flow Logs, DNS).",
+    "Amazon Security Lake": "data lake de logs de segurança em OCSF."
+   }
   },
   {
    "id": "svc-q-10",
@@ -845,7 +890,12 @@
     "Amazon Cognito"
    ],
    "answer": 3,
-   "explanation": "Amazon Cognito: login de usuários finais em apps."
+   "explanation": "Amazon Cognito: login de usuários finais em apps.",
+   "wrong": {
+    "AWS Shield": "proteção contra DDoS.",
+    "AWS Firewall Manager": "administra WAF, Shield, SG e Network Firewall em várias contas.",
+    "AWS KMS": "cria e gerencia chaves de criptografia (multi-tenant, gerenciado pela AWS)."
+   }
   },
   {
    "id": "svc-q-11",
@@ -859,7 +909,12 @@
     "AWS Artifact"
    ],
    "answer": 2,
-   "explanation": "AWS Audit Manager: evidências para auditoria."
+   "explanation": "AWS Audit Manager: evidências para auditoria.",
+   "wrong": {
+    "Amazon Inspector": "varredura de vulnerabilidades (CVEs) em EC2, ECR e Lambda.",
+    "AWS Firewall Manager": "administra WAF, Shield, SG e Network Firewall em várias contas.",
+    "AWS Artifact": "portal para baixar relatórios de compliance da AWS (SOC, PCI, ISO) e acordos."
+   }
   },
   {
    "id": "svc-q-12",
@@ -873,7 +928,12 @@
     "AWS Certificate Manager"
    ],
    "answer": 0,
-   "explanation": "Amazon Security Lake: centralizar dados de segurança num data lake (formato ocsf)."
+   "explanation": "Amazon Security Lake: centralizar dados de segurança num data lake (formato ocsf).",
+   "wrong": {
+    "IAM Identity Center": "SSO com permission sets para várias contas.",
+    "AWS KMS": "cria e gerencia chaves de criptografia (multi-tenant, gerenciado pela AWS).",
+    "AWS Certificate Manager": "emite e renova certificados SSL/TLS."
+   }
   },
   {
    "id": "svc-q-13",
@@ -887,7 +947,12 @@
     "Amazon ECR"
    ],
    "answer": 2,
-   "explanation": "AWS Lambda: código por evento, sem servidor."
+   "explanation": "AWS Lambda: código por evento, sem servidor.",
+   "wrong": {
+    "Amazon ECS": "orquestrador de contêineres da AWS.",
+    "AWS Fargate": "executa contêineres sem gerenciar servidores.",
+    "Amazon ECR": "registro de imagens de contêiner."
+   }
   },
   {
    "id": "svc-q-14",
@@ -901,7 +966,12 @@
     "AWS Elastic Beanstalk"
    ],
    "answer": 2,
-   "explanation": "AWS Fargate: contêineres sem gerenciar servidores."
+   "explanation": "AWS Fargate: contêineres sem gerenciar servidores.",
+   "wrong": {
+    "AWS Outposts": "rack de hardware AWS no datacenter do cliente.",
+    "Amazon EC2": "máquinas virtuais (IaaS): você gerencia o SO.",
+    "AWS Elastic Beanstalk": "PaaS: você envia o código e ele provisiona a infraestrutura."
+   }
   },
   {
    "id": "svc-q-15",
@@ -915,7 +985,12 @@
     "Amazon ECS"
    ],
    "answer": 3,
-   "explanation": "Amazon ECS: orquestrador de contêineres da aws."
+   "explanation": "Amazon ECS: orquestrador de contêineres da aws.",
+   "wrong": {
+    "AWS Elastic Beanstalk": "PaaS: você envia o código e ele provisiona a infraestrutura.",
+    "Amazon ECR": "registro de imagens de contêiner.",
+    "AWS Batch": "executa jobs em lote gerenciando filas e capacidade."
+   }
   },
   {
    "id": "svc-q-16",
@@ -929,7 +1004,12 @@
     "AWS Fargate"
    ],
    "answer": 0,
-   "explanation": "Amazon ECR: registro de imagens de contêiner."
+   "explanation": "Amazon ECR: registro de imagens de contêiner.",
+   "wrong": {
+    "AWS Lambda": "código por evento, sem servidor, até 15 min.",
+    "AWS Outposts": "rack de hardware AWS no datacenter do cliente.",
+    "AWS Fargate": "executa contêineres sem gerenciar servidores."
+   }
   },
   {
    "id": "svc-q-17",
@@ -943,7 +1023,12 @@
     "Amazon EKS"
    ],
    "answer": 2,
-   "explanation": "Amazon Lightsail: vps simples com preço fixo."
+   "explanation": "Amazon Lightsail: vps simples com preço fixo.",
+   "wrong": {
+    "Amazon EC2": "máquinas virtuais (IaaS): você gerencia o SO.",
+    "AWS Lambda": "código por evento, sem servidor, até 15 min.",
+    "Amazon EKS": "Kubernetes gerenciado."
+   }
   },
   {
    "id": "svc-q-18",
@@ -957,7 +1042,12 @@
     "AWS Batch"
    ],
    "answer": 3,
-   "explanation": "AWS Batch: jobs em lote."
+   "explanation": "AWS Batch: jobs em lote.",
+   "wrong": {
+    "AWS Fargate": "executa contêineres sem gerenciar servidores.",
+    "Amazon EKS": "Kubernetes gerenciado.",
+    "Amazon EC2": "máquinas virtuais (IaaS): você gerencia o SO."
+   }
   },
   {
    "id": "svc-q-19",
@@ -971,7 +1061,12 @@
     "AWS Storage Gateway"
    ],
    "answer": 1,
-   "explanation": "Amazon S3: armazenamento de objetos."
+   "explanation": "Amazon S3: armazenamento de objetos.",
+   "wrong": {
+    "Amazon DynamoDB": "NoSQL chave-valor serverless.",
+    "Amazon EFS": "sistema de arquivos NFS compartilhado (Linux).",
+    "AWS Storage Gateway": "liga storage on-prem ao armazenamento da AWS (File, Volume, Tape)."
+   }
   },
   {
    "id": "svc-q-20",
@@ -985,7 +1080,12 @@
     "Amazon ElastiCache"
    ],
    "answer": 1,
-   "explanation": "Amazon EBS: disco em bloco para ec2."
+   "explanation": "Amazon EBS: disco em bloco para ec2.",
+   "wrong": {
+    "Amazon S3": "armazenamento de objetos.",
+    "Amazon EFS": "sistema de arquivos NFS compartilhado (Linux).",
+    "Amazon ElastiCache": "cache em memória (Redis/Valkey, Memcached)."
+   }
   },
   {
    "id": "svc-q-21",
@@ -999,7 +1099,12 @@
     "S3 Glacier Deep Archive"
    ],
    "answer": 1,
-   "explanation": "Amazon FSx: arquivos windows/smb, lustre."
+   "explanation": "Amazon FSx: arquivos windows/smb, lustre.",
+   "wrong": {
+    "Amazon Redshift": "data warehouse para analytics.",
+    "Amazon Aurora": "relacional compatível MySQL/PostgreSQL de alta performance.",
+    "S3 Glacier Deep Archive": "o mais barato, recuperação em 12–48 h."
+   }
   },
   {
    "id": "svc-q-22",
@@ -1013,7 +1118,12 @@
     "S3 Glacier Deep Archive"
    ],
    "answer": 3,
-   "explanation": "S3 Glacier Deep Archive: arquivamento de longo prazo barato."
+   "explanation": "S3 Glacier Deep Archive: arquivamento de longo prazo barato.",
+   "wrong": {
+    "Amazon DynamoDB": "NoSQL chave-valor serverless.",
+    "Amazon Neptune": "banco de grafos.",
+    "Amazon EFS": "sistema de arquivos NFS compartilhado (Linux)."
+   }
   },
   {
    "id": "svc-q-23",
@@ -1027,7 +1137,12 @@
     "S3 Glacier Deep Archive"
    ],
    "answer": 0,
-   "explanation": "AWS Backup: backup centralizado."
+   "explanation": "AWS Backup: backup centralizado.",
+   "wrong": {
+    "Amazon Neptune": "banco de grafos.",
+    "Amazon Aurora": "relacional compatível MySQL/PostgreSQL de alta performance.",
+    "S3 Glacier Deep Archive": "o mais barato, recuperação em 12–48 h."
+   }
   },
   {
    "id": "svc-q-24",
@@ -1041,7 +1156,12 @@
     "Amazon ElastiCache"
    ],
    "answer": 0,
-   "explanation": "Amazon RDS: banco relacional gerenciado."
+   "explanation": "Amazon RDS: banco relacional gerenciado.",
+   "wrong": {
+    "Amazon FSx": "sistemas de arquivos gerenciados (Windows, Lustre, NetApp, OpenZFS).",
+    "AWS Storage Gateway": "liga storage on-prem ao armazenamento da AWS (File, Volume, Tape).",
+    "Amazon ElastiCache": "cache em memória (Redis/Valkey, Memcached)."
+   }
   },
   {
    "id": "svc-q-25",
@@ -1055,7 +1175,12 @@
     "Amazon FSx"
    ],
    "answer": 2,
-   "explanation": "Amazon DynamoDB: nosql chave-valor serverless."
+   "explanation": "Amazon DynamoDB: nosql chave-valor serverless.",
+   "wrong": {
+    "AWS Storage Gateway": "liga storage on-prem ao armazenamento da AWS (File, Volume, Tape).",
+    "Amazon EFS": "sistema de arquivos NFS compartilhado (Linux).",
+    "Amazon FSx": "sistemas de arquivos gerenciados (Windows, Lustre, NetApp, OpenZFS)."
+   }
   },
   {
    "id": "svc-q-26",
@@ -1069,7 +1194,12 @@
     "Amazon ElastiCache"
    ],
    "answer": 3,
-   "explanation": "Amazon ElastiCache: cache em memória."
+   "explanation": "Amazon ElastiCache: cache em memória.",
+   "wrong": {
+    "Amazon FSx": "sistemas de arquivos gerenciados (Windows, Lustre, NetApp, OpenZFS).",
+    "Amazon DynamoDB": "NoSQL chave-valor serverless.",
+    "Amazon Neptune": "banco de grafos."
+   }
   },
   {
    "id": "svc-q-27",
@@ -1083,7 +1213,12 @@
     "Amazon RDS"
    ],
    "answer": 0,
-   "explanation": "Amazon Neptune: banco de grafos."
+   "explanation": "Amazon Neptune: banco de grafos.",
+   "wrong": {
+    "S3 Glacier Deep Archive": "o mais barato, recuperação em 12–48 h.",
+    "Amazon S3": "armazenamento de objetos.",
+    "Amazon RDS": "banco relacional gerenciado."
+   }
   },
   {
    "id": "svc-q-28",
@@ -1097,7 +1232,12 @@
     "AWS Storage Gateway"
    ],
    "answer": 1,
-   "explanation": "Amazon DocumentDB: banco de documentos (mongodb)."
+   "explanation": "Amazon DocumentDB: banco de documentos (mongodb).",
+   "wrong": {
+    "Amazon Redshift": "data warehouse para analytics.",
+    "Amazon RDS": "banco relacional gerenciado.",
+    "AWS Storage Gateway": "liga storage on-prem ao armazenamento da AWS (File, Volume, Tape)."
+   }
   },
   {
    "id": "svc-q-29",
@@ -1111,7 +1251,12 @@
     "Elastic Load Balancing"
    ],
    "answer": 0,
-   "explanation": "Amazon Route 53: dns e registro de domínio."
+   "explanation": "Amazon Route 53: dns e registro de domínio.",
+   "wrong": {
+    "Amazon API Gateway": "cria e protege APIs REST/WebSocket.",
+    "AWS Site-to-Site VPN": "túnel IPsec entre a rede da empresa e a VPC, pela internet.",
+    "Elastic Load Balancing": "distribui tráfego entre instâncias."
+   }
   },
   {
    "id": "svc-q-30",
@@ -1125,7 +1270,12 @@
     "Elastic Load Balancing"
    ],
    "answer": 1,
-   "explanation": "Amazon CloudFront: cdn com cache."
+   "explanation": "Amazon CloudFront: cdn com cache.",
+   "wrong": {
+    "Amazon VPC": "rede privada isolada.",
+    "Amazon API Gateway": "cria e protege APIs REST/WebSocket.",
+    "Elastic Load Balancing": "distribui tráfego entre instâncias."
+   }
   },
   {
    "id": "svc-q-31",
@@ -1139,7 +1289,12 @@
     "Elastic Load Balancing"
    ],
    "answer": 1,
-   "explanation": "AWS Direct Connect: link dedicado com o datacenter."
+   "explanation": "AWS Direct Connect: link dedicado com o datacenter.",
+   "wrong": {
+    "AWS Global Accelerator": "IPs anycast estáticos levando TCP/UDP pela rede da AWS, sem cache.",
+    "AWS Transit Gateway": "hub central para conectar muitas VPCs e redes on-prem.",
+    "Elastic Load Balancing": "distribui tráfego entre instâncias."
+   }
   },
   {
    "id": "svc-q-32",
@@ -1153,7 +1308,12 @@
     "Amazon Route 53"
    ],
    "answer": 1,
-   "explanation": "AWS Site-to-Site VPN: túnel ipsec com o datacenter."
+   "explanation": "AWS Site-to-Site VPN: túnel ipsec com o datacenter.",
+   "wrong": {
+    "Amazon CloudFront": "CDN com cache em edge locations.",
+    "Amazon VPC": "rede privada isolada.",
+    "Amazon Route 53": "DNS, registro de domínio e roteamento."
+   }
   },
   {
    "id": "svc-q-33",
@@ -1167,7 +1327,12 @@
     "AWS Direct Connect"
    ],
    "answer": 0,
-   "explanation": "Amazon API Gateway: criar e proteger apis."
+   "explanation": "Amazon API Gateway: criar e proteger apis.",
+   "wrong": {
+    "AWS Transit Gateway": "hub central para conectar muitas VPCs e redes on-prem.",
+    "Amazon CloudFront": "CDN com cache em edge locations.",
+    "AWS Direct Connect": "link físico dedicado e privado entre o datacenter e a AWS."
+   }
   },
   {
    "id": "svc-q-34",
@@ -1181,7 +1346,12 @@
     "AWS Transit Gateway"
    ],
    "answer": 2,
-   "explanation": "Elastic Load Balancing: distribuir tráfego entre instâncias."
+   "explanation": "Elastic Load Balancing: distribuir tráfego entre instâncias.",
+   "wrong": {
+    "Amazon VPC": "rede privada isolada.",
+    "Amazon API Gateway": "cria e protege APIs REST/WebSocket.",
+    "AWS Transit Gateway": "hub central para conectar muitas VPCs e redes on-prem."
+   }
   },
   {
    "id": "svc-q-35",
@@ -1195,7 +1365,12 @@
     "Amazon CloudWatch"
    ],
    "answer": 3,
-   "explanation": "Amazon CloudWatch: métricas, logs e alarmes."
+   "explanation": "Amazon CloudWatch: métricas, logs e alarmes.",
+   "wrong": {
+    "AWS Control Tower": "landing zone multi-conta com guardrails.",
+    "AWS Organizations": "agrupa contas, SCPs e faturamento consolidado.",
+    "AWS Service Catalog": "catálogo de produtos aprovados para os times implantarem."
+   }
   },
   {
    "id": "svc-q-36",
@@ -1209,7 +1384,12 @@
     "AWS Config"
    ],
    "answer": 3,
-   "explanation": "AWS Config: histórico e conformidade de configuração."
+   "explanation": "AWS Config: histórico e conformidade de configuração.",
+   "wrong": {
+    "AWS Health Dashboard": "eventos da AWS que afetam sua conta.",
+    "AWS Control Tower": "landing zone multi-conta com guardrails.",
+    "AWS Well-Architected Tool": "revisa a carga de trabalho contra os 6 pilares."
+   }
   },
   {
    "id": "svc-q-37",
@@ -1223,7 +1403,12 @@
     "AWS CloudTrail"
    ],
    "answer": 1,
-   "explanation": "AWS Systems Manager: operar frota: patch, session manager."
+   "explanation": "AWS Systems Manager: operar frota: patch, session manager.",
+   "wrong": {
+    "AWS Config": "histórico de configuração dos recursos e regras de conformidade.",
+    "AWS Service Catalog": "catálogo de produtos aprovados para os times implantarem.",
+    "AWS CloudTrail": "registra chamadas de API: quem, o quê, quando, de onde."
+   }
   },
   {
    "id": "svc-q-38",
@@ -1237,7 +1422,12 @@
     "AWS CloudTrail"
    ],
    "answer": 2,
-   "explanation": "AWS Organizations: várias contas, scp, fatura única."
+   "explanation": "AWS Organizations: várias contas, scp, fatura única.",
+   "wrong": {
+    "AWS Compute Optimizer": "recomenda rightsizing com ML.",
+    "Amazon CloudWatch": "métricas, logs e alarmes de desempenho/operação.",
+    "AWS CloudTrail": "registra chamadas de API: quem, o quê, quando, de onde."
+   }
   },
   {
    "id": "svc-q-39",
@@ -1251,7 +1441,12 @@
     "AWS CloudTrail"
    ],
    "answer": 2,
-   "explanation": "AWS Trusted Advisor: recomendações de custo, segurança e limites."
+   "explanation": "AWS Trusted Advisor: recomendações de custo, segurança e limites.",
+   "wrong": {
+    "AWS Health Dashboard": "eventos da AWS que afetam sua conta.",
+    "Amazon CloudWatch": "métricas, logs e alarmes de desempenho/operação.",
+    "AWS CloudTrail": "registra chamadas de API: quem, o quê, quando, de onde."
+   }
   },
   {
    "id": "svc-q-40",
@@ -1265,7 +1460,12 @@
     "AWS Service Catalog"
    ],
    "answer": 1,
-   "explanation": "AWS Health Dashboard: eventos da aws que afetam sua conta."
+   "explanation": "AWS Health Dashboard: eventos da aws que afetam sua conta.",
+   "wrong": {
+    "AWS Organizations": "agrupa contas, SCPs e faturamento consolidado.",
+    "AWS Well-Architected Tool": "revisa a carga de trabalho contra os 6 pilares.",
+    "AWS Service Catalog": "catálogo de produtos aprovados para os times implantarem."
+   }
   },
   {
    "id": "svc-q-41",
@@ -1279,7 +1479,12 @@
     "AWS Systems Manager"
    ],
    "answer": 2,
-   "explanation": "AWS Service Catalog: catálogo de produtos aprovados."
+   "explanation": "AWS Service Catalog: catálogo de produtos aprovados.",
+   "wrong": {
+    "AWS Compute Optimizer": "recomenda rightsizing com ML.",
+    "AWS Health Dashboard": "eventos da AWS que afetam sua conta.",
+    "AWS Systems Manager": "opera a frota: patch, Session Manager, Run Command, parâmetros."
+   }
   },
   {
    "id": "svc-q-42",
@@ -1293,7 +1498,12 @@
     "AWS Compute Optimizer"
    ],
    "answer": 3,
-   "explanation": "AWS Compute Optimizer: rightsizing com ml."
+   "explanation": "AWS Compute Optimizer: rightsizing com ml.",
+   "wrong": {
+    "AWS Service Catalog": "catálogo de produtos aprovados para os times implantarem.",
+    "AWS Control Tower": "landing zone multi-conta com guardrails.",
+    "Amazon CloudWatch": "métricas, logs e alarmes de desempenho/operação."
+   }
   },
   {
    "id": "svc-q-43",
@@ -1307,7 +1517,12 @@
     "Amazon EventBridge"
    ],
    "answer": 1,
-   "explanation": "AWS Glue: etl e catálogo de dados."
+   "explanation": "AWS Glue: etl e catálogo de dados.",
+   "wrong": {
+    "Amazon QuickSight": "BI e dashboards.",
+    "Amazon SQS": "fila de mensagens: o consumidor puxa.",
+    "Amazon EventBridge": "barramento de eventos e agendamentos."
+   }
   },
   {
    "id": "svc-q-44",
@@ -1321,7 +1536,12 @@
     "Amazon Kinesis"
    ],
    "answer": 3,
-   "explanation": "Amazon Kinesis: streaming em tempo real."
+   "explanation": "Amazon Kinesis: streaming em tempo real.",
+   "wrong": {
+    "AWS Step Functions": "orquestra fluxos de trabalho com várias etapas.",
+    "Amazon EMR": "big data gerenciado (Hadoop/Spark).",
+    "Amazon SageMaker AI": "construir, treinar e implantar seus próprios modelos de ML."
+   }
   },
   {
    "id": "svc-q-45",
@@ -1335,7 +1555,12 @@
     "Amazon QuickSight"
    ],
    "answer": 3,
-   "explanation": "Amazon QuickSight: dashboards de bi."
+   "explanation": "Amazon QuickSight: dashboards de bi.",
+   "wrong": {
+    "Amazon Bedrock": "foundation models de IA generativa via API.",
+    "Amazon Rekognition": "análise de imagem e vídeo.",
+    "Amazon Textract": "extrai texto e dados de documentos escaneados."
+   }
   },
   {
    "id": "svc-q-46",
@@ -1349,7 +1574,12 @@
     "Amazon Rekognition"
    ],
    "answer": 0,
-   "explanation": "Amazon SageMaker AI: treinar e implantar modelos de ml."
+   "explanation": "Amazon SageMaker AI: treinar e implantar modelos de ml.",
+   "wrong": {
+    "Amazon Bedrock": "foundation models de IA generativa via API.",
+    "Amazon EventBridge": "barramento de eventos e agendamentos.",
+    "Amazon Rekognition": "análise de imagem e vídeo."
+   }
   },
   {
    "id": "svc-q-47",
@@ -1363,7 +1593,12 @@
     "Amazon Transcribe"
    ],
    "answer": 2,
-   "explanation": "Amazon Rekognition: imagem e vídeo."
+   "explanation": "Amazon Rekognition: imagem e vídeo.",
+   "wrong": {
+    "Amazon SageMaker AI": "construir, treinar e implantar seus próprios modelos de ML.",
+    "Amazon SQS": "fila de mensagens: o consumidor puxa.",
+    "Amazon Transcribe": "voz → texto."
+   }
   },
   {
    "id": "svc-q-48",
@@ -1377,7 +1612,12 @@
     "AWS Glue"
    ],
    "answer": 2,
-   "explanation": "Amazon Comprehend: sentimento e nlp."
+   "explanation": "Amazon Comprehend: sentimento e nlp.",
+   "wrong": {
+    "Amazon EMR": "big data gerenciado (Hadoop/Spark).",
+    "Amazon SNS": "pub/sub: empurra notificações a vários assinantes.",
+    "AWS Glue": "ETL serverless e catálogo de dados."
+   }
   },
   {
    "id": "svc-q-49",
@@ -1391,7 +1631,12 @@
     "Amazon Lex"
    ],
    "answer": 0,
-   "explanation": "Amazon Polly: texto → voz."
+   "explanation": "Amazon Polly: texto → voz.",
+   "wrong": {
+    "Amazon SNS": "pub/sub: empurra notificações a vários assinantes.",
+    "AWS Step Functions": "orquestra fluxos de trabalho com várias etapas.",
+    "Amazon Lex": "chatbots de voz e texto."
+   }
   },
   {
    "id": "svc-q-50",
@@ -1405,7 +1650,12 @@
     "Amazon Lex"
    ],
    "answer": 3,
-   "explanation": "Amazon Lex: chatbot."
+   "explanation": "Amazon Lex: chatbot.",
+   "wrong": {
+    "Amazon Transcribe": "voz → texto.",
+    "AWS Step Functions": "orquestra fluxos de trabalho com várias etapas.",
+    "Amazon Polly": "texto → voz."
+   }
   },
   {
    "id": "svc-q-51",
@@ -1419,7 +1669,12 @@
     "Amazon Comprehend"
    ],
    "answer": 1,
-   "explanation": "Amazon SQS: fila de mensagens."
+   "explanation": "Amazon SQS: fila de mensagens.",
+   "wrong": {
+    "Amazon Polly": "texto → voz.",
+    "Amazon Athena": "SQL direto sobre dados no S3, serverless.",
+    "Amazon Comprehend": "NLP: sentimento, entidades e idioma em texto."
+   }
   },
   {
    "id": "svc-q-52",
@@ -1433,7 +1688,12 @@
     "Amazon Rekognition"
    ],
    "answer": 1,
-   "explanation": "Amazon SNS: notificações pub/sub."
+   "explanation": "Amazon SNS: notificações pub/sub.",
+   "wrong": {
+    "Amazon QuickSight": "BI e dashboards.",
+    "AWS Glue": "ETL serverless e catálogo de dados.",
+    "Amazon Rekognition": "análise de imagem e vídeo."
+   }
   },
   {
    "id": "svc-q-53",
@@ -1447,7 +1707,12 @@
     "Amazon Comprehend"
    ],
    "answer": 0,
-   "explanation": "AWS Step Functions: orquestrar fluxos."
+   "explanation": "AWS Step Functions: orquestrar fluxos.",
+   "wrong": {
+    "Amazon Lex": "chatbots de voz e texto.",
+    "AWS Glue": "ETL serverless e catálogo de dados.",
+    "Amazon Comprehend": "NLP: sentimento, entidades e idioma em texto."
+   }
   },
   {
    "id": "svc-q-54",
@@ -1461,7 +1726,12 @@
     "AWS Database Migration Service"
    ],
    "answer": 2,
-   "explanation": "AWS Application Migration Service: migrar servidores (rehost)."
+   "explanation": "AWS Application Migration Service: migrar servidores (rehost).",
+   "wrong": {
+    "AWS Cost Explorer": "analisa e prevê gastos que já aconteceram.",
+    "AWS DataSync": "transfere arquivos online entre on-prem e AWS.",
+    "AWS Database Migration Service": "migra dados de bancos com pouco downtime."
+   }
   },
   {
    "id": "svc-q-55",
@@ -1475,7 +1745,12 @@
     "AWS Budgets"
    ],
    "answer": 1,
-   "explanation": "AWS Snowball: transferir petabytes offline."
+   "explanation": "AWS Snowball: transferir petabytes offline.",
+   "wrong": {
+    "Amazon Connect": "contact center na nuvem.",
+    "Amazon WorkSpaces": "desktop virtual completo.",
+    "AWS Budgets": "define orçamento de custo/uso e alerta quando passa do limite."
+   }
   },
   {
    "id": "svc-q-56",
@@ -1489,7 +1764,12 @@
     "AWS Marketplace"
    ],
    "answer": 1,
-   "explanation": "AWS DataSync: transferir arquivos online."
+   "explanation": "AWS DataSync: transferir arquivos online.",
+   "wrong": {
+    "AWS Application Migration Service": "faz rehost (lift-and-shift) de servidores para o EC2.",
+    "Amazon WorkSpaces": "desktop virtual completo.",
+    "AWS Marketplace": "catálogo de software e serviços de terceiros."
+   }
   },
   {
    "id": "svc-q-57",
@@ -1503,7 +1783,12 @@
     "Amazon WorkSpaces"
    ],
    "answer": 1,
-   "explanation": "AWS Cost Explorer: analisar e prever gasto."
+   "explanation": "AWS Cost Explorer: analisar e prever gasto.",
+   "wrong": {
+    "AWS Pricing Calculator": "estima custo ANTES de criar a arquitetura.",
+    "Amazon SES": "envio de e-mails em massa/transacionais.",
+    "Amazon WorkSpaces": "desktop virtual completo."
+   }
   },
   {
    "id": "svc-q-58",
@@ -1517,7 +1802,12 @@
     "Amazon WorkSpaces"
    ],
    "answer": 1,
-   "explanation": "AWS Budgets: alerta de orçamento."
+   "explanation": "AWS Budgets: alerta de orçamento.",
+   "wrong": {
+    "AWS Snowball": "dispositivo físico para transferir dezenas de TB a PB offline.",
+    "AWS DataSync": "transfere arquivos online entre on-prem e AWS.",
+    "Amazon WorkSpaces": "desktop virtual completo."
+   }
   },
   {
    "id": "svc-q-59",
@@ -1531,7 +1821,12 @@
     "AWS Budgets"
    ],
    "answer": 1,
-   "explanation": "Amazon Connect: contact center."
+   "explanation": "Amazon Connect: contact center.",
+   "wrong": {
+    "AWS Database Migration Service": "migra dados de bancos com pouco downtime.",
+    "AWS Pricing Calculator": "estima custo ANTES de criar a arquitetura.",
+    "AWS Budgets": "define orçamento de custo/uso e alerta quando passa do limite."
+   }
   },
   {
    "id": "svc-q-60",
@@ -1545,7 +1840,12 @@
     "Amazon WorkSpaces"
    ],
    "answer": 2,
-   "explanation": "Amazon SES: envio de e-mail em massa."
+   "explanation": "Amazon SES: envio de e-mail em massa.",
+   "wrong": {
+    "AWS Application Migration Service": "faz rehost (lift-and-shift) de servidores para o EC2.",
+    "AWS Snowball": "dispositivo físico para transferir dezenas de TB a PB offline.",
+    "Amazon WorkSpaces": "desktop virtual completo."
+   }
   },
   {
    "id": "svc-q-61",
@@ -1563,7 +1863,12 @@
     0,
     1
    ],
-   "explanation": "Ameaça ativa = GuardDuty. Vulnerabilidade = Inspector."
+   "explanation": "Ameaça ativa = GuardDuty. Vulnerabilidade = Inspector.",
+   "wrong": {
+    "Amazon Macie": "descobre dados sensíveis (PII) no S3.",
+    "AWS Artifact": "portal para baixar relatórios de compliance da AWS (SOC, PCI, ISO) e acordos.",
+    "Amazon Kendra": "busca inteligente em documentos corporativos."
+   }
   },
   {
    "id": "svc-q-62",
@@ -1577,7 +1882,12 @@
     "AWS Budgets e AWS Artifact"
    ],
    "answer": 0,
-   "explanation": "Relatório da AWS = Artifact. Evidências da sua conta = Audit Manager."
+   "explanation": "Relatório da AWS = Artifact. Evidências da sua conta = Audit Manager.",
+   "wrong": {
+    "AWS Config e AWS Artifact": "AWS Config: histórico de configuração dos recursos e regras de conformidade. AWS Artifact: portal para baixar relatórios de compliance da AWS (SOC, PCI, ISO) e acordos.",
+    "Amazon Macie e AWS Shield": "Amazon Macie: descobre dados sensíveis (PII) no S3. AWS Shield: proteção contra DDoS.",
+    "AWS Budgets e AWS Artifact": "AWS Budgets: define orçamento de custo/uso e alerta quando passa do limite. AWS Artifact: portal para baixar relatórios de compliance da AWS (SOC, PCI, ISO) e acordos."
+   }
   },
   {
    "id": "svc-q-63",
@@ -1591,7 +1901,12 @@
     "Amazon Cognito"
    ],
    "answer": 0,
-   "explanation": "Secrets Manager guarda e rotaciona segredos."
+   "explanation": "Secrets Manager guarda e rotaciona segredos.",
+   "wrong": {
+    "AWS KMS": "cria e gerencia chaves de criptografia (multi-tenant, gerenciado pela AWS).",
+    "AWS Certificate Manager": "emite e renova certificados SSL/TLS.",
+    "Amazon Cognito": "login de usuários finais em apps web/mobile."
+   }
   },
   {
    "id": "svc-q-64",
@@ -1609,7 +1924,12 @@
     0,
     1
    ],
-   "explanation": "WAF para camada 7 (SQLi); Shield para DDoS de rede."
+   "explanation": "WAF para camada 7 (SQLi); Shield para DDoS de rede.",
+   "wrong": {
+    "Amazon Inspector": "varredura de vulnerabilidades (CVEs) em EC2, ECR e Lambda.",
+    "AWS Artifact": "portal para baixar relatórios de compliance da AWS (SOC, PCI, ISO) e acordos.",
+    "Amazon Macie": "descobre dados sensíveis (PII) no S3."
+   }
   },
   {
    "id": "svc-q-65",
@@ -1623,7 +1943,12 @@
     "AWS Batch com Outposts"
    ],
    "answer": 0,
-   "explanation": "ECS é o orquestrador da AWS; Fargate tira os servidores."
+   "explanation": "ECS é o orquestrador da AWS; Fargate tira os servidores.",
+   "wrong": {
+    "Amazon EKS com EC2": "exige Kubernetes e gerenciar servidores.",
+    "Amazon Lightsail": "VPS simples com preço fixo.",
+    "AWS Batch com Outposts": "lote no datacenter do cliente, nada a ver."
+   }
   },
   {
    "id": "svc-q-66",
@@ -1637,7 +1962,12 @@
     "AWS Outposts"
    ],
    "answer": 0,
-   "explanation": "Evento curto e esporádico = Lambda."
+   "explanation": "Evento curto e esporádico = Lambda.",
+   "wrong": {
+    "Amazon EC2 On-Demand 24/7": "paga 24 h para usar segundos.",
+    "Amazon EKS": "Kubernetes gerenciado.",
+    "AWS Outposts": "rack de hardware AWS no datacenter do cliente."
+   }
   },
   {
    "id": "svc-q-67",
@@ -1651,7 +1981,12 @@
     "Neptune + S3"
    ],
    "answer": 0,
-   "explanation": "DynamoDB com o cache DAX."
+   "explanation": "DynamoDB com o cache DAX.",
+   "wrong": {
+    "RDS + Glacier": "relacional + arquivo, não chave-valor com cache.",
+    "Redshift + EBS": "data warehouse + disco.",
+    "Neptune + S3": "grafos + objetos."
+   }
   },
   {
    "id": "svc-q-68",
@@ -1669,7 +2004,12 @@
     0,
     1
    ],
-   "explanation": "Redshift (data warehouse) e Athena (SQL no S3)."
+   "explanation": "Redshift (data warehouse) e Athena (SQL no S3).",
+   "wrong": {
+    "Amazon ElastiCache": "cache em memória (Redis/Valkey, Memcached).",
+    "Amazon EBS": "disco em bloco de UMA instância, preso à AZ.",
+    "AWS Backup": "centraliza e agenda backups de vários serviços."
+   }
   },
   {
    "id": "svc-q-69",
@@ -1683,7 +2023,12 @@
     "Amazon EFS Standard"
    ],
    "answer": 0,
-   "explanation": "Retenção longa e rara = Deep Archive."
+   "explanation": "Retenção longa e rara = Deep Archive.",
+   "wrong": {
+    "Amazon EBS io2": "disco de alta performance: caríssimo para arquivo.",
+    "S3 Standard": "acesso frequente: mais caro para dados raros.",
+    "Amazon EFS Standard": "arquivo compartilhado: caro para guardar 7 anos."
+   }
   },
   {
    "id": "svc-q-70",
@@ -1697,7 +2042,12 @@
     "Global Accelerator e EBS"
    ],
    "answer": 0,
-   "explanation": "Route 53 (DNS/failover) + CloudFront (CDN)."
+   "explanation": "Route 53 (DNS/failover) + CloudFront (CDN).",
+   "wrong": {
+    "Direct Connect e VPN": "conectividade híbrida, não DNS/CDN.",
+    "Transit Gateway e NAT": "rede interna, não DNS/CDN.",
+    "Global Accelerator e EBS": "não é DNS com failover nem CDN."
+   }
   },
   {
    "id": "svc-q-71",
@@ -1711,7 +2061,12 @@
     "Client VPN"
    ],
    "answer": 0,
-   "explanation": "Endpoints mantêm o tráfego na rede da AWS."
+   "explanation": "Endpoints mantêm o tráfego na rede da AWS.",
+   "wrong": {
+    "Internet Gateway": "liga a VPC à internet (entrada e saída).",
+    "Elastic IP": "IP público fixo; não conecta a VPC à internet sozinho.",
+    "Client VPN": "VPN para usuários remotos."
+   }
   },
   {
    "id": "svc-q-72",
@@ -1729,7 +2084,12 @@
     0,
     1
    ],
-   "explanation": "Config mostra o histórico da configuração; CloudTrail mostra a chamada e o autor."
+   "explanation": "Config mostra o histórico da configuração; CloudTrail mostra a chamada e o autor.",
+   "wrong": {
+    "Amazon Polly": "texto → voz.",
+    "AWS Budgets": "define orçamento de custo/uso e alerta quando passa do limite.",
+    "Amazon Kendra": "busca inteligente em documentos corporativos."
+   }
   },
   {
    "id": "svc-q-73",
@@ -1743,7 +2103,12 @@
     "AWS Batch"
    ],
    "answer": 0,
-   "explanation": "Control Tower automatiza a landing zone."
+   "explanation": "Control Tower automatiza a landing zone.",
+   "wrong": {
+    "AWS Artifact": "portal para baixar relatórios de compliance da AWS (SOC, PCI, ISO) e acordos.",
+    "Amazon Inspector": "varredura de vulnerabilidades (CVEs) em EC2, ECR e Lambda.",
+    "AWS Batch": "executa jobs em lote gerenciando filas e capacidade."
+   }
   },
   {
    "id": "svc-q-74",
@@ -1757,7 +2122,12 @@
     "Amazon Macie"
    ],
    "answer": 0,
-   "explanation": "Limites ficam no Service Quotas."
+   "explanation": "Limites ficam no Service Quotas.",
+   "wrong": {
+    "AWS Budgets": "define orçamento de custo/uso e alerta quando passa do limite.",
+    "AWS Artifact": "portal para baixar relatórios de compliance da AWS (SOC, PCI, ISO) e acordos.",
+    "Amazon Macie": "descobre dados sensíveis (PII) no S3."
+   }
   },
   {
    "id": "svc-q-75",
@@ -1771,7 +2141,12 @@
     "Amazon Translate e Amazon Kendra"
    ],
    "answer": 0,
-   "explanation": "Voz→texto (Transcribe), depois sentimento (Comprehend)."
+   "explanation": "Voz→texto (Transcribe), depois sentimento (Comprehend).",
+   "wrong": {
+    "Amazon Polly e Amazon Rekognition": "Amazon Polly: texto → voz. Amazon Rekognition: análise de imagem e vídeo.",
+    "Amazon Lex e Amazon Textract": "Amazon Lex: chatbots de voz e texto. Amazon Textract: extrai texto e dados de documentos escaneados.",
+    "Amazon Translate e Amazon Kendra": "Amazon Translate: tradução de texto. Amazon Kendra: busca inteligente em documentos corporativos."
+   }
   },
   {
    "id": "svc-q-76",
@@ -1785,7 +2160,12 @@
     "EventBridge e Glacier"
    ],
    "answer": 0,
-   "explanation": "SQS enfileira; SNS faz fan-out de notificações."
+   "explanation": "SQS enfileira; SNS faz fan-out de notificações.",
+   "wrong": {
+    "SNS para a fila e SQS para os avisos": "está invertido.",
+    "Kinesis e Athena": "streaming e consulta, não fila + notificação.",
+    "EventBridge e Glacier": "Glacier é arquivamento."
+   }
   },
   {
    "id": "svc-q-77",
@@ -1803,7 +2183,12 @@
     0,
     1
    ],
-   "explanation": "Transcribe (voz→texto) e Polly (texto→voz)."
+   "explanation": "Transcribe (voz→texto) e Polly (texto→voz).",
+   "wrong": {
+    "Amazon Rekognition": "análise de imagem e vídeo.",
+    "Amazon Textract": "extrai texto e dados de documentos escaneados.",
+    "Amazon Kendra": "busca inteligente em documentos corporativos."
+   }
   },
   {
    "id": "svc-q-78",
@@ -1817,7 +2202,12 @@
     "Outposts, Glacier, Lex"
    ],
    "answer": 0,
-   "explanation": "Descobrir → caso de negócio → acompanhar."
+   "explanation": "Descobrir → caso de negócio → acompanhar.",
+   "wrong": {
+    "Snowball, Artifact, Budgets": "transferência, compliance e custo: não é o ciclo de migração.",
+    "DMS, Macie, Shield": "banco, dados sensíveis e DDoS.",
+    "Outposts, Glacier, Lex": "não têm relação com avaliar migração."
+   }
   },
   {
    "id": "svc-q-79",
@@ -1831,7 +2221,12 @@
     "Service Quotas"
    ],
    "answer": 0,
-   "explanation": "Budgets alerta por gasto real ou previsto."
+   "explanation": "Budgets alerta por gasto real ou previsto.",
+   "wrong": {
+    "AWS Pricing Calculator": "estima custo ANTES de criar a arquitetura.",
+    "AWS Artifact": "portal para baixar relatórios de compliance da AWS (SOC, PCI, ISO) e acordos.",
+    "Service Quotas": "vê e aumenta limites dos serviços."
+   }
   },
   {
    "id": "svc-q-80",
@@ -1845,7 +2240,12 @@
     "Amazon Connect"
    ],
    "answer": 0,
-   "explanation": "WorkSpaces entrega o desktop virtual completo."
+   "explanation": "WorkSpaces entrega o desktop virtual completo.",
+   "wrong": {
+    "Amazon WorkSpaces Secure Browser": "navegador gerenciado para acessar apps web internos.",
+    "AWS Client VPN": "VPN para usuários individuais (remotos) acessarem a VPC.",
+    "Amazon Connect": "contact center na nuvem."
+   }
   }
  ]
 }

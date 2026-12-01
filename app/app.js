@@ -115,7 +115,7 @@ const saveErrors = (e) => writeJSON(errKey, e);
 function cleanQ(q) {
   const src = q._src || q;
   return { id: src.id, topic: src.topic, difficulty: src.difficulty, question: src.question,
-    options: src.options, answer: src.answer, explanation: src.explanation };
+    options: src.options, answer: src.answer, explanation: src.explanation, wrong: src.wrong };
 }
 function addError(q) {
   const e = loadErrors();
@@ -195,6 +195,93 @@ function renderWeak() {
   });
 }
 
+// ---------- "Por que não as outras" ----------
+// q.wrong = { "texto da alternativa errada": "por que ela não serve" }
+function whyNotHtml(q, only) {
+  if (!q.wrong) return "";
+  const items = Object.entries(q.wrong).filter(([o]) => !only || only.includes(o));
+  if (!items.length) return "";
+  return `<div class="whynot"><b>${only ? "Por que a sua não serve" : "Por que as outras não"}</b><ul>` +
+    items.map(([o, r]) => `<li><span class="wn-opt">${o}</span>: ${r}</li>`).join("") + "</ul></div>";
+}
+
+// ---------- Reportar questão ----------
+const repKey = `${PREFIX}:reports`;
+const loadReports = () => readJSON(repKey, {});
+function reportQuestion(q) {
+  const reps = loadReports();
+  const src = q._src || q;
+  if (reps[src.id]) {
+    if (confirm("Você já reportou esta questão. Remover o reporte?")) { delete reps[src.id]; writeJSON(repKey, reps); }
+  } else {
+    const note = prompt("O que parece errado nesta questão? (opcional: ex.: 'a resposta B também está certa')", "");
+    if (note === null) return;
+    reps[src.id] = { id: src.id, module: q._mod || state.levelId, question: src.question, options: src.options, answer: src.answer, note, date: new Date().toISOString() };
+    writeJSON(repKey, reps);
+  }
+  updateReportBtn();
+  renderReportCard();
+}
+function updateReportBtn() {
+  const b = document.getElementById("quizReport");
+  const q = state.questions[state.qIndex];
+  if (!b || !q) return;
+  const on = !!loadReports()[(q._src || q).id];
+  b.textContent = on ? "🚩 Reportada" : "🚩 Reportar questão";
+  b.classList.toggle("on", on);
+}
+function renderReportCard() {
+  const card = document.getElementById("reportCard");
+  if (!card) return;
+  const n = Object.keys(loadReports()).length;
+  card.style.display = state.levelId === "plano" && n ? "flex" : "none";
+  document.getElementById("reportInfo").textContent = `${n} questão(ões) reportada(s). Exporte e me mande o arquivo para eu revisar.`;
+}
+function exportReports() {
+  const reps = Object.values(loadReports());
+  const txt = reps.map((r, i) => {
+    const ans = Array.isArray(r.answer) ? r.answer.map((a) => r.options[a]).join(" + ") : r.options[r.answer];
+    return `#${i + 1} [${r.id}] (${r.module})\n${r.question.replace(/<[^>]+>/g, "")}\nOpções: ${r.options.join(" | ")}\nGabarito do app: ${ans}\nObservação: ${r.note || "-"}\n`;
+  }).join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([txt], { type: "text/plain;charset=utf-8" }));
+  a.download = `awsccp-questoes-reportadas-${new Date().toISOString().slice(0, 10)}.txt`;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+// ---------- Meta diária ----------
+const goalKey = `${PREFIX}:goal`;
+const dailyKey = `${PREFIX}:daily`;
+const loadGoal = () => readJSON(goalKey, 20);
+function addDaily(kind, n = 1) {
+  const d = readJSON(dailyKey, {});
+  const t = today();
+  d[t] = d[t] || { q: 0, f: 0 };
+  d[t][kind] += n;
+  // guarda só os últimos 60 dias
+  Object.keys(d).filter((k) => Number(k) < t - 60).forEach((k) => delete d[k]);
+  writeJSON(dailyKey, d);
+  renderGoal();
+}
+function renderGoal() {
+  const el = document.getElementById("goalChip");
+  if (!el) return;
+  const d = readJSON(dailyKey, {})[today()] || { q: 0, f: 0 };
+  const g = loadGoal();
+  const done = d.q >= g;
+  el.textContent = `🎯 ${Math.min(d.q, g)}/${g} hoje${done ? " ✓" : ""}`;
+  el.title = `Hoje: ${d.q} questões e ${d.f} flashcards. Meta: ${g} questões.`;
+  el.classList.toggle("done", done);
+  document.querySelectorAll("#goalOptions .config-chip").forEach((b) => b.classList.toggle("active", Number(b.dataset.goal) === g));
+  const info = document.getElementById("goalInfo");
+  if (info) {
+    const days = readJSON(dailyKey, {});
+    const last7 = Array.from({ length: 7 }, (_, i) => (days[today() - i] || { q: 0 }).q);
+    const hit = last7.filter((x) => x >= g).length;
+    info.textContent = `Hoje: ${d.q} questões, ${d.f} flashcards. Meta batida em ${hit} dos últimos 7 dias.`;
+  }
+}
+
 // ---------- View routing ----------
 function showView(name) {
   document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
@@ -272,6 +359,9 @@ function renderHome() {
   renderErrorCard();
   renderWeak();
   renderStreak();
+  renderGoal();
+  renderReportCard();
+  document.getElementById("goalCard").style.display = isPlan ? "flex" : "none";
 
   document.getElementById("levelTitle").textContent = d.name;
   document.getElementById("levelDesc").textContent = d.description || "";
@@ -578,6 +668,7 @@ function markFlashcard(hit) {
   levels[id] = hit ? Math.min((levels[id] || 0) + 1, FLASH_MAX_LEVEL) : 0;
   saveFlashLevels(levels);
   markStudyDay();
+  addDaily("f");
   nextFlashcard();
 }
 function nextFlashcard() {
@@ -732,6 +823,7 @@ function renderQuestion() {
   });
   if (!isExamMode() && a && a.locked) showFeedback(q, a.choice);
   if (isExamMode()) renderExamNav();
+  updateReportBtn();
 }
 
 // Clique numa alternativa.
@@ -778,6 +870,7 @@ function commitAnswer(choice) {
   state.answers[state.qIndex] = { choice, locked: true };
   recordTopic(q._mod, q.topic, ok);
   markStudyDay();
+  addDaily("q");
   if (state.mode === "review") {
     const r = srsAnswer(q, ok);
     if (r === "graduated") q._graduated = true;
@@ -800,7 +893,7 @@ function showFeedback(q, choice) {
   if (state.mode === "review") extra = q._graduated ? "<div class='srs-note'>🎓 Dominada: saiu do caderno de erros.</div>"
     : ok ? "<div class='srs-note'>Subiu de caixa: volta mais tarde.</div>" : "<div class='srs-note'>Volta amanhã para nova revisão.</div>";
   else if (!ok) extra = "<div class='srs-note'>📒 Adicionada ao caderno de erros.</div>";
-  fb.innerHTML = (ok ? "✓ Correto! " : "✗ ") + q.explanation + extra;
+  fb.innerHTML = (ok ? "✓ Correto! " : "✗ ") + q.explanation + whyNotHtml(q) + extra;
   document.getElementById("quizConfirm").style.display = "none";
   const next = document.getElementById("quizNext");
   next.style.display = "inline-block";
@@ -864,7 +957,7 @@ function finishQuiz() {
 
   // Simulados: estatística e caderno de erros são gravados no fim.
   if (isExamMode()) results.forEach((r) => { recordTopic(r.q._mod, r.q.topic, r.ok); if (!r.ok) addError(r.q); });
-  if (isExamMode()) markStudyDay();
+  if (isExamMode()) { markStudyDay(); addDaily("q", results.filter((r) => r.choice != null && (!Array.isArray(r.choice) || r.choice.length)).length); }
 
   if (state.mode === "fullexam") {
     const p = loadProgress("fullexam");
@@ -914,7 +1007,9 @@ function finishQuiz() {
     `<div class="q">${r.q.question}${isMulti(r.q) ? ` <span class="multi-tag">Escolha ${r.q.answer.length}</span>` : ""}</div>` +
     `<div class="yours">Sua resposta: ${answerText(r.q, r.choice)}</div>` +
     `<div class="a">Correta: ${answerText(r.q, r.q.answer)}</div>` +
-    `<div class="muted" style="margin-top:6px">${r.q.explanation}</div></div>`).join("") ||
+    `<div class="muted" style="margin-top:6px">${r.q.explanation}</div>` +
+    whyNotHtml(r.q, (Array.isArray(r.choice) ? r.choice : r.choice == null ? [] : [r.choice]).map((i) => r.q.options[i]).filter((o) => r.q.wrong && r.q.wrong[o])) +
+    `</div>`).join("") ||
     (counted.length ? "<div class='review-item a'>Perfeito, nenhum erro! 💯</div>" : "");
   document.getElementById("resultSrs").textContent = wrong.length && state.mode !== "review"
     ? `📒 ${wrong.length} questão(ões) foram para o caderno de erros e voltam amanhã na revisão espaçada.` : "";
@@ -1033,6 +1128,10 @@ function bindEvents() {
   document.getElementById("srsAllBtn").onclick = () => startReview(false);
   document.getElementById("studySearch").oninput = applyStudySearch;
   document.getElementById("exportBtn").onclick = exportProgress;
+  document.getElementById("quizReport").onclick = () => { const q = state.questions[state.qIndex]; if (q) reportQuestion(q); };
+  document.getElementById("reportExportBtn").onclick = exportReports;
+  document.getElementById("reportClearBtn").onclick = () => { if (confirm("Limpar a lista de questões reportadas?")) { writeJSON(repKey, {}); renderReportCard(); } };
+  document.querySelectorAll("#goalOptions .config-chip").forEach((b) => { b.onclick = () => { writeJSON(goalKey, Number(b.dataset.goal)); renderGoal(); }; });
   document.getElementById("importBtn").onclick = () => document.getElementById("importFile").click();
   document.getElementById("importFile").onchange = (e) => { if (e.target.files[0]) importProgress(e.target.files[0]); e.target.value = ""; };
 
@@ -1094,4 +1193,5 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
 bindEvents();
 renderLevelNav();
 renderStreak();
+renderGoal();
 selectLevel("plano");

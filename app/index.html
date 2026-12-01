@@ -20,6 +20,7 @@
         <p class="subtitle">CLF-C02 · foco em segurança 🔴 atacante + 🔵 defensor · termos em EN, explicação em PT-BR</p>
       </div>
       <span class="streak" id="streak">🔥</span>
+      <span class="streak goal" id="goalChip">🎯</span>
     </div>
     <nav class="levels" id="levelNav"></nav>
   </header>
@@ -46,6 +47,20 @@
           <p class="muted" id="fullExamInfo" style="margin-top:6px"></p>
         </div>
         <button class="btn small" id="fullExamBtn">Configurar</button>
+      </div>
+
+      <div class="tip-card" id="goalCard" style="display:none">
+        <span class="tip-ico">🎯</span>
+        <div class="tip-body">
+          <b>Meta diária de questões</b>
+          <p id="goalInfo"></p>
+          <div class="config-options" id="goalOptions" style="margin-top:8px">
+            <button class="config-chip" data-goal="10">10</button>
+            <button class="config-chip" data-goal="20">20</button>
+            <button class="config-chip" data-goal="40">40</button>
+            <button class="config-chip" data-goal="65">65</button>
+          </div>
+        </div>
       </div>
 
       <div class="srs-card" id="srsCard">
@@ -84,6 +99,18 @@
       <div class="history-card" id="historyCard" style="display:none">
         <div class="history-head"><span>Tentativas recentes</span><button class="link-btn" id="clearHistory">Limpar</button></div>
         <div id="historyList"></div>
+      </div>
+
+      <div class="tip-card" id="reportCard" style="display:none">
+        <span class="tip-ico">🚩</span>
+        <div class="tip-body">
+          <b>Questões reportadas</b>
+          <p id="reportInfo"></p>
+        </div>
+        <div class="srs-actions">
+          <button class="btn small" id="reportExportBtn">Exportar lista</button>
+          <button class="btn small ghost" id="reportClearBtn">Limpar</button>
+        </div>
       </div>
 
       <div class="tip-card" id="backupCard" style="display:none">
@@ -201,6 +228,8 @@
       <div class="quiz-actions">
         <button class="btn" id="quizConfirm" style="display:none">Confirmar resposta</button>
         <button class="btn" id="quizNext">Próxima</button>
+        <span class="spacer"></span>
+        <button class="btn small ghost report-btn" id="quizReport">🚩 Reportar questão</button>
       </div>
       <div class="exam-nav" id="examNav" style="display:none">
         <div class="exam-nav-btns">
