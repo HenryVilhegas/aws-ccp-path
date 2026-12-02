@@ -17,6 +17,8 @@ Abrir o `index.html` direto (file://) não funciona: o navegador bloqueia o carr
 - **📌 Mapa de Serviços**: "preciso de X → serviço Y" em 7 categorias, cobrindo a lista oficial de serviços da prova (117 flashcards + questões de cenário).
 - **🧪 Laboratórios**: 10 roteiros para fazer numa conta AWS sua (Free Tier/créditos): proteger a conta, alarme de custo, CloudTrail, GuardDuty + alerta por e-mail, S3 blindado, EC2 sem porta 22, simulação de chave vazada, Security Hub e limpeza final. Cada lab tem custo, passos, CLI, verificação, o que cai na prova e limpeza.
 
+- **🤖 Tirar dúvidas**: faça perguntas em português. Sempre funciona a **busca no material** (offline e grátis): ela acha as seções, flashcards e questões do app que respondem, com os termos destacados e link para abrir a seção. Opcionalmente, com uma **chave da API da Anthropic** (⚙️ IA), o Claude responde usando esses trechos como base, cita as seções e fecha com "Na prova:". A chave fica salva só no seu navegador e as chamadas vão direto para api.anthropic.com. Use uma chave só para o app, com limite de gasto baixo no console da Anthropic, e não salve em computador compartilhado.
+
 ## Números
 - **580 questões** (430 nos 4 domínios, usadas no Simulado Geral, + 80 no Mapa de Serviços + 70 na Base de TI), 151 difíceis no estilo "qual é a MELHOR opção" e 59 de múltipla resposta.
 - **1.740 explicações de "por que não"**: toda alternativa errada de toda questão tem o motivo de estar errada.

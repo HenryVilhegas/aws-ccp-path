@@ -301,6 +301,10 @@ function renderLevelNav() {
     b.onclick = () => selectLevel(lvl.id);
     nav.appendChild(b);
   });
+  const c = document.createElement("button");
+  c.id = "navChat"; c.textContent = "🤖 Tirar dúvidas";
+  c.onclick = () => openChat();
+  nav.appendChild(c);
 }
 
 async function fetchJSON(file) {

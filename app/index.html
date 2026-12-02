@@ -269,6 +269,26 @@
     </section>
 
     <!-- TERMINAL -->
+    <!-- TIRAR DÚVIDAS (chat.js) -->
+    <section id="view-chat" class="view">
+      <div class="chat-head">
+        <h2>🤖 Tirar dúvidas</h2>
+        <div class="chat-head-actions">
+          <button class="btn small ghost" id="chatClear">Limpar</button>
+          <button class="btn small ghost" id="chatGear" aria-expanded="false" aria-controls="chatSettings" title="Configurar IA">⚙️ IA</button>
+        </div>
+      </div>
+      <div class="chat-settings" id="chatSettings" hidden></div>
+      <p class="chat-mode" id="chatMode"></p>
+      <div class="chat-log" id="chatLog" aria-live="polite"></div>
+      <form class="chat-form" id="chatForm" autocomplete="off">
+        <label for="chatInput" class="sr-only">Sua pergunta</label>
+        <textarea id="chatInput" rows="2" placeholder="Ex.: qual a diferença entre CloudTrail e CloudWatch?"></textarea>
+        <button class="btn" type="submit">Perguntar</button>
+      </form>
+      <p class="muted small" id="chatStatus"></p>
+    </section>
+
     <section id="view-terminal" class="view">
       <button class="back" data-back>← Voltar</button>
       <div class="level-head"><h2>Terminal de prática (AWS CLI)</h2><p class="muted" id="termInfo"></p></div>
@@ -302,5 +322,6 @@
   <script src="terminal.js"></script>
   <script src="pbq.js"></script>
   <script src="overall.js"></script>
+  <script src="chat.js"></script>
 </body>
 </html>
