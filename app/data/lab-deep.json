@@ -2,22 +2,37 @@
  "level": "Laboratórios",
  "sections": [
   {
-   "title": "Lab 0 · Antes de começar",
+   "title": "Lab 0 · Escolhendo o tipo de conta e entrando",
    "blocks": [
     {
-     "p": "<b>Objetivo:</b> Preparar uma conta de laboratório segura e barata."
+     "p": "<b>Objetivo:</b> Criar uma conta de laboratório segura e barata, sabendo qual tipo você tem."
     },
     {
-     "p": "<b>Custo:</b> zero, se seguir os passos e fizer a limpeza de cada lab. Contas criadas desde jul/2025 recebem créditos do Free Tier por 6 meses; confira em aws.amazon.com/free."
+     "p": "<b>Custo:</b> zero, se seguir os passos e fizer a limpeza de cada lab. Nova experiência: US$ 100 de crédito no Free Tier. Conta avançada: créditos do Free Tier por 6 meses (confira em aws.amazon.com/free)."
     },
     {
-     "h": "Passo a passo (console)",
+     "h": "Passo a passo (conta avançada / clássica)",
      "list": [
-      "Crie a conta AWS com um e-mail só para estudo (ex.: seuemail+awslab@...).",
-      "Entre como root e ative o <b>MFA</b> (app autenticador ou chave de segurança).",
-      "Escolha uma Região fixa para todos os labs (canto superior direito do console).",
+      "Na página <b>Sign up for AWS</b>, escolha <b>Sign up for AWS (advanced)</b> para a conta clássica. Use um e-mail só para estudo (ex.: seuemail+awslab@...).",
+      "Entre como <b>root</b> e ative o <b>MFA</b> (app autenticador ou chave de segurança).",
+      "Escolha uma Região fixa para todos os labs no seletor do canto superior direito (us-east-1 é a mais barata; sa-east-1 fica no Brasil).",
       "Abra o <b>CloudShell</b> (ícone de terminal no topo do console): já vem com a AWS CLI autenticada."
      ]
+    },
+    {
+     "h": "🆕 Na nova experiência AWS (conta por projeto)",
+     "p": "<b>⚠️ Funciona com diferenças na nova experiência.</b>",
+     "list": [
+      "Na página <b>Sign up for AWS</b>, a opção padrão é a nova: entre com <b>Google</b>, <b>Apple</b>, <b>GitHub</b>, <b>Amazon</b> ou e-mail → nome → <b>Continue</b> → código de verificação → senha → dados de contato → <b>Continue</b>.",
+      "A AWS cria seu <b>AWS Builder ID</b>, uma Organization e o primeiro <b>projeto</b> (com uma conta AWS dentro). Não há usuário root.",
+      "A Região é fixa pelo país do seu endereço: <b>Brasil → us-east-2 (Ohio)</b>. Não existe seletor de Região.",
+      "No console, <b>Manage projects</b> abre o <b>AWS Settings</b> (settings.aws.com): lá ficam time, projetos e cobrança.",
+      "Pela CLI também dá: <code>aws signup</code> (CLI 2.41+) ou <code>aws login</code> para entrar num projeto que já existe.",
+      "Se depois precisar do que falta (Identity Center, GuardDuty, outras Regiões): settings.aws.com → <b>Projects</b> → <b>Actions</b> → <b>Explore advanced features</b>. Exige upgrade para o plano pago antes e é <b>irreversível</b>."
+     ]
+    },
+    {
+     "warn": "Os nomes de botões seguem a documentação oficial da AWS de dez/2026. Se o seu console estiver diferente, me avise pelo 🚩 que eu ajusto."
     },
     {
      "h": "Pela AWS CLI (CloudShell)",
@@ -26,11 +41,12 @@
     {
      "h": "Como verificar",
      "list": [
-      "get-caller-identity mostra o ID da conta e o ARN de quem está logado."
+      "get-caller-identity mostra o ID da conta e o ARN de quem está logado.",
+      "Conta avançada: o ARN mostra root ou o seu usuário. Nova experiência: mostra a identidade com que você entrou no projeto."
      ]
     },
     {
-     "tip": "Root: MFA, sem access keys, só para tarefas que exigem root. CloudShell = terminal no navegador já autenticado."
+     "tip": "Root: MFA, sem access keys, só para tarefas que exigem root. CloudShell = terminal no navegador já autenticado. (A prova continua cobrando o modelo clássico de root e IAM.)"
     },
     {
      "clean": "nada a limpar."
@@ -47,7 +63,7 @@
      "p": "<b>Custo:</b> grátis (IAM e Identity Center não cobram)."
     },
     {
-     "h": "Passo a passo (console)",
+     "h": "Passo a passo (conta avançada / clássica)",
      "list": [
       "Console → <b>IAM Identity Center</b> → Enable (cria a instância da organização).",
       "Crie um usuário (seu nome) e um grupo <b>Admins</b>; atribua o permission set <b>AdministratorAccess</b> à sua conta.",
@@ -55,6 +71,20 @@
       "IAM → Account settings → configure a <b>password policy</b>.",
       "IAM → <b>Credential report</b> → baixe e veja: root com MFA, sem access keys."
      ]
+    },
+    {
+     "h": "🆕 Na nova experiência AWS (conta por projeto)",
+     "p": "<b>⚠️ Funciona com diferenças na nova experiência.</b>",
+     "list": [
+      "Não existe usuário root nem IAM Identity Center: a conta é do seu <b>AWS Builder ID</b>. Ative o <b>MFA no Builder ID</b> (perfil do Builder ID, seção de segurança) antes de tudo.",
+      "Para dar acesso ao console a outra pessoa: <b>settings.aws.com</b> → <b>Team</b> → <b>Invite new team member</b> → e-mail(s) → escolha o(s) projeto(s) → <b>Send invitation</b>. O convite vale 14 dias; a pessoa cria o próprio Builder ID para entrar.",
+      "O convidado entra como <b>administrador do projeto</b>: cria e apaga recursos, mas não mexe em cobrança, limite de gasto nem convida outros.",
+      "IAM users ainda podem ser criados, mas <b>só para acesso programático</b> (CLI/SDK), nunca console. Roles funcionam normalmente.",
+      "Password policy e credential report perdem o sentido sem usuários de console; pule esses passos."
+     ]
+    },
+    {
+     "warn": "Para a prova CLF-C02 continue estudando root, IAM users e Identity Center: eles existem na conta avançada e são cobrados. Se quiser praticar Identity Center, use uma conta avançada ou ative os recursos avançados (é irreversível)."
     },
     {
      "h": "Pela AWS CLI (CloudShell)",
@@ -88,12 +118,22 @@
      "p": "<b>Custo:</b> grátis (budgets de monitoramento e Cost Anomaly Detection não cobram)."
     },
     {
-     "h": "Passo a passo (console)",
+     "h": "Passo a passo (conta avançada / clássica)",
      "list": [
       "Billing and Cost Management → <b>Budgets</b> → Create budget → template <b>Zero spend budget</b> → seu e-mail.",
       "Crie outro: <b>Monthly cost budget</b> de US$ 5 com alerta em 80% do previsto (forecasted).",
       "Billing → <b>Cost Anomaly Detection</b> → crie um monitor de serviços AWS com alerta por e-mail.",
       "Billing → <b>Cost Explorer</b>: habilite e veja o gasto por serviço (pode levar 24 h para aparecer)."
+     ]
+    },
+    {
+     "h": "🆕 Na nova experiência AWS (conta por projeto)",
+     "p": "<b>⚠️ Funciona com diferenças na nova experiência.</b>",
+     "list": [
+      "Conta nova começa no <b>Free Tier com US$ 100 de crédito</b> (mais até US$ 100 ganhos em atividades). É preciso fazer upgrade quando o crédito acaba ou a conta passa de 6 meses.",
+      "<b>Spend limit</b> (só no plano pago): settings.aws.com → <b>Billing</b> → em <b>Cost by project</b>, <b>Set limit</b> → valor → <b>Set spend limit</b>. Opcional: <b>Stop new resource launches</b>, <b>Pause idle resources</b>, <b>Pause top cost drivers</b> → <b>Save early cost controls</b>.",
+      "Ao bater o limite, o projeto é <b>pausado</b> e os recursos param (os dados ficam). Sem ação em 90 dias, os dados do projeto são apagados.",
+      "Budgets e Cost Explorer existem na versão 'lite' do Billing. Cost Anomaly Detection pode não aparecer: o spend limit cumpre esse papel de proteção."
      ]
     },
     {
@@ -129,12 +169,20 @@
      "p": "<b>Custo:</b> a primeira cópia dos eventos de gerenciamento é grátis; paga só o S3 (centavos)."
     },
     {
-     "h": "Passo a passo (console)",
+     "h": "Passo a passo (conta avançada / clássica)",
      "list": [
       "CloudTrail → <b>Event history</b>: veja os últimos 90 dias de eventos, mesmo sem trail criado.",
       "CloudTrail → Create trail → nome <b>lab-trail</b> → bucket novo → marque <b>Log file validation</b> (o trail do console já é multi-região).",
       "Faça algumas ações (crie e apague um bucket) e procure-as no Event history filtrando por Event name.",
       "Abra o bucket do trail e veja a estrutura AWSLogs/&lt;conta&gt;/CloudTrail/&lt;região&gt;/AAAA/MM/DD."
+     ]
+    },
+    {
+     "h": "🆕 Na nova experiência AWS (conta por projeto)",
+     "p": "<b>⚠️ Funciona com diferenças na nova experiência.</b>",
+     "list": [
+      "CloudTrail funciona e o <b>Event history</b> mostra até qual membro do time fez cada mudança.",
+      "Recursos <b>multi-Região</b> não existem na nova experiência: o trail grava só a Região do projeto (para quem mora no Brasil, <b>us-east-2, Ohio</b>). Não há seletor de Região."
      ]
     },
     {
@@ -170,7 +218,7 @@
      "p": "<b>Custo:</b> GuardDuty tem 30 dias de teste grátis. Desative depois para não ser cobrado. SNS por e-mail é praticamente grátis nesse volume."
     },
     {
-     "h": "Passo a passo (console)",
+     "h": "Passo a passo (conta avançada / clássica)",
      "list": [
       "GuardDuty → Get started → <b>Enable GuardDuty</b>.",
       "Settings → <b>Generate sample findings</b>. Abra alguns: veja tipo, severidade, recurso e recomendação.",
@@ -178,6 +226,19 @@
       "EventBridge → Rules → Create rule → event pattern: source <b>aws.guardduty</b>, detail-type <b>GuardDuty Finding</b> → target: o tópico SNS.",
       "Gere os sample findings de novo e veja os e-mails chegarem."
      ]
+    },
+    {
+     "h": "🆕 Na nova experiência AWS (conta por projeto)",
+     "p": "<b>❌ Não disponível na nova experiência sem ativar os recursos avançados.</b>",
+     "list": [
+      "GuardDuty não está disponível. Faça o mesmo esqueleto de alerta com o CloudTrail:",
+      "SNS → tópico <b>alertas-seguranca</b> → assinatura por e-mail → confirme.",
+      "EventBridge → <b>Create rule</b> → event pattern: source <b>aws.s3</b>, detail-type <b>AWS API Call via CloudTrail</b>, eventName <b>DeleteBucket</b> → alvo: o tópico SNS.",
+      "Crie e apague um bucket de teste e veja o e-mail chegar. É o mesmo padrão evento → EventBridge → SNS da resposta automatizada."
+     ]
+    },
+    {
+     "warn": "Ativar os recursos avançados (settings.aws.com → Projects → Actions → Explore advanced features) libera GuardDuty, mas é irreversível, exige plano pago e remove o spend limit."
     },
     {
      "h": "Pela AWS CLI (CloudShell)",
@@ -210,7 +271,7 @@
      "p": "<b>Custo:</b> centavos (poucos KB armazenados)."
     },
     {
-     "h": "Passo a passo (console)",
+     "h": "Passo a passo (conta avançada / clássica)",
      "list": [
       "S3 → Create bucket (nome único) → mantenha <b>Block all public access</b> ligado.",
       "Confirme a criptografia padrão (SSE-S3) e ative <b>Bucket Versioning</b>.",
@@ -218,6 +279,14 @@
       "Management → <b>Lifecycle rule</b>: mover para Glacier Flexible Retrieval após 30 dias e expirar versões antigas após 90.",
       "Tente abrir a URL do objeto no navegador: <b>AccessDenied</b> (como deve ser).",
       "IAM → <b>Access Analyzer</b> → crie um analyzer da conta e veja se algo está compartilhado para fora."
+     ]
+    },
+    {
+     "h": "🆕 Na nova experiência AWS (conta por projeto)",
+     "p": "<b>⚠️ Funciona com diferenças na nova experiência.</b>",
+     "list": [
+      "Tudo funciona, exceto o <b>IAM Access Analyzer</b> (não disponível): pule esse passo.",
+      "O bucket fica na Região do projeto (Brasil → us-east-2)."
      ]
     },
     {
@@ -253,13 +322,20 @@
      "p": "<b>Custo:</b> instância pequena (t3.micro/t4g.micro) por 1 hora: centavos ou coberto pelos créditos. <b>Termine no fim.</b>"
     },
     {
-     "h": "Passo a passo (console)",
+     "h": "Passo a passo (conta avançada / clássica)",
      "list": [
       "IAM → Roles → Create role → EC2 → policy <b>AmazonSSMManagedInstanceCore</b> → nome <b>lab-ssm-role</b>.",
       "EC2 → Launch instance → Amazon Linux → t3.micro → <b>sem key pair</b> → Security Group <b>sem nenhuma regra de entrada</b>.",
       "Advanced details → IAM instance profile: lab-ssm-role; Metadata version: <b>V2 only (token required)</b>.",
       "Aguarde 2–3 min → Connect → <b>Session Manager</b> → Connect. Rode <code>whoami</code> e <code>curl http://169.254.169.254/latest/meta-data/</code> (falha sem token: é o IMDSv2 protegendo).",
       "Veja no CloudTrail o evento <b>StartSession</b>."
+     ]
+    },
+    {
+     "h": "🆕 Na nova experiência AWS (conta por projeto)",
+     "p": "<b>✅ Funciona igual na nova experiência (conta por projeto).</b>",
+     "list": [
+      "Funciona igual: role do Systems Manager, IMDSv2 e Session Manager. A instância sobe na Região do projeto."
      ]
     },
     {
@@ -295,7 +371,7 @@
      "p": "<b>Custo:</b> grátis. <b>Nunca publique a chave em lugar nenhum</b>; o \"vazamento\" é só simulado no CloudShell."
     },
     {
-     "h": "Passo a passo (console)",
+     "h": "Passo a passo (conta avançada / clássica)",
      "list": [
       "IAM → Users → Create user <b>lab-vazado</b> (sem acesso ao console) → policy <b>ReadOnlyAccess</b>.",
       "Security credentials → Create access key (CLI) → copie as chaves (só para este lab).",
@@ -303,6 +379,13 @@
       "CloudTrail → Event history → filtre por User name = lab-vazado: veja o IP, os eventos e o horário.",
       "Contenha: <b>inative</b> a access key. Rode de novo o comando e veja o AccessDenied/InvalidClientTokenId.",
       "Erradique: apague a chave e o usuário."
+     ]
+    },
+    {
+     "h": "🆕 Na nova experiência AWS (conta por projeto)",
+     "p": "<b>✅ Funciona igual na nova experiência (conta por projeto).</b>",
+     "list": [
+      "Funciona: IAM users com access key (acesso programático) continuam permitidos. Só não dá para dar console a eles."
      ]
     },
     {
@@ -338,13 +421,25 @@
      "p": "<b>Custo:</b> Security Hub tem 30 dias de teste grátis; depende do AWS Config ligado (cobrado por item gravado). Desative ao terminar."
     },
     {
-     "h": "Passo a passo (console)",
+     "h": "Passo a passo (conta avançada / clássica)",
      "list": [
       "Security Hub → ative com o padrão <b>AWS Foundational Security Best Practices</b> (ele pede para ligar o AWS Config).",
       "Aguarde algumas horas e veja o <b>security score</b> e os controles que falharam (ex.: root com MFA, CloudTrail, bucket logging).",
       "Trusted Advisor → Security: veja as checagens disponíveis no seu plano (Basic tem as checagens core).",
       "Corrija 1 ou 2 itens e veja o controle passar na próxima avaliação."
      ]
+    },
+    {
+     "h": "🆕 Na nova experiência AWS (conta por projeto)",
+     "p": "<b>❌ Não disponível na nova experiência sem ativar os recursos avançados.</b>",
+     "list": [
+      "Security Hub não está disponível. Use o <b>AWS Config</b> (disponível) com regras gerenciadas para medir a postura:",
+      "Config → <b>Rules</b> → <b>Add rule</b> → adicione <b>restricted-ssh</b>, <b>s3-bucket-versioning-enabled</b>, <b>s3-bucket-public-read-prohibited</b> e <b>ec2-imdsv2-check</b>.",
+      "Veja quais recursos ficam <b>Noncompliant</b> e corrija um deles."
+     ]
+    },
+    {
+     "warn": "O Config cobra por item gravado: desligue o recorder ao terminar."
     },
     {
      "h": "Pela AWS CLI (CloudShell)",
@@ -374,7 +469,7 @@
      "p": "<b>Custo:</b> —"
     },
     {
-     "h": "Passo a passo (console)",
+     "h": "Passo a passo (conta avançada / clássica)",
      "list": [
       "EC2: nenhuma instância running; apague volumes EBS soltos, snapshots e Elastic IPs não associados.",
       "S3: esvazie e apague os buckets dos labs (mantenha o do CloudTrail só se o trail ficar).",
@@ -382,6 +477,14 @@
       "NAT gateways (se criou algum): apagados, pois cobram por hora.",
       "Billing → <b>Bills</b> do mês: confira que está zerado (ou só centavos).",
       "Mantenha: MFA no root, usuário do Identity Center, budgets."
+     ]
+    },
+    {
+     "h": "🆕 Na nova experiência AWS (conta por projeto)",
+     "p": "<b>⚠️ Funciona com diferenças na nova experiência.</b>",
+     "list": [
+      "Além do checklist, confira o gasto em settings.aws.com → <b>Billing</b> → <b>Cost by project</b>.",
+      "Os créditos do Free Tier cobrem os labs; ainda assim, apague o que criou."
      ]
     },
     {

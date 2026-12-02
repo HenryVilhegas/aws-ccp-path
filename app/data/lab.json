@@ -1,7 +1,7 @@
 {
  "level": "Laboratórios",
  "name": "🧪 Laboratórios práticos",
- "description": "Roteiros para fazer numa conta AWS sua (Free Tier/créditos): proteger a conta, alarme de custo, CloudTrail, GuardDuty, S3 blindado, EC2 sem SSH, simulação de chave vazada e postura. Cada lab tem custo, passos, CLI, verificação, o que cai na prova e limpeza.",
+ "description": "Roteiros para fazer numa conta AWS sua (Free Tier/créditos), com o passo a passo da conta clássica e as diferenças da nova experiência AWS (conta por projeto): proteger a conta, alarme de custo, CloudTrail, GuardDuty, S3 blindado, EC2 sem SSH, simulação de chave vazada e postura. Cada lab tem custo, passos, CLI, verificação, o que cai na prova e limpeza.",
  "flashcards": [],
  "questions": []
 }
