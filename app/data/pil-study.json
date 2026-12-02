@@ -1,0 +1,202 @@
+{
+ "level": "pil",
+ "sections": [
+  {
+   "title": "IAM a fundo",
+   "blocks": [
+    {
+     "scene": {
+      "story": "Um desenvolvedor reclama: 'tenho AdministratorAccess e mesmo assim recebo AccessDenied ao apagar um bucket na conta de produção'.",
+      "ask": "Onde você procuraria o bloqueio?",
+      "answer": "Em algo que <b>restringe acima</b> da política dele: uma <b>SCP</b> da Organization na conta de produção, uma <b>permissions boundary</b> no usuário/role, um <b>deny explícito</b> em outra política (inclusive na bucket policy) ou uma <b>Condition</b> não atendida (ex.: exigir MFA). Admin na identity policy não vence deny explícito nem SCP."
+     }
+    },
+    {
+     "list": [
+      "Toda chamada à AWS é avaliada: <b>deny explícito</b> vence tudo; sem nenhum allow, o padrão é <b>negar</b> (deny implícito).",
+      "Política = JSON com <b>Effect, Action, Resource</b> e, opcionalmente, <b>Condition</b>. Resource-based policy (ex.: bucket policy) também tem <b>Principal</b>.",
+      "<b>Role</b> = permissões temporárias que alguém assume. Tem duas partes: <b>trust policy</b> (quem pode assumir) e <b>permissions policy</b> (o que pode fazer).",
+      "Limites de permissão: <b>SCP</b> (conta/OU), <b>permissions boundary</b> (usuário/role) e <b>session policy</b>. O efetivo é a <b>interseção</b>: eles só restringem, nunca concedem.",
+      "Pessoas entram pelo <b>IAM Identity Center</b> (SSO); máquinas e serviços usam <b>roles</b>. Access key fixa é exceção."
+     ]
+    },
+    {
+     "seealso": [
+      {
+       "label": "IAM no Domínio 2",
+       "to": "d2#iam-e-gestao-de-acesso"
+      },
+      {
+       "label": "Identidade do zero",
+       "to": "base#identidade-autenticacao-e-autorizacao"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "VPC a fundo",
+   "blocks": [
+    {
+     "scene": {
+      "story": "Você subiu uma EC2 numa subnet 'pública', o Security Group libera a 443, mas o site não abre de fora.",
+      "ask": "Faça o checklist na ordem.",
+      "answer": "1) A tabela de rotas da subnet tem <b>0.0.0.0/0 → igw-...</b>? 2) A VPC tem <b>Internet Gateway anexado</b>? 3) A instância tem <b>IP público ou Elastic IP</b>? 4) O <b>Security Group</b> libera 443 de 0.0.0.0/0? 5) A <b>NACL</b> libera a entrada 443 <b>e a saída nas portas efêmeras 1024-65535</b>? 6) O serviço está escutando e o firewall do SO permite? Os <b>VPC Flow Logs</b> mostram ACCEPT/REJECT e ajudam a achar a camada."
+     }
+    },
+    {
+     "list": [
+      "VPC = sua rede privada numa Região, com um bloco CIDR (de /16 a /28). Cada <b>subnet</b> fica em <b>uma AZ</b>; a AWS reserva <b>5 IPs</b> por subnet.",
+      "<b>Subnet pública</b> = a tabela de rotas tem 0.0.0.0/0 → <b>Internet Gateway</b>. Privada = não tem. A instância pública ainda precisa de <b>IP público</b>.",
+      "Saída da privada para a internet: <b>NAT Gateway</b> numa subnet pública (um por AZ para alta disponibilidade). IPv6: <b>egress-only IGW</b>.",
+      "<b>Security Group</b> (instância, stateful, só allow, pode referenciar outro SG) x <b>NACL</b> (subnet, stateless, allow e deny, regras numeradas, lembre das <b>portas efêmeras</b>).",
+      "Conectar: <b>peering</b> (1 a 1, não transitivo, sem CIDR sobreposto), <b>Transit Gateway</b> (hub), <b>VPN</b>, <b>Direct Connect</b>; serviços da AWS sem internet via <b>VPC endpoints</b>."
+     ]
+    },
+    {
+     "seealso": [
+      {
+       "label": "Firewall e NAT do zero",
+       "to": "base#firewall-nat-e-rede-privada"
+      },
+      {
+       "label": "Redes no Domínio 3",
+       "to": "d3#redes-e-entrega-de-conteudo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "EC2 a fundo",
+   "blocks": [
+    {
+     "scene": {
+      "story": "Um app web roda em 1 EC2 grande. Toda Black Friday cai, e quando a instância reinicia os uploads dos clientes somem.",
+      "ask": "Quais três mudanças você faria?",
+      "answer": "1) <b>Auto Scaling Group</b> em 2+ AZs atrás de um <b>ALB</b>, com escala por métrica (target tracking em CPU ou requisições). 2) Tirar o estado da instância: uploads no <b>S3</b>, sessão no <b>ElastiCache/DynamoDB</b>; provavelmente estavam em <b>instance store</b> ou no disco local. 3) Base com <b>Savings Plan</b> e picos com On-Demand/Spot. Instâncias passam a ser descartáveis (gado, não pet)."
+     }
+    },
+    {
+     "list": [
+      "Instância = VM criada a partir de uma <b>AMI</b> (imagem regional), com um <b>tipo</b> (família + tamanho: t, m = uso geral; c = CPU; r, x = memória; i, d = disco; p, g = GPU).",
+      "Disco: <b>EBS</b> (rede, persistente, preso a <b>uma AZ</b>, snapshots no S3) ou <b>instance store</b> (local, rapidíssimo, <b>perde tudo</b> ao parar/encerrar).",
+      "Compra: On-Demand, <b>Savings Plans</b>/Reserved (1 ou 3 anos), <b>Spot</b> (até ~90% off, aviso de 2 minutos), Dedicated Host (licença por socket/núcleo).",
+      "Credenciais na instância: <b>role via instance profile</b>, lidas pelo <b>IMDS</b>. Exija <b>IMDSv2</b> (token de sessão) contra SSRF.",
+      "Elasticidade: <b>Auto Scaling Group</b> (launch template, mín/desejado/máx, health check) atrás de um <b>ELB</b> (ALB L7, NLB L4, GWLB para appliances)."
+     ]
+    },
+    {
+     "seealso": [
+      {
+       "label": "Computação no Domínio 3",
+       "to": "d3#computacao"
+      },
+      {
+       "label": "Virtualização do zero",
+       "to": "base#virtualizacao-e-conteineres"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "S3 a fundo",
+   "blocks": [
+    {
+     "scene": {
+      "story": "A empresa sofreu ransomware: o atacante, com uma credencial de admin, apagou e sobrescreveu objetos do bucket de backups.",
+      "ask": "Como desenhar o bucket para isso não acontecer de novo?",
+      "answer": "<b>Versionamento</b> (sobrescrever vira nova versão), <b>Object Lock em modo compliance</b> com retenção (nem root apaga antes do prazo), <b>replicação</b> para um bucket em <b>outra conta</b> com acesso mínimo, <b>bucket policy</b> negando DeleteObjectVersion/PutBucketPolicy para todos menos uma role de break-glass, e alertas no CloudTrail (data events) para deleções em massa. É a regra 3-2-1 imutável na nuvem."
+     }
+    },
+    {
+     "list": [
+      "Bucket (nome único no mundo, mas dados numa Região) + objetos de até <b>5 TB</b>. <b>Multipart upload</b>: recomendado acima de 100 MB, obrigatório acima de 5 GB. Consistência forte de leitura após escrita.",
+      "Classes: Standard, <b>Intelligent-Tiering</b>, Standard-IA (mín. 30 dias), One Zone-IA, <b>Glacier Instant</b> (ms, mín. 90 dias), <b>Glacier Flexible</b> (minutos a horas), <b>Deep Archive</b> (até 12 h, mín. 180 dias). <b>Lifecycle</b> move e apaga sozinho.",
+      "Acesso: IAM policy + <b>bucket policy</b>; <b>Block Public Access</b> e ACLs desativadas vêm ligados por padrão em buckets novos; <b>presigned URL</b> dá acesso temporário a um objeto.",
+      "Criptografia: <b>SSE-S3</b> é o padrão; <b>SSE-KMS</b> dá auditoria e controle da chave (use <b>S3 Bucket Keys</b> para reduzir custo); SSE-C; client-side.",
+      "Proteção: <b>versionamento</b>, <b>Object Lock</b> (WORM; governance x compliance), <b>MFA Delete</b>, <b>replicação</b> CRR/SRR (exige versionamento)."
+     ]
+    },
+    {
+     "seealso": [
+      {
+       "label": "Armazenamento do zero",
+       "to": "base#armazenamento-bloco-arquivo-e-objeto"
+      },
+      {
+       "label": "Armazenamento no Domínio 3",
+       "to": "d3#armazenamento"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Serverless (Lambda) a fundo",
+   "blocks": [
+    {
+     "scene": {
+      "story": "Uma API de pedidos em EC2 fica ociosa 20 horas por dia e cai nos picos. O time quer pagar só pelo uso e não perder pedido quando o sistema de estoque estiver lento.",
+      "ask": "Como fica em serverless?",
+      "answer": "<b>API Gateway</b> → <b>Lambda</b> que valida e grava o pedido no <b>DynamoDB</b> e publica numa fila <b>SQS</b> → outra <b>Lambda</b> consome a fila e fala com o estoque, com <b>DLQ</b> para o que falhar. Pico é absorvido pela fila (desacoplamento), custo segue o uso, e nenhum pedido se perde se o estoque cair: ele espera na fila."
+     }
+    },
+    {
+     "list": [
+      "<b>Lambda</b>: você entrega código, a AWS roda quando um evento chega. Até <b>15 minutos</b> por execução, memória de 128 MB a 10 GB (a CPU acompanha a memória), /tmp até 10 GB.",
+      "Três jeitos de invocar: <b>síncrono</b> (API Gateway, ALB: quem chamou espera), <b>assíncrono</b> (S3, SNS, EventBridge: 2 novas tentativas, depois DLQ/destination) e <b>event source mapping</b> (SQS, Kinesis, DynamoDB Streams: a Lambda busca).",
+      "Permissões: a <b>execution role</b> define o que a função pode fazer; a <b>resource-based policy</b> define quem pode invocá-la.",
+      "Escala: concorrência padrão de 1.000 por Região (cota ajustável). <b>Reserved concurrency</b> garante/limita; <b>provisioned concurrency</b> elimina cold start.",
+      "Ecossistema: <b>API Gateway</b> (porta HTTP), <b>SQS</b> (fila), <b>SNS</b> (fan-out), <b>EventBridge</b> (eventos e agendamento), <b>Step Functions</b> (orquestração), <b>DynamoDB</b> (banco serverless), <b>Fargate</b> (contêiner sem servidor)."
+     ]
+    },
+    {
+     "seealso": [
+      {
+       "label": "Virtualização e serverless do zero",
+       "to": "base#virtualizacao-e-conteineres"
+      },
+      {
+       "label": "Integração no Domínio 3",
+       "to": "d3#integracao-e-outros-servicos"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Juntando os 5: arquitetura e troubleshooting",
+   "blocks": [
+    {
+     "scene": {
+      "story": "Uma EC2 privada recebe timeout ao tentar 'aws s3 ls s3://dados-empresa'. Outro colega diz que é permissão.",
+      "ask": "Timeout ou AccessDenied: qual camada investigar?",
+      "answer": "<b>Timeout é rede</b>, não permissão (permissão daria AccessDenied rapidamente). A subnet privada precisa de caminho até o S3: <b>gateway endpoint de S3</b> na tabela de rotas, ou NAT. Verifique também a saída do SG/NACL e a endpoint policy. Depois que a rede funcionar, se vier AccessDenied, aí sim olhe a role da instância, a bucket policy e a key policy do KMS."
+     }
+    },
+    {
+     "list": [
+      "Quase toda arquitetura da prova SAA é uma combinação dos 5: <b>IAM</b> (quem), <b>VPC</b> (onde/rede), <b>EC2 ou Lambda</b> (computação), <b>S3</b> (dados/objetos).",
+      "Leia a questão procurando o <b>requisito dominante</b>: menor custo, menor esforço operacional, alta disponibilidade, desempenho ou segurança. Ele decide entre alternativas que 'funcionam'.",
+      "Troubleshooting sempre por camadas: <b>identidade</b> (AccessDenied?) → <b>rede</b> (timeout?) → <b>recurso</b> (erro do serviço) → <b>aplicação</b>.",
+      "'AccessDenied' = IAM/políticas/KMS. 'Timeout' = rede (rota, SG, NACL, NAT, endpoint). 'Connection refused' = chegou, mas nada escuta na porta."
+     ]
+    },
+    {
+     "seealso": [
+      {
+       "label": "Arquitetura do zero",
+       "to": "base#juntando-tudo-um-site-na-nuvem"
+      },
+      {
+       "label": "Well-Architected",
+       "to": "d1#well-architected-framework"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,120 @@
+[
+ {
+  "id": "pil-p-1",
+  "type": "match",
+  "title": "Qual pilar resolve?",
+  "intro": "Ligue a necessidade ao recurso.",
+  "pairs": [
+   [
+    "App na EC2 lê o S3 sem chave fixa",
+    "Instance profile (IAM role)"
+   ],
+   [
+    "Instâncias privadas baixam atualizações",
+    "NAT Gateway"
+   ],
+   [
+    "Privadas acessam S3 sem internet",
+    "Gateway endpoint"
+   ],
+   [
+    "Arquivo imutável por 5 anos",
+    "S3 Object Lock (compliance)"
+   ],
+   [
+    "Rodar código quando um arquivo chega",
+    "S3 event → Lambda"
+   ],
+   [
+    "Absorver pico sem perder pedido",
+    "Fila SQS"
+   ]
+  ],
+  "why": "Cada pilar tem um 'recurso-assinatura'. Reconhecer o padrão é metade da prova."
+ },
+ {
+  "id": "pil-p-2",
+  "type": "match",
+  "title": "Escolha a compra de EC2",
+  "intro": "Ligue a carga ao modelo.",
+  "pairs": [
+   [
+    "Banco 24x7 por 3 anos",
+    "Savings Plans / Reserved"
+   ],
+   [
+    "Render interrompível",
+    "Spot"
+   ],
+   [
+    "Teste de 2 dias",
+    "On-Demand"
+   ],
+   [
+    "Licença por socket",
+    "Dedicated Host"
+   ]
+  ],
+  "why": "Estável = compromisso; interrompível = Spot; curto/imprevisível = On-Demand; licença = Dedicated Host."
+ },
+ {
+  "id": "pil-p-3",
+  "type": "order",
+  "title": "Diagnóstico: EC2 pública não responde",
+  "intro": "Ordene as verificações do mais básico ao mais específico.",
+  "items": [
+   "Rota 0.0.0.0/0 para o Internet Gateway na tabela da subnet",
+   "Instância tem IP público ou Elastic IP",
+   "Security Group libera a porta de entrada",
+   "NACL libera entrada e as portas efêmeras de saída",
+   "Serviço escutando e firewall do SO"
+  ],
+  "why": "Do caminho da rede para dentro da máquina. Flow Logs confirmam em qual camada o pacote morre."
+ },
+ {
+  "id": "pil-p-4",
+  "type": "order",
+  "title": "Resposta a uma EC2 comprometida",
+  "intro": "Ordene a resposta.",
+  "items": [
+   "Snapshot dos volumes EBS (preservar evidência)",
+   "Isolar: trocar o SG por um sem regras e tirar do ASG/target group",
+   "Revogar sessões da role da instância",
+   "Investigar no CloudTrail, Flow Logs e GuardDuty",
+   "Substituir por instância nova a partir de AMI limpa"
+  ],
+  "why": "Preservar, conter, cortar credenciais, investigar, recuperar."
+ },
+ {
+  "id": "pil-p-5",
+  "type": "log",
+  "title": "Política com erro",
+  "intro": "Esta política foi anexada a um usuário que precisa listar e baixar arquivos do bucket dados-time.",
+  "log": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [{\n    \"Effect\": \"Allow\",\n    \"Action\": [\"s3:ListBucket\", \"s3:GetObject\"],\n    \"Resource\": \"arn:aws:s3:::dados-time\"\n  }]\n}",
+  "question": "O usuário lista, mas não consegue baixar. Por quê?",
+  "options": [
+   "Falta o Version correto",
+   "GetObject precisa do ARN dos objetos (arn:aws:s3:::dados-time/*)",
+   "ListBucket bloqueia o GetObject",
+   "Falta Principal"
+  ],
+  "answer": 1,
+  "why": "ListBucket age no bucket; GetObject age nos objetos. Use dois Resources (ou dois Statements)."
+ },
+ {
+  "id": "pil-p-6",
+  "type": "log",
+  "title": "Flow Logs: o que aconteceu?",
+  "intro": "Trecho dos VPC Flow Logs da instância web (10.0.0.25).",
+  "log": "2 123456789012 eni-0a1 203.0.113.9 10.0.0.25 51544 443 6 10 840 1733140800 1733140860 ACCEPT OK\n2 123456789012 eni-0a1 10.0.0.25 203.0.113.9 443 51544 6 10 4200 1733140800 1733140860 REJECT OK",
+  "question": "O cliente não recebe resposta. Qual a causa mais provável?",
+  "options": [
+   "Security Group bloqueando a entrada",
+   "NACL sem regra de saída para as portas efêmeras (51544)",
+   "Falta Internet Gateway",
+   "O certificado TLS expirou"
+  ],
+  "answer": 1,
+  "why": "A entrada foi ACCEPT; a resposta para a porta efêmera foi REJECT. SG é stateful e não faria isso; é a NACL."
+ }
+]

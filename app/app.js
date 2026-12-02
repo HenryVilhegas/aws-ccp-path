@@ -14,11 +14,12 @@ const LEVELS = [
   { id: "d3", label: "3 · Tecnologia e Serviços", ready: true },
   { id: "d4", label: "4 · Cobrança e Suporte", ready: true },
   { id: "svc", label: "📌 Mapa de Serviços", ready: true },
+  { id: "pil", label: "🎯 Os 5 pilares", ready: true },
   { id: "lab", label: "🧪 Laboratórios", ready: true },
 ];
 // Módulos que têm terminal (AWS CLI) e cenários práticos.
-const HAS_TERMINAL = ["d1", "d2", "d3", "d4"];
-const HAS_PBQ = ["d1", "d2", "d3", "d4", "svc"];
+const HAS_TERMINAL = ["d1", "d2", "d3", "d4", "pil"];
+const HAS_PBQ = ["d1", "d2", "d3", "d4", "svc", "pil"];
 
 // Peso oficial dos domínios do CLF-C02 (simulado geral).
 const DOMAINS = [

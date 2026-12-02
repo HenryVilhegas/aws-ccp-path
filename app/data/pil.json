@@ -1,0 +1,1470 @@
+{
+ "level": "pil",
+ "name": "🎯 Os 5 pilares (nível Associate)",
+ "description": "IAM, VPC, EC2, S3 e Serverless de cabo a rabo, no nível da Solutions Architect Associate: como funcionam por dentro, políticas e redes reais, diagnóstico, ataque e defesa, AWS CLI e questões de cenário.",
+ "flashcards": [
+  {
+   "id": "pil-fc-1",
+   "topic": "IAM a fundo",
+   "front": "Ordem de avaliação de políticas",
+   "back": "Deny explícito > (SCP, boundary, session limitam) > allow explícito. Sem allow = deny implícito."
+  },
+  {
+   "id": "pil-fc-2",
+   "topic": "IAM a fundo",
+   "front": "Trust policy x permissions policy",
+   "back": "Trust: QUEM pode assumir a role (Principal + sts:AssumeRole). Permissions: O QUE a role pode fazer."
+  },
+  {
+   "id": "pil-fc-3",
+   "topic": "IAM a fundo",
+   "front": "Acesso entre contas",
+   "back": "As duas pontas precisam permitir: identity policy na conta de origem + trust/resource policy na conta de destino."
+  },
+  {
+   "id": "pil-fc-4",
+   "topic": "IAM a fundo",
+   "front": "Instance profile",
+   "back": "Contêiner que entrega a role à instância EC2; as credenciais temporárias chegam pelo IMDS."
+  },
+  {
+   "id": "pil-fc-5",
+   "topic": "IAM a fundo",
+   "front": "Permissions boundary",
+   "back": "Teto de permissões de um usuário/role. Permissão efetiva = interseção com a identity policy."
+  },
+  {
+   "id": "pil-fc-6",
+   "topic": "IAM a fundo",
+   "front": "sts:ExternalId",
+   "back": "Condição na trust policy para terceiros; evita o confused deputy."
+  },
+  {
+   "id": "pil-fc-7",
+   "topic": "IAM a fundo",
+   "front": "ABAC",
+   "back": "Controle por tags: aws:PrincipalTag igual a aws:ResourceTag. Escala sem criar uma política por projeto."
+  },
+  {
+   "id": "pil-fc-8",
+   "topic": "IAM a fundo",
+   "front": "ListBucket x GetObject",
+   "back": "ListBucket vai no ARN do bucket; GetObject/PutObject no ARN dos objetos (bucket/*)."
+  },
+  {
+   "id": "pil-fc-9",
+   "topic": "VPC a fundo",
+   "front": "Subnet pública",
+   "back": "Tem rota 0.0.0.0/0 para um Internet Gateway. A instância ainda precisa de IP público/Elastic IP."
+  },
+  {
+   "id": "pil-fc-10",
+   "topic": "VPC a fundo",
+   "front": "IPs reservados por subnet",
+   "back": "5: os 4 primeiros (rede, roteador, DNS, futuro) e o último (broadcast)."
+  },
+  {
+   "id": "pil-fc-11",
+   "topic": "VPC a fundo",
+   "front": "NAT Gateway",
+   "back": "Saída para a internet de subnets privadas. Fica numa subnet pública, é por AZ; use um por AZ para HA."
+  },
+  {
+   "id": "pil-fc-12",
+   "topic": "VPC a fundo",
+   "front": "Portas efêmeras",
+   "back": "1024-65535: por onde voltam as respostas. Em NACL (stateless) precisam ser liberadas."
+  },
+  {
+   "id": "pil-fc-13",
+   "topic": "VPC a fundo",
+   "front": "Gateway endpoint",
+   "back": "S3 e DynamoDB via tabela de rotas, sem custo e sem passar pela internet."
+  },
+  {
+   "id": "pil-fc-14",
+   "topic": "VPC a fundo",
+   "front": "Interface endpoint",
+   "back": "ENI privada (PrivateLink) para serviços AWS; cobra por hora e por GB."
+  },
+  {
+   "id": "pil-fc-15",
+   "topic": "VPC a fundo",
+   "front": "VPC peering",
+   "back": "Liga 2 VPCs; não transitivo; CIDRs não podem se sobrepor."
+  },
+  {
+   "id": "pil-fc-16",
+   "topic": "VPC a fundo",
+   "front": "Transit Gateway",
+   "back": "Hub regional que conecta muitas VPCs, VPNs e Direct Connect."
+  },
+  {
+   "id": "pil-fc-17",
+   "topic": "VPC a fundo",
+   "front": "VPC Flow Logs",
+   "back": "Metadados de tráfego (ACCEPT/REJECT), não o conteúdo dos pacotes."
+  },
+  {
+   "id": "pil-fc-18",
+   "topic": "EC2 a fundo",
+   "front": "EBS x instance store",
+   "back": "EBS: persistente, rede, zonal, snapshot. Instance store: local, muito rápido, some ao parar/encerrar."
+  },
+  {
+   "id": "pil-fc-19",
+   "topic": "EC2 a fundo",
+   "front": "gp3",
+   "back": "SSD padrão: 3.000 IOPS e 125 MB/s de base, ajustáveis independentemente do tamanho."
+  },
+  {
+   "id": "pil-fc-20",
+   "topic": "EC2 a fundo",
+   "front": "Criptografar EBS existente",
+   "back": "Snapshot → copy com criptografia → novo volume. Não há criptografia 'no lugar'."
+  },
+  {
+   "id": "pil-fc-21",
+   "topic": "EC2 a fundo",
+   "front": "IMDSv2",
+   "back": "Metadata com token de sessão (PUT). Mitiga roubo de credenciais via SSRF. Exigir: HttpTokens=required."
+  },
+  {
+   "id": "pil-fc-22",
+   "topic": "EC2 a fundo",
+   "front": "Spot",
+   "back": "Até ~90% mais barato, pode ser interrompido com 2 minutos de aviso. Para cargas tolerantes a falha."
+  },
+  {
+   "id": "pil-fc-23",
+   "topic": "EC2 a fundo",
+   "front": "Placement group spread",
+   "back": "Instâncias em hardware distinto; máximo de 7 por AZ por grupo."
+  },
+  {
+   "id": "pil-fc-24",
+   "topic": "EC2 a fundo",
+   "front": "ALB x NLB",
+   "back": "ALB: camada 7, rotas por caminho/host. NLB: camada 4, IP estático, altíssimo desempenho."
+  },
+  {
+   "id": "pil-fc-25",
+   "topic": "EC2 a fundo",
+   "front": "Session Manager",
+   "back": "Shell na instância sem SSH, sem porta aberta e com auditoria."
+  },
+  {
+   "id": "pil-fc-26",
+   "topic": "S3 a fundo",
+   "front": "Tamanho máximo de objeto",
+   "back": "5 TB. Multipart recomendado acima de 100 MB e obrigatório acima de 5 GB."
+  },
+  {
+   "id": "pil-fc-27",
+   "topic": "S3 a fundo",
+   "front": "Glacier Instant x Flexible x Deep Archive",
+   "back": "Instant: ms (mín. 90 dias). Flexible: minutos a horas. Deep Archive: até 12 h (mín. 180 dias), o mais barato."
+  },
+  {
+   "id": "pil-fc-28",
+   "topic": "S3 a fundo",
+   "front": "Object Lock compliance x governance",
+   "back": "Compliance: ninguém remove antes do prazo, nem root. Governance: quem tem permissão especial consegue."
+  },
+  {
+   "id": "pil-fc-29",
+   "topic": "S3 a fundo",
+   "front": "Delete marker",
+   "back": "Com versionamento, apagar cria um marcador; as versões anteriores continuam recuperáveis."
+  },
+  {
+   "id": "pil-fc-30",
+   "topic": "S3 a fundo",
+   "front": "SSE-S3 x SSE-KMS",
+   "back": "SSE-S3: padrão, chave da AWS. SSE-KMS: chave no KMS, com política e auditoria no CloudTrail."
+  },
+  {
+   "id": "pil-fc-31",
+   "topic": "S3 a fundo",
+   "front": "Presigned URL",
+   "back": "Link temporário para um objeto, com as permissões de quem gerou."
+  },
+  {
+   "id": "pil-fc-32",
+   "topic": "S3 a fundo",
+   "front": "CRR / SRR",
+   "back": "Replicação entre Regiões / na mesma Região. Exige versionamento; não copia objetos antigos sozinha."
+  },
+  {
+   "id": "pil-fc-33",
+   "topic": "S3 a fundo",
+   "front": "OAC (Origin Access Control)",
+   "back": "CloudFront acessa o bucket privado; o bucket nega acesso direto."
+  },
+  {
+   "id": "pil-fc-34",
+   "topic": "Serverless (Lambda) a fundo",
+   "front": "Tempo máximo da Lambda",
+   "back": "15 minutos."
+  },
+  {
+   "id": "pil-fc-35",
+   "topic": "Serverless (Lambda) a fundo",
+   "front": "Execution role x resource policy",
+   "back": "Execution role: o que a função pode fazer. Resource-based policy: quem pode invocar a função."
+  },
+  {
+   "id": "pil-fc-36",
+   "topic": "Serverless (Lambda) a fundo",
+   "front": "Invocação assíncrona",
+   "back": "2 novas tentativas; depois DLQ ou destination de falha."
+  },
+  {
+   "id": "pil-fc-37",
+   "topic": "Serverless (Lambda) a fundo",
+   "front": "Reserved x provisioned concurrency",
+   "back": "Reserved: reserva e limita execuções simultâneas. Provisioned: instâncias pré-aquecidas, sem cold start."
+  },
+  {
+   "id": "pil-fc-38",
+   "topic": "Serverless (Lambda) a fundo",
+   "front": "SQS Standard x FIFO",
+   "back": "Standard: entrega ao menos uma vez, ordem aproximada, vazão enorme. FIFO: ordem e sem duplicatas."
+  },
+  {
+   "id": "pil-fc-39",
+   "topic": "Serverless (Lambda) a fundo",
+   "front": "Visibility timeout",
+   "back": "Tempo em que a mensagem fica invisível enquanto é processada; deve ser maior que o tempo da função."
+  },
+  {
+   "id": "pil-fc-40",
+   "topic": "Serverless (Lambda) a fundo",
+   "front": "SNS + SQS (fan-out)",
+   "back": "Um evento publicado no SNS chega a várias filas SQS, cada uma com seu consumidor."
+  },
+  {
+   "id": "pil-fc-41",
+   "topic": "Serverless (Lambda) a fundo",
+   "front": "Step Functions",
+   "back": "Orquestra etapas com estado, retry, espera e ramificação; Standard (longo) x Express (alto volume, curto)."
+  },
+  {
+   "id": "pil-fc-42",
+   "topic": "Juntando os 5: arquitetura e troubleshooting",
+   "front": "Timeout x AccessDenied",
+   "back": "Timeout = rede (rota, SG, NACL, NAT, endpoint). AccessDenied = identidade (políticas, SCP, KMS)."
+  },
+  {
+   "id": "pil-fc-43",
+   "topic": "Juntando os 5: arquitetura e troubleshooting",
+   "front": "Menor esforço operacional",
+   "back": "Prefira o serviço gerenciado/serverless que resolve o requisito."
+  },
+  {
+   "id": "pil-fc-44",
+   "topic": "Juntando os 5: arquitetura e troubleshooting",
+   "front": "Requisito dominante",
+   "back": "O critério da questão (custo, HA, desempenho, segurança) que desempata alternativas que 'funcionam'."
+  }
+ ],
+ "questions": [
+  {
+   "id": "pil-q-1",
+   "topic": "IAM a fundo",
+   "difficulty": "medio",
+   "question": "Uma aplicação na conta A precisa ler um bucket S3 da conta B. Qual a solução recomendada?",
+   "options": [
+    "Criar um usuário IAM na conta B e colocar a access key na aplicação",
+    "Criar uma role na conta B com trust policy para a conta A e permissão de leitura; a aplicação faz sts:AssumeRole",
+    "Deixar o bucket público e restringir por IP",
+    "Copiar os dados para a conta A todo dia"
+   ],
+   "answer": 1,
+   "explanation": "Cross-account com credenciais temporárias: role na conta do recurso + AssumeRole. (Bucket policy concedendo à conta A também funciona; o que não pode é chave fixa.)",
+   "wrong": {
+    "Criar um usuário IAM na conta B e colocar a access key na aplicação": "Chave de longo prazo em aplicação é o anti-padrão que mais vaza.",
+    "Deixar o bucket público e restringir por IP": "Público com filtro por IP é frágil e expõe os dados.",
+    "Copiar os dados para a conta A todo dia": "Duplica dados e custo sem resolver o acesso."
+   }
+  },
+  {
+   "id": "pil-q-2",
+   "topic": "IAM a fundo",
+   "difficulty": "dificil",
+   "question": "Um usuário tem AdministratorAccess, mas recebe AccessDenied ao chamar ec2:RunInstances em sa-east-1. As outras Regiões funcionam. Causa mais provável?",
+   "options": [
+    "Falta a política AmazonEC2FullAccess",
+    "Uma SCP nega ações fora das Regiões aprovadas usando aws:RequestedRegion",
+    "O usuário precisa ser root",
+    "O limite de instâncias On-Demand acabou"
+   ],
+   "answer": 1,
+   "explanation": "Padrão comum de governança: SCP com Deny + condição aws:RequestedRegion. SCP vence o admin da identity policy.",
+   "wrong": {
+    "Falta a política AmazonEC2FullAccess": "AdministratorAccess já inclui EC2; o problema é um teto acima.",
+    "O usuário precisa ser root": "Root não é necessário para EC2, e root ignorar SCP só vale na management account.",
+    "O limite de instâncias On-Demand acabou": "Cota estourada dá erro de limite (InstanceLimitExceeded), não AccessDenied."
+   }
+  },
+  {
+   "id": "pil-q-3",
+   "topic": "IAM a fundo",
+   "difficulty": "medio",
+   "question": "Qual elemento existe numa resource-based policy (como uma bucket policy) e não numa identity-based policy?",
+   "options": [
+    "Effect",
+    "Action",
+    "Principal",
+    "Condition"
+   ],
+   "answer": 2,
+   "explanation": "Resource-based policy diz QUEM (Principal) pode agir no recurso. Na identity policy, o 'quem' é a própria identidade onde ela está anexada.",
+   "wrong": {
+    "Effect": "Effect existe nas duas.",
+    "Action": "Action existe nas duas.",
+    "Condition": "Condition existe nas duas."
+   }
+  },
+  {
+   "id": "pil-q-4",
+   "topic": "IAM a fundo",
+   "difficulty": "dificil",
+   "question": "Política: Allow s3:GetObject em arn:aws:s3:::dados. O usuário recebe AccessDenied ao baixar dados/relatorio.csv. Por quê?",
+   "options": [
+    "Falta s3:ListBucket",
+    "O Resource aponta para o bucket, mas GetObject atua em objetos: o certo é arn:aws:s3:::dados/*",
+    "O Effect deveria ser Permit",
+    "GetObject exige MFA sempre"
+   ],
+   "answer": 1,
+   "explanation": "Ações de objeto precisam do ARN dos objetos. Erro clássico em prova e na vida real.",
+   "wrong": {
+    "Falta s3:ListBucket": "ListBucket é para listar; baixar um objeto conhecido não precisa dele.",
+    "O Effect deveria ser Permit": "Os valores válidos são Allow e Deny.",
+    "GetObject exige MFA sempre": "Só se uma política exigir via Condition."
+   }
+  },
+  {
+   "id": "pil-q-5",
+   "topic": "IAM a fundo",
+   "difficulty": "medio",
+   "question": "Uma empresa quer delegar a criação de roles para o time de dev sem permitir que eles criem uma role com mais poder do que eles mesmos têm. O que usar?",
+   "options": [
+    "SCP na management account",
+    "Permissions boundary obrigatória nas roles criadas (condição iam:PermissionsBoundary)",
+    "Remover iam:PassRole de todos",
+    "Usar só usuários IAM"
+   ],
+   "answer": 1,
+   "explanation": "Boundary é o mecanismo de delegação segura: o dev cria roles, mas toda role nasce com o teto definido.",
+   "wrong": {
+    "SCP na management account": "SCP não afeta a management account e é ampla demais para esse controle fino.",
+    "Remover iam:PassRole de todos": "Quebraria o uso legítimo de roles em serviços.",
+    "Usar só usuários IAM": "Não resolve a escalada e piora a gestão de credenciais."
+   }
+  },
+  {
+   "id": "pil-q-6",
+   "topic": "IAM a fundo",
+   "difficulty": "facil",
+   "question": "Como uma instância EC2 deve obter credenciais para chamar o DynamoDB?",
+   "options": [
+    "Access key em variável de ambiente",
+    "Arquivo ~/.aws/credentials na AMI",
+    "IAM role via instance profile",
+    "Usuário root"
+   ],
+   "answer": 2,
+   "explanation": "Instance profile entrega credenciais temporárias, rotacionadas automaticamente, pelo IMDS.",
+   "wrong": {
+    "Access key em variável de ambiente": "Credencial fixa que vaza em logs e dumps.",
+    "Arquivo ~/.aws/credentials na AMI": "Pior ainda: a chave vai junto com cada cópia da imagem.",
+    "Usuário root": "Root nunca deve ser usado por aplicação."
+   }
+  },
+  {
+   "id": "pil-q-7",
+   "topic": "IAM a fundo",
+   "difficulty": "dificil",
+   "question": "Um fornecedor de monitoramento vai assumir uma role na sua conta. Qual controle evita que outro cliente do fornecedor use a mesma integração para acessar sua conta?",
+   "options": [
+    "Exigir MFA na trust policy",
+    "Condição sts:ExternalId na trust policy",
+    "Permissions boundary na role",
+    "Bucket policy"
+   ],
+   "answer": 1,
+   "explanation": "ExternalId é o segredo compartilhado que resolve o confused deputy em integrações de terceiros.",
+   "wrong": {
+    "Exigir MFA na trust policy": "O fornecedor assume a role por software, sem MFA humano.",
+    "Permissions boundary na role": "Limita o que a role faz, não quem assume.",
+    "Bucket policy": "Não tem relação com quem assume a role."
+   }
+  },
+  {
+   "id": "pil-q-8",
+   "topic": "IAM a fundo",
+   "difficulty": "medio",
+   "question": "Qual ferramenta mostra quais recursos da sua conta estão compartilhados com contas externas e gera políticas de privilégio mínimo a partir do uso real?",
+   "options": [
+    "AWS Config",
+    "IAM Access Analyzer",
+    "Amazon Inspector",
+    "Trusted Advisor"
+   ],
+   "answer": 1,
+   "explanation": "Access Analyzer: acesso externo, acesso não usado e geração de política a partir do CloudTrail.",
+   "wrong": {
+    "AWS Config": "Config registra configuração e conformidade, não analisa caminhos de acesso.",
+    "Amazon Inspector": "Inspector procura vulnerabilidades de software.",
+    "Trusted Advisor": "Dá recomendações gerais; não gera políticas de privilégio mínimo."
+   }
+  },
+  {
+   "id": "pil-q-9",
+   "topic": "IAM a fundo",
+   "difficulty": "medio",
+   "question": "Você precisa permitir que o time 'sec' acesse só instâncias com a tag time=sec, e o mesmo para outros 20 times, sem 20 políticas. Qual estratégia?",
+   "options": [
+    "Uma política por time",
+    "ABAC: comparar aws:PrincipalTag/time com aws:ResourceTag/time",
+    "SCP por time",
+    "Uma conta AWS por pessoa"
+   ],
+   "answer": 1,
+   "explanation": "ABAC escala por tags: uma política só, a permissão segue a tag.",
+   "wrong": {
+    "Uma política por time": "Funciona, mas é exatamente o que se quer evitar (20 políticas e manutenção).",
+    "SCP por time": "SCP se aplica a contas/OUs, não a times dentro da conta.",
+    "Uma conta AWS por pessoa": "Exagero de custo e gestão para esse problema."
+   }
+  },
+  {
+   "id": "pil-q-10",
+   "topic": "IAM a fundo",
+   "difficulty": "facil",
+   "question": "Qual combinação define uma IAM role?",
+   "options": [
+    "Senha + MFA",
+    "Trust policy + permissions policy",
+    "Access key + secret key",
+    "Grupo + usuário"
+   ],
+   "answer": 1,
+   "explanation": "Trust diz quem assume; permissions diz o que pode fazer. Role não tem senha nem chave fixa.",
+   "wrong": {
+    "Senha + MFA": "Isso é login de usuário.",
+    "Access key + secret key": "Credencial de longo prazo de usuário IAM.",
+    "Grupo + usuário": "Grupos organizam usuários; não são roles."
+   }
+  },
+  {
+   "id": "pil-q-11",
+   "topic": "IAM a fundo",
+   "difficulty": "dificil",
+   "question": "Um atacante tem um usuário com iam:PassRole em * e ec2:RunInstances. Por que isso é escalada de privilégio?",
+   "options": [
+    "Porque pode apagar o CloudTrail",
+    "Porque pode lançar uma instância com uma role mais poderosa e usar as credenciais dela",
+    "Porque PassRole dá acesso ao root",
+    "Não é escalada; PassRole é inofensivo"
+   ],
+   "answer": 1,
+   "explanation": "PassRole sem restrição de Resource deixa entregar qualquer role a um serviço que você controla. Restrinja o Resource às roles necessárias.",
+   "wrong": {
+    "Porque pode apagar o CloudTrail": "Não há relação direta com PassRole.",
+    "Porque PassRole dá acesso ao root": "Root não é uma role e não é passável.",
+    "Não é escalada; PassRole é inofensivo": "É um dos caminhos de escalada mais conhecidos."
+   }
+  },
+  {
+   "id": "pil-q-12",
+   "topic": "IAM a fundo",
+   "difficulty": "medio",
+   "question": "Qual afirmação sobre SCPs está correta?",
+   "options": [
+    "SCP concede permissões às contas",
+    "SCP define o máximo permitido e não afeta a management account",
+    "SCP substitui as identity policies",
+    "SCP se aplica a usuários de fora da Organization"
+   ],
+   "answer": 1,
+   "explanation": "SCP é um filtro (guardrail). Ainda é preciso allow numa política da identidade.",
+   "wrong": {
+    "SCP concede permissões às contas": "SCP nunca concede.",
+    "SCP substitui as identity policies": "As duas atuam juntas; o efetivo é a interseção.",
+    "SCP se aplica a usuários de fora da Organization": "Só afeta principals das contas membro."
+   }
+  },
+  {
+   "id": "pil-q-13",
+   "topic": "VPC a fundo",
+   "difficulty": "medio",
+   "question": "Instâncias em subnets privadas de 3 AZs precisam baixar atualizações da internet com alta disponibilidade. Qual desenho?",
+   "options": [
+    "Um NAT Gateway numa AZ para todas",
+    "Um NAT Gateway em cada AZ, com a rota de cada subnet privada apontando para o NAT da sua AZ",
+    "Internet Gateway direto nas subnets privadas",
+    "Elastic IP em cada instância"
+   ],
+   "answer": 1,
+   "explanation": "NAT Gateway é zonal. Um por AZ evita ponto único de falha e tráfego entre AZs.",
+   "wrong": {
+    "Um NAT Gateway numa AZ para todas": "Se a AZ cair, as outras ficam sem saída (e você paga tráfego entre AZs).",
+    "Internet Gateway direto nas subnets privadas": "Rota para o IGW torna a subnet pública.",
+    "Elastic IP em cada instância": "Expõe as instâncias e tira o sentido de serem privadas."
+   }
+  },
+  {
+   "id": "pil-q-14",
+   "topic": "VPC a fundo",
+   "difficulty": "medio",
+   "question": "Uma aplicação em subnet privada lê e grava muito no S3 e a conta de NAT Gateway está alta. Como reduzir custo mantendo o tráfego privado?",
+   "options": [
+    "Mover as instâncias para subnet pública",
+    "Criar um gateway VPC endpoint para o S3",
+    "Usar VPC peering com o S3",
+    "Trocar por instâncias maiores"
+   ],
+   "answer": 1,
+   "explanation": "Gateway endpoint de S3 é gratuito e tira esse tráfego do NAT.",
+   "wrong": {
+    "Mover as instâncias para subnet pública": "Aumenta a exposição para economizar.",
+    "Usar VPC peering com o S3": "Peering liga VPCs; o S3 não é uma VPC sua.",
+    "Trocar por instâncias maiores": "Não muda o caminho nem o custo do NAT."
+   }
+  },
+  {
+   "id": "pil-q-15",
+   "topic": "VPC a fundo",
+   "difficulty": "dificil",
+   "question": "A NACL de uma subnet permite entrada TCP 443 de 0.0.0.0/0 e saída TCP 443 para 0.0.0.0/0. O site HTTPS nessa subnet não responde. Por quê?",
+   "options": [
+    "NACL não suporta a porta 443",
+    "A resposta ao cliente sai por uma porta efêmera (1024-65535), que não está liberada na saída",
+    "Falta liberar ICMP",
+    "O Security Group também precisa de regra de saída para a resposta"
+   ],
+   "answer": 1,
+   "explanation": "NACL é stateless: a volta da conexão é um fluxo novo, para a porta efêmera do cliente.",
+   "wrong": {
+    "NACL não suporta a porta 443": "Suporta qualquer porta.",
+    "Falta liberar ICMP": "ICMP não é necessário para HTTPS funcionar.",
+    "O Security Group também precisa de regra de saída para a resposta": "SG é stateful; a resposta volta sozinha."
+   }
+  },
+  {
+   "id": "pil-q-16",
+   "topic": "VPC a fundo",
+   "difficulty": "facil",
+   "question": "O que torna uma subnet 'pública'?",
+   "options": [
+    "Ter instâncias com IP público",
+    "Ter na tabela de rotas uma rota 0.0.0.0/0 para um Internet Gateway",
+    "Estar na AZ 'a'",
+    "Ter uma NACL que permite tudo"
+   ],
+   "answer": 1,
+   "explanation": "A definição é a rota para o IGW. IP público na instância é necessário, mas não define a subnet.",
+   "wrong": {
+    "Ter instâncias com IP público": "Sem rota para o IGW, o IP público não alcança a internet.",
+    "Estar na AZ 'a'": "AZ não tem relação com ser pública.",
+    "Ter uma NACL que permite tudo": "NACL filtra; não cria caminho para a internet."
+   }
+  },
+  {
+   "id": "pil-q-17",
+   "topic": "VPC a fundo",
+   "difficulty": "medio",
+   "question": "A empresa tem 40 VPCs em várias contas e dois datacenters, e quer roteamento centralizado entre todos. Qual serviço?",
+   "options": [
+    "VPC peering em malha",
+    "AWS Transit Gateway",
+    "Interface endpoints",
+    "Internet Gateway compartilhado"
+   ],
+   "answer": 1,
+   "explanation": "Transit Gateway é o hub que escala; peering em malha com 40 VPCs vira 780 conexões e não é transitivo.",
+   "wrong": {
+    "VPC peering em malha": "Não escala e não é transitivo.",
+    "Interface endpoints": "Servem para acessar serviços, não para rotear redes inteiras.",
+    "Internet Gateway compartilhado": "IGW é por VPC e serve para internet, não para interligar redes."
+   }
+  },
+  {
+   "id": "pil-q-18",
+   "topic": "VPC a fundo",
+   "difficulty": "medio",
+   "question": "Você quer bloquear um IP malicioso específico para todas as instâncias de uma subnet. O que usar?",
+   "options": [
+    "Security Group com regra de deny",
+    "Network ACL com regra de deny de número baixo",
+    "Route table",
+    "IAM policy"
+   ],
+   "answer": 1,
+   "explanation": "Só a NACL tem deny explícito, e ela vale para a subnet inteira.",
+   "wrong": {
+    "Security Group com regra de deny": "Security Group não tem deny.",
+    "Route table": "Rotas não filtram origem.",
+    "IAM policy": "IAM controla APIs da AWS, não pacotes de rede."
+   }
+  },
+  {
+   "id": "pil-q-19",
+   "topic": "VPC a fundo",
+   "difficulty": "dificil",
+   "question": "Uma subnet /28 foi criada para um cluster de 14 instâncias, e a última falha com 'insufficient free addresses'. Por quê?",
+   "options": [
+    "/28 tem só 8 IPs",
+    "A AWS reserva 5 IPs por subnet; /28 tem 16, sobram 11",
+    "O limite é de 10 instâncias por subnet",
+    "Precisa de IPv6"
+   ],
+   "answer": 1,
+   "explanation": "16 − 5 reservados = 11 utilizáveis.",
+   "wrong": {
+    "/28 tem só 8 IPs": "/28 tem 16 endereços.",
+    "O limite é de 10 instâncias por subnet": "Não existe esse limite; o limite é de IPs.",
+    "Precisa de IPv6": "IPv6 é opcional; o problema é o tamanho do bloco IPv4."
+   }
+  },
+  {
+   "id": "pil-q-20",
+   "topic": "VPC a fundo",
+   "difficulty": "medio",
+   "question": "Duas VPCs com CIDR 10.0.0.0/16 cada precisam se comunicar. O que é verdade?",
+   "options": [
+    "Peering funciona normalmente",
+    "Peering não funciona com CIDRs sobrepostos; é preciso readequar o endereçamento ou usar PrivateLink para serviços específicos",
+    "Basta um Internet Gateway",
+    "Transit Gateway resolve sobreposição automaticamente"
+   ],
+   "answer": 1,
+   "explanation": "Planejar CIDRs sem sobreposição é decisão de dia 1. PrivateLink expõe serviços sem rotear as redes.",
+   "wrong": {
+    "Peering funciona normalmente": "Peering exige CIDRs não sobrepostos.",
+    "Basta um Internet Gateway": "Expor à internet não é interligar redes privadas.",
+    "Transit Gateway resolve sobreposição automaticamente": "TGW também precisa de rotas sem conflito."
+   }
+  },
+  {
+   "id": "pil-q-21",
+   "topic": "VPC a fundo",
+   "difficulty": "medio",
+   "question": "Qual recurso registra conexões aceitas e rejeitadas na VPC para investigação?",
+   "options": [
+    "CloudTrail",
+    "VPC Flow Logs",
+    "AWS Config",
+    "Route 53 Resolver"
+   ],
+   "answer": 1,
+   "explanation": "Flow Logs = metadados de tráfego de rede. CloudTrail = chamadas de API.",
+   "wrong": {
+    "CloudTrail": "Registra chamadas de API, não pacotes.",
+    "AWS Config": "Registra mudanças de configuração.",
+    "Route 53 Resolver": "É o DNS da VPC (os query logs são outra coisa)."
+   }
+  },
+  {
+   "id": "pil-q-22",
+   "topic": "VPC a fundo",
+   "difficulty": "dificil",
+   "question": "A camada de aplicação escala de 2 a 20 instâncias. Como liberar o banco só para ela, sem manter lista de IPs?",
+   "options": [
+    "NACL com os IPs das instâncias",
+    "Regra no SG do banco permitindo a porta do banco a partir do SG da aplicação",
+    "Liberar a subnet inteira de aplicação por CIDR na NACL",
+    "IAM policy no RDS"
+   ],
+   "answer": 1,
+   "explanation": "Referenciar SG acompanha o Auto Scaling sem mudar regras.",
+   "wrong": {
+    "NACL com os IPs das instâncias": "IPs mudam a cada escala; vira manutenção constante.",
+    "Liberar a subnet inteira de aplicação por CIDR na NACL": "Funciona, mas é mais amplo e a NACL não substitui o SG.",
+    "IAM policy no RDS": "IAM controla a API do RDS (e a autenticação IAM), não a conexão de rede."
+   }
+  },
+  {
+   "id": "pil-q-23",
+   "topic": "VPC a fundo",
+   "difficulty": "medio",
+   "question": "A matriz precisa de conexão com a AWS com banda dedicada e latência estável. Qual opção?",
+   "options": [
+    "Site-to-Site VPN",
+    "AWS Direct Connect",
+    "VPC peering",
+    "Internet Gateway"
+   ],
+   "answer": 1,
+   "explanation": "Direct Connect é link físico dedicado. VPN passa pela internet (latência variável).",
+   "wrong": {
+    "Site-to-Site VPN": "Rápida de montar, mas pela internet, com latência variável.",
+    "VPC peering": "Liga VPCs entre si, não o datacenter.",
+    "Internet Gateway": "É internet pública."
+   }
+  },
+  {
+   "id": "pil-q-24",
+   "topic": "EC2 a fundo",
+   "difficulty": "medio",
+   "question": "Um processamento de vídeo em lote pode ser interrompido e retomado. O objetivo é o menor custo. Qual opção?",
+   "options": [
+    "On-Demand",
+    "Spot Instances",
+    "Dedicated Hosts",
+    "Reserved Instances de 3 anos"
+   ],
+   "answer": 1,
+   "explanation": "Carga tolerante a interrupção = Spot.",
+   "wrong": {
+    "On-Demand": "Funciona, mas custa bem mais.",
+    "Dedicated Hosts": "É a opção mais cara, para licenciamento/compliance.",
+    "Reserved Instances de 3 anos": "Compromisso longo para algo que roda esporadicamente."
+   }
+  },
+  {
+   "id": "pil-q-25",
+   "topic": "EC2 a fundo",
+   "difficulty": "medio",
+   "question": "Um banco de dados numa EC2 precisa de 40.000 IOPS sustentados. Qual volume EBS?",
+   "options": [
+    "gp3 com o padrão",
+    "st1",
+    "io2 Block Express com IOPS provisionados",
+    "sc1"
+   ],
+   "answer": 2,
+   "explanation": "IOPS altos e garantidos = io2 (Block Express).",
+   "wrong": {
+    "gp3 com o padrão": "O padrão do gp3 é 3.000 IOPS (dá para subir, mas com teto menor que o io2).",
+    "st1": "HDD para throughput sequencial; IOPS baixos.",
+    "sc1": "HDD frio, o mais lento."
+   }
+  },
+  {
+   "id": "pil-q-26",
+   "topic": "EC2 a fundo",
+   "difficulty": "dificil",
+   "question": "Um volume EBS de produção foi criado sem criptografia. A auditoria exige criptografar. Como?",
+   "options": [
+    "Ativar a criptografia no volume pelo console",
+    "Snapshot → copiar o snapshot com criptografia KMS → criar volume a partir dele → trocar o volume",
+    "Mover para instance store",
+    "Criptografia não é possível em EBS"
+   ],
+   "answer": 1,
+   "explanation": "Não existe criptografia in-place em EBS. Depois, ative 'EBS encryption by default'.",
+   "wrong": {
+    "Ativar a criptografia no volume pelo console": "Essa opção não existe para volume já criado.",
+    "Mover para instance store": "Perderia persistência e não resolve.",
+    "Criptografia não é possível em EBS": "É possível com KMS."
+   }
+  },
+  {
+   "id": "pil-q-27",
+   "topic": "EC2 a fundo",
+   "difficulty": "dificil",
+   "question": "Uma aplicação com falha de SSRF permitiu ler credenciais da role da instância. Qual mudança bloqueia esse vetor?",
+   "options": [
+    "Trocar o tipo de instância",
+    "Exigir IMDSv2 (HttpTokens=required) com hop limit 1",
+    "Usar Elastic IP",
+    "Mover para outra AZ"
+   ],
+   "answer": 1,
+   "explanation": "IMDSv2 exige um PUT para obter token; SSRF simples (GET) não consegue.",
+   "wrong": {
+    "Trocar o tipo de instância": "Não muda o acesso ao metadata.",
+    "Usar Elastic IP": "IP público não tem relação com o IMDS.",
+    "Mover para outra AZ": "O IMDS existe em qualquer AZ."
+   }
+  },
+  {
+   "id": "pil-q-28",
+   "topic": "EC2 a fundo",
+   "difficulty": "medio",
+   "question": "Como dar acesso de shell às instâncias privadas sem abrir a porta 22 nem manter bastion?",
+   "options": [
+    "Liberar 22 só para o IP do escritório",
+    "AWS Systems Manager Session Manager",
+    "EC2 Instance Connect com porta 22 aberta para 0.0.0.0/0",
+    "VPN para cada administrador"
+   ],
+   "answer": 1,
+   "explanation": "Session Manager: sem porta de entrada, sem chave SSH, com auditoria.",
+   "wrong": {
+    "Liberar 22 só para o IP do escritório": "Ainda é porta aberta e chave SSH para gerenciar.",
+    "EC2 Instance Connect com porta 22 aberta para 0.0.0.0/0": "Abre a porta para o mundo.",
+    "VPN para cada administrador": "Funciona, mas é mais complexo e ainda exige SSH."
+   }
+  },
+  {
+   "id": "pil-q-29",
+   "topic": "EC2 a fundo",
+   "difficulty": "medio",
+   "question": "Dados temporários de cache que precisam do menor tempo de acesso possível e podem ser perdidos. Onde guardar?",
+   "options": [
+    "EBS gp3",
+    "Instance store",
+    "S3 Standard",
+    "EFS"
+   ],
+   "answer": 1,
+   "explanation": "Instance store: disco físico local, altíssimo desempenho, efêmero.",
+   "wrong": {
+    "EBS gp3": "É de rede (um pouco mais lento) e persistente sem necessidade.",
+    "S3 Standard": "Armazenamento de objeto, latência bem maior.",
+    "EFS": "Arquivo em rede, compartilhado; não é o mais rápido."
+   }
+  },
+  {
+   "id": "pil-q-30",
+   "topic": "EC2 a fundo",
+   "difficulty": "medio",
+   "question": "O ASG substitui instâncias que pararam, mas não as que ficaram 'travadas' devolvendo erro 500. O que ajustar?",
+   "options": [
+    "Aumentar o tamanho máximo",
+    "Usar o health check do ELB no Auto Scaling Group",
+    "Trocar para Spot",
+    "Desligar o health check"
+   ],
+   "answer": 1,
+   "explanation": "Health check do EC2 só vê o status da VM. O do ELB vê se a aplicação responde.",
+   "wrong": {
+    "Aumentar o tamanho máximo": "Mais instâncias doentes não resolvem.",
+    "Trocar para Spot": "Muda o preço, não a detecção.",
+    "Desligar o health check": "Pioraria."
+   }
+  },
+  {
+   "id": "pil-q-31",
+   "topic": "EC2 a fundo",
+   "difficulty": "medio",
+   "question": "Uma aplicação HTTP precisa rotear /api para um grupo de instâncias e /img para outro. Qual load balancer?",
+   "options": [
+    "Network Load Balancer",
+    "Application Load Balancer",
+    "Gateway Load Balancer",
+    "Classic Load Balancer"
+   ],
+   "answer": 1,
+   "explanation": "Roteamento por caminho/host é camada 7 = ALB.",
+   "wrong": {
+    "Network Load Balancer": "Camada 4, não olha o caminho da URL.",
+    "Gateway Load Balancer": "Para appliances de rede (firewalls).",
+    "Classic Load Balancer": "Geração antiga, sem as regras do ALB."
+   }
+  },
+  {
+   "id": "pil-q-32",
+   "topic": "EC2 a fundo",
+   "difficulty": "medio",
+   "question": "Um volume EBS precisa ser usado numa instância em outra AZ. Como?",
+   "options": [
+    "Desanexar e anexar direto",
+    "Criar snapshot e restaurar um volume na outra AZ",
+    "Mudar a AZ do volume nas propriedades",
+    "Usar peering"
+   ],
+   "answer": 1,
+   "explanation": "EBS é zonal; snapshot é regional.",
+   "wrong": {
+    "Desanexar e anexar direto": "Volume só anexa a instâncias da mesma AZ.",
+    "Mudar a AZ do volume nas propriedades": "Não existe essa opção.",
+    "Usar peering": "Peering é rede entre VPCs, não move discos."
+   }
+  },
+  {
+   "id": "pil-q-33",
+   "topic": "EC2 a fundo",
+   "difficulty": "medio",
+   "question": "Um software licenciado por socket físico precisa rodar na AWS. Qual opção?",
+   "options": [
+    "Dedicated Instances",
+    "Dedicated Hosts",
+    "Spot",
+    "Lambda"
+   ],
+   "answer": 1,
+   "explanation": "Dedicated Host dá visibilidade de sockets/núcleos para BYOL.",
+   "wrong": {
+    "Dedicated Instances": "Hardware dedicado, mas sem visibilidade/controle de sockets.",
+    "Spot": "Não resolve licenciamento.",
+    "Lambda": "Não há servidor para licenciar."
+   }
+  },
+  {
+   "id": "pil-q-34",
+   "topic": "EC2 a fundo",
+   "difficulty": "facil",
+   "question": "Onde ficam os snapshots de EBS?",
+   "options": [
+    "Na mesma AZ do volume",
+    "No Amazon S3 (gerenciado pela AWS), em nível regional",
+    "No instance store",
+    "No Glacier, obrigatoriamente"
+   ],
+   "answer": 1,
+   "explanation": "Snapshots são regionais e incrementais (dá para arquivar no tier Archive se quiser).",
+   "wrong": {
+    "Na mesma AZ do volume": "Por isso dá para restaurar em outra AZ: ele é regional.",
+    "No instance store": "Instance store é efêmero.",
+    "No Glacier, obrigatoriamente": "Arquivar é opcional (EBS Snapshots Archive)."
+   }
+  },
+  {
+   "id": "pil-q-35",
+   "topic": "EC2 a fundo",
+   "difficulty": "dificil",
+   "question": "Um ASG precisa manter 4 instâncias sempre, distribuídas por 2 AZs, e escalar até 12 quando a CPU média passar de 60%. Qual política de escala é a mais simples?",
+   "options": [
+    "Scheduled scaling",
+    "Target tracking com CPU média em 60%",
+    "Step scaling manual a cada 5 minutos",
+    "Predictive scaling sem métrica"
+   ],
+   "answer": 1,
+   "explanation": "Target tracking mantém a métrica no alvo, criando os alarmes sozinho.",
+   "wrong": {
+    "Scheduled scaling": "Serve para picos com hora marcada.",
+    "Step scaling manual a cada 5 minutos": "Mais trabalho, sem ganho aqui.",
+    "Predictive scaling sem métrica": "Predictive usa histórico de métrica e complementa, não substitui."
+   }
+  },
+  {
+   "id": "pil-q-36",
+   "topic": "S3 a fundo",
+   "difficulty": "medio",
+   "question": "Logs precisam ficar 7 anos por compliance e são consultados quase nunca; quando consultados, 24 horas de espera são aceitáveis. Menor custo?",
+   "options": [
+    "S3 Standard-IA",
+    "S3 Glacier Deep Archive",
+    "S3 Glacier Instant Retrieval",
+    "EBS sc1"
+   ],
+   "answer": 1,
+   "explanation": "Deep Archive é o mais barato e a recuperação em até 12 h cabe nas 24 h.",
+   "wrong": {
+    "S3 Standard-IA": "Bem mais caro para guardar 7 anos.",
+    "S3 Glacier Instant Retrieval": "Paga pela recuperação em ms que não é necessária.",
+    "EBS sc1": "Disco de bloco, caro e zonal para arquivo."
+   }
+  },
+  {
+   "id": "pil-q-37",
+   "topic": "S3 a fundo",
+   "difficulty": "dificil",
+   "question": "Backups no S3 precisam ser imutáveis por 1 ano, sem que nem o root da conta consiga apagar. O que configurar?",
+   "options": [
+    "Versionamento apenas",
+    "Object Lock em modo compliance com retenção de 1 ano",
+    "Object Lock em modo governance",
+    "MFA Delete"
+   ],
+   "answer": 1,
+   "explanation": "Compliance mode é o único que nem root contorna.",
+   "wrong": {
+    "Versionamento apenas": "Versões podem ser apagadas por quem tem permissão.",
+    "Object Lock em modo governance": "Usuários com s3:BypassGovernanceRetention conseguem remover.",
+    "MFA Delete": "Exige MFA para apagar, mas o root com MFA ainda apaga."
+   }
+  },
+  {
+   "id": "pil-q-38",
+   "topic": "S3 a fundo",
+   "difficulty": "medio",
+   "question": "Um cliente externo precisa baixar um único arquivo privado durante 1 hora, sem conta AWS. O que usar?",
+   "options": [
+    "Tornar o objeto público",
+    "Presigned URL com expiração de 1 hora",
+    "Criar um usuário IAM para o cliente",
+    "Replicar para um bucket público"
+   ],
+   "answer": 1,
+   "explanation": "Presigned URL é acesso temporário e específico.",
+   "wrong": {
+    "Tornar o objeto público": "Expõe para qualquer um e sem prazo.",
+    "Criar um usuário IAM para o cliente": "Credencial permanente para um acesso pontual.",
+    "Replicar para um bucket público": "Expõe e duplica."
+   }
+  },
+  {
+   "id": "pil-q-39",
+   "topic": "S3 a fundo",
+   "difficulty": "medio",
+   "question": "Um site estático no S3 precisa de HTTPS com domínio próprio, e o bucket deve continuar privado. Qual desenho?",
+   "options": [
+    "Website endpoint do S3 com certificado",
+    "CloudFront com OAC na frente do bucket privado e certificado do ACM",
+    "Bucket público com política de IP",
+    "ALB na frente do S3"
+   ],
+   "answer": 1,
+   "explanation": "Website endpoint só tem HTTP. CloudFront + OAC + ACM é o padrão.",
+   "wrong": {
+    "Website endpoint do S3 com certificado": "O website endpoint não aceita certificado/HTTPS.",
+    "Bucket público com política de IP": "Não é privado e não resolve HTTPS.",
+    "ALB na frente do S3": "ALB não tem o S3 como alvo direto para isso."
+   }
+  },
+  {
+   "id": "pil-q-40",
+   "topic": "S3 a fundo",
+   "difficulty": "dificil",
+   "question": "A replicação CRR foi configurada hoje, mas os 2 milhões de objetos antigos não apareceram no destino. Por quê, e como resolver?",
+   "options": [
+    "CRR replica tudo depois de 24 h",
+    "Replicação só vale para objetos novos; use S3 Batch Replication para os existentes",
+    "Faltou ativar o Transfer Acceleration",
+    "CRR não funciona com versionamento"
+   ],
+   "answer": 1,
+   "explanation": "Replicação é prospectiva; Batch Replication cobre o passado.",
+   "wrong": {
+    "CRR replica tudo depois de 24 h": "Não há replicação retroativa automática.",
+    "Faltou ativar o Transfer Acceleration": "Acceleration é para uploads, não replicação.",
+    "CRR não funciona com versionamento": "Ao contrário: versionamento é obrigatório."
+   }
+  },
+  {
+   "id": "pil-q-41",
+   "topic": "S3 a fundo",
+   "difficulty": "medio",
+   "question": "O auditor exige saber cada vez que uma chave de criptografia foi usada para ler objetos do bucket. Qual criptografia?",
+   "options": [
+    "SSE-S3",
+    "SSE-KMS",
+    "Sem criptografia",
+    "SSE-C"
+   ],
+   "answer": 1,
+   "explanation": "Com SSE-KMS cada uso da chave aparece no CloudTrail, e a key policy controla quem decifra.",
+   "wrong": {
+    "SSE-S3": "A chave é gerenciada pela AWS; não há trilha de uso por chave.",
+    "Sem criptografia": "Não atende o requisito.",
+    "SSE-C": "A chave é do cliente e enviada a cada requisição; a AWS não a registra nem guarda."
+   }
+  },
+  {
+   "id": "pil-q-42",
+   "topic": "S3 a fundo",
+   "difficulty": "medio",
+   "question": "Uploads de arquivos de 20 GB falham por instabilidade de rede. O que usar?",
+   "options": [
+    "PutObject simples",
+    "Multipart upload",
+    "Glacier",
+    "Aumentar o timeout do navegador"
+   ],
+   "answer": 1,
+   "explanation": "Multipart divide em partes, envia em paralelo e reenvia só a parte que falhou (obrigatório acima de 5 GB).",
+   "wrong": {
+    "PutObject simples": "Limitado a 5 GB por operação.",
+    "Glacier": "É classe de armazenamento, não método de upload.",
+    "Aumentar o timeout do navegador": "Não resolve reenvio parcial nem o limite."
+   }
+  },
+  {
+   "id": "pil-q-43",
+   "topic": "S3 a fundo",
+   "difficulty": "medio",
+   "question": "Um usuário apagou um arquivo importante de um bucket com versionamento ativado. Como recuperar?",
+   "options": [
+    "Não é possível",
+    "Remover o delete marker (ou restaurar a versão anterior)",
+    "Abrir chamado na AWS",
+    "Restaurar o snapshot do EBS"
+   ],
+   "answer": 1,
+   "explanation": "Com versionamento, apagar só adiciona um delete marker.",
+   "wrong": {
+    "Não é possível": "Com versionamento é possível.",
+    "Abrir chamado na AWS": "Desnecessário; é self-service.",
+    "Restaurar o snapshot do EBS": "S3 não usa EBS."
+   }
+  },
+  {
+   "id": "pil-q-44",
+   "topic": "S3 a fundo",
+   "difficulty": "medio",
+   "question": "Objetos são muito acessados nos primeiros 30 dias e quase nunca depois, mas o padrão varia por cliente e é imprevisível. Qual classe reduz custo sem regras manuais?",
+   "options": [
+    "Standard para sempre",
+    "Intelligent-Tiering",
+    "One Zone-IA",
+    "Deep Archive direto"
+   ],
+   "answer": 1,
+   "explanation": "Intelligent-Tiering move entre camadas conforme o acesso real.",
+   "wrong": {
+    "Standard para sempre": "Paga caro pelos dados frios.",
+    "One Zone-IA": "Menos resiliência e taxa de recuperação.",
+    "Deep Archive direto": "Inacessível por horas logo nos dias de uso intenso."
+   }
+  },
+  {
+   "id": "pil-q-45",
+   "topic": "S3 a fundo",
+   "difficulty": "dificil",
+   "question": "Instâncias numa VPC devem enviar dados apenas para os buckets da empresa, nunca para buckets de terceiros. Qual controle?",
+   "options": [
+    "Security Group bloqueando o S3",
+    "VPC endpoint (gateway) com endpoint policy limitando aos buckets da empresa",
+    "NACL negando 443",
+    "Desativar o S3 na conta"
+   ],
+   "answer": 1,
+   "explanation": "Endpoint policy restringe o que passa pelo endpoint, contra exfiltração.",
+   "wrong": {
+    "Security Group bloqueando o S3": "SG não diferencia buckets.",
+    "NACL negando 443": "Bloquearia tudo, inclusive os buckets da empresa.",
+    "Desativar o S3 na conta": "Não é possível nem desejável."
+   }
+  },
+  {
+   "id": "pil-q-46",
+   "topic": "S3 a fundo",
+   "difficulty": "facil",
+   "question": "Qual é a criptografia aplicada por padrão a objetos novos no S3?",
+   "options": [
+    "Nenhuma",
+    "SSE-S3",
+    "SSE-C",
+    "Client-side"
+   ],
+   "answer": 1,
+   "explanation": "Desde 2023 todo objeto novo é criptografado com SSE-S3 por padrão.",
+   "wrong": {
+    "Nenhuma": "Não é mais o caso.",
+    "SSE-C": "Exige que o cliente envie a chave.",
+    "Client-side": "Feita pela aplicação, não pelo S3."
+   }
+  },
+  {
+   "id": "pil-q-47",
+   "topic": "S3 a fundo",
+   "difficulty": "medio",
+   "question": "Quando um arquivo for enviado ao bucket, uma função deve gerar a miniatura automaticamente. Como?",
+   "options": [
+    "Cron numa EC2 listando o bucket",
+    "S3 Event Notification acionando uma Lambda",
+    "Replicação para outro bucket",
+    "Lifecycle rule"
+   ],
+   "answer": 1,
+   "explanation": "Arquitetura orientada a eventos, sem servidor ocioso.",
+   "wrong": {
+    "Cron numa EC2 listando o bucket": "Funciona mal e custa servidor ligado.",
+    "Replicação para outro bucket": "Copia, não processa.",
+    "Lifecycle rule": "Muda classe/expira, não processa."
+   }
+  },
+  {
+   "id": "pil-q-48",
+   "topic": "Serverless (Lambda) a fundo",
+   "difficulty": "medio",
+   "question": "Um processamento leva cerca de 40 minutos por arquivo. Qual opção NÃO serve?",
+   "options": [
+    "AWS Fargate",
+    "AWS Batch",
+    "AWS Lambda",
+    "EC2 com Auto Scaling"
+   ],
+   "answer": 2,
+   "explanation": "Lambda tem limite de 15 minutos por execução.",
+   "wrong": {
+    "AWS Fargate": "Contêiner sem servidor, sem limite de 15 minutos.",
+    "AWS Batch": "Feito para jobs longos em lote.",
+    "EC2 com Auto Scaling": "Servidores comuns, sem limite de duração."
+   }
+  },
+  {
+   "id": "pil-q-49",
+   "topic": "Serverless (Lambda) a fundo",
+   "difficulty": "medio",
+   "question": "Um site recebe picos que derrubam o sistema de pagamento legado, que só processa 50 pedidos por segundo. Como proteger sem perder pedidos?",
+   "options": [
+    "Aumentar a memória da Lambda",
+    "Colocar uma fila SQS entre o recebimento e o processamento, com consumidor limitado",
+    "Usar SNS direto para o legado",
+    "Reduzir o timeout do API Gateway"
+   ],
+   "answer": 1,
+   "explanation": "A fila absorve o pico e o consumidor processa no ritmo que o legado aguenta.",
+   "wrong": {
+    "Aumentar a memória da Lambda": "Processa mais rápido e piora a sobrecarga do legado.",
+    "Usar SNS direto para o legado": "SNS empurra tudo na hora; não segura o pico.",
+    "Reduzir o timeout do API Gateway": "Só faz mais pedidos falharem."
+   }
+  },
+  {
+   "id": "pil-q-50",
+   "topic": "Serverless (Lambda) a fundo",
+   "difficulty": "dificil",
+   "question": "Mensagens de uma fila SQS estão sendo processadas duas vezes pela Lambda. A função leva até 2 minutos. O visibility timeout está em 30 segundos. O que fazer?",
+   "options": [
+    "Trocar para SNS",
+    "Aumentar o visibility timeout para bem mais que o tempo da função (ex.: 6x) e tornar o processamento idempotente",
+    "Diminuir a memória",
+    "Desligar a DLQ"
+   ],
+   "answer": 1,
+   "explanation": "Se a mensagem volta a ficar visível antes do fim, outra execução pega de novo.",
+   "wrong": {
+    "Trocar para SNS": "SNS não tem fila nem reprocessamento controlado.",
+    "Diminuir a memória": "Deixaria a função mais lenta, piorando.",
+    "Desligar a DLQ": "Não tem relação com a duplicidade."
+   }
+  },
+  {
+   "id": "pil-q-51",
+   "topic": "Serverless (Lambda) a fundo",
+   "difficulty": "medio",
+   "question": "Pedidos de cada cliente precisam ser processados exatamente na ordem e sem duplicatas. Qual fila?",
+   "options": [
+    "SQS Standard",
+    "SQS FIFO com message group por cliente",
+    "SNS Standard",
+    "Kinesis sem partição"
+   ],
+   "answer": 1,
+   "explanation": "FIFO garante ordem por message group e deduplicação.",
+   "wrong": {
+    "SQS Standard": "Ordem aproximada e entrega ao menos uma vez.",
+    "SNS Standard": "É publicação, não fila ordenada.",
+    "Kinesis sem partição": "Kinesis ordena por shard/partition key; sem chave não há ordem por cliente."
+   }
+  },
+  {
+   "id": "pil-q-52",
+   "topic": "Serverless (Lambda) a fundo",
+   "difficulty": "medio",
+   "question": "Uma Lambda precisa ler um segredo do banco de dados com segurança. Onde guardar?",
+   "options": [
+    "No código",
+    "Em variável de ambiente em texto claro",
+    "No AWS Secrets Manager, lido com a execution role",
+    "No nome da função"
+   ],
+   "answer": 2,
+   "explanation": "Secrets Manager guarda, criptografa e rotaciona; a role dá acesso só àquele segredo.",
+   "wrong": {
+    "No código": "Vai para o repositório e para quem baixar o pacote.",
+    "Em variável de ambiente em texto claro": "Visível para quem lê a configuração da função.",
+    "No nome da função": "Sem comentários."
+   }
+  },
+  {
+   "id": "pil-q-53",
+   "topic": "Serverless (Lambda) a fundo",
+   "difficulty": "medio",
+   "question": "Uma Lambda de API tem cold start que viola o SLA de latência no horário comercial. O que resolve?",
+   "options": [
+    "Reserved concurrency",
+    "Provisioned concurrency (agendada para o horário comercial)",
+    "Aumentar o timeout",
+    "Usar invocação assíncrona"
+   ],
+   "answer": 1,
+   "explanation": "Provisioned concurrency mantém execuções pré-inicializadas.",
+   "wrong": {
+    "Reserved concurrency": "Reserva capacidade, mas não pré-aquece.",
+    "Aumentar o timeout": "Não reduz latência.",
+    "Usar invocação assíncrona": "Quem chama uma API precisa da resposta (síncrono)."
+   }
+  },
+  {
+   "id": "pil-q-54",
+   "topic": "Serverless (Lambda) a fundo",
+   "difficulty": "medio",
+   "question": "Um evento de 'pedido criado' precisa ser entregue a três sistemas diferentes, cada um no seu ritmo. Qual padrão?",
+   "options": [
+    "Uma fila SQS compartilhada",
+    "SNS com três filas SQS assinantes (fan-out)",
+    "Três chamadas HTTP em sequência",
+    "Uma tabela DynamoDB"
+   ],
+   "answer": 1,
+   "explanation": "Fan-out: cada sistema tem sua fila e não interfere nos outros.",
+   "wrong": {
+    "Uma fila SQS compartilhada": "Cada mensagem seria consumida por só um dos sistemas.",
+    "Três chamadas HTTP em sequência": "Acopla e falha em cascata.",
+    "Uma tabela DynamoDB": "Armazena, não distribui eventos sozinha."
+   }
+  },
+  {
+   "id": "pil-q-55",
+   "topic": "Serverless (Lambda) a fundo",
+   "difficulty": "dificil",
+   "question": "Uma Lambda dentro de subnets privadas da VPC precisa acessar o RDS e também uma API pública na internet. Ela acessa o RDS, mas a chamada à internet dá timeout. Causa?",
+   "options": [
+    "Falta IP público na Lambda",
+    "Subnets privadas sem rota para NAT Gateway",
+    "A Lambda não pode chamar a internet",
+    "Falta resource-based policy"
+   ],
+   "answer": 1,
+   "explanation": "Lambda na VPC usa ENIs privadas; para sair à internet precisa de NAT (ou endpoints para serviços AWS).",
+   "wrong": {
+    "Falta IP público na Lambda": "Lambda na VPC não recebe IP público, mesmo em subnet pública.",
+    "A Lambda não pode chamar a internet": "Pode, desde que tenha caminho (NAT).",
+    "Falta resource-based policy": "Essa política controla quem invoca a função, não a saída de rede."
+   }
+  },
+  {
+   "id": "pil-q-56",
+   "topic": "Serverless (Lambda) a fundo",
+   "difficulty": "medio",
+   "question": "Um fluxo de aprovação tem 5 etapas, espera dias por uma decisão humana e precisa de retry e compensação. Qual serviço orquestra?",
+   "options": [
+    "Uma Lambda com sleep",
+    "AWS Step Functions (Standard)",
+    "SQS FIFO",
+    "CloudWatch Alarms"
+   ],
+   "answer": 1,
+   "explanation": "Step Functions Standard suporta execuções de até 1 ano, com estado e callbacks.",
+   "wrong": {
+    "Uma Lambda com sleep": "Lambda para em 15 minutos e cobra o tempo dormindo.",
+    "SQS FIFO": "Fila não guarda o estado do fluxo nem decide caminhos.",
+    "CloudWatch Alarms": "Monitora métricas, não orquestra."
+   }
+  },
+  {
+   "id": "pil-q-57",
+   "topic": "Serverless (Lambda) a fundo",
+   "difficulty": "facil",
+   "question": "O que define o que uma Lambda pode acessar (ex.: ler uma tabela DynamoDB)?",
+   "options": [
+    "A resource-based policy da função",
+    "A execution role",
+    "O API Gateway",
+    "O Security Group"
+   ],
+   "answer": 1,
+   "explanation": "A execution role é assumida pela função a cada execução.",
+   "wrong": {
+    "A resource-based policy da função": "Define quem pode invocar a função.",
+    "O API Gateway": "Só encaminha a requisição.",
+    "O Security Group": "Controla rede (quando na VPC), não APIs da AWS."
+   }
+  },
+  {
+   "id": "pil-q-58",
+   "topic": "Serverless (Lambda) a fundo",
+   "difficulty": "medio",
+   "question": "Uma tarefa deve rodar todo dia às 2h da manhã. Qual a forma serverless mais simples?",
+   "options": [
+    "EC2 com cron",
+    "EventBridge Scheduler (ou regra agendada) invocando a Lambda",
+    "SQS com delay de 24 horas",
+    "Step Functions com wait infinito"
+   ],
+   "answer": 1,
+   "explanation": "Agendamento gerenciado, sem servidor ligado.",
+   "wrong": {
+    "EC2 com cron": "Paga servidor ligado o dia todo.",
+    "SQS com delay de 24 horas": "O delay máximo do SQS é de 15 minutos.",
+    "Step Functions com wait infinito": "Complicado e desnecessário."
+   }
+  },
+  {
+   "id": "pil-q-59",
+   "topic": "Serverless (Lambda) a fundo",
+   "difficulty": "dificil",
+   "question": "Um atacante descobriu uma Lambda exposta e está chamando milhões de vezes para gerar custo. Quais controles limitam o estrago?",
+   "options": [
+    "Aumentar o timeout",
+    "Reserved concurrency como teto, throttling/WAF no API Gateway e alerta de Budgets",
+    "Desativar os logs",
+    "Trocar o runtime"
+   ],
+   "answer": 1,
+   "explanation": "Denial of wallet: limite a concorrência, controle a entrada e seja avisado do gasto.",
+   "wrong": {
+    "Aumentar o timeout": "Aumentaria o custo por chamada.",
+    "Desativar os logs": "Tira a visibilidade e não limita nada.",
+    "Trocar o runtime": "Não muda o volume de chamadas."
+   }
+  },
+  {
+   "id": "pil-q-60",
+   "topic": "Juntando os 5: arquitetura e troubleshooting",
+   "difficulty": "medio",
+   "question": "Uma EC2 em subnet privada recebe 'AccessDenied' ao ler um objeto do S3 criptografado com SSE-KMS. A role tem s3:GetObject no bucket. O que falta?",
+   "options": [
+    "Rota para o NAT",
+    "Permissão kms:Decrypt na chave (e a key policy permitindo a role)",
+    "IP público na instância",
+    "Abrir a porta 443 no SG"
+   ],
+   "answer": 1,
+   "explanation": "Com SSE-KMS, ler exige também decifrar com a chave. AccessDenied aponta para identidade, não rede.",
+   "wrong": {
+    "Rota para o NAT": "Problema de rede daria timeout, não AccessDenied.",
+    "IP público na instância": "Não tem relação com a permissão.",
+    "Abrir a porta 443 no SG": "Seria problema de rede (timeout)."
+   }
+  },
+  {
+   "id": "pil-q-61",
+   "topic": "Juntando os 5: arquitetura e troubleshooting",
+   "difficulty": "medio",
+   "question": "Qual combinação entrega 'menor esforço operacional' para uma API que recebe uploads e processa imagens?",
+   "options": [
+    "EC2 com cron e scripts",
+    "API Gateway + Lambda + S3 + evento do S3 para outra Lambda",
+    "Cluster Kubernetes autogerenciado",
+    "EC2 Dedicated Hosts"
+   ],
+   "answer": 1,
+   "explanation": "Tudo gerenciado/serverless, sem servidores para manter.",
+   "wrong": {
+    "EC2 com cron e scripts": "Você mantém SO, patches e escala.",
+    "Cluster Kubernetes autogerenciado": "Máximo de esforço operacional.",
+    "EC2 Dedicated Hosts": "Ainda mais gestão e custo."
+   }
+  },
+  {
+   "id": "pil-q-62",
+   "topic": "Juntando os 5: arquitetura e troubleshooting",
+   "difficulty": "dificil",
+   "question": "Um aplicativo em EC2 privado chama a API do Secrets Manager e recebe timeout. Não há NAT por política de segurança. O que resolve?",
+   "options": [
+    "Dar AdministratorAccess à role",
+    "Criar um interface VPC endpoint para o Secrets Manager",
+    "Criar um gateway endpoint para o Secrets Manager",
+    "Mover a instância para subnet pública"
+   ],
+   "answer": 1,
+   "explanation": "Interface endpoint (PrivateLink) dá acesso privado à API sem internet. Gateway endpoint só existe para S3 e DynamoDB.",
+   "wrong": {
+    "Dar AdministratorAccess à role": "Timeout é rede; permissão não muda nada (e é excessiva).",
+    "Criar um gateway endpoint para o Secrets Manager": "Gateway endpoint só existe para S3 e DynamoDB.",
+    "Mover a instância para subnet pública": "Viola a política de segurança e expõe a instância."
+   }
+  },
+  {
+   "id": "pil-q-63",
+   "topic": "Juntando os 5: arquitetura e troubleshooting",
+   "difficulty": "medio",
+   "question": "Um ALB retorna 502/503 e as instâncias aparecem como unhealthy no target group. Onde começar?",
+   "options": [
+    "IAM policies",
+    "Health check do target group (caminho, porta) e o SG das instâncias liberando o tráfego do ALB",
+    "Bucket policy",
+    "SCP"
+   ],
+   "answer": 1,
+   "explanation": "Unhealthy costuma ser health check apontando errado ou SG bloqueando o ALB.",
+   "wrong": {
+    "IAM policies": "O tráfego ALB → instância não passa por IAM.",
+    "Bucket policy": "Não há S3 nesse caminho.",
+    "SCP": "SCP afeta APIs da AWS, não o tráfego HTTP."
+   }
+  }
+ ]
+}

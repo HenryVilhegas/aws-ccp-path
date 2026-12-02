@@ -1,0 +1,827 @@
+{
+ "level": "pil",
+ "sections": [
+  {
+   "title": "IAM a fundo",
+   "blocks": [
+    {
+     "scene": {
+      "story": "Um desenvolvedor reclama: 'tenho AdministratorAccess e mesmo assim recebo AccessDenied ao apagar um bucket na conta de produção'.",
+      "ask": "Onde você procuraria o bloqueio?",
+      "answer": "Em algo que <b>restringe acima</b> da política dele: uma <b>SCP</b> da Organization na conta de produção, uma <b>permissions boundary</b> no usuário/role, um <b>deny explícito</b> em outra política (inclusive na bucket policy) ou uma <b>Condition</b> não atendida (ex.: exigir MFA). Admin na identity policy não vence deny explícito nem SCP."
+     }
+    },
+    {
+     "analogy": "Pense num prédio corporativo. A <b>identity policy</b> é o seu crachá dizendo onde você pode ir; a <b>resource policy</b> é a lista na porta da sala dizendo quem entra; a <b>SCP</b> é a regra do prédio inteiro (ninguém sobe no telhado, nem o diretor); a <b>role</b> é um crachá de visitante que você pega na recepção e devolve no fim do dia."
+    },
+    {
+     "h": "Como a AWS decide (lógica de avaliação)"
+    },
+    {
+     "list": [
+      "1. Existe <b>Deny explícito</b> aplicável em qualquer política? → NEGA.",
+      "2. SCPs da Organization permitem a ação? Se não → NEGA.",
+      "3. Resource-based policy permite (na mesma conta)? → pode PERMITIR mesmo sem identity policy.",
+      "4. Permissions boundary e session policy permitem? Se não → NEGA.",
+      "5. Identity policy permite? Se sim → PERMITE. Se nada permitiu → NEGA (implícito)."
+     ]
+    },
+    {
+     "p": "<b>Entre contas</b>, as duas pontas precisam permitir: a identity policy de quem chama (conta A) e a resource policy ou a trust policy do lado do recurso (conta B)."
+    },
+    {
+     "h": "Anatomia de uma política (leia e escreva sem medo)"
+    },
+    {
+     "code": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Sid\": \"LerSoORelatorio\",\n      \"Effect\": \"Allow\",\n      \"Action\": [\"s3:GetObject\"],\n      \"Resource\": \"arn:aws:s3:::relatorios-2026/*\"\n    },\n    {\n      \"Sid\": \"ListarSoPrefixoDoTime\",\n      \"Effect\": \"Allow\",\n      \"Action\": \"s3:ListBucket\",\n      \"Resource\": \"arn:aws:s3:::relatorios-2026\",\n      \"Condition\": {\"StringLike\": {\"s3:prefix\": [\"time-sec/*\"]}}\n    },\n    {\n      \"Sid\": \"ExigirMFAParaApagar\",\n      \"Effect\": \"Deny\",\n      \"Action\": \"s3:DeleteObject\",\n      \"Resource\": \"arn:aws:s3:::relatorios-2026/*\",\n      \"Condition\": {\"BoolIfExists\": {\"aws:MultiFactorAuthPresent\": \"false\"}}\n    }\n  ]\n}"
+    },
+    {
+     "p": "Repare: <b>ListBucket</b> é no ARN do <i>bucket</i>; <b>GetObject/PutObject</b> são no ARN dos <i>objetos</i> (<code>/*</code>). Esse detalhe derruba muita gente."
+    },
+    {
+     "h": "Role na prática: trust policy"
+    },
+    {
+     "code": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [{\n    \"Effect\": \"Allow\",\n    \"Principal\": {\"Service\": \"ec2.amazonaws.com\"},\n    \"Action\": \"sts:AssumeRole\"\n  }]\n}"
+    },
+    {
+     "p": "Essa trust policy deixa o serviço EC2 assumir a role. Para a instância usar, a role vai dentro de um <b>instance profile</b>. Para outra conta assumir, o Principal vira <code>{\"AWS\": \"arn:aws:iam::111122223333:root\"}</code>; para terceiros (fornecedor), acrescente a condição <b>sts:ExternalId</b> contra o problema do <i>confused deputy</i>."
+    },
+    {
+     "h": "Conditions que valem ouro"
+    },
+    {
+     "table": [
+      [
+       "Condition key",
+       "Para quê"
+      ],
+      [
+       "aws:MultiFactorAuthPresent",
+       "Exigir MFA em ações sensíveis"
+      ],
+      [
+       "aws:SourceIp / aws:SourceVpce",
+       "Só de um IP ou de um VPC endpoint"
+      ],
+      [
+       "aws:RequestedRegion",
+       "Bloquear Regiões que você não usa"
+      ],
+      [
+       "aws:PrincipalOrgID",
+       "Só identidades da sua Organization"
+      ],
+      [
+       "aws:SecureTransport",
+       "Exigir HTTPS"
+      ],
+      [
+       "aws:PrincipalTag / aws:ResourceTag",
+       "ABAC: permissão por tag (time=sec acessa recurso time=sec)"
+      ]
+     ]
+    },
+    {
+     "h": "Ferramentas de higiene"
+    },
+    {
+     "list": [
+      "<b>IAM Access Analyzer</b>: acha acesso externo (bucket/role compartilhado com fora), acesso não usado e gera política a partir do CloudTrail.",
+      "<b>Last accessed</b> e <b>credential report</b>: o que ninguém usa há 90 dias sai.",
+      "<b>Policy Simulator</b>: testa se uma ação seria permitida antes de aplicar."
+     ]
+    },
+    {
+     "aws": [
+      "Pessoas: <b>IAM Identity Center</b> + permission sets. Workloads: <b>roles</b> (instance profile, execution role da Lambda, task role do ECS).",
+      "Multi-conta: <b>AWS Organizations</b> + <b>SCPs</b>; <b>Control Tower</b> monta a landing zone.",
+      "Usuário root: MFA, sem access keys, só para tarefas que exigem root (fechar conta, mudar plano de suporte, restaurar acesso)."
+     ]
+    },
+    {
+     "red": [
+      "Chave em repositório público é testada por robôs em minutos (GetCallerIdentity → enumeração de permissões).",
+      "Escalada de privilégio clássica: quem tem iam:PassRole + ec2:RunInstances sobe uma instância com uma role mais poderosa.",
+      "Role de terceiro sem ExternalId = confused deputy."
+     ],
+     "blue": [
+      "Least privilege com Access Analyzer gerando políticas a partir do uso real.",
+      "SCP proibindo desligar CloudTrail/GuardDuty e Regiões não usadas.",
+      "Alerta (EventBridge) para CreateAccessKey, AttachUserPolicy e login de root."
+     ]
+    },
+    {
+     "tip": "SAA adora: 'acesso entre contas' = role com trust policy + sts:AssumeRole; 'aplicação na EC2 acessa S3' = instance profile; 'limitar o máximo que admins de uma conta podem fazer' = SCP."
+    },
+    {
+     "warn": "SCP não concede nada e não afeta a conta de gerenciamento (management account). Permissions boundary também só limita."
+    },
+    {
+     "seealso": [
+      {
+       "label": "IAM no Domínio 2",
+       "to": "d2#iam-e-gestao-de-acesso"
+      },
+      {
+       "label": "Identidade do zero",
+       "to": "base#identidade-autenticacao-e-autorizacao"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "VPC a fundo",
+   "blocks": [
+    {
+     "scene": {
+      "story": "Você subiu uma EC2 numa subnet 'pública', o Security Group libera a 443, mas o site não abre de fora.",
+      "ask": "Faça o checklist na ordem.",
+      "answer": "1) A tabela de rotas da subnet tem <b>0.0.0.0/0 → igw-...</b>? 2) A VPC tem <b>Internet Gateway anexado</b>? 3) A instância tem <b>IP público ou Elastic IP</b>? 4) O <b>Security Group</b> libera 443 de 0.0.0.0/0? 5) A <b>NACL</b> libera a entrada 443 <b>e a saída nas portas efêmeras 1024-65535</b>? 6) O serviço está escutando e o firewall do SO permite? Os <b>VPC Flow Logs</b> mostram ACCEPT/REJECT e ajudam a achar a camada."
+     }
+    },
+    {
+     "analogy": "Uma VPC é um condomínio fechado. O <b>CIDR</b> é o terreno; as <b>subnets</b> são os blocos de prédios (cada um num bairro = AZ); a <b>tabela de rotas</b> são as placas nas ruas internas; o <b>Internet Gateway</b> é o portão principal; o <b>NAT</b> é o porteiro que busca encomendas; o <b>Security Group</b> é a fechadura de cada apartamento e a <b>NACL</b> é a guarita de cada bloco."
+    },
+    {
+     "h": "Desenho padrão de 3 camadas em 2 AZs"
+    },
+    {
+     "code": "VPC 10.0.0.0/16\n├─ AZ a\n│  ├─ pública   10.0.0.0/24   ALB, NAT Gateway      rota 0.0.0.0/0 → IGW\n│  ├─ app       10.0.10.0/24  EC2 / ECS             rota 0.0.0.0/0 → NAT (AZ a)\n│  └─ dados     10.0.20.0/24  RDS                   sem rota para a internet\n└─ AZ b\n   ├─ pública   10.0.1.0/24   ALB, NAT Gateway\n   ├─ app       10.0.11.0/24  EC2 / ECS             rota 0.0.0.0/0 → NAT (AZ b)\n   └─ dados     10.0.21.0/24  RDS standby"
+    },
+    {
+     "p": "Security Groups encadeados: <b>sg-alb</b> aceita 443 de 0.0.0.0/0; <b>sg-app</b> aceita 8080 <i>só de sg-alb</i>; <b>sg-db</b> aceita 5432 <i>só de sg-app</i>. Referenciar SG em vez de IP acompanha o Auto Scaling sozinho."
+    },
+    {
+     "h": "SG x NACL lado a lado"
+    },
+    {
+     "table": [
+      [
+       "",
+       "Security Group",
+       "Network ACL"
+      ],
+      [
+       "Onde",
+       "Interface (ENI) da instância",
+       "Subnet"
+      ],
+      [
+       "Estado",
+       "Stateful (resposta volta sozinha)",
+       "Stateless (libere ida e volta)"
+      ],
+      [
+       "Regras",
+       "Só allow",
+       "Allow e deny, avaliadas por número (menor primeiro)"
+      ],
+      [
+       "Padrão",
+       "Nega entrada, libera saída",
+       "A NACL padrão libera tudo; uma NACL nova nega tudo"
+      ],
+      [
+       "Uso típico",
+       "Controle fino por aplicação",
+       "Bloquear um IP/faixa na subnet inteira"
+      ]
+     ]
+    },
+    {
+     "h": "VPC endpoints: falar com a AWS sem passar pela internet"
+    },
+    {
+     "table": [
+      [
+       "Tipo",
+       "Serviços",
+       "Como funciona",
+       "Custo"
+      ],
+      [
+       "Gateway endpoint",
+       "S3 e DynamoDB",
+       "Entrada na tabela de rotas",
+       "Grátis"
+      ],
+      [
+       "Interface endpoint (PrivateLink)",
+       "Quase todos (SSM, KMS, Secrets Manager, ECR...)",
+       "ENI com IP privado na subnet",
+       "Por hora + por GB"
+      ]
+     ]
+    },
+    {
+     "p": "Endpoints também têm <b>endpoint policy</b> (ex.: só o bucket da empresa), e o bucket pode exigir <b>aws:SourceVpce</b>. Bom contra exfiltração."
+    },
+    {
+     "h": "Conectividade entre redes"
+    },
+    {
+     "list": [
+      "<b>VPC peering</b>: simples e barato, mas não transitivo (A↔B e B↔C não dá A↔C) e sem CIDR sobreposto.",
+      "<b>Transit Gateway</b>: hub para dezenas de VPCs e VPNs, com tabelas de rota próprias.",
+      "<b>Site-to-Site VPN</b>: túnel IPsec pela internet, sobe em minutos.",
+      "<b>Direct Connect</b>: link físico dedicado, banda e latência estáveis; não é cifrado por padrão (use VPN por cima ou MACsec).",
+      "<b>PrivateLink</b>: expor um serviço seu para outras VPCs/contas sem peering."
+     ]
+    },
+    {
+     "h": "Ver o tráfego"
+    },
+    {
+     "p": "<b>VPC Flow Logs</b> registram metadados das conexões (IP, porta, protocolo, ACCEPT/REJECT), não o conteúdo. Para o conteúdo existe o <b>Traffic Mirroring</b>. Flow Logs vão para CloudWatch Logs ou S3 e alimentam o GuardDuty."
+    },
+    {
+     "aws": [
+      "Na prova Associate, 'alta disponibilidade de saída para a internet' = <b>um NAT Gateway por AZ</b>.",
+      "'Instâncias privadas acessam S3 sem NAT e sem custo de NAT' = <b>gateway endpoint</b>.",
+      "'Conectar 50 VPCs e o datacenter' = <b>Transit Gateway</b>."
+     ]
+    },
+    {
+     "red": [
+      "Movimento lateral em VPC 'plana', com SGs liberando tudo entre si.",
+      "Exfiltração pela internet a partir de uma instância comprometida via NAT."
+     ],
+     "blue": [
+      "Segmentação por camadas com SGs referenciando SGs.",
+      "Flow Logs + GuardDuty; endpoints com policy e bucket exigindo aws:SourceVpce; Network Firewall ou egress controlado para filtrar saída."
+     ]
+    },
+    {
+     "tip": "Reservados por subnet: os 4 primeiros e o último IP. Uma /24 tem 256 endereços, mas só 251 utilizáveis."
+    },
+    {
+     "warn": "NACL stateless: liberar só a entrada 443 não basta; a resposta sai por porta efêmera (1024-65535) e precisa de regra de saída."
+    },
+    {
+     "seealso": [
+      {
+       "label": "Firewall e NAT do zero",
+       "to": "base#firewall-nat-e-rede-privada"
+      },
+      {
+       "label": "Redes no Domínio 3",
+       "to": "d3#redes-e-entrega-de-conteudo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "EC2 a fundo",
+   "blocks": [
+    {
+     "scene": {
+      "story": "Um app web roda em 1 EC2 grande. Toda Black Friday cai, e quando a instância reinicia os uploads dos clientes somem.",
+      "ask": "Quais três mudanças você faria?",
+      "answer": "1) <b>Auto Scaling Group</b> em 2+ AZs atrás de um <b>ALB</b>, com escala por métrica (target tracking em CPU ou requisições). 2) Tirar o estado da instância: uploads no <b>S3</b>, sessão no <b>ElastiCache/DynamoDB</b>; provavelmente estavam em <b>instance store</b> ou no disco local. 3) Base com <b>Savings Plan</b> e picos com On-Demand/Spot. Instâncias passam a ser descartáveis (gado, não pet)."
+     }
+    },
+    {
+     "analogy": "Uma EC2 é um carro alugado. A <b>AMI</b> é o modelo do carro, o <b>tipo de instância</b> é a motorização, o <b>EBS</b> é o porta-malas que você pode tirar e pôr em outro carro (da mesma cidade = AZ), o <b>instance store</b> é o porta-luvas: rápido, mas esvazia quando você devolve o carro. <b>Spot</b> é a carona barata que pode te deixar no caminho com 2 minutos de aviso."
+    },
+    {
+     "h": "Tipos de volume EBS"
+    },
+    {
+     "table": [
+      [
+       "Tipo",
+       "Para quê",
+       "Detalhe que cai na prova"
+      ],
+      [
+       "gp3 (SSD)",
+       "Padrão para quase tudo",
+       "3.000 IOPS e 125 MB/s base, ajustáveis sem mudar o tamanho"
+      ],
+      [
+       "io2 Block Express (SSD)",
+       "Banco crítico, IOPS altíssimos",
+       "IOPS provisionados; Multi-Attach em instâncias Nitro da mesma AZ"
+      ],
+      [
+       "st1 (HDD)",
+       "Throughput sequencial (big data, logs)",
+       "Não pode ser volume de boot"
+      ],
+      [
+       "sc1 (HDD)",
+       "Dado frio, menor custo",
+       "Não pode ser volume de boot"
+      ]
+     ]
+    },
+    {
+     "list": [
+      "Snapshot é incremental e fica no S3 (regional): use para backup, para copiar a outra AZ/Região e para criar AMI.",
+      "Criptografia EBS com KMS: não dá para criptografar um volume existente 'no lugar'. Faça snapshot → copie criptografado → crie o volume novo. Ative <b>encryption by default</b> na conta.",
+      "Volume root é apagado ao encerrar (DeleteOnTermination = true); volumes extras, por padrão, não."
+     ]
+    },
+    {
+     "h": "Modelos de compra (escolha pela carga)"
+    },
+    {
+     "table": [
+      [
+       "Carga",
+       "Melhor opção"
+      ],
+      [
+       "Estável 24x7 por 1-3 anos",
+       "Savings Plans (Compute SP é o mais flexível) ou Reserved Instances"
+      ],
+      [
+       "Interrompível (batch, CI, render)",
+       "Spot (com várias famílias/AZs)"
+      ],
+      [
+       "Imprevisível ou curta",
+       "On-Demand"
+      ],
+      [
+       "Licença por socket/núcleo, compliance de hardware dedicado",
+       "Dedicated Host"
+      ],
+      [
+       "Garantir capacidade numa AZ sem compromisso de 1 ano",
+       "On-Demand Capacity Reservation"
+      ]
+     ]
+    },
+    {
+     "h": "Placement groups"
+    },
+    {
+     "list": [
+      "<b>Cluster</b>: tudo junto na mesma AZ, latência mínima (HPC).",
+      "<b>Spread</b>: cada instância em hardware diferente; no máximo 7 por AZ por grupo (críticas e poucas).",
+      "<b>Partition</b>: grupos de racks isolados (Kafka, Cassandra, HDFS)."
+     ]
+    },
+    {
+     "h": "Acesso e operação sem porta 22"
+    },
+    {
+     "p": "<b>Systems Manager Session Manager</b> abre shell pelo console/CLI sem SSH, sem bastion, sem porta aberta, com log da sessão. O agente precisa de rota até o SSM (NAT ou interface endpoints) e da role com <code>AmazonSSMManagedInstanceCore</code>. <b>Patch Manager</b> e <b>Run Command</b> fazem o resto."
+    },
+    {
+     "h": "User data e IMDS"
+    },
+    {
+     "code": "#!/bin/bash\n# user data: roda como root no PRIMEIRO boot\ndnf -y update\ndnf -y install nginx\nsystemctl enable --now nginx\n\n# dentro da instância, IMDSv2 (exige token):\nTOKEN=$(curl -s -X PUT http://169.254.169.254/latest/api/token -H 'X-aws-ec2-metadata-token-ttl-seconds: 300')\ncurl -s -H \"X-aws-ec2-metadata-token: $TOKEN\" http://169.254.169.254/latest/meta-data/iam/security-credentials/"
+    },
+    {
+     "p": "Nunca coloque segredo no user data (qualquer um com ec2:DescribeInstanceAttribute lê). Use Secrets Manager ou Parameter Store."
+    },
+    {
+     "h": "Escalar"
+    },
+    {
+     "list": [
+      "<b>Launch template</b> (AMI, tipo, SG, role, user data) + <b>ASG</b> em várias AZs.",
+      "Políticas: <b>target tracking</b> (ex.: CPU 50%), step, scheduled e predictive.",
+      "Health check do <b>ELB</b> no ASG substitui instância que responde mal, não só a que caiu.",
+      "<b>ALB</b>: HTTP/HTTPS, roteamento por caminho/host, integração com WAF e Cognito. <b>NLB</b>: TCP/UDP, IP fixo por AZ, milhões de req/s. <b>GWLB</b>: firewalls de terceiros."
+     ]
+    },
+    {
+     "aws": [
+      "Imagem pronta com tudo instalado: <b>EC2 Image Builder</b> gera AMIs atualizadas.",
+      "Sem gerenciar servidor: <b>Fargate</b> (contêiner) ou <b>Lambda</b> (função).",
+      "Custos: <b>Compute Optimizer</b> sugere o tamanho certo."
+     ]
+    },
+    {
+     "red": [
+      "SSRF numa aplicação lê o IMDSv1 e rouba as credenciais da role (caso Capital One).",
+      "SSH/RDP abertos para 0.0.0.0/0; AMI pública com chaves esquecidas.",
+      "Instância comprometida minerando cripto (CPU 100% de madrugada)."
+     ],
+     "blue": [
+      "IMDSv2 obrigatório (HttpTokens=required) e hop limit 1; GuardDuty detecta credencial da instância usada fora da AWS.",
+      "Session Manager no lugar de SSH; Inspector para CVEs; snapshot do EBS antes de isolar (forense).",
+      "Isolar trocando o SG por um sem regras e tirando do ASG."
+     ]
+    },
+    {
+     "tip": "SAA: 'dado temporário de altíssimo desempenho que pode ser perdido' = instance store; 'volume de boot barato' = gp3; 'HPC com baixa latência' = placement group cluster; 'interrompível e barato' = Spot."
+    },
+    {
+     "warn": "EBS é zonal: para levar o disco a outra AZ, faça snapshot e crie o volume na outra AZ."
+    },
+    {
+     "seealso": [
+      {
+       "label": "Computação no Domínio 3",
+       "to": "d3#computacao"
+      },
+      {
+       "label": "Virtualização do zero",
+       "to": "base#virtualizacao-e-conteineres"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "S3 a fundo",
+   "blocks": [
+    {
+     "scene": {
+      "story": "A empresa sofreu ransomware: o atacante, com uma credencial de admin, apagou e sobrescreveu objetos do bucket de backups.",
+      "ask": "Como desenhar o bucket para isso não acontecer de novo?",
+      "answer": "<b>Versionamento</b> (sobrescrever vira nova versão), <b>Object Lock em modo compliance</b> com retenção (nem root apaga antes do prazo), <b>replicação</b> para um bucket em <b>outra conta</b> com acesso mínimo, <b>bucket policy</b> negando DeleteObjectVersion/PutBucketPolicy para todos menos uma role de break-glass, e alertas no CloudTrail (data events) para deleções em massa. É a regra 3-2-1 imutável na nuvem."
+     }
+    },
+    {
+     "analogy": "O S3 é um guarda-volumes infinito. O <b>bucket</b> é o andar; a <b>chave</b> do objeto é a etiqueta (as 'pastas' são só parte da etiqueta); a <b>bucket policy</b> é o regulamento na porta do andar; a <b>presigned URL</b> é um ticket com validade que você dá a alguém; o <b>Object Lock</b> é o cofre com fechadura de tempo que nem o gerente abre antes da hora."
+    },
+    {
+     "h": "Escolhendo a classe"
+    },
+    {
+     "table": [
+      [
+       "Padrão de acesso",
+       "Classe",
+       "Pegadinha"
+      ],
+      [
+       "Frequente",
+       "Standard",
+       "—"
+      ],
+      [
+       "Imprevisível",
+       "Intelligent-Tiering",
+       "Pequena taxa de monitoramento por objeto"
+      ],
+      [
+       "Mensal, mas precisa na hora",
+       "Standard-IA",
+       "Taxa de recuperação; mínimo 30 dias e 128 KB"
+      ],
+      [
+       "Recriável, uma AZ basta",
+       "One Zone-IA",
+       "Perde os dados se a AZ for destruída"
+      ],
+      [
+       "Raro, mas em milissegundos",
+       "Glacier Instant Retrieval",
+       "Mínimo 90 dias"
+      ],
+      [
+       "Arquivo, minutos a horas",
+       "Glacier Flexible Retrieval",
+       "Expedited 1-5 min, standard 3-5 h, bulk 5-12 h"
+      ],
+      [
+       "Arquivo de anos (compliance)",
+       "Glacier Deep Archive",
+       "Standard até 12 h; mínimo 180 dias"
+      ]
+     ]
+    },
+    {
+     "h": "Bucket policy típica: só HTTPS e só da sua Organization"
+    },
+    {
+     "code": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Sid\": \"NegarSemHTTPS\",\n      \"Effect\": \"Deny\",\n      \"Principal\": \"*\",\n      \"Action\": \"s3:*\",\n      \"Resource\": [\"arn:aws:s3:::backups-empresa\", \"arn:aws:s3:::backups-empresa/*\"],\n      \"Condition\": {\"Bool\": {\"aws:SecureTransport\": \"false\"}}\n    },\n    {\n      \"Sid\": \"SoDaOrganization\",\n      \"Effect\": \"Deny\",\n      \"Principal\": \"*\",\n      \"Action\": \"s3:*\",\n      \"Resource\": [\"arn:aws:s3:::backups-empresa\", \"arn:aws:s3:::backups-empresa/*\"],\n      \"Condition\": {\"StringNotEquals\": {\"aws:PrincipalOrgID\": \"o-abc123xyz\"}}\n    }\n  ]\n}"
+    },
+    {
+     "h": "Recursos que caem muito"
+    },
+    {
+     "list": [
+      "<b>Versionamento</b>: uma vez ativado, só pode ser suspenso. Apagar cria um <i>delete marker</i>; a versão antiga continua lá.",
+      "<b>Object Lock</b>: exige versionamento. <i>Governance</i> = quem tem permissão especial consegue remover; <i>compliance</i> = ninguém, nem root, até o fim da retenção. <i>Legal hold</i> = sem prazo.",
+      "<b>Replicação</b>: CRR (outra Região) ou SRR (mesma Região). Não é retroativa; para objetos antigos use S3 Batch Replication.",
+      "<b>Event Notifications</b> para Lambda, SQS, SNS ou EventBridge (ex.: gerar miniatura ao subir imagem).",
+      "<b>Site estático</b>: endpoint de website é só HTTP; para HTTPS e domínio próprio, coloque <b>CloudFront</b> na frente com <b>OAC</b> e deixe o bucket privado.",
+      "<b>Transfer Acceleration</b>: upload de longe usando edge locations. <b>Access Points</b>: uma política por aplicação num bucket compartilhado.",
+      "Auditoria: <b>CloudTrail data events</b> (GetObject/PutObject) e <b>server access logs</b>; <b>Macie</b> acha dados sensíveis."
+     ]
+    },
+    {
+     "h": "Presigned URL"
+    },
+    {
+     "code": "aws s3 presign s3://relatorios-2026/time-sec/q4.pdf --expires-in 900\n# URL válida por 15 minutos, com as permissões de quem gerou"
+    },
+    {
+     "aws": [
+      "Backup centralizado com <b>AWS Backup</b> e Vault Lock; dados para análise no S3 viram <b>data lake</b> (Athena, Glue, Lake Formation).",
+      "Mover TB do datacenter: <b>DataSync</b> (rede) ou <b>Snowball</b> (dispositivo físico)."
+     ]
+    },
+    {
+     "red": [
+      "Bucket público ou com Principal '*' sem condição: vazamento.",
+      "Credencial de admin apagando backups (ransomware na nuvem).",
+      "Exfiltração para um bucket do atacante a partir de uma instância comprometida."
+     ],
+     "blue": [
+      "Block Public Access na conta inteira; Access Analyzer for S3 mostra buckets compartilhados.",
+      "Versionamento + Object Lock + replicação para outra conta.",
+      "VPC endpoint policy permitindo só os buckets da empresa; GuardDuty S3 Protection."
+     ]
+    },
+    {
+     "tip": "SAA: 'menor custo para dados acessados 1x por trimestre, recuperação em ms' = Glacier Instant Retrieval; 'compliance WORM que nem root apaga' = Object Lock compliance; 'dar acesso temporário a um arquivo' = presigned URL."
+    },
+    {
+     "warn": "Lifecycle para IA/Glacier tem mínimos de permanência e de tamanho: mover objetos pequenos ou de vida curta pode sair mais caro."
+    },
+    {
+     "seealso": [
+      {
+       "label": "Armazenamento do zero",
+       "to": "base#armazenamento-bloco-arquivo-e-objeto"
+      },
+      {
+       "label": "Armazenamento no Domínio 3",
+       "to": "d3#armazenamento"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Serverless (Lambda) a fundo",
+   "blocks": [
+    {
+     "scene": {
+      "story": "Uma API de pedidos em EC2 fica ociosa 20 horas por dia e cai nos picos. O time quer pagar só pelo uso e não perder pedido quando o sistema de estoque estiver lento.",
+      "ask": "Como fica em serverless?",
+      "answer": "<b>API Gateway</b> → <b>Lambda</b> que valida e grava o pedido no <b>DynamoDB</b> e publica numa fila <b>SQS</b> → outra <b>Lambda</b> consome a fila e fala com o estoque, com <b>DLQ</b> para o que falhar. Pico é absorvido pela fila (desacoplamento), custo segue o uso, e nenhum pedido se perde se o estoque cair: ele espera na fila."
+     }
+    },
+    {
+     "analogy": "Lambda é um <b>food truck sob demanda</b>: aparece quando alguém faz um pedido (evento), atende e vai embora. Você paga por prato servido, não pelo aluguel do ponto. Se chegar muita gente, vêm mais food trucks (concorrência); o primeiro do dia demora um pouco a ligar o fogão (cold start)."
+    },
+    {
+     "h": "Anatomia de uma função"
+    },
+    {
+     "code": "import json, os, boto3\ns3 = boto3.client('s3')          # fora do handler: reaproveitado entre execuções (warm)\nBUCKET = os.environ['BUCKET']    # configuração por variável de ambiente (segredo vai no Secrets Manager)\n\ndef handler(event, context):\n    # event: o que disparou (ex.: notificação do S3 ou requisição do API Gateway)\n    for rec in event.get('Records', []):\n        key = rec['s3']['object']['key']\n        print(json.dumps({'msg': 'processando', 'key': key}))   # vai para o CloudWatch Logs\n    return {'statusCode': 200, 'body': 'ok'}"
+    },
+    {
+     "h": "Limites e números que caem"
+    },
+    {
+     "table": [
+      [
+       "Item",
+       "Valor"
+      ],
+      [
+       "Tempo máximo",
+       "15 minutos (900 s)"
+      ],
+      [
+       "Memória",
+       "128 MB a 10.240 MB"
+      ],
+      [
+       "/tmp (efêmero)",
+       "512 MB a 10 GB"
+      ],
+      [
+       "Pacote .zip",
+       "50 MB compactado (upload direto), 250 MB descompactado"
+      ],
+      [
+       "Imagem de contêiner",
+       "até 10 GB"
+      ],
+      [
+       "Concorrência padrão",
+       "1.000 por Região (cota ajustável)"
+      ],
+      [
+       "Free tier",
+       "1 milhão de requisições e 400.000 GB-s por mês"
+      ]
+     ]
+    },
+    {
+     "h": "Invocação e erros"
+    },
+    {
+     "list": [
+      "<b>Síncrona</b>: o erro volta para quem chamou (o cliente decide repetir).",
+      "<b>Assíncrona</b>: a Lambda tenta mais 2 vezes; depois manda para <b>DLQ</b> (SQS/SNS) ou <b>destination</b> (sucesso/falha).",
+      "<b>SQS → Lambda</b>: se falhar, a mensagem volta à fila após o <b>visibility timeout</b> (deixe ≥ 6x o timeout da função) e, depois de N tentativas, vai para a DLQ da fila. Processe em lote e reporte falhas parciais.",
+      "Lambda <b>dentro da VPC</b> ganha IP privado (para acessar RDS), mas para sair à internet precisa de <b>NAT</b> ou endpoints."
+     ]
+    },
+    {
+     "h": "Peças do ecossistema"
+    },
+    {
+     "table": [
+      [
+       "Preciso de...",
+       "Use"
+      ],
+      [
+       "Endpoint HTTP com auth, throttling e chaves de API",
+       "API Gateway (REST/HTTP/WebSocket) ou function URL simples"
+      ],
+      [
+       "Desacoplar produtor e consumidor, absorver pico",
+       "SQS (Standard: ao menos uma vez; FIFO: ordem e sem duplicata)"
+      ],
+      [
+       "Um evento para vários assinantes",
+       "SNS (fan-out, normalmente SNS → várias SQS)"
+      ],
+      [
+       "Reagir a eventos da AWS/SaaS, agendar (cron)",
+       "EventBridge (rules, Scheduler)"
+      ],
+      [
+       "Fluxo com etapas, espera, retry e compensação",
+       "Step Functions"
+      ],
+      [
+       "Banco chave-valor em ms em qualquer escala",
+       "DynamoDB (on-demand ou provisionado; DAX como cache; Streams; TTL)"
+      ],
+      [
+       "Contêiner sem gerenciar servidor",
+       "Fargate (ECS/EKS)"
+      ],
+      [
+       "Login de usuários do app",
+       "Cognito"
+      ]
+     ]
+    },
+    {
+     "h": "Quando NÃO é Lambda"
+    },
+    {
+     "p": "Processo de mais de 15 minutos, carga constante e pesada 24x7 (pode sair mais caro que EC2/Fargate com Savings Plan), latência ultrabaixa sem tolerar cold start (a não ser com provisioned concurrency), ou software que precisa de servidor com estado."
+    },
+    {
+     "aws": [
+      "Observabilidade: <b>CloudWatch Logs</b> e métricas automáticas, <b>X-Ray</b> para rastrear a chamada entre serviços.",
+      "Deploy: versões e <b>aliases</b> (ex.: prod aponta para v7), deploy gradual com CodeDeploy; IaC com <b>SAM</b> ou CDK."
+     ]
+    },
+    {
+     "red": [
+      "Execution role com * (uma falha de código vira acesso à conta toda).",
+      "Segredos em variável de ambiente em texto claro ou no código.",
+      "Function URL com AuthType NONE exposta; event injection (dado do evento usado sem validar); <i>denial of wallet</i> (muitas chamadas = fatura alta)."
+     ],
+     "blue": [
+      "Uma role por função, mínima; segredos no Secrets Manager; validar todo input do evento.",
+      "Reserved concurrency como teto de custo/abuso, throttling e WAF no API Gateway, Budgets com alerta.",
+      "GuardDuty Lambda Protection e logs estruturados para investigar."
+     ]
+    },
+    {
+     "tip": "SAA: 'processar arquivo ao chegar no S3' = S3 event → Lambda; 'pico não pode derrubar o backend' = SQS no meio; 'mais de 15 minutos' = não é Lambda (Fargate, Batch ou Step Functions dividindo); 'ordem garantida' = SQS FIFO."
+    },
+    {
+     "warn": "Visibility timeout da fila menor que o tempo da função = a mesma mensagem processada duas vezes. Projete o consumidor para ser idempotente."
+    },
+    {
+     "seealso": [
+      {
+       "label": "Virtualização e serverless do zero",
+       "to": "base#virtualizacao-e-conteineres"
+      },
+      {
+       "label": "Integração no Domínio 3",
+       "to": "d3#integracao-e-outros-servicos"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Juntando os 5: arquitetura e troubleshooting",
+   "blocks": [
+    {
+     "scene": {
+      "story": "Uma EC2 privada recebe timeout ao tentar 'aws s3 ls s3://dados-empresa'. Outro colega diz que é permissão.",
+      "ask": "Timeout ou AccessDenied: qual camada investigar?",
+      "answer": "<b>Timeout é rede</b>, não permissão (permissão daria AccessDenied rapidamente). A subnet privada precisa de caminho até o S3: <b>gateway endpoint de S3</b> na tabela de rotas, ou NAT. Verifique também a saída do SG/NACL e a endpoint policy. Depois que a rede funcionar, se vier AccessDenied, aí sim olhe a role da instância, a bucket policy e a key policy do KMS."
+     }
+    },
+    {
+     "analogy": "Os 5 pilares são as partes de uma casa: o <b>IAM</b> é o sistema de chaves e crachás, a <b>VPC</b> é a planta com paredes e portas, a <b>EC2</b> são os cômodos mobiliados que você mantém, a <b>Lambda</b> é o serviço de diarista que só vem quando chamado, e o <b>S3</b> é o depósito com controle de acesso."
+    },
+    {
+     "h": "Arquitetura de referência (web + processamento)"
+    },
+    {
+     "code": "Usuários ─▶ Route 53 ─▶ CloudFront (+WAF, ACM) ─┬─▶ S3 (site estático, privado via OAC)\n                                                └─▶ ALB (subnets públicas, 2 AZs)\n                                                     └─▶ ASG de EC2 (subnets privadas) ── role: lê S3, grava SQS\n                                                          └─▶ RDS Multi-AZ (subnet de dados, SG só do app)\nUpload ─▶ S3 (versionado, SSE-KMS) ─evento─▶ Lambda (execution role mínima) ─▶ DynamoDB\nSaída: NAT Gateway por AZ · S3/DynamoDB via gateway endpoints · Flow Logs + CloudTrail + GuardDuty"
+    },
+    {
+     "h": "Checklist de diagnóstico"
+    },
+    {
+     "table": [
+      [
+       "Sintoma",
+       "Camada",
+       "Onde olhar"
+      ],
+      [
+       "AccessDenied",
+       "Identidade",
+       "Identity policy, bucket/resource policy, SCP, boundary, key policy do KMS, Condition"
+      ],
+      [
+       "Timeout",
+       "Rede",
+       "Rota (IGW/NAT/endpoint), SG, NACL (portas efêmeras), Flow Logs"
+      ],
+      [
+       "Connection refused",
+       "Aplicação",
+       "Serviço escutando na porta? Firewall do SO?"
+      ],
+      [
+       "5xx no ALB",
+       "Destino",
+       "Health check, target group, logs da aplicação"
+      ],
+      [
+       "Throttling",
+       "Cota",
+       "Service Quotas, concorrência da Lambda, limites da API"
+      ]
+     ]
+    },
+    {
+     "h": "Palavras-chave da prova Associate"
+    },
+    {
+     "table": [
+      [
+       "Se a questão diz...",
+       "Pense em..."
+      ],
+      [
+       "Menor esforço operacional",
+       "Serviço gerenciado/serverless (Lambda, Fargate, RDS, DynamoDB)"
+      ],
+      [
+       "Menor custo, carga interrompível",
+       "Spot; para S3, a classe certa + lifecycle"
+      ],
+      [
+       "Alta disponibilidade",
+       "Multi-AZ, ASG, ALB, NAT por AZ"
+      ],
+      [
+       "Recuperação de desastre entre Regiões",
+       "Replicação (S3 CRR, snapshots copiados, Aurora Global)"
+      ],
+      [
+       "Desacoplar",
+       "SQS / SNS / EventBridge"
+      ],
+      [
+       "Credenciais seguras",
+       "Roles, Secrets Manager, nada de access key fixa"
+      ],
+      [
+       "Tráfego privado para serviços AWS",
+       "VPC endpoints"
+      ]
+     ]
+    },
+    {
+     "tip": "Duas alternativas parecem certas? A diferença está no requisito dominante. 'Funciona' não basta: escolha a que atende melhor o que foi pedido (custo, esforço, HA ou segurança)."
+    },
+    {
+     "seealso": [
+      {
+       "label": "Arquitetura do zero",
+       "to": "base#juntando-tudo-um-site-na-nuvem"
+      },
+      {
+       "label": "Well-Architected",
+       "to": "d1#well-architected-framework"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

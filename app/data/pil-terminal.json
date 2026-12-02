@@ -1,0 +1,172 @@
+[
+ {
+  "id": "pil-t-1",
+  "topic": "IAM a fundo",
+  "q": "Descubra qual identidade está configurada no terminal.",
+  "a": [
+   "^aws\\s+sts\\s+get-caller-identity$"
+  ],
+  "ex": "aws sts get-caller-identity",
+  "out": "{\"Account\": \"123456789012\", \"Arn\": \"arn:aws:sts::123456789012:assumed-role/dev-role/henry\"}",
+  "why": "Primeiro comando de qualquer diagnóstico (e o primeiro que um atacante roda com uma chave roubada).",
+  "hint": "aws sts get-..."
+ },
+ {
+  "id": "pil-t-2",
+  "topic": "IAM a fundo",
+  "q": "Assuma a role arn:aws:iam::222233334444:role/leitura-auditoria com o nome de sessão henry.",
+  "a": [
+   "^aws\\s+sts\\s+assume-role\\s+--role-arn\\s+arn:aws:iam::222233334444:role/leitura-auditoria\\s+--role-session-name\\s+henry$",
+   "^aws\\s+sts\\s+assume-role\\s+--role-session-name\\s+henry\\s+--role-arn\\s+arn:aws:iam::222233334444:role/leitura-auditoria$"
+  ],
+  "ex": "aws sts assume-role --role-arn arn:aws:iam::222233334444:role/leitura-auditoria --role-session-name henry",
+  "out": "{\"Credentials\": {\"AccessKeyId\": \"ASIA...\", \"Expiration\": \"2026-12-02T15:00:00Z\"}}",
+  "why": "Credenciais temporárias (ASIA...) que expiram sozinhas: é assim que se acessa outra conta.",
+  "hint": "aws sts assume-role --role-arn ... --role-session-name ..."
+ },
+ {
+  "id": "pil-t-3",
+  "topic": "IAM a fundo",
+  "q": "Simule se a role dev-role pode chamar s3:DeleteObject (policy simulator).",
+  "a": [
+   "^aws\\s+iam\\s+simulate-principal-policy\\s+--policy-source-arn\\s+\\S+dev-role\\s+--action-names\\s+s3:DeleteObject$"
+  ],
+  "ex": "aws iam simulate-principal-policy --policy-source-arn arn:aws:iam::123456789012:role/dev-role --action-names s3:DeleteObject",
+  "out": "{\"EvaluationResults\": [{\"EvalActionName\": \"s3:DeleteObject\", \"EvalDecision\": \"implicitDeny\"}]}",
+  "why": "implicitDeny = nenhuma política permite. Teste antes de aplicar.",
+  "hint": "aws iam simulate-principal-policy --policy-source-arn ... --action-names ..."
+ },
+ {
+  "id": "pil-t-4",
+  "topic": "VPC a fundo",
+  "q": "Liste as tabelas de rota da VPC vpc-0abc.",
+  "a": [
+   "^aws\\s+ec2\\s+describe-route-tables\\s+--filters\\s+\\\"?Name=vpc-id,Values=vpc-0abc\\\"?$"
+  ],
+  "ex": "aws ec2 describe-route-tables --filters Name=vpc-id,Values=vpc-0abc",
+  "out": "{\"RouteTables\": [{\"Routes\": [{\"DestinationCidrBlock\": \"0.0.0.0/0\", \"NatGatewayId\": \"nat-0a1\"}]}]}",
+  "why": "Rota 0.0.0.0/0 para nat- = subnet privada com saída; para igw- = pública.",
+  "hint": "aws ec2 describe-route-tables --filters Name=vpc-id,Values=..."
+ },
+ {
+  "id": "pil-t-5",
+  "topic": "VPC a fundo",
+  "q": "Ative Flow Logs da VPC vpc-0abc enviando para o bucket arn:aws:s3:::flowlogs-empresa, capturando todo o tráfego.",
+  "a": [
+   "^aws\\s+ec2\\s+create-flow-logs\\s+--resource-type\\s+VPC\\s+--resource-ids\\s+vpc-0abc\\s+--traffic-type\\s+ALL\\s+--log-destination-type\\s+s3\\s+--log-destination\\s+arn:aws:s3:::flowlogs-empresa$"
+  ],
+  "ex": "aws ec2 create-flow-logs --resource-type VPC --resource-ids vpc-0abc --traffic-type ALL --log-destination-type s3 --log-destination arn:aws:s3:::flowlogs-empresa",
+  "out": "{\"FlowLogIds\": [\"fl-0123\"]}",
+  "why": "ALL registra ACCEPT e REJECT; essencial para investigar e para o GuardDuty.",
+  "hint": "aws ec2 create-flow-logs --resource-type VPC --resource-ids ... --traffic-type ALL ..."
+ },
+ {
+  "id": "pil-t-6",
+  "topic": "VPC a fundo",
+  "q": "Crie um gateway endpoint de S3 (com.amazonaws.sa-east-1.s3) na vpc-0abc associado à tabela rtb-0priv.",
+  "a": [
+   "^aws\\s+ec2\\s+create-vpc-endpoint\\s+--vpc-id\\s+vpc-0abc\\s+--service-name\\s+com\\.amazonaws\\.sa-east-1\\.s3\\s+--route-table-ids\\s+rtb-0priv$",
+   "^aws\\s+ec2\\s+create-vpc-endpoint\\s+--vpc-id\\s+vpc-0abc\\s+--vpc-endpoint-type\\s+Gateway\\s+--service-name\\s+com\\.amazonaws\\.sa-east-1\\.s3\\s+--route-table-ids\\s+rtb-0priv$"
+  ],
+  "ex": "aws ec2 create-vpc-endpoint --vpc-id vpc-0abc --service-name com.amazonaws.sa-east-1.s3 --route-table-ids rtb-0priv",
+  "out": "{\"VpcEndpoint\": {\"VpcEndpointType\": \"Gateway\", \"State\": \"available\"}}",
+  "why": "Gateway endpoint é o padrão para S3: grátis, entra na tabela de rotas.",
+  "hint": "aws ec2 create-vpc-endpoint --vpc-id ... --service-name com.amazonaws.<regiao>.s3 --route-table-ids ..."
+ },
+ {
+  "id": "pil-t-7",
+  "topic": "EC2 a fundo",
+  "q": "Exija IMDSv2 na instância i-0abc123.",
+  "a": [
+   "^aws\\s+ec2\\s+modify-instance-metadata-options\\s+--instance-id\\s+i-0abc123\\s+--http-tokens\\s+required(\\s+--http-endpoint\\s+enabled)?$"
+  ],
+  "ex": "aws ec2 modify-instance-metadata-options --instance-id i-0abc123 --http-tokens required",
+  "out": "{\"InstanceMetadataOptions\": {\"HttpTokens\": \"required\", \"State\": \"pending\"}}",
+  "why": "Com token obrigatório, SSRF simples não rouba as credenciais da role.",
+  "hint": "aws ec2 modify-instance-metadata-options --instance-id ... --http-tokens required"
+ },
+ {
+  "id": "pil-t-8",
+  "topic": "EC2 a fundo",
+  "q": "Crie um snapshot do volume vol-0forense com a descrição 'incidente-42'.",
+  "a": [
+   "^aws\\s+ec2\\s+create-snapshot\\s+--volume-id\\s+vol-0forense\\s+--description\\s+[\\\"']?incidente-42[\\\"']?$"
+  ],
+  "ex": "aws ec2 create-snapshot --volume-id vol-0forense --description incidente-42",
+  "out": "{\"SnapshotId\": \"snap-0f00\", \"State\": \"pending\"}",
+  "why": "Preserve a evidência antes de isolar ou encerrar a instância.",
+  "hint": "aws ec2 create-snapshot --volume-id ... --description ..."
+ },
+ {
+  "id": "pil-t-9",
+  "topic": "EC2 a fundo",
+  "q": "Abra um shell na instância i-0abc123 sem SSH.",
+  "a": [
+   "^aws\\s+ssm\\s+start-session\\s+--target\\s+i-0abc123$"
+  ],
+  "ex": "aws ssm start-session --target i-0abc123",
+  "out": "Starting session with SessionId: henry-0a1b2c3d",
+  "why": "Session Manager: sem porta 22, sem chave, com log da sessão.",
+  "hint": "aws ssm start-session --target ..."
+ },
+ {
+  "id": "pil-t-10",
+  "topic": "S3 a fundo",
+  "q": "Ative o versionamento do bucket backups-empresa.",
+  "a": [
+   "^aws\\s+s3api\\s+put-bucket-versioning\\s+--bucket\\s+backups-empresa\\s+--versioning-configuration\\s+Status=Enabled$"
+  ],
+  "ex": "aws s3api put-bucket-versioning --bucket backups-empresa --versioning-configuration Status=Enabled",
+  "out": "(sem saída: versionamento ativado)",
+  "why": "Primeira linha de defesa contra apagar/sobrescrever por engano ou por ransomware.",
+  "hint": "aws s3api put-bucket-versioning --bucket ... --versioning-configuration Status=Enabled"
+ },
+ {
+  "id": "pil-t-11",
+  "topic": "S3 a fundo",
+  "q": "Gere um link temporário de 10 minutos (600 s) para s3://relatorios-2026/q4.pdf.",
+  "a": [
+   "^aws\\s+s3\\s+presign\\s+s3://relatorios-2026/q4\\.pdf\\s+--expires-in\\s+600$"
+  ],
+  "ex": "aws s3 presign s3://relatorios-2026/q4.pdf --expires-in 600",
+  "out": "https://relatorios-2026.s3.sa-east-1.amazonaws.com/q4.pdf?X-Amz-Expires=600&X-Amz-Signature=...",
+  "why": "Acesso pontual sem tornar nada público.",
+  "hint": "aws s3 presign s3://... --expires-in ..."
+ },
+ {
+  "id": "pil-t-12",
+  "topic": "S3 a fundo",
+  "q": "Veja a configuração de criptografia padrão do bucket backups-empresa.",
+  "a": [
+   "^aws\\s+s3api\\s+get-bucket-encryption\\s+--bucket\\s+backups-empresa$"
+  ],
+  "ex": "aws s3api get-bucket-encryption --bucket backups-empresa",
+  "out": "{\"ServerSideEncryptionConfiguration\": {\"Rules\": [{\"ApplyServerSideEncryptionByDefault\": {\"SSEAlgorithm\": \"aws:kms\"}, \"BucketKeyEnabled\": true}]}}",
+  "why": "aws:kms com Bucket Key: auditoria por chave e menos chamadas ao KMS.",
+  "hint": "aws s3api get-bucket-encryption --bucket ..."
+ },
+ {
+  "id": "pil-t-13",
+  "topic": "Serverless (Lambda) a fundo",
+  "q": "Invoque a função processa-pedido de forma síncrona, gravando a resposta em out.json.",
+  "a": [
+   "^aws\\s+lambda\\s+invoke\\s+--function-name\\s+processa-pedido\\s+out\\.json$"
+  ],
+  "ex": "aws lambda invoke --function-name processa-pedido out.json",
+  "out": "{\"StatusCode\": 200, \"ExecutedVersion\": \"$LATEST\"}",
+  "why": "StatusCode 200 = invocação ok; o retorno da função fica em out.json.",
+  "hint": "aws lambda invoke --function-name ... out.json"
+ },
+ {
+  "id": "pil-t-14",
+  "topic": "Serverless (Lambda) a fundo",
+  "q": "Limite a função processa-pedido a 50 execuções simultâneas (reserved concurrency).",
+  "a": [
+   "^aws\\s+lambda\\s+put-function-concurrency\\s+--function-name\\s+processa-pedido\\s+--reserved-concurrent-executions\\s+50$"
+  ],
+  "ex": "aws lambda put-function-concurrency --function-name processa-pedido --reserved-concurrent-executions 50",
+  "out": "{\"ReservedConcurrentExecutions\": 50}",
+  "why": "Teto de concorrência: protege o backend e o bolso (denial of wallet).",
+  "hint": "aws lambda put-function-concurrency --function-name ... --reserved-concurrent-executions ..."
+ }
+]
