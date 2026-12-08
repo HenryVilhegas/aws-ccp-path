@@ -254,6 +254,216 @@
    "topic": "Segurança de rede e proteção",
    "front": "Route 53 Resolver DNS Firewall",
    "back": "Bloqueia a resolução de domínios maliciosos a partir das VPCs."
+  },
+  {
+   "id": "d2-fc-43",
+   "topic": "Responsabilidade compartilhada",
+   "front": "Descarte de mídia",
+   "back": "Responsabilidade da AWS: discos são sanitizados/destruídos seguindo o NIST 800-88."
+  },
+  {
+   "id": "d2-fc-44",
+   "topic": "Responsabilidade compartilhada",
+   "front": "Controle compartilhado",
+   "back": "Cada lado cuida da sua camada: gestão de patch, gestão de configuração, conscientização e treinamento."
+  },
+  {
+   "id": "d2-fc-45",
+   "topic": "Responsabilidade compartilhada",
+   "front": "Região e residência de dados",
+   "back": "O cliente escolhe a Região; a AWS não move os dados para outra Região por conta própria."
+  },
+  {
+   "id": "d2-fc-46",
+   "topic": "IAM e gestão de acesso",
+   "front": "Cognito x Identity Center",
+   "back": "Cognito: login dos clientes do seu app. Identity Center: login dos funcionários nas contas AWS."
+  },
+  {
+   "id": "d2-fc-47",
+   "topic": "IAM e gestão de acesso",
+   "front": "Secrets Manager x Parameter Store",
+   "back": "Secrets Manager: rotação automática, pago por segredo. Parameter Store: parâmetros e segredos simples, camada padrão gratuita."
+  },
+  {
+   "id": "d2-fc-48",
+   "topic": "IAM e gestão de acesso",
+   "front": "2 access keys por usuário",
+   "back": "Limite que permite rotacionar: cria a nova, troca na aplicação, desativa e apaga a antiga."
+  },
+  {
+   "id": "d2-fc-49",
+   "topic": "IAM e gestão de acesso",
+   "front": "MFA Delete",
+   "back": "Exige MFA para apagar versões ou mudar o versionamento de um bucket. Só o root ativa (pela CLI/API)."
+  },
+  {
+   "id": "d2-fc-50",
+   "topic": "Proteção de dados e criptografia",
+   "front": "Tipos de chave KMS",
+   "back": "AWS owned (invisível), AWS managed (aws/serviço, rotação anual) e customer managed (você controla tudo)."
+  },
+  {
+   "id": "d2-fc-51",
+   "topic": "Proteção de dados e criptografia",
+   "front": "Envelope encryption",
+   "back": "A chave do KMS cifra uma data key; a data key cifra os dados. A chave mestra nunca sai do HSM."
+  },
+  {
+   "id": "d2-fc-52",
+   "topic": "Proteção de dados e criptografia",
+   "front": "Exclusão de chave KMS",
+   "back": "Exige espera de 7 a 30 dias; depois, dados cifrados com ela ficam perdidos. Desativar é reversível."
+  },
+  {
+   "id": "d2-fc-53",
+   "topic": "Proteção de dados e criptografia",
+   "front": "AWS Private CA",
+   "back": "Autoridade certificadora privada gerenciada, para certificados internos (mTLS, dispositivos)."
+  },
+  {
+   "id": "d2-fc-54",
+   "topic": "Segurança de rede e proteção",
+   "front": "Rate-based rule (WAF)",
+   "back": "Bloqueia automaticamente IPs que passam de um número de requisições numa janela de tempo."
+  },
+  {
+   "id": "d2-fc-55",
+   "topic": "Segurança de rede e proteção",
+   "front": "Shield Advanced",
+   "back": "DDoS avançado: SRT 24x7, proteção de custo, WAF incluso nos recursos protegidos; ~US$ 3.000/mês, 1 ano."
+  },
+  {
+   "id": "d2-fc-56",
+   "topic": "Segurança de rede e proteção",
+   "front": "Firewall Manager",
+   "back": "Aplica e audita regras de WAF, Shield, Security Groups e Network Firewall em toda a Organization. Pré-requisitos: Organizations e Config."
+  },
+  {
+   "id": "d2-fc-57",
+   "topic": "Segurança de rede e proteção",
+   "front": "Verified Access",
+   "back": "Acesso a aplicações corporativas sem VPN, avaliando identidade e dispositivo a cada requisição (zero trust)."
+  },
+  {
+   "id": "d2-fc-58",
+   "topic": "Detecção e monitoramento",
+   "front": "Event history x trail",
+   "back": "Event history: 90 dias grátis, só gerenciamento. Trail: guarda no S3 por quanto tempo quiser, inclusive data events."
+  },
+  {
+   "id": "d2-fc-59",
+   "topic": "Detecção e monitoramento",
+   "front": "Data events do CloudTrail",
+   "back": "Registram operações em dados (S3 GetObject, Lambda Invoke). Desligados por padrão e cobrados à parte."
+  },
+  {
+   "id": "d2-fc-60",
+   "topic": "Detecção e monitoramento",
+   "front": "CloudTrail Insights",
+   "back": "Detecta volume anormal de chamadas de API."
+  },
+  {
+   "id": "d2-fc-61",
+   "topic": "Detecção e monitoramento",
+   "front": "Amazon Detective",
+   "back": "Investigação: monta um grafo a partir de CloudTrail, Flow Logs e GuardDuty para achar causa raiz e escopo."
+  },
+  {
+   "id": "d2-fc-62",
+   "topic": "Detecção e monitoramento",
+   "front": "Inspector",
+   "back": "Varredura contínua de vulnerabilidades (CVE) e exposição de rede em EC2, imagens ECR e funções Lambda."
+  },
+  {
+   "id": "d2-fc-63",
+   "topic": "Compliance e governança",
+   "front": "RCP",
+   "back": "Resource control policy: teto de permissões nos recursos das contas (ex.: bloquear acesso de fora da Organization)."
+  },
+  {
+   "id": "d2-fc-64",
+   "topic": "Compliance e governança",
+   "front": "Controles do Control Tower",
+   "back": "Preventivos (SCP), detectivos (regras do Config) e proativos (checam templates do CloudFormation)."
+  },
+  {
+   "id": "d2-fc-65",
+   "topic": "Compliance e governança",
+   "front": "Conformance pack",
+   "back": "Conjunto de regras do Config com remediação, aplicado de uma vez (CIS, PCI, NIST...)."
+  },
+  {
+   "id": "d2-fc-66",
+   "topic": "Compliance e governança",
+   "front": "Conta Log Archive",
+   "back": "Conta da landing zone que guarda CloudTrail e Config de todas as contas, protegida contra alteração."
+  },
+  {
+   "id": "d2-fc-67",
+   "topic": "Compliance na prática: padrões e leis",
+   "front": "SOC 1 x SOC 2 x SOC 3",
+   "back": "SOC 1: controles financeiros. SOC 2: segurança e disponibilidade (detalhado, sob NDA). SOC 3: resumo público do SOC 2."
+  },
+  {
+   "id": "d2-fc-68",
+   "topic": "Compliance na prática: padrões e leis",
+   "front": "BAA",
+   "back": "Business Associate Addendum: acordo para HIPAA, aceito pelo AWS Artifact."
+  },
+  {
+   "id": "d2-fc-69",
+   "topic": "Compliance na prática: padrões e leis",
+   "front": "HIPAA eligible",
+   "back": "Serviços que podem processar dados de saúde sob o BAA. Usar outro serviço quebra a conformidade."
+  },
+  {
+   "id": "d2-fc-70",
+   "topic": "Compliance na prática: padrões e leis",
+   "front": "Compliance herdado",
+   "back": "Você herda os controles físicos e de infraestrutura da AWS, mas precisa cumprir e provar os da sua aplicação."
+  },
+  {
+   "id": "d2-fc-71",
+   "topic": "Compliance na prática: padrões e leis",
+   "front": "LGPD e Região",
+   "back": "A lei não obriga dados no Brasil; regula a transferência internacional. sa-east-1 é escolha comum."
+  },
+  {
+   "id": "d2-fc-72",
+   "topic": "Compliance na prática: padrões e leis",
+   "front": "Audit Manager x Artifact",
+   "back": "Artifact: relatórios da AWS. Audit Manager: evidências dos seus controles."
+  },
+  {
+   "id": "d2-fc-73",
+   "topic": "Resposta a incidentes e recursos de segurança",
+   "front": "Ciclo de resposta (NIST)",
+   "back": "Preparação → detecção e análise → contenção, erradicação e recuperação → lições aprendidas."
+  },
+  {
+   "id": "d2-fc-74",
+   "topic": "Resposta a incidentes e recursos de segurança",
+   "front": "Pentest na AWS",
+   "back": "Permitido sem aprovação prévia para os serviços listados; DoS/DDoS e flooding são proibidos sem aprovação."
+  },
+  {
+   "id": "d2-fc-75",
+   "topic": "Resposta a incidentes e recursos de segurança",
+   "front": "AWS Trust & Safety",
+   "back": "Canal para denunciar recursos da AWS usados para abuso (spam, scan, phishing)."
+  },
+  {
+   "id": "d2-fc-76",
+   "topic": "Resposta a incidentes e recursos de segurança",
+   "front": "Security Bulletins",
+   "back": "Avisos oficiais da AWS sobre vulnerabilidades que afetam seus serviços."
+  },
+  {
+   "id": "d2-fc-77",
+   "topic": "Resposta a incidentes e recursos de segurança",
+   "front": "Isolar EC2",
+   "back": "Snapshot → SG sem regras → tirar do ASG → revogar sessões da role → investigar → recriar de AMI limpa."
   }
  ],
  "questions": [
@@ -2774,6 +2984,462 @@
     "Comprar certificado e renovar manualmente": "funciona, mas gera risco de expirar.",
     "AWS KMS": "chaves de criptografia, não certificados TLS.",
     "Secrets Manager": "guarda segredos, não emite certificados."
+   }
+  },
+  {
+   "id": "d2-q-130",
+   "topic": "Compliance na prática: padrões e leis",
+   "difficulty": "medio",
+   "question": "Um auditor pede o relatório SOC 2 da infraestrutura da AWS. Onde a empresa obtém esse documento?",
+   "options": [
+    "AWS Audit Manager",
+    "AWS Artifact",
+    "AWS Config",
+    "AWS Trusted Advisor"
+   ],
+   "answer": 1,
+   "explanation": "Artifact é o portal self-service de relatórios de compliance da AWS.",
+   "wrong": {
+    "AWS Audit Manager": "Coleta evidências dos SEUS controles; não fornece relatórios da AWS.",
+    "AWS Config": "Avalia a configuração dos seus recursos.",
+    "AWS Trusted Advisor": "Faz recomendações de boas práticas, não fornece relatórios de auditoria."
+   }
+  },
+  {
+   "id": "d2-q-131",
+   "topic": "Compliance na prática: padrões e leis",
+   "difficulty": "medio",
+   "question": "Uma empresa de saúde nos EUA vai guardar dados de pacientes na AWS. O que ela precisa fazer em relação à HIPAA?",
+   "options": [
+    "Nada: a AWS já é certificada em HIPAA",
+    "Aceitar o BAA no AWS Artifact e usar apenas serviços HIPAA eligible, configurados corretamente",
+    "Usar só a Região us-east-1",
+    "Contratar o Shield Advanced"
+   ],
+   "answer": 1,
+   "explanation": "Não existe 'certificação HIPAA' da AWS: há o BAA e a lista de serviços elegíveis; a configuração segura é do cliente.",
+   "wrong": {
+    "Nada: a AWS já é certificada em HIPAA": "HIPAA exige um acordo (BAA) e controles do cliente.",
+    "Usar só a Região us-east-1": "HIPAA não exige uma Região específica.",
+    "Contratar o Shield Advanced": "DDoS não tem relação com o requisito de HIPAA."
+   }
+  },
+  {
+   "id": "d2-q-132",
+   "topic": "Compliance na prática: padrões e leis",
+   "difficulty": "dificil",
+   "question": "Uma loja online roda na AWS, que é provedora PCI DSS nível 1. O que é verdade sobre a conformidade PCI da loja?",
+   "options": [
+    "A loja herda a conformidade automaticamente",
+    "A loja herda os controles físicos e de infraestrutura, mas precisa cumprir e provar os requisitos da própria aplicação",
+    "PCI não se aplica a nuvem",
+    "Basta ativar o Shield"
+   ],
+   "answer": 1,
+   "explanation": "Responsabilidade compartilhada também vale para compliance.",
+   "wrong": {
+    "A loja herda a conformidade automaticamente": "Só os controles da AWS são herdados.",
+    "PCI não se aplica a nuvem": "Aplica-se a qualquer ambiente que processe cartão.",
+    "Basta ativar o Shield": "Shield não cobre os requisitos do PCI DSS."
+   }
+  },
+  {
+   "id": "d2-q-133",
+   "topic": "Compliance na prática: padrões e leis",
+   "difficulty": "medio",
+   "question": "Qual serviço coleta automaticamente evidências dos seus controles para uma auditoria (ex.: preparar a auditoria SOC 2 da própria empresa)?",
+   "options": [
+    "AWS Artifact",
+    "AWS Audit Manager",
+    "Amazon Inspector",
+    "AWS Shield"
+   ],
+   "answer": 1,
+   "explanation": "Audit Manager mapeia frameworks e junta evidências continuamente.",
+   "wrong": {
+    "AWS Artifact": "Entrega relatórios da AWS, não evidências suas.",
+    "Amazon Inspector": "Procura vulnerabilidades.",
+    "AWS Shield": "Proteção contra DDoS."
+   }
+  },
+  {
+   "id": "d2-q-134",
+   "topic": "Compliance na prática: padrões e leis",
+   "difficulty": "dificil",
+   "question": "Sobre a LGPD, qual afirmação está correta?",
+   "options": [
+    "A LGPD obriga guardar todos os dados pessoais em servidores no Brasil",
+    "A LGPD regula a transferência internacional; guardar no Brasil é uma escolha comum, mas não obrigatória pela lei",
+    "A AWS é a controladora dos dados dos seus clientes",
+    "A LGPD só vale para empresas públicas"
+   ],
+   "answer": 1,
+   "explanation": "A lei exige base legal e garantias para transferir dados para fora; a Região é escolha da empresa.",
+   "wrong": {
+    "A LGPD obriga guardar todos os dados pessoais em servidores no Brasil": "Não há essa obrigação genérica na lei.",
+    "A AWS é a controladora dos dados dos seus clientes": "A sua empresa é a controladora; a AWS atua como operadora da infraestrutura.",
+    "A LGPD só vale para empresas públicas": "Vale para empresas públicas e privadas."
+   }
+  },
+  {
+   "id": "d2-q-135",
+   "topic": "Compliance na prática: padrões e leis",
+   "difficulty": "medio",
+   "question": "Onde verificar se um serviço específico da AWS está no escopo de um programa de compliance numa determinada Região?",
+   "options": [
+    "No AWS Pricing Calculator",
+    "Na lista 'AWS Services in Scope by Compliance Program' (e no Artifact)",
+    "No Cost Explorer",
+    "No Service Quotas"
+   ],
+   "answer": 1,
+   "explanation": "Compliance varia por serviço e Região; a AWS publica a lista de escopo.",
+   "wrong": {
+    "No AWS Pricing Calculator": "Estima custos.",
+    "No Cost Explorer": "Analisa gastos.",
+    "No Service Quotas": "Mostra limites de uso."
+   }
+  },
+  {
+   "id": "d2-q-136",
+   "topic": "Resposta a incidentes e recursos de segurança",
+   "difficulty": "medio",
+   "question": "Uma empresa quer fazer um teste de invasão na sua aplicação em EC2 e RDS. O que é verdade?",
+   "options": [
+    "É proibido testar qualquer coisa na AWS",
+    "É permitido sem aprovação prévia para os serviços da lista da AWS, desde que não seja DoS/flooding",
+    "Precisa de aprovação por escrito da AWS para qualquer teste",
+    "Só o plano Enterprise permite"
+   ],
+   "answer": 1,
+   "explanation": "A política de pentest lista serviços liberados sem aprovação e proíbe DoS e flooding.",
+   "wrong": {
+    "É proibido testar qualquer coisa na AWS": "Testes nos seus recursos são permitidos dentro da política.",
+    "Precisa de aprovação por escrito da AWS para qualquer teste": "A aprovação prévia deixou de ser exigida para os serviços listados.",
+    "Só o plano Enterprise permite": "O plano de suporte não influencia a permissão de pentest."
+   }
+  },
+  {
+   "id": "d2-q-137",
+   "topic": "Resposta a incidentes e recursos de segurança",
+   "difficulty": "medio",
+   "question": "Durante um incidente, uma instância EC2 está comprometida. Qual deve ser a PRIMEIRA ação para preservar evidências?",
+   "options": [
+    "Encerrar (terminate) a instância",
+    "Criar snapshot dos volumes EBS antes de isolar e investigar",
+    "Reiniciar a instância",
+    "Apagar os logs"
+   ],
+   "answer": 1,
+   "explanation": "Encerrar apaga o disco root e a memória; snapshot preserva a evidência.",
+   "wrong": {
+    "Encerrar (terminate) a instância": "Destrói as evidências.",
+    "Reiniciar a instância": "Perde memória e pode acionar persistência do atacante.",
+    "Apagar os logs": "É o que o atacante quer."
+   }
+  },
+  {
+   "id": "d2-q-138",
+   "topic": "Resposta a incidentes e recursos de segurança",
+   "difficulty": "medio",
+   "question": "Seus servidores estão recebendo um scan vindo de IPs que pertencem à AWS. O que fazer?",
+   "options": [
+    "Abrir chamado no plano Basic pedindo para bloquear a conta do atacante",
+    "Reportar ao AWS Trust & Safety pelo formulário de abuso",
+    "Bloquear toda a AWS no firewall",
+    "Nada, é normal"
+   ],
+   "answer": 1,
+   "explanation": "A AWS tem um canal específico para denunciar uso abusivo de seus recursos.",
+   "wrong": {
+    "Abrir chamado no plano Basic pedindo para bloquear a conta do atacante": "Abuso tem canal próprio; o suporte técnico não é o caminho.",
+    "Bloquear toda a AWS no firewall": "Bloquearia serviços legítimos.",
+    "Nada, é normal": "Abuso deve ser reportado."
+   }
+  },
+  {
+   "id": "d2-q-139",
+   "topic": "Resposta a incidentes e recursos de segurança",
+   "difficulty": "dificil",
+   "question": "Qual serviço monta um grafo de atividades (CloudTrail, Flow Logs, GuardDuty) para descobrir a causa raiz e o escopo de um incidente?",
+   "options": [
+    "Amazon Inspector",
+    "Amazon Detective",
+    "AWS Config",
+    "Amazon Macie"
+   ],
+   "answer": 1,
+   "explanation": "Detective é o serviço de investigação.",
+   "wrong": {
+    "Amazon Inspector": "Procura vulnerabilidades.",
+    "AWS Config": "Mostra configuração, não comportamento.",
+    "Amazon Macie": "Acha dados sensíveis no S3."
+   }
+  },
+  {
+   "id": "d2-q-140",
+   "topic": "Resposta a incidentes e recursos de segurança",
+   "difficulty": "medio",
+   "question": "Onde a AWS publica avisos sobre vulnerabilidades que afetam seus serviços (ex.: falha em uma biblioteca usada pela AWS)?",
+   "options": [
+    "AWS Security Bulletins",
+    "AWS Cost Explorer",
+    "AWS Artifact Agreements",
+    "Service Quotas"
+   ],
+   "answer": 0,
+   "explanation": "Security Bulletins são os avisos oficiais de segurança.",
+   "wrong": {
+    "AWS Cost Explorer": "Analisa custos.",
+    "AWS Artifact Agreements": "Acordos como o BAA.",
+    "Service Quotas": "Limites de uso."
+   }
+  },
+  {
+   "id": "d2-q-141",
+   "topic": "Resposta a incidentes e recursos de segurança",
+   "difficulty": "dificil",
+   "question": "Uma access key apareceu num repositório público. Qual ordem de resposta está correta?",
+   "options": [
+    "Apagar a chave → investigar → avisar o time",
+    "Inativar a chave → investigar no CloudTrail o que ela fez → remover o que o atacante criou → apagar a chave e usar role",
+    "Trocar a senha do root → esperar o GuardDuty",
+    "Abrir chamado e aguardar a AWS"
+   ],
+   "answer": 1,
+   "explanation": "Contenção reversível primeiro (inativar), depois escopo, erradicação e correção da causa.",
+   "wrong": {
+    "Apagar a chave → investigar → avisar o time": "Apagar primeiro tira a referência para investigar no CloudTrail pela chave.",
+    "Trocar a senha do root → esperar o GuardDuty": "Não contém a chave vazada.",
+    "Abrir chamado e aguardar a AWS": "A contenção é responsabilidade do cliente e precisa ser imediata."
+   }
+  },
+  {
+   "id": "d2-q-142",
+   "topic": "Responsabilidade compartilhada",
+   "difficulty": "medio",
+   "question": "Quem é responsável por sanitizar os discos físicos quando um servidor da AWS é descartado?",
+   "options": [
+    "O cliente",
+    "A AWS",
+    "O fabricante do disco",
+    "Ninguém"
+   ],
+   "answer": 1,
+   "explanation": "Descarte e destruição de mídia física são da AWS (NIST 800-88).",
+   "wrong": {
+    "O cliente": "O cliente não tem acesso físico ao hardware.",
+    "O fabricante do disco": "A AWS controla o processo nos seus datacenters.",
+    "Ninguém": "É um controle explícito da AWS."
+   }
+  },
+  {
+   "id": "d2-q-143",
+   "topic": "Responsabilidade compartilhada",
+   "difficulty": "medio",
+   "question": "Uma aplicação roda em uma única AZ e caiu quando a AZ teve problema. De quem era a responsabilidade de distribuir em várias AZs?",
+   "options": [
+    "Da AWS",
+    "Do cliente",
+    "Do provedor de internet",
+    "Da Região"
+   ],
+   "answer": 1,
+   "explanation": "A AWS mantém as AZs; desenhar a aplicação para tolerar falha de uma AZ é do cliente.",
+   "wrong": {
+    "Da AWS": "A AWS oferece as AZs, mas não escolhe onde você coloca seus recursos.",
+    "Do provedor de internet": "Não tem relação.",
+    "Da Região": "Região é um lugar, não um responsável."
+   }
+  },
+  {
+   "id": "d2-q-144",
+   "topic": "IAM e gestão de acesso",
+   "difficulty": "medio",
+   "question": "Uma empresa quer que os clientes do seu aplicativo mobile façam login com Google ou e-mail. Qual serviço?",
+   "options": [
+    "IAM Identity Center",
+    "Amazon Cognito",
+    "IAM users",
+    "AWS Directory Service"
+   ],
+   "answer": 1,
+   "explanation": "Cognito é identidade de clientes (CIAM) para apps.",
+   "wrong": {
+    "IAM Identity Center": "É para funcionários acessarem contas AWS.",
+    "IAM users": "Não escalam para milhões de clientes e não são feitos para isso.",
+    "AWS Directory Service": "É Active Directory para a empresa."
+   }
+  },
+  {
+   "id": "d2-q-145",
+   "topic": "IAM e gestão de acesso",
+   "difficulty": "dificil",
+   "question": "Qual serviço guarda a senha do banco RDS e a ROTACIONA automaticamente?",
+   "options": [
+    "Systems Manager Parameter Store (padrão)",
+    "AWS Secrets Manager",
+    "AWS KMS",
+    "AWS Certificate Manager"
+   ],
+   "answer": 1,
+   "explanation": "Rotação automática nativa é o diferencial do Secrets Manager.",
+   "wrong": {
+    "Systems Manager Parameter Store (padrão)": "Guarda segredos, mas sem rotação nativa.",
+    "AWS KMS": "Gerencia chaves de criptografia, não senhas de aplicação.",
+    "AWS Certificate Manager": "Gerencia certificados TLS."
+   }
+  },
+  {
+   "id": "d2-q-146",
+   "topic": "Proteção de dados e criptografia",
+   "difficulty": "dificil",
+   "question": "Um time apagou por engano uma chave KMS customer managed agendada para exclusão há 5 dias (período de 30 dias). O que acontece?",
+   "options": [
+    "Os dados já estão perdidos",
+    "Ainda dá para cancelar a exclusão dentro do período de espera",
+    "A AWS restaura automaticamente",
+    "Basta criar uma chave com o mesmo nome"
+   ],
+   "answer": 1,
+   "explanation": "A exclusão tem espera de 7 a 30 dias justamente para permitir cancelar.",
+   "wrong": {
+    "Os dados já estão perdidos": "Só ficam perdidos depois que a exclusão é concluída.",
+    "A AWS restaura automaticamente": "Não há restauração após a exclusão concluída.",
+    "Basta criar uma chave com o mesmo nome": "Uma chave nova não decifra dados da antiga."
+   }
+  },
+  {
+   "id": "d2-q-147",
+   "topic": "Proteção de dados e criptografia",
+   "difficulty": "medio",
+   "question": "Qual tipo de chave KMS dá ao cliente controle sobre a key policy, rotação e exclusão?",
+   "options": [
+    "AWS owned key",
+    "AWS managed key",
+    "Customer managed key",
+    "Chave SSE-S3"
+   ],
+   "answer": 2,
+   "explanation": "Só a customer managed key fica sob controle total do cliente.",
+   "wrong": {
+    "AWS owned key": "É gerenciada e usada pela AWS, invisível para você.",
+    "AWS managed key": "Você vê e audita, mas não controla policy nem exclusão.",
+    "Chave SSE-S3": "É gerenciada pelo S3."
+   }
+  },
+  {
+   "id": "d2-q-148",
+   "topic": "Segurança de rede e proteção",
+   "difficulty": "medio",
+   "question": "Um site sofre tentativas de login em massa (credential stuffing) do mesmo conjunto de IPs. O que bloqueia automaticamente IPs com volume anormal?",
+   "options": [
+    "Security Group",
+    "AWS WAF com rate-based rule",
+    "NACL padrão",
+    "Shield Standard"
+   ],
+   "answer": 1,
+   "explanation": "Rate-based rule do WAF limita requisições por IP.",
+   "wrong": {
+    "Security Group": "Não tem regra por volume nem de negação.",
+    "NACL padrão": "Libera tudo e não conta requisições.",
+    "Shield Standard": "Foca em DDoS de rede (camadas 3/4)."
+   }
+  },
+  {
+   "id": "d2-q-149",
+   "topic": "Segurança de rede e proteção",
+   "difficulty": "medio",
+   "question": "A empresa quer acesso a uma aplicação interna sem VPN, verificando identidade e dispositivo a cada requisição. Qual serviço?",
+   "options": [
+    "Site-to-Site VPN",
+    "AWS Verified Access",
+    "VPC peering",
+    "Shield Advanced"
+   ],
+   "answer": 1,
+   "explanation": "Verified Access é zero trust para aplicações.",
+   "wrong": {
+    "Site-to-Site VPN": "É justamente a VPN que se quer evitar.",
+    "VPC peering": "Liga redes, não autentica usuários.",
+    "Shield Advanced": "Proteção contra DDoS."
+   }
+  },
+  {
+   "id": "d2-q-150",
+   "topic": "Detecção e monitoramento",
+   "difficulty": "dificil",
+   "question": "A auditoria quer saber quem baixou um objeto específico de um bucket S3 há duas semanas. O que precisava estar ligado?",
+   "options": [
+    "CloudTrail Event history (padrão)",
+    "CloudTrail data events para S3 (ou server access logs)",
+    "CloudWatch metrics",
+    "AWS Config"
+   ],
+   "answer": 1,
+   "explanation": "GetObject é data event, desligado por padrão; o Event history só tem eventos de gerenciamento.",
+   "wrong": {
+    "CloudTrail Event history (padrão)": "Só guarda eventos de gerenciamento.",
+    "CloudWatch metrics": "Métricas não identificam quem baixou.",
+    "AWS Config": "Registra configuração, não leitura de objetos."
+   }
+  },
+  {
+   "id": "d2-q-151",
+   "topic": "Detecção e monitoramento",
+   "difficulty": "medio",
+   "question": "Qual serviço procura vulnerabilidades conhecidas (CVE) em instâncias EC2, imagens de contêiner no ECR e funções Lambda?",
+   "options": [
+    "Amazon GuardDuty",
+    "Amazon Inspector",
+    "Amazon Macie",
+    "AWS Shield"
+   ],
+   "answer": 1,
+   "explanation": "Inspector faz varredura contínua de vulnerabilidades.",
+   "wrong": {
+    "Amazon GuardDuty": "Detecta ameaças e comportamento malicioso, não CVEs de pacotes.",
+    "Amazon Macie": "Procura dados sensíveis no S3.",
+    "AWS Shield": "Proteção contra DDoS."
+   }
+  },
+  {
+   "id": "d2-q-152",
+   "topic": "Compliance e governança",
+   "difficulty": "dificil",
+   "question": "A empresa quer garantir que NENHUM principal de fora da sua Organization consiga acessar buckets S3 de todas as contas, mesmo que alguém escreva uma bucket policy pública. Qual controle?",
+   "options": [
+    "SCP",
+    "Resource control policy (RCP)",
+    "Tag policy",
+    "IAM password policy"
+   ],
+   "answer": 1,
+   "explanation": "RCP limita o acesso aos recursos, independentemente de quem chama (perímetro de dados).",
+   "wrong": {
+    "SCP": "Limita o que as identidades da Organization fazem, não quem de fora acessa seus recursos.",
+    "Tag policy": "Padroniza tags.",
+    "IAM password policy": "Regras de senha de IAM users."
+   }
+  },
+  {
+   "id": "d2-q-153",
+   "topic": "Compliance e governança",
+   "difficulty": "medio",
+   "question": "No Control Tower, que tipo de controle usa regras do AWS Config para apontar recursos fora do padrão?",
+   "options": [
+    "Preventivo",
+    "Detectivo",
+    "Proativo",
+    "Corretivo manual"
+   ],
+   "answer": 1,
+   "explanation": "Preventivo = SCP; detectivo = Config; proativo = checagem de CloudFormation.",
+   "wrong": {
+    "Preventivo": "Usa SCP para impedir a ação.",
+    "Proativo": "Checa templates do CloudFormation antes de criar.",
+    "Corretivo manual": "Não é uma categoria de controle do Control Tower."
    }
   }
  ]

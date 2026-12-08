@@ -69,6 +69,99 @@
     },
     {
      "warn": "Segurança física do datacenter, destruição de discos e hypervisor são <b>sempre da AWS</b>. Configurar Security Group, criptografar dados e gerenciar usuários são <b>sempre do cliente</b>."
+    },
+    {
+     "h": "A régua completa, serviço por serviço"
+    },
+    {
+     "table": [
+      [
+       "Camada",
+       "EC2",
+       "RDS / Aurora",
+       "Lambda / Fargate",
+       "S3 / DynamoDB"
+      ],
+      [
+       "Datacenter, hardware, rede física",
+       "AWS",
+       "AWS",
+       "AWS",
+       "AWS"
+      ],
+      [
+       "Hypervisor / virtualização",
+       "AWS",
+       "AWS",
+       "AWS",
+       "AWS"
+      ],
+      [
+       "Sistema operacional e patches",
+       "<b>Cliente</b>",
+       "AWS",
+       "AWS",
+       "AWS"
+      ],
+      [
+       "Motor do banco / runtime",
+       "<b>Cliente</b> (se instalou)",
+       "AWS (você escolhe a janela)",
+       "AWS (você escolhe a versão)",
+       "AWS"
+      ],
+      [
+       "Firewall de rede (SG, NACL)",
+       "<b>Cliente</b>",
+       "<b>Cliente</b>",
+       "<b>Cliente</b> (se na VPC)",
+       "—"
+      ],
+      [
+       "Código e configuração da aplicação",
+       "<b>Cliente</b>",
+       "<b>Cliente</b>",
+       "<b>Cliente</b>",
+       "<b>Cliente</b>"
+      ],
+      [
+       "IAM, quem acessa o quê",
+       "<b>Cliente</b>",
+       "<b>Cliente</b>",
+       "<b>Cliente</b>",
+       "<b>Cliente</b>"
+      ],
+      [
+       "Ligar criptografia e gerenciar chaves",
+       "<b>Cliente</b>",
+       "<b>Cliente</b>",
+       "<b>Cliente</b>",
+       "<b>Cliente</b>"
+      ],
+      [
+       "Classificar e proteger os dados",
+       "<b>Cliente</b>",
+       "<b>Cliente</b>",
+       "<b>Cliente</b>",
+       "<b>Cliente</b>"
+      ]
+     ]
+    },
+    {
+     "h": "Casos que a prova adora"
+    },
+    {
+     "list": [
+      "<b>Descarte de discos</b> ao fim da vida útil: AWS (segue o padrão NIST 800-88 de sanitização).",
+      "<b>Treinamento dos funcionários</b>: compartilhado. A AWS treina os dela; você treina os seus.",
+      "<b>Patch do SO</b>: AWS em RDS/Lambda/Fargate; cliente em EC2. <b>Patch da aplicação</b>: sempre cliente.",
+      "<b>Backups</b>: a AWS oferece o recurso (snapshots, AWS Backup); ligar, testar e guardar onde deve é do cliente.",
+      "<b>Disponibilidade</b>: a AWS mantém as AZs funcionando; distribuir a aplicação em várias AZs é decisão do cliente.",
+      "<b>Onde os dados ficam</b>: o cliente escolhe a Região; a AWS não move seus dados para outra Região sem você mandar."
+     ]
+    },
+    {
+     "tip": "Pergunta-chave para qualquer questão de responsabilidade: 'o cliente consegue configurar isso?'. Se consegue (SG, IAM, criptografia, patch do SO em EC2), é do cliente. Se só a AWS tem acesso físico ou ao hypervisor, é da AWS."
     }
    ]
   },
@@ -167,6 +260,69 @@
       "<code>iam:PassRole</code> com <code>Resource: *</code> + criar EC2/Lambda = assumir qualquer role da conta.",
       "Sessões de role chaining duram no máximo 1 hora."
      ]
+    },
+    {
+     "h": "Qual serviço de identidade usar"
+    },
+    {
+     "table": [
+      [
+       "Quem precisa entrar",
+       "Serviço",
+       "Exemplo"
+      ],
+      [
+       "Funcionários na console e CLI de várias contas",
+       "IAM Identity Center",
+       "Login único com Microsoft Entra ID, Okta ou Google"
+      ],
+      [
+       "Clientes do seu aplicativo (milhões)",
+       "Amazon Cognito",
+       "Login com e-mail, Google ou Apple no app da loja"
+      ],
+      [
+       "Servidores e apps que usam Active Directory",
+       "AWS Directory Service",
+       "Managed Microsoft AD ou AD Connector para o AD local"
+      ],
+      [
+       "Uma aplicação ou serviço da AWS",
+       "IAM role",
+       "EC2 lendo S3, Lambda gravando no DynamoDB"
+      ],
+      [
+       "Sistema legado que só aceita chave fixa",
+       "IAM user com access key",
+       "Exceção: rotacione e monitore"
+      ]
+     ]
+    },
+    {
+     "h": "Senhas e chaves"
+    },
+    {
+     "list": [
+      "<b>Password policy</b> do IAM: tamanho mínimo, tipos de caractere, expiração e proibição de reuso. Vale só para IAM users (não para root nem Identity Center, que tem a própria).",
+      "<b>Access key</b>: no máximo 2 por usuário, justamente para rotacionar sem parar o sistema (cria a nova, troca, desativa e apaga a antiga).",
+      "<b>Secrets Manager</b>: segredos com <b>rotação automática</b> (ex.: senha do RDS) e cobrança por segredo. <b>Parameter Store</b> (Systems Manager): configurações e segredos simples (SecureString com KMS), camada padrão gratuita, sem rotação nativa.",
+      "<b>Gerenciamento centralizado de root</b> no Organizations: dá para remover as credenciais de root das contas membro e executar tarefas privilegiadas a partir da conta de gerenciamento."
+     ]
+    },
+    {
+     "h": "Tarefas que só o root faz (as mais cobradas)"
+    },
+    {
+     "list": [
+      "Alterar nome da conta, e-mail e senha do root; fechar a conta.",
+      "Restaurar permissões quando o único admin IAM se trancou para fora.",
+      "Ativar MFA Delete num bucket S3; editar uma bucket policy que nega todo mundo.",
+      "Registrar-se como vendedor no Reserved Instance Marketplace; cadastrar-se no GovCloud.",
+      "Ativar o acesso do IAM ao console de Billing."
+     ]
+    },
+    {
+     "warn": "Root não é para o dia a dia nem para 'só uma tarefinha rápida'. Ative MFA, não crie access key de root e use um usuário/role administrativo para o resto."
     }
    ]
   },
@@ -232,6 +388,66 @@
     },
     {
      "tip": "KMS = AWS gerencia o hardware, multi-tenant, fácil. CloudHSM = você gerencia as chaves num HSM dedicado. Se a pergunta diz \"single-tenant\" ou \"controle total das chaves no hardware\", é CloudHSM."
+    },
+    {
+     "h": "KMS por dentro"
+    },
+    {
+     "table": [
+      [
+       "Tipo de chave",
+       "Quem controla",
+       "Rotação",
+       "Quando usar"
+      ],
+      [
+       "AWS owned key",
+       "AWS (você nem vê)",
+       "AWS",
+       "Padrão silencioso de vários serviços"
+      ],
+      [
+       "AWS managed key (aws/s3, aws/ebs...)",
+       "AWS cria; você vê e audita o uso",
+       "Automática, anual",
+       "Quer criptografia com o mínimo de esforço"
+      ],
+      [
+       "Customer managed key",
+       "Você: key policy, quem usa, desativar, agendar exclusão",
+       "Automática opcional (período configurável) ou manual",
+       "Controle, separação de funções, uso entre contas, compliance"
+      ]
+     ]
+    },
+    {
+     "list": [
+      "<b>Key policy</b> é obrigatória e é a política principal da chave: sem ela permitir, nem um admin IAM usa a chave.",
+      "Apagar uma chave tem <b>espera de 7 a 30 dias</b>; dados cifrados com ela ficam ilegíveis para sempre. Prefira <b>desativar</b>.",
+      "<b>Envelope encryption</b>: o KMS gera uma data key; o serviço cifra os dados com ela e guarda a data key cifrada junto. A chave mestra nunca sai do HSM.",
+      "Todo uso de chave (Encrypt, Decrypt, GenerateDataKey) aparece no <b>CloudTrail</b>."
+     ]
+    },
+    {
+     "h": "Em trânsito"
+    },
+    {
+     "list": [
+      "TLS em tudo: endpoints da AWS são HTTPS; force com <b>aws:SecureTransport</b> em bucket policies.",
+      "<b>ACM</b>: certificados públicos gratuitos com renovação automática para ELB, CloudFront e API Gateway. <b>AWS Private CA</b>: sua própria autoridade certificadora para certificados internos.",
+      "Entre redes: <b>Site-to-Site VPN</b> (IPsec, cifrado); <b>Direct Connect</b> não é cifrado por padrão (use VPN por cima ou MACsec)."
+     ]
+    },
+    {
+     "h": "Ciclo de vida do dado"
+    },
+    {
+     "list": [
+      "<b>Descobrir</b>: Macie acha PII, cartões e credenciais no S3.",
+      "<b>Proteger</b>: criptografia (KMS), acesso mínimo (IAM, bucket policy), Block Public Access.",
+      "<b>Preservar</b>: versionamento, Object Lock, AWS Backup com <b>Vault Lock</b> e cópia para outra conta/Região.",
+      "<b>Descartar</b>: lifecycle para expirar; apagar a chave KMS torna os dados irrecuperáveis (crypto-shredding)."
+     ]
     }
    ]
   },
@@ -310,6 +526,64 @@
     },
     {
      "tip": "WAF fica na frente de <b>CloudFront, ALB, API Gateway e AppSync</b>. Não se aplica direto a uma instância EC2."
+    },
+    {
+     "h": "AWS WAF por dentro"
+    },
+    {
+     "list": [
+      "<b>Web ACL</b> com regras avaliadas em ordem; cada regra permite, bloqueia, conta ou desafia (CAPTCHA/challenge).",
+      "<b>Managed rule groups</b> da AWS e do Marketplace: OWASP Top 10 (SQLi, XSS), IPs de má reputação, bots, proteção de login (account takeover).",
+      "<b>Rate-based rule</b>: bloqueia um IP que passou de N requisições em uma janela (força bruta, scraping, DDoS de camada 7).",
+      "<b>Geo match</b>: bloquear ou permitir por país. <b>IP sets</b>: listas de IPs.",
+      "Onde aplica: CloudFront, ALB, API Gateway, AppSync, Cognito user pools, App Runner e Verified Access."
+     ]
+    },
+    {
+     "h": "Quem protege o quê"
+    },
+    {
+     "table": [
+      [
+       "Ameaça / necessidade",
+       "Serviço"
+      ],
+      [
+       "DDoS de rede (camadas 3/4) para todo mundo, grátis",
+       "Shield Standard"
+      ],
+      [
+       "DDoS com time de resposta 24x7 e reembolso de custo de escala",
+       "Shield Advanced"
+      ],
+      [
+       "SQL injection, XSS, bots, rate limit (camada 7)",
+       "AWS WAF"
+      ],
+      [
+       "Regras de WAF/SG/Shield iguais em 100 contas",
+       "Firewall Manager"
+      ],
+      [
+       "Inspeção stateful e IDS/IPS do tráfego da VPC",
+       "AWS Network Firewall"
+      ],
+      [
+       "Bloquear domínios maliciosos consultados pelas instâncias",
+       "Route 53 Resolver DNS Firewall"
+      ],
+      [
+       "Acesso a app interna sem VPN, por identidade",
+       "AWS Verified Access"
+      ],
+      [
+       "Bloquear um IP numa subnet",
+       "Network ACL"
+      ]
+     ]
+    },
+    {
+     "tip": "Na prova: 'proteção contra SQL injection' = WAF; 'DDoS com suporte 24x7 e proteção de custo' = Shield Advanced; 'gerenciar regras de firewall em várias contas' = Firewall Manager."
     }
    ]
   },
@@ -400,6 +674,65 @@
     {
      "red": "Primeira coisa que um atacante tenta depois de entrar: desligar GuardDuty, CloudTrail e Security Hub. Por isso eles devem ser administrados de uma conta separada (delegated admin).",
      "blue": "Prioridade de triagem: Attack Sequences do GuardDuty e exposições do Security Hub primeiro; depois por severidade."
+    },
+    {
+     "h": "CloudTrail em detalhe"
+    },
+    {
+     "table": [
+      [
+       "Recurso",
+       "O que é"
+      ],
+      [
+       "Event history",
+       "90 dias de eventos de gerenciamento, grátis, sem configurar nada (por Região)"
+      ],
+      [
+       "Trail",
+       "Entrega contínua para um bucket S3 (e opcionalmente CloudWatch Logs); pode ser multi-Região e da Organization inteira"
+      ],
+      [
+       "Management events",
+       "Operações de controle: criar instância, mudar policy, ConsoleLogin"
+      ],
+      [
+       "Data events",
+       "Operações em dados: S3 GetObject/PutObject, Lambda Invoke, DynamoDB. Volume alto, cobrado à parte"
+      ],
+      [
+       "Insights events",
+       "Detecta picos anormais de chamadas de API (ex.: centenas de RunInstances)"
+      ],
+      [
+       "Log file validation",
+       "Hash assinado para provar que os logs não foram alterados"
+      ],
+      [
+       "CloudTrail Lake",
+       "Armazena e consulta eventos com SQL, sem montar pipeline"
+      ]
+     ]
+    },
+    {
+     "h": "Do sinal à ação"
+    },
+    {
+     "list": [
+      "<b>Detectar</b>: GuardDuty (ameaça), Inspector (vulnerabilidade), Macie (dado sensível), Config (configuração errada), Access Analyzer (acesso externo).",
+      "<b>Centralizar e priorizar</b>: Security Hub (achados num formato só, com severidade e checagens de padrões).",
+      "<b>Investigar</b>: Detective (grafo de quem fez o quê, a partir de CloudTrail, Flow Logs e GuardDuty), CloudTrail Lake, Security Lake.",
+      "<b>Responder</b>: EventBridge recebe o achado e aciona Lambda, Systems Manager Automation ou SNS."
+     ]
+    },
+    {
+     "h": "CloudWatch para segurança"
+    },
+    {
+     "list": [
+      "<b>Metric filter</b> em logs do CloudTrail + <b>alarme</b>: avisar em login de root, mudança em Security Group ou falhas de login repetidas.",
+      "<b>CloudWatch Logs</b> guarda logs de aplicação e do sistema (com o agente) com retenção configurável."
+     ]
     }
    ]
   },
@@ -447,6 +780,323 @@
       "<b>AWS Security Center</b>, <b>Security Blog</b> e <b>Security Bulletins</b>.",
       "<b>AWS Compliance Center / Compliance Programs</b>: quais padrões cada serviço atende (compliance varia por serviço e Região).",
       "<b>Trusted Advisor</b>: checagens de segurança (MFA no root, SG abertos, chaves expostas, permissões de bucket)."
+     ]
+    },
+    {
+     "h": "Governança multi-conta a fundo"
+    },
+    {
+     "list": [
+      "<b>Por que várias contas</b>: a conta é a fronteira mais forte de isolamento na AWS (de segurança, cota e custo). Produção, desenvolvimento, logs e segurança ficam em contas separadas.",
+      "<b>Landing zone</b> típica do Control Tower: conta de gerenciamento, conta <b>Log Archive</b> (CloudTrail e Config de todos, imutáveis) e conta <b>Audit</b> (acesso de leitura e ferramentas de segurança).",
+      "<b>Delegated administrator</b>: GuardDuty, Security Hub e Config podem ser administrados de uma conta de segurança, sem usar a conta de gerenciamento.",
+      "<b>Account Factory</b>: cria contas novas já com os controles aplicados."
+     ]
+    },
+    {
+     "table": [
+      [
+       "Política do Organizations",
+       "O que faz"
+      ],
+      [
+       "SCP (service control policy)",
+       "Define o máximo que as identidades das contas podem fazer"
+      ],
+      [
+       "RCP (resource control policy)",
+       "Define o máximo de acesso aos recursos das contas (ex.: só principals da Organization)"
+      ],
+      [
+       "Tag policy",
+       "Padroniza nomes e valores de tags"
+      ],
+      [
+       "Backup policy",
+       "Aplica planos do AWS Backup em todas as contas"
+      ]
+     ]
+    },
+    {
+     "h": "Config a fundo"
+    },
+    {
+     "list": [
+      "Registra o <b>histórico de configuração</b> de cada recurso (como o SG estava ontem?).",
+      "<b>Rules</b> (gerenciadas ou próprias) marcam recursos como compliant/noncompliant; <b>remediation</b> com Systems Manager Automation corrige sozinho.",
+      "<b>Conformance packs</b>: pacotes de regras prontos (CIS, PCI DSS, NIST, HIPAA operacional) aplicados de uma vez.",
+      "<b>Aggregator</b>: visão de todas as contas e Regiões."
+     ]
+    },
+    {
+     "tip": "Config = 'como está e como estava a configuração?'. CloudTrail = 'quem mudou?'. Juntos respondem a auditoria inteira."
+    }
+   ]
+  },
+  {
+   "title": "Compliance na prática: padrões e leis",
+   "blocks": [
+    {
+     "scene": {
+      "story": "Um cliente europeu e um hospital americano vão contratar seu SaaS. Um pede o relatório SOC 2 e o GDPR DPA; o outro, que você assine um BAA de HIPAA.",
+      "ask": "De onde vem cada documento e o que continua sendo sua obrigação?",
+      "answer": "Os relatórios e acordos da AWS saem do <b>AWS Artifact</b> (Reports e Agreements; o DPA do GDPR já faz parte dos termos da AWS). Mas eles cobrem a parte da AWS: você ainda precisa do <b>seu</b> SOC 2, usar só serviços <b>HIPAA eligible</b> e provar seus controles com Audit Manager, Config e CloudTrail."
+     }
+    },
+    {
+     "h": "Os padrões que mais aparecem"
+    },
+    {
+     "table": [
+      [
+       "Padrão / lei",
+       "O que é",
+       "Onde a AWS ajuda"
+      ],
+      [
+       "SOC 1",
+       "Controles que afetam relatórios financeiros",
+       "Relatório no Artifact"
+      ],
+      [
+       "SOC 2",
+       "Segurança, disponibilidade, confidencialidade (relatório detalhado, sob NDA)",
+       "Relatório no Artifact"
+      ],
+      [
+       "SOC 3",
+       "Resumo público do SOC 2",
+       "Público no site da AWS"
+      ],
+      [
+       "ISO 27001 / 27017 / 27018",
+       "Gestão de segurança da informação / controles de nuvem / proteção de dados pessoais na nuvem",
+       "Certificados no Artifact"
+      ],
+      [
+       "PCI DSS",
+       "Dados de cartão de pagamento",
+       "AWS é provedor nível 1; Attestation of Compliance no Artifact"
+      ],
+      [
+       "HIPAA (EUA)",
+       "Dados de saúde",
+       "BAA no Artifact; usar só serviços HIPAA eligible"
+      ],
+      [
+       "FedRAMP (EUA)",
+       "Nuvem para o governo americano",
+       "Regiões GovCloud e serviços autorizados"
+      ],
+      [
+       "GDPR (Europa)",
+       "Dados pessoais de residentes da UE",
+       "Data Processing Addendum (DPA) incluído nos termos da AWS"
+      ],
+      [
+       "LGPD (Brasil)",
+       "Dados pessoais no Brasil",
+       "Ferramentas de controle, criptografia e escolha de Região; a responsabilidade pelo tratamento é da sua empresa"
+      ]
+     ]
+    },
+    {
+     "h": "LGPD na prática para quem trabalha no Brasil"
+    },
+    {
+     "list": [
+      "A LGPD <b>não obriga</b> guardar dados no Brasil; ela regula a <b>transferência internacional</b>, que precisa de base legal e garantias.",
+      "Muitas empresas escolhem <b>sa-east-1 (São Paulo)</b> por política interna, contrato ou latência, não por exigência direta da lei.",
+      "O que a AWS dá: escolha de Região, criptografia com chave sob seu controle (KMS), controle de acesso, logs de auditoria e ferramentas para achar dados pessoais (Macie).",
+      "O que é seu: base legal, consentimento, direitos do titular (acesso, exclusão), registro das operações e resposta a incidentes com dados pessoais."
+     ]
+    },
+    {
+     "h": "Artifact por dentro"
+    },
+    {
+     "list": [
+      "<b>Artifact Reports</b>: relatórios de auditoria da AWS e de alguns ISVs do Marketplace, para mostrar ao seu auditor.",
+      "<b>Artifact Agreements</b>: aceitar ou encerrar acordos com a AWS, como o <b>BAA</b> (HIPAA), para uma conta ou para a Organization inteira.",
+      "Alguns relatórios exigem aceitar termos de confidencialidade antes de baixar."
+     ]
+    },
+    {
+     "h": "Como provar a sua parte"
+    },
+    {
+     "table": [
+      [
+       "Pergunta do auditor",
+       "Ferramenta"
+      ],
+      [
+       "'Mostre a certificação do provedor de nuvem'",
+       "AWS Artifact"
+      ],
+      [
+       "'Mostre evidências dos controles ao longo do trimestre'",
+       "AWS Audit Manager"
+      ],
+      [
+       "'Toda configuração segue o padrão?'",
+       "AWS Config + conformance packs, Security Hub CSPM"
+      ],
+      [
+       "'Quem acessou e mudou o quê?'",
+       "CloudTrail (com validação de integridade)"
+      ],
+      [
+       "'Onde estão os dados pessoais?'",
+       "Amazon Macie"
+      ],
+      [
+       "'As chaves estão sob controle da empresa?'",
+       "KMS customer managed keys / CloudHSM"
+      ]
+     ]
+    },
+    {
+     "red": "Auditor encontra dado de cartão num bucket sem criptografia e sem log: a certificação PCI da AWS não salva a empresa; a falha é na parte do cliente.",
+     "blue": "Mapear cada requisito do padrão para um controle (Config rule, SCP, criptografia) e deixar o Audit Manager coletar as evidências continuamente."
+    },
+    {
+     "warn": "'A AWS é certificada em PCI, então minha loja está em conformidade' é falso. A AWS cobre a infraestrutura; você precisa cumprir os requisitos da sua aplicação e provar isso."
+    },
+    {
+     "seealso": [
+      {
+       "label": "Compliance e governança",
+       "to": "d2#compliance-e-governanca"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Resposta a incidentes e recursos de segurança",
+   "blocks": [
+    {
+     "scene": {
+      "story": "Sexta à noite chega um alerta do GuardDuty: uma instância está se comunicando com um servidor de comando e controle conhecido.",
+      "ask": "Quais são os 5 primeiros passos, na ordem?",
+      "answer": "1) <b>Snapshot</b> dos volumes (evidência). 2) <b>Isolar</b>: trocar o SG por um sem regras e tirar do Auto Scaling/target group. 3) <b>Revogar as sessões</b> da role da instância. 4) <b>Investigar</b> com Detective e CloudTrail: como entrou, o que tocou. 5) <b>Recriar</b> a partir de AMI limpa e corrigir a causa. Depois: lições aprendidas e automação."
+     }
+    },
+    {
+     "h": "O ciclo na AWS"
+    },
+    {
+     "table": [
+      [
+       "Fase",
+       "O que fazer",
+       "Serviços"
+      ],
+      [
+       "Preparação",
+       "Logs ligados em todas as contas, alertas, roles de resposta, playbooks testados",
+       "CloudTrail (org), Config, GuardDuty, Security Hub, IAM roles"
+      ],
+      [
+       "Detecção e análise",
+       "Receber o alerta, entender escopo e linha do tempo",
+       "GuardDuty, Security Hub, Detective, CloudTrail Lake, Security Lake"
+      ],
+      [
+       "Contenção",
+       "Parar o dano sem destruir evidência",
+       "Desativar access key, revogar sessões da role, trocar SG por um 'isolado', snapshot do EBS"
+      ],
+      [
+       "Erradicação e recuperação",
+       "Remover acesso do atacante e voltar ao normal",
+       "Recriar a partir de AMI/IaC limpa, restaurar backups, rotacionar segredos"
+      ],
+      [
+       "Lições aprendidas",
+       "Corrigir a causa raiz e automatizar",
+       "SCPs, Config rules, EventBridge + Lambda/SSM Automation"
+      ]
+     ]
+    },
+    {
+     "h": "Playbooks rápidos"
+    },
+    {
+     "list": [
+      "<b>Access key vazada</b>: inativar a chave → ver no CloudTrail tudo que ela fez → desfazer o que o atacante criou → apagar a chave → trocar por role.",
+      "<b>EC2 comprometida</b>: snapshot dos volumes → trocar o SG por um sem regras → tirar do ASG/target group → revogar sessões da role da instância → investigar → recriar a partir de AMI limpa.",
+      "<b>Bucket exposto</b>: ativar Block Public Access → ver nos data events/server access logs o que foi lido → Macie para medir que dados vazaram → comunicar conforme a lei (LGPD exige comunicar a ANPD e os titulares quando houver risco relevante).",
+      "<b>Root comprometido</b>: recuperar acesso, trocar senha, MFA novo, verificar e apagar access keys de root, revisar todas as contas e cobrança."
+     ]
+    },
+    {
+     "h": "Pentest e abuso"
+    },
+    {
+     "list": [
+      "Clientes podem testar <b>sem aprovação prévia</b> uma lista de serviços, como EC2, RDS, Aurora, CloudFront, API Gateway, Lambda, Lightsail e Elastic Beanstalk (lista completa em aws.amazon.com/security/penetration-testing).",
+      "<b>Proibido</b> sem aprovação: DoS/DDoS e simulações (há uma política separada para testes de estresse), flooding de portas, protocolos ou requisições, e zone walking em zonas hospedadas do Route 53.",
+      "Recebeu ataque vindo de um IP da AWS ou viu um recurso da AWS mandando spam/phishing? Use o formulário de <b>abuso do AWS Trust & Safety</b>."
+     ]
+    },
+    {
+     "h": "Onde buscar informação e ajuda de segurança"
+    },
+    {
+     "table": [
+      [
+       "Recurso",
+       "Para quê"
+      ],
+      [
+       "AWS Security Center / Security Blog",
+       "Boas práticas, novidades e arquiteturas"
+      ],
+      [
+       "AWS Security Bulletins",
+       "Avisos sobre vulnerabilidades que afetam serviços da AWS"
+      ],
+      [
+       "AWS Knowledge Center / re:Post",
+       "Perguntas frequentes e comunidade"
+      ],
+      [
+       "Well-Architected Tool (pilar de segurança)",
+       "Revisar a arquitetura contra boas práticas"
+      ],
+      [
+       "Trusted Advisor",
+       "Checagens automáticas (MFA no root, SG abertos, buckets públicos, chaves expostas)"
+      ],
+      [
+       "AWS Marketplace",
+       "Produtos de segurança de terceiros (firewall, EDR, SIEM)"
+      ],
+      [
+       "AWS Support / AWS Security Incident Response",
+       "Ajuda durante um incidente; serviço dedicado de resposta com triagem e equipe da AWS"
+      ]
+     ]
+    },
+    {
+     "red": "O atacante conta com a demora: cada hora sem conter é mais dado exfiltrado e mais recurso minerando cripto na sua fatura.",
+     "blue": "Automatize a contenção mais comum (ex.: achado de credencial comprometida → EventBridge → Lambda que inativa a chave) e treine os playbooks antes de precisar."
+    },
+    {
+     "tip": "Prova: 'testar a própria aplicação em EC2 com ferramentas de pentest' = permitido sem aprovação; 'simular DDoS' = não, exige seguir a política de testes de estresse; 'recurso da AWS atacando você' = reportar ao Trust & Safety."
+    },
+    {
+     "seealso": [
+      {
+       "label": "Detecção e monitoramento",
+       "to": "d2#deteccao-e-monitoramento"
+      },
+      {
+       "label": "Lab: simulando uma chave vazada",
+       "to": "lab#lab-7-simulando-uma-chave-vazada"
+      }
      ]
     }
    ]

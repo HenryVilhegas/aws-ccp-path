@@ -16,7 +16,9 @@
       "AWS: segurança <b>DA</b> nuvem (datacenter, hardware, rede física, hypervisor, infraestrutura dos serviços gerenciados).",
       "Cliente: segurança <b>NA</b> nuvem (dados, IAM, configuração, SO em EC2, Security Groups, criptografia).",
       "Varia por serviço: em EC2 você corrige o SO; em RDS/Lambda a AWS corrige o SO/motor.",
-      "Compartilhados: gestão de patches, gestão de configuração, conscientização/treinamento (cada um na sua camada)."
+      "Compartilhados: gestão de patches, gestão de configuração, conscientização/treinamento (cada um na sua camada).",
+      "O que muda por serviço é <b>onde termina</b> a parte da AWS: em EC2 você cuida do SO; em RDS, não; em Lambda, nem do runtime.",
+      "Dados, identidades, permissões e a decisão de criptografar são <b>sempre</b> do cliente, em qualquer serviço."
      ]
     }
    ]
@@ -38,7 +40,9 @@
       "<b>MFA</b> em todos. <b>IAM Identity Center</b> (SSO) para muitas contas.",
       "<b>IAM Access Analyzer</b> (acesso externo/não usado), <b>credential report</b>.",
       "Segredos: <b>Secrets Manager</b> (rotação automática) e Parameter Store.",
-      "<b>Federação</b> (SAML/OIDC), <b>Directory Service</b> (AD gerenciado), <b>RAM</b> (compartilhar recursos entre contas)."
+      "<b>Federação</b> (SAML/OIDC), <b>Directory Service</b> (AD gerenciado), <b>RAM</b> (compartilhar recursos entre contas).",
+      "Tipos de MFA: app autenticador (TOTP), chave de segurança FIDO2/passkey e token físico. Até 8 dispositivos de MFA por usuário (inclusive root).",
+      "<b>Identity Center</b> = pessoas da empresa (SSO). <b>Cognito</b> = clientes do seu app. <b>Directory Service</b> = Active Directory. <b>IAM users</b> = exceção."
      ]
     }
    ]
@@ -57,7 +61,9 @@
      "list": [
       "Em repouso: <b>KMS</b> (chaves gerenciadas, integração com S3/EBS/RDS). <b>CloudHSM</b>: HSM dedicado (FIPS 140-3 nível 3), você controla as chaves.",
       "Em trânsito: TLS. <b>ACM</b> emite e renova certificados SSL/TLS de graça para ELB/CloudFront.",
-      "<b>Macie</b>: acha dados sensíveis (PII) no S3. S3 Block Public Access, versionamento, Object Lock."
+      "<b>Macie</b>: acha dados sensíveis (PII) no S3. S3 Block Public Access, versionamento, Object Lock.",
+      "Tipos de chave no KMS: <b>AWS owned</b> (invisível), <b>AWS managed</b> (aws/s3, aws/ebs; rotação anual automática) e <b>customer managed</b> (você controla policy, rotação e exclusão).",
+      "<b>Envelope encryption</b>: a chave do KMS cifra uma chave de dados, que cifra os dados. Por isso o KMS aguenta arquivos de qualquer tamanho."
      ]
     }
    ]
@@ -78,7 +84,9 @@
       "<b>Network ACL</b>: firewall da subnet, <b>stateless</b>, permite e nega, regras numeradas.",
       "<b>AWS WAF</b>: camada 7 (SQLi, XSS, rate limit). <b>Shield Standard</b> (grátis) / <b>Advanced</b> (pago, equipe SRT, proteção de custo).",
       "<b>Firewall Manager</b>: regras centralizadas em várias contas. <b>Network Firewall</b>: firewall gerenciado para a VPC.",
-      "<b>DNS Firewall</b>, <b>PrivateLink</b>; produtos de terceiros no <b>Marketplace</b>. WAF: CloudFront, ALB, API Gateway, AppSync."
+      "<b>DNS Firewall</b>, <b>PrivateLink</b>; produtos de terceiros no <b>Marketplace</b>. WAF: CloudFront, ALB, API Gateway, AppSync.",
+      "<b>Shield Advanced</b>: cerca de US$ 3.000/mês por organização, compromisso de 1 ano; inclui o SRT 24x7, proteção de custo e WAF sem custo extra nos recursos protegidos.",
+      "<b>AWS Verified Access</b>: acesso a aplicações internas sem VPN, checando identidade e postura do dispositivo a cada requisição (zero trust)."
      ]
     }
    ]
@@ -100,7 +108,9 @@
       "<b>GuardDuty</b>: detecção de ameaças com ML (CloudTrail, VPC Flow Logs, DNS).",
       "<b>Inspector</b>: vulnerabilidades em EC2, contêineres (ECR) e Lambda. <b>Detective</b>: investigação.",
       "<b>Security Hub</b>: painel central de achados e conformidade.",
-      "<b>Security Hub</b> (achados + exposições) e <b>Security Hub CSPM</b> (padrões CIS/FSBP/PCI). GuardDuty tem <b>Attack Sequences</b>. <b>Security Lake</b>: logs em OCSF."
+      "<b>Security Hub</b> (achados + exposições) e <b>Security Hub CSPM</b> (padrões CIS/FSBP/PCI). GuardDuty tem <b>Attack Sequences</b>. <b>Security Lake</b>: logs em OCSF.",
+      "CloudTrail: <b>Event history</b> guarda 90 dias de eventos de gerenciamento grátis; <b>trail</b> guarda para sempre no S3; <b>data events</b> (GetObject, Invoke) são opcionais e pagos; <b>CloudTrail Lake</b> permite consultar com SQL.",
+      "<b>Inspector</b> = vulnerabilidades (CVE) em EC2, imagens ECR e Lambda. <b>Macie</b> = dados sensíveis no S3. <b>GuardDuty</b> = ameaça ativa. <b>Detective</b> = investigação."
      ]
     }
    ]
@@ -120,7 +130,51 @@
       "<b>AWS Artifact</b>: relatórios de compliance da AWS (SOC, PCI, ISO) e acordos (BAA).",
       "<b>Organizations</b> + <b>SCPs</b>: limite máximo de permissões por conta. <b>Control Tower</b>: landing zone multi-conta com guardrails.",
       "<b>Audit Manager</b>: coleta evidências para auditoria. <b>Config</b> + conformance packs.",
-      "Compliance da AWS não torna sua carga compliant: a parte do cliente continua sua."
+      "Compliance da AWS não torna sua carga compliant: a parte do cliente continua sua.",
+      "<b>Control Tower</b> aplica controles de 3 tipos: <b>preventivos</b> (SCP), <b>detectivos</b> (regras do Config) e <b>proativos</b> (checam o CloudFormation antes de criar).",
+      "Políticas do Organizations: <b>SCP</b> (teto para identidades), <b>RCP</b> (teto para recursos, ex.: ninguém de fora da Organization acessa meus buckets), tag policies, backup policies."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Compliance na prática: padrões e leis",
+   "blocks": [
+    {
+     "scene": {
+      "story": "Um cliente europeu e um hospital americano vão contratar seu SaaS. Um pede o relatório SOC 2 e o GDPR DPA; o outro, que você assine um BAA de HIPAA.",
+      "ask": "De onde vem cada documento e o que continua sendo sua obrigação?",
+      "answer": "Os relatórios e acordos da AWS saem do <b>AWS Artifact</b> (Reports e Agreements; o DPA do GDPR já faz parte dos termos da AWS). Mas eles cobrem a parte da AWS: você ainda precisa do <b>seu</b> SOC 2, usar só serviços <b>HIPAA eligible</b> e provar seus controles com Audit Manager, Config e CloudTrail."
+     }
+    },
+    {
+     "list": [
+      "A AWS é auditada por terceiros em dezenas de programas (SOC, ISO, PCI DSS, FedRAMP...). Os relatórios estão no <b>AWS Artifact</b>.",
+      "<b>A certificação da AWS não certifica a sua aplicação.</b> Você herda os controles físicos e de infraestrutura e precisa provar os seus.",
+      "Compliance varia por <b>serviço e Região</b>: confira a lista 'AWS Services in Scope by Compliance Program'.",
+      "HIPAA: a AWS assina o <b>BAA</b> (pelo Artifact) e só os serviços <b>HIPAA eligible</b> podem guardar dados de saúde.",
+      "Para provar a <b>sua</b> parte: Audit Manager (evidências), Config + conformance packs (configuração), Security Hub CSPM (checagens), CloudTrail (trilha)."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Resposta a incidentes e recursos de segurança",
+   "blocks": [
+    {
+     "scene": {
+      "story": "Sexta à noite chega um alerta do GuardDuty: uma instância está se comunicando com um servidor de comando e controle conhecido.",
+      "ask": "Quais são os 5 primeiros passos, na ordem?",
+      "answer": "1) <b>Snapshot</b> dos volumes (evidência). 2) <b>Isolar</b>: trocar o SG por um sem regras e tirar do Auto Scaling/target group. 3) <b>Revogar as sessões</b> da role da instância. 4) <b>Investigar</b> com Detective e CloudTrail: como entrou, o que tocou. 5) <b>Recriar</b> a partir de AMI limpa e corrigir a causa. Depois: lições aprendidas e automação."
+     }
+    },
+    {
+     "list": [
+      "Ciclo de resposta (NIST): <b>preparar</b> → <b>detectar e analisar</b> → <b>conter, erradicar e recuperar</b> → <b>lições aprendidas</b>.",
+      "Na AWS: preparar (CloudTrail, GuardDuty, roles de resposta, playbooks), detectar (GuardDuty, Security Hub), analisar (Detective, CloudTrail Lake), conter (revogar credenciais, isolar com SG), recuperar (AMI limpa, backups).",
+      "<b>Pentest</b>: permitido sem pedir autorização em uma lista de serviços (EC2, RDS, Lambda, CloudFront...). <b>DoS/DDoS</b> e flooding são proibidos sem aprovação.",
+      "Recurso da AWS sendo usado para atacar alguém (spam, scan)? Denuncie ao <b>AWS Trust & Safety</b> (formulário de abuso).",
+      "Onde aprender e pedir ajuda: Security Center, Security Blog, Knowledge Center, re:Post, Security Bulletins, Well-Architected (pilar de segurança), Marketplace, AWS Support e AWS Security Incident Response."
      ]
     }
    ]

@@ -188,5 +188,48 @@
    ]
   ],
   "why": "Cada serviço de identidade tem um público: funcionários, clientes ou contas."
+ },
+ {
+  "id": "d2-p-9",
+  "type": "match",
+  "title": "Padrão → ajuda da AWS",
+  "intro": "Ligue o requisito de compliance ao recurso da AWS.",
+  "pairs": [
+   [
+    "Relatório SOC 2 da AWS",
+    "AWS Artifact (Reports)"
+   ],
+   [
+    "Acordo para dados de saúde (HIPAA)",
+    "BAA no AWS Artifact (Agreements)"
+   ],
+   [
+    "Evidências contínuas dos seus controles",
+    "AWS Audit Manager"
+   ],
+   [
+    "Regras CIS/PCI aplicadas de uma vez",
+    "Config conformance pack"
+   ],
+   [
+    "Achar dados pessoais (LGPD) no S3",
+    "Amazon Macie"
+   ]
+  ],
+  "why": "Artifact prova a parte da AWS; Audit Manager, Config e Macie ajudam a provar a sua."
+ },
+ {
+  "id": "d2-p-10",
+  "type": "order",
+  "title": "Ciclo de resposta a incidentes",
+  "intro": "Ordene as fases (NIST).",
+  "items": [
+   "Preparação: logs, alertas, playbooks",
+   "Detecção e análise: GuardDuty, Security Hub, Detective",
+   "Contenção: inativar chave, isolar instância",
+   "Erradicação e recuperação: recriar limpo, restaurar",
+   "Lições aprendidas: SCPs, Config rules, automação"
+  ],
+  "why": "Preparar antes, conter rápido, recuperar limpo e corrigir a causa."
  }
 ]
