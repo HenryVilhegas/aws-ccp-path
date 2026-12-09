@@ -30,7 +30,37 @@
        "ex": "Todas as EC2 com tag <i>Ambiente=prod</i> recebem patches toda terça às 3h.",
        "code": "aws ssm send-command \\\n  --document-name AWS-RunPatchBaseline \\\n  --targets Key=tag:Ambiente,Values=prod \\\n  --parameters Operation=Install",
        "exam": "'Quem aplica patch do SO na EC2?' Cliente. 'Com qual serviço?' Systems Manager Patch Manager.",
-       "group": "Sua parte na prática"
+       "group": "Sua parte na prática",
+       "simple": "Programa que atualiza o Windows/Linux das suas máquinas na AWS sozinho, no horário que você escolher.",
+       "analogy": "É como o Windows Update da empresa inteira, só que você decide o dia, a hora e quais atualizações entram.",
+       "problem": [
+        "Você entra em 50 servidores, um por um, para rodar atualizações. Alguns ficam esquecidos e meses sem patch, com falhas conhecidas abertas.",
+        "Você marca os servidores com uma tag, define 'terça 3h' e o Patch Manager atualiza todos e mostra quem ficou pendente."
+       ],
+       "vs": [
+        [
+         "AWS Health Dashboard",
+         "Health avisa o que a AWS está fazendo; Patch Manager faz a SUA parte (atualizar o SO)."
+        ],
+        [
+         "Amazon Inspector",
+         "Inspector descobre quais falhas existem; Patch Manager instala a correção."
+        ]
+       ],
+       "terms": [
+        [
+         "tag",
+         "Etiqueta 'chave=valor' que você cola nos recursos (ex.: Ambiente=prod) para organizar, filtrar e cobrar."
+        ],
+        [
+         "patch",
+         "Atualização que corrige falhas de um software."
+        ],
+        [
+         "compliance",
+         "Estar em conformidade com uma lei, norma ou padrão."
+        ]
+       ]
       },
       {
        "name": "AWS Health Dashboard",
@@ -47,7 +77,29 @@
        ],
        "ex": "A AWS vai aposentar o host físico de uma EC2 sua: o Health avisa a data e o que fazer (parar e iniciar para migrar de host).",
        "exam": "'Onde ver eventos da AWS que afetam meus recursos?' AWS Health Dashboard (antes chamado Personal Health Dashboard).",
-       "group": "Sua parte na prática"
+       "group": "Sua parte na prática",
+       "simple": "Página onde a AWS avisa você sobre problemas e manutenções que afetam os SEUS recursos.",
+       "analogy": "É o aviso do condomínio dizendo 'terça falta água no seu bloco', em vez do noticiário geral da cidade.",
+       "problem": [
+        "Sua aplicação fica lenta e você passa horas procurando um erro no seu código, quando na verdade era um problema da AWS na sua Região.",
+        "Você abre o Health e vê na hora: 'problema em EC2 na sa-east-1, afetando 3 instâncias suas'."
+       ],
+       "vs": [
+        [
+         "Amazon CloudWatch",
+         "CloudWatch mede os SEUS recursos (CPU, erros); Health conta eventos do lado da AWS."
+        ],
+        [
+         "AWS Trusted Advisor",
+         "Trusted Advisor dá recomendações de boas práticas; Health avisa incidentes e manutenções."
+        ]
+       ],
+       "terms": [
+        [
+         "console",
+         "O site da AWS onde você clica para configurar as coisas."
+        ]
+       ]
       }
      ]
     },
@@ -234,7 +286,37 @@
        "ex": "Um sistema antigo, fora da AWS, que só aceita chave fixa ganha o usuário <i>svc-legado</i> com permissão só de gravar em um bucket.",
        "code": "aws iam create-user --user-name svc-legado",
        "exam": "Princípio: usuário novo não pode nada até receber permissão.",
-       "group": "Quem é quem (identidades)"
+       "group": "Quem é quem (identidades)",
+       "simple": "Um 'login' dentro da sua conta AWS, para uma pessoa ou um programa, com senha e/ou chave.",
+       "analogy": "É o crachá fixo de funcionário: tem nome, foto e vale todo dia até alguém cancelar.",
+       "problem": [
+        "Todo mundo usa a mesma conta (o root). Ninguém sabe quem apagou o servidor e não dá para tirar o acesso de quem saiu sem trocar a senha de todos.",
+        "Cada pessoa ou sistema tem seu próprio login, com permissões próprias e registro de tudo que fez."
+       ],
+       "vs": [
+        [
+         "IAM roles",
+         "User tem credencial fixa e permanente; role não tem senha e dá acesso temporário."
+        ],
+        [
+         "IAM Identity Center",
+         "Para funcionários, o recomendado hoje é Identity Center (login único); IAM user fica para exceções."
+        ]
+       ],
+       "terms": [
+        [
+         "CLI",
+         "Command Line Interface: controlar a AWS digitando comandos no terminal."
+        ],
+        [
+         "API",
+         "A 'porta' por onde programas pedem coisas à AWS. Tudo na AWS é, no fundo, uma chamada de API."
+        ],
+        [
+         "console",
+         "O site da AWS onde você clica para configurar as coisas."
+        ]
+       ]
       },
       {
        "name": "IAM groups",
@@ -252,7 +334,33 @@
        "ex": "Grupo <i>Suporte</i> com ReadOnlyAccess: quem entra no time é colocado no grupo e já tem o acesso certo; quem sai é removido.",
        "code": "aws iam create-group --group-name Suporte\naws iam attach-group-policy --group-name Suporte \\\n  --policy-arn arn:aws:iam::aws:policy/ReadOnlyAccess\naws iam add-user-to-group --group-name Suporte --user-name ana",
        "exam": "Grupos não se aninham e não são identidade.",
-       "group": "Quem é quem (identidades)"
+       "group": "Quem é quem (identidades)",
+       "simple": "Uma pasta de usuários: você dá a permissão uma vez para o grupo e todos dentro dele recebem.",
+       "analogy": "É o setor da empresa: quem entra no 'Financeiro' já ganha a chave da sala do financeiro.",
+       "problem": [
+        "Você anexa a mesma permissão em 30 usuários, um por um. Quando muda a regra, precisa lembrar de mudar nos 30.",
+        "Muda a permissão no grupo e vale na hora para todos; novo funcionário é só colocar no grupo certo."
+       ],
+       "vs": [
+        [
+         "IAM roles",
+         "Grupo só organiza usuários; não dá para 'entrar como grupo'. Role é uma identidade que se assume."
+        ],
+        [
+         "Organizations (OU)",
+         "OU agrupa CONTAS AWS; grupo IAM agrupa USUÁRIOS dentro de uma conta."
+        ]
+       ],
+       "terms": [
+        [
+         "policy",
+         "Documento JSON com as regras de permissão (Effect, Action, Resource, Condition)."
+        ],
+        [
+         "principal",
+         "Quem faz o pedido: um usuário, uma role, um serviço ou uma conta."
+        ]
+       ]
       },
       {
        "name": "IAM roles",
@@ -271,7 +379,49 @@
        "ex": "A aplicação na EC2 lê arquivos do S3 sem nenhuma chave no código: a role <i>app-le-s3</i> está anexada à instância e o SDK pega credenciais temporárias sozinho.",
        "code": "# trust policy: quem pode assumir\n{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [{\n    \"Effect\": \"Allow\",\n    \"Principal\": {\"Service\": \"ec2.amazonaws.com\"},\n    \"Action\": \"sts:AssumeRole\"\n  }]\n}",
        "exam": "'Aplicação na EC2 precisa acessar S3 com segurança' = IAM role, nunca access key no código.",
-       "group": "Quem é quem (identidades)"
+       "group": "Quem é quem (identidades)",
+       "simple": "Um conjunto de permissões que alguém ou algum serviço 'veste' por um tempo, sem senha nem chave fixa.",
+       "analogy": "É o crachá de visitante: você pega na portaria, usa por algumas horas e ele para de funcionar sozinho.",
+       "problem": [
+        "O programa na EC2 precisa ler o S3, então alguém cola uma chave de acesso no código. A chave vaza no GitHub e o atacante entra.",
+        "A EC2 'veste' a role e recebe credenciais que trocam sozinhas a cada poucas horas. Não existe chave para vazar."
+       ],
+       "vs": [
+        [
+         "IAM users",
+         "User = credencial permanente; role = temporária, assumida quando precisa."
+        ],
+        [
+         "IAM policies (JSON)",
+         "A policy é o texto das permissões; a role é quem carrega essa policy."
+        ]
+       ],
+       "terms": [
+        [
+         "policy",
+         "Documento JSON com as regras de permissão (Effect, Action, Resource, Condition)."
+        ],
+        [
+         "principal",
+         "Quem faz o pedido: um usuário, uma role, um serviço ou uma conta."
+        ],
+        [
+         "trust policy",
+         "A parte da role que diz QUEM pode assumi-la."
+        ],
+        [
+         "credenciais temporárias",
+         "Login que expira sozinho (minutos ou horas), entregue pelo STS."
+        ],
+        [
+         "SDK",
+         "Biblioteca de programação para o seu código conversar com a AWS (Python, Java, JavaScript...)."
+        ],
+        [
+         "Lambda",
+         "Serviço que roda o seu código sob demanda, sem servidor para gerenciar."
+        ]
+       ]
       },
       {
        "name": "AWS STS (Security Token Service)",
@@ -287,7 +437,45 @@
        "ex": "A auditora da conta A entra na conta B assumindo a role <i>Auditor</i>, que confia na conta A.",
        "code": "aws sts assume-role \\\n  --role-arn arn:aws:iam::222233334444:role/Auditor \\\n  --role-session-name ana-auditoria\naws sts get-caller-identity",
        "exam": "Credencial temporária = STS.",
-       "group": "Quem é quem (identidades)"
+       "group": "Quem é quem (identidades)",
+       "simple": "O serviço que 'imprime' as credenciais temporárias quando alguém assume uma role.",
+       "analogy": "É a portaria que entrega o crachá de visitante com validade de algumas horas.",
+       "problem": [
+        "Para acessar outra conta, a pessoa precisaria de um usuário e senha fixos em cada conta.",
+        "Ela pede ao STS para assumir a role da outra conta e recebe uma credencial que expira sozinha."
+       ],
+       "vs": [
+        [
+         "IAM roles",
+         "A role é o 'cargo'; o STS é quem entrega a credencial desse cargo."
+        ],
+        [
+         "Amazon Cognito",
+         "Cognito faz login de clientes do app; STS é a peça interna de credenciais temporárias da AWS."
+        ]
+       ],
+       "terms": [
+        [
+         "credenciais temporárias",
+         "Login que expira sozinho (minutos ou horas), entregue pelo STS."
+        ],
+        [
+         "CLI",
+         "Command Line Interface: controlar a AWS digitando comandos no terminal."
+        ],
+        [
+         "SDK",
+         "Biblioteca de programação para o seu código conversar com a AWS (Python, Java, JavaScript...)."
+        ],
+        [
+         "console",
+         "O site da AWS onde você clica para configurar as coisas."
+        ],
+        [
+         "Lambda",
+         "Serviço que roda o seu código sob demanda, sem servidor para gerenciar."
+        ]
+       ]
       },
       {
        "name": "IAM policies (JSON)",
@@ -305,7 +493,33 @@
        "ex": "Política que deixa ler e gravar só na pasta do próprio projeto e exige MFA.",
        "code": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [{\n    \"Effect\": \"Allow\",\n    \"Action\": [\"s3:GetObject\", \"s3:PutObject\"],\n    \"Resource\": \"arn:aws:s3:::empresa-dados/projeto-x/*\",\n    \"Condition\": {\"Bool\": {\"aws:MultiFactorAuthPresent\": \"true\"}}\n  }]\n}",
        "exam": "Deny explícito > Allow > negação implícita.",
-       "group": "O que cada um pode fazer (permissões)"
+       "group": "O que cada um pode fazer (permissões)",
+       "simple": "Um texto (em JSON) que lista o que é permitido ou proibido: qual ação, em qual recurso, em que condição.",
+       "analogy": "É o regulamento escrito na porta: 'Permitido: entrar e pegar documentos da sala 3. Proibido: jogar fora'.",
+       "problem": [
+        "Sem regras escritas, ou ninguém pode nada, ou todo mundo vira administrador 'para não dar problema'.",
+        "Você escreve exatamente o que cada um precisa (menor privilégio), e a AWS confere cada pedido contra esse texto."
+       ],
+       "vs": [
+        [
+         "Permissions boundary",
+         "A policy DÁ permissão; o boundary só coloca um TETO."
+        ],
+        [
+         "Service Control Policies (SCP)",
+         "SCP limita a conta inteira e não dá permissão; policy de IAM dá permissão a uma identidade."
+        ]
+       ],
+       "terms": [
+        [
+         "policy",
+         "Documento JSON com as regras de permissão (Effect, Action, Resource, Condition)."
+        ],
+        [
+         "JSON",
+         "Formato de texto com chaves e valores entre chaves {}; é como as políticas da AWS são escritas."
+        ]
+       ]
       },
       {
        "name": "Permissions boundary",
@@ -323,7 +537,29 @@
        "ex": "O estagiário tem AdministratorAccess por engano, mas o boundary só permite S3 e CloudWatch: na prática ele só mexe em S3 e CloudWatch.",
        "code": "aws iam put-user-permissions-boundary --user-name estagiario \\\n  --permissions-boundary arn:aws:iam::111122223333:policy/TetoDev",
        "exam": "Boundary limita identidades de UMA conta; SCP limita contas inteiras da Organization.",
-       "group": "O que cada um pode fazer (permissões)"
+       "group": "O que cada um pode fazer (permissões)",
+       "simple": "Um limite máximo: mesmo que a pessoa receba mais permissões, ela nunca passa desse teto.",
+       "analogy": "É o limite do cartão de crédito adicional: o titular pode até liberar compras, mas o cartão do filho nunca passa de R$ 500.",
+       "problem": [
+        "Você deixa o time de dev criar roles para os sistemas deles. Um dev cria uma role com AdministratorAccess e vira dono de tudo.",
+        "Os devs só criam roles com o boundary aplicado: mesmo marcando Admin, a role nunca passa do que o boundary permite."
+       ],
+       "vs": [
+        [
+         "Service Control Policies (SCP)",
+         "Boundary vale para UM usuário/role; SCP vale para CONTAS inteiras da Organization."
+        ],
+        [
+         "IAM policies (JSON)",
+         "Policy dá permissão; boundary só limita."
+        ]
+       ],
+       "terms": [
+        [
+         "policy",
+         "Documento JSON com as regras de permissão (Effect, Action, Resource, Condition)."
+        ]
+       ]
       },
       {
        "name": "IAM Policy Simulator",
@@ -339,7 +575,29 @@
        ],
        "ex": "Antes de entregar a role ao time, você confirma que ela consegue <i>s3:GetObject</i> mas NÃO consegue <i>s3:DeleteBucket</i>.",
        "code": "aws iam simulate-principal-policy \\\n  --policy-source-arn arn:aws:iam::111122223333:user/ana \\\n  --action-names s3:DeleteBucket s3:GetObject",
-       "group": "O que cada um pode fazer (permissões)"
+       "group": "O que cada um pode fazer (permissões)",
+       "simple": "Testa 'esse usuário consegue fazer tal coisa?' sem fazer de verdade.",
+       "analogy": "É o simulador de direção: você testa a manobra sem bater o carro.",
+       "problem": [
+        "Para saber se a permissão está certa, você testa em produção e descobre o erro quando algo quebra ou quando alguém consegue apagar o que não devia.",
+        "Simula antes, vê qual policy permitiu ou negou e ajusta com calma."
+       ],
+       "vs": [
+        [
+         "IAM Access Analyzer",
+         "Access Analyzer encontra problemas sozinho; o Simulator responde uma pergunta específica sua."
+        ],
+        [
+         "AWS CloudTrail",
+         "CloudTrail mostra o que aconteceu de verdade; o Simulator testa hipóteses."
+        ]
+       ],
+       "terms": [
+        [
+         "policy",
+         "Documento JSON com as regras de permissão (Effect, Action, Resource, Condition)."
+        ]
+       ]
       },
       {
        "name": "MFA",
@@ -356,7 +614,41 @@
        ],
        "ex": "A senha do root vazou num site de phishing, mas o atacante não entra porque não tem a chave FIDO2 do dono.",
        "exam": "Melhor prática nº 1 de segurança da conta: MFA no root.",
-       "group": "Proteger o login e as chaves"
+       "group": "Proteger o login e as chaves",
+       "simple": "Uma segunda prova de que é você, além da senha: um código no celular ou uma chave física.",
+       "analogy": "É como o banco pedir a senha E o código do token: ter só um dos dois não abre a conta.",
+       "problem": [
+        "A senha vaza num phishing e o atacante entra direto na console com poder total.",
+        "Mesmo com a senha certa, sem o celular ou a chave FIDO2 do dono o atacante fica do lado de fora."
+       ],
+       "vs": [
+        [
+         "Password policy",
+         "Password policy deixa a senha mais forte; MFA adiciona outra camada além da senha."
+        ],
+        [
+         "Access keys",
+         "MFA protege o login; access key é outra credencial (para CLI/API) que precisa de cuidado próprio."
+        ]
+       ],
+       "terms": [
+        [
+         "root",
+         "O login 'dono' da conta, criado com o e-mail do cadastro. Pode tudo; use só para tarefas raras."
+        ],
+        [
+         "FIDO2",
+         "Padrão de autenticação com chave física ou passkey, resistente a phishing."
+        ],
+        [
+         "passkey",
+         "Credencial sem senha guardada no celular ou computador, baseada em FIDO2."
+        ],
+        [
+         "phishing",
+         "Golpe que engana a pessoa para entregar senha ou dados (ex.: site falso)."
+        ]
+       ]
       },
       {
        "name": "Password policy",
@@ -370,7 +662,33 @@
        ],
        "ex": "Política da empresa: no mínimo 14 caracteres e sem repetir as últimas 24 senhas.",
        "code": "aws iam update-account-password-policy \\\n  --minimum-password-length 14 \\\n  --require-symbols --require-numbers \\\n  --password-reuse-prevention 24",
-       "group": "Proteger o login e as chaves"
+       "group": "Proteger o login e as chaves",
+       "simple": "As regras que toda senha de usuário IAM precisa seguir: tamanho, caracteres, validade, sem repetir.",
+       "analogy": "É a regra do RH: 'senha com no mínimo 14 letras e não pode ser igual às últimas 24'.",
+       "problem": [
+        "Usuários colocam senhas como 'aws123' e repetem a mesma para sempre.",
+        "A AWS recusa senhas fracas e obriga a seguir o padrão da empresa."
+       ],
+       "vs": [
+        [
+         "MFA",
+         "Senha forte ajuda, mas MFA é o que realmente segura um vazamento de senha."
+        ],
+        [
+         "IAM Identity Center",
+         "A password policy do IAM não vale para o Identity Center nem para o root."
+        ]
+       ],
+       "terms": [
+        [
+         "policy",
+         "Documento JSON com as regras de permissão (Effect, Action, Resource, Condition)."
+        ],
+        [
+         "root",
+         "O login 'dono' da conta, criado com o e-mail do cadastro. Pode tudo; use só para tarefas raras."
+        ]
+       ]
       },
       {
        "name": "Access keys",
@@ -387,7 +705,49 @@
        "ex": "Rotação da chave do sistema legado sem derrubar nada.",
        "code": "aws iam create-access-key --user-name svc-legado\n# troca a chave na aplicação, depois:\naws iam update-access-key --user-name svc-legado \\\n  --access-key-id AKIAEXEMPLOANTIGA --status Inactive\naws iam delete-access-key --user-name svc-legado \\\n  --access-key-id AKIAEXEMPLOANTIGA",
        "exam": "Chave vazada: primeiro <b>desativar</b>, depois investigar.",
-       "group": "Proteger o login e as chaves"
+       "group": "Proteger o login e as chaves",
+       "simple": "Um par de códigos (ID + segredo) que funciona como login para comandos e programas, sem passar pela console.",
+       "analogy": "É a chave reserva da casa: abre a porta sem precisar da senha do alarme. Se cair na mão errada, é perigoso.",
+       "problem": [
+        "A chave fica anos parada num script, alguém sobe o script para um repositório público e robôs acham a chave em minutos.",
+        "Você usa roles sempre que pode; onde não dá, rotaciona a chave e monitora se ela é usada de lugares estranhos."
+       ],
+       "vs": [
+        [
+         "IAM roles",
+         "Access key é permanente; role dá credencial temporária (sempre preferível)."
+        ],
+        [
+         "AWS Secrets Manager",
+         "Secrets Manager guarda segredos das SUAS aplicações (senha de banco); access key é credencial da própria AWS."
+        ]
+       ],
+       "terms": [
+        [
+         "root",
+         "O login 'dono' da conta, criado com o e-mail do cadastro. Pode tudo; use só para tarefas raras."
+        ],
+        [
+         "CLI",
+         "Command Line Interface: controlar a AWS digitando comandos no terminal."
+        ],
+        [
+         "SDK",
+         "Biblioteca de programação para o seu código conversar com a AWS (Python, Java, JavaScript...)."
+        ],
+        [
+         "API",
+         "A 'porta' por onde programas pedem coisas à AWS. Tudo na AWS é, no fundo, uma chamada de API."
+        ],
+        [
+         "console",
+         "O site da AWS onde você clica para configurar as coisas."
+        ],
+        [
+         "rotação",
+         "Trocar uma senha ou chave periodicamente, para limitar o estrago se vazar."
+        ]
+       ]
       },
       {
        "name": "Credential report",
@@ -402,7 +762,24 @@
        "ex": "A auditoria pede a lista de quem não tem MFA: você baixa o relatório e filtra a coluna <i>mfa_active = false</i>.",
        "code": "aws iam generate-credential-report\naws iam get-credential-report --query Content --output text\n# o conteúdo vem em base64: decodifique para ler o CSV",
        "exam": "'Relatório de todos os usuários e status de senha, MFA e chaves' = credential report (nível da CONTA).",
-       "group": "Auditar e enxugar acessos"
+       "group": "Auditar e enxugar acessos",
+       "simple": "Uma planilha da conta inteira mostrando, para cada usuário: tem senha? usa MFA? quando entrou? a chave é velha?",
+       "analogy": "É a lista de chamada da portaria: quem tem crachá, quem não usa há meses, quem está sem foto.",
+       "problem": [
+        "A auditoria pergunta 'quem não tem MFA?' e você precisa abrir usuário por usuário.",
+        "Baixa um CSV e filtra em segundos: sem MFA, chaves com mais de 90 dias, usuários que nunca entraram."
+       ],
+       "vs": [
+        [
+         "Access Advisor (último acesso)",
+         "Credential report olha TODOS os usuários (credenciais); Access Advisor olha UMA identidade (serviços usados)."
+        ],
+        [
+         "AWS CloudTrail",
+         "CloudTrail diz o que cada um FEZ; credential report diz o ESTADO das credenciais."
+        ]
+       ],
+       "terms": []
       },
       {
        "name": "Access Advisor (último acesso)",
@@ -416,7 +793,29 @@
        ],
        "ex": "A role da aplicação tem acesso a 40 serviços, mas usou só S3 e DynamoDB nos últimos 90 dias: você corta o resto.",
        "exam": "Credential report = visão da conta inteira; Access Advisor = o que UMA identidade usou.",
-       "group": "Auditar e enxugar acessos"
+       "group": "Auditar e enxugar acessos",
+       "simple": "Mostra quais serviços um usuário ou role realmente usou e quando foi a última vez.",
+       "analogy": "É o extrato do crachá: mostra que a pessoa tem acesso a 10 salas mas só entrou em 2 este ano.",
+       "problem": [
+        "Ninguém tem coragem de tirar permissões porque 'vai que quebra alguma coisa'. Todo mundo acumula acesso demais.",
+        "Você vê com dados que a role nunca usou 38 dos 40 serviços e corta com segurança."
+       ],
+       "vs": [
+        [
+         "Credential report",
+         "Credential report é da conta inteira; Access Advisor é por identidade."
+        ],
+        [
+         "IAM Access Analyzer",
+         "Access Analyzer também acha acesso não usado e, principalmente, acesso EXTERNO."
+        ]
+       ],
+       "terms": [
+        [
+         "menor privilégio",
+         "Dar só o mínimo de permissão necessário para a tarefa."
+        ]
+       ]
       },
       {
        "name": "IAM Access Analyzer",
@@ -434,7 +833,33 @@
        "code": "aws accessanalyzer create-analyzer \\\n  --analyzer-name conta --type ACCOUNT\naws accessanalyzer list-findings --analyzer-arn <ARN do analyzer>",
        "exam": "'Identificar recursos compartilhados com entidades externas' = IAM Access Analyzer.",
        "nova": "Na conta nova (por projeto) este serviço não aparece; use uma conta avançada (clássica) para praticar.",
-       "group": "Auditar e enxugar acessos"
+       "group": "Auditar e enxugar acessos",
+       "simple": "Procura o que da sua conta está aberto para gente de fora e quais permissões estão sobrando.",
+       "analogy": "É o vistoriador que anda pelo prédio e anota: 'essa porta dá para a rua e está destrancada'.",
+       "problem": [
+        "Alguém compartilhou um bucket com outra conta anos atrás para um teste e ninguém lembra. Os dados continuam acessíveis.",
+        "O analyzer lista cada recurso exposto para fora e você decide: era de propósito (arquiva) ou corrige."
+       ],
+       "vs": [
+        [
+         "Amazon Macie",
+         "Macie acha DADOS sensíveis dentro do S3; Access Analyzer acha ACESSO externo."
+        ],
+        [
+         "AWS Trusted Advisor",
+         "Trusted Advisor faz checagens gerais; Access Analyzer analisa as políticas a fundo, com lógica formal."
+        ]
+       ],
+       "terms": [
+        [
+         "Organization",
+         "O conjunto de contas AWS da empresa administrado pelo AWS Organizations."
+        ],
+        [
+         "JSON",
+         "Formato de texto com chaves e valores entre chaves {}; é como as políticas da AWS são escritas."
+        ]
+       ]
       },
       {
        "name": "IAM Identity Center",
@@ -453,7 +878,33 @@
        "ex": "Ana entra uma vez no portal com o login da empresa e acessa a conta de dev como Admin e a de produção só como ReadOnly.",
        "exam": "'Funcionários com SSO em várias contas' = IAM Identity Center.",
        "nova": "Na conta nova (por projeto) este serviço não aparece; use uma conta avançada (clássica) para praticar.",
-       "group": "Login de pessoas e clientes"
+       "group": "Login de pessoas e clientes",
+       "simple": "Um único login para os funcionários entrarem em todas as contas AWS da empresa (e em outros apps).",
+       "analogy": "É o crachá único do prédio inteiro: abre só os andares que o seu cargo permite.",
+       "problem": [
+        "Cada funcionário tem um usuário e senha diferentes em cada uma das 20 contas. Quando sai da empresa, alguém precisa lembrar de apagar os 20.",
+        "Ele entra com o login da empresa (Microsoft, Google, Okta); quando sai, desativa num lugar só e perde acesso a tudo."
+       ],
+       "vs": [
+        [
+         "Amazon Cognito",
+         "Identity Center é para FUNCIONÁRIOS; Cognito é para CLIENTES do seu app."
+        ],
+        [
+         "IAM users",
+         "IAM user é um login por conta; Identity Center centraliza todas as contas."
+        ]
+       ],
+       "terms": [
+        [
+         "credenciais temporárias",
+         "Login que expira sozinho (minutos ou horas), entregue pelo STS."
+        ],
+        [
+         "SSO",
+         "Single sign-on: entrar uma vez e acessar vários sistemas."
+        ]
+       ]
       },
       {
        "name": "Amazon Cognito",
@@ -470,7 +921,29 @@
        ],
        "ex": "O app da loja permite 'Entrar com Google' e guarda os clientes num user pool.",
        "exam": "Clientes do app = Cognito. Funcionários = Identity Center.",
-       "group": "Login de pessoas e clientes"
+       "group": "Login de pessoas e clientes",
+       "simple": "O sistema de cadastro e login para os usuários do SEU aplicativo ou site.",
+       "analogy": "É a portaria do seu shopping para os clientes, não a dos funcionários.",
+       "problem": [
+        "Você precisaria programar do zero cadastro, recuperação de senha, login com Google e guardar senhas com segurança.",
+        "O Cognito entrega tudo pronto: cadastro, login social, MFA e escala para milhões de pessoas."
+       ],
+       "vs": [
+        [
+         "IAM Identity Center",
+         "Cognito = clientes do app; Identity Center = funcionários nas contas AWS."
+        ],
+        [
+         "AWS Directory Service",
+         "Directory Service é Active Directory da empresa, não login de clientes."
+        ]
+       ],
+       "terms": [
+        [
+         "SDK",
+         "Biblioteca de programação para o seu código conversar com a AWS (Python, Java, JavaScript...)."
+        ]
+       ]
       },
       {
        "name": "AWS Directory Service",
@@ -486,7 +959,33 @@
        ],
        "ex": "Servidores Windows em EC2 entram no domínio da empresa e usuários fazem login com a conta do AD.",
        "exam": "'Usar o Active Directory existente' = Directory Service (AD Connector).",
-       "group": "Login de pessoas e clientes"
+       "group": "Login de pessoas e clientes",
+       "simple": "Active Directory (o sistema de usuários do Windows nas empresas) rodando ou conectado na AWS.",
+       "analogy": "É levar a lista de funcionários do RH para o prédio novo, sem cadastrar todo mundo de novo.",
+       "problem": [
+        "Os servidores Windows na AWS não reconhecem os usuários da empresa e cada um precisa de uma conta local.",
+        "Os servidores entram no domínio e as pessoas usam o mesmo login de sempre."
+       ],
+       "vs": [
+        [
+         "IAM Identity Center",
+         "Identity Center pode USAR o AD como fonte de usuários; Directory Service é o AD em si."
+        ],
+        [
+         "Amazon Cognito",
+         "Cognito é para clientes de apps, não para o AD da empresa."
+        ]
+       ],
+       "terms": [
+        [
+         "VPC",
+         "Virtual Private Cloud: a sua rede privada dentro da AWS."
+        ],
+        [
+         "Active Directory",
+         "Sistema da Microsoft que guarda usuários, senhas e computadores de uma empresa."
+        ]
+       ]
       },
       {
        "name": "AWS Secrets Manager",
@@ -505,7 +1004,41 @@
        "ex": "A senha do banco de produção troca sozinha a cada 30 dias e nenhum dev sabe qual é.",
        "code": "aws secretsmanager create-secret --name prod/db \\\n  --secret-string '{\"user\":\"app\",\"password\":\"troque-me\"}'\naws secretsmanager get-secret-value --secret-id prod/db",
        "exam": "'Armazenar e ROTACIONAR credenciais de banco' = Secrets Manager.",
-       "group": "Guardar senhas e configurações"
+       "group": "Guardar senhas e configurações",
+       "simple": "Um cofre para senhas e chaves das suas aplicações, que também troca as senhas sozinho de tempos em tempos.",
+       "analogy": "É o cofre do hotel que troca o segredo sozinho todo mês e avisa só quem tem permissão.",
+       "problem": [
+        "A senha do banco está escrita no código, todo dev sabe, e ninguém troca há 3 anos porque 'vai quebrar o sistema'.",
+        "A aplicação pede a senha ao cofre quando precisa; a senha troca sozinha a cada 30 dias e nenhuma pessoa a conhece."
+       ],
+       "vs": [
+        [
+         "Systems Manager Parameter Store",
+         "Parameter Store também guarda segredos, mas não rotaciona sozinho e é mais barato."
+        ],
+        [
+         "AWS KMS (Key Management Service)",
+         "KMS guarda CHAVES de criptografia; Secrets Manager guarda SENHAS e tokens (e usa o KMS para cifrá-los)."
+        ]
+       ],
+       "terms": [
+        [
+         "SDK",
+         "Biblioteca de programação para o seu código conversar com a AWS (Python, Java, JavaScript...)."
+        ],
+        [
+         "API",
+         "A 'porta' por onde programas pedem coisas à AWS. Tudo na AWS é, no fundo, uma chamada de API."
+        ],
+        [
+         "Lambda",
+         "Serviço que roda o seu código sob demanda, sem servidor para gerenciar."
+        ],
+        [
+         "rotação",
+         "Trocar uma senha ou chave periodicamente, para limitar o estrago se vazar."
+        ]
+       ]
       },
       {
        "name": "Systems Manager Parameter Store",
@@ -522,7 +1055,33 @@
        "ex": "A URL da API de pagamentos e o nome do bucket ficam em parâmetros; o código lê na inicialização.",
        "code": "aws ssm put-parameter --name /loja/prod/api-url \\\n  --value https://api.exemplo.com --type String\naws ssm put-parameter --name /loja/prod/token \\\n  --value abc123 --type SecureString\naws ssm get-parameter --name /loja/prod/token --with-decryption",
        "exam": "Sem rotação e barato = Parameter Store; rotação = Secrets Manager.",
-       "group": "Guardar senhas e configurações"
+       "group": "Guardar senhas e configurações",
+       "simple": "Um lugar central para guardar configurações (endereços, nomes, opções) e segredos simples das aplicações.",
+       "analogy": "É o quadro de avisos da cozinha do restaurante: todos os cozinheiros consultam o mesmo cardápio do dia.",
+       "problem": [
+        "Cada servidor tem um arquivo de configuração diferente; mudar a URL da API exige editar e reiniciar tudo à mão.",
+        "A configuração fica num lugar só; muda lá e todos os servidores leem o valor novo."
+       ],
+       "vs": [
+        [
+         "AWS Secrets Manager",
+         "Precisa de rotação automática de senha? Secrets Manager. Só guardar config? Parameter Store."
+        ],
+        [
+         "AWS AppConfig",
+         "AppConfig faz deploy controlado de configuração com validação; Parameter Store é o armazenamento simples."
+        ]
+       ],
+       "terms": [
+        [
+         "API",
+         "A 'porta' por onde programas pedem coisas à AWS. Tudo na AWS é, no fundo, uma chamada de API."
+        ],
+        [
+         "rotação",
+         "Trocar uma senha ou chave periodicamente, para limitar o estrago se vazar."
+        ]
+       ]
       }
      ]
     },
@@ -707,7 +1266,41 @@
        "ex": "O bucket de documentos usa a chave <i>alias/docs</i>; só a role da aplicação pode decifrar. Mesmo um admin de S3 sem permissão na chave não lê os arquivos.",
        "code": "aws kms create-key --description \"chave da app\"\naws kms create-alias --alias-name alias/app --target-key-id <KeyId>\naws kms enable-key-rotation --key-id alias/app\naws kms schedule-key-deletion --key-id <KeyId> --pending-window-in-days 30",
        "exam": "'Criar e gerenciar chaves de criptografia' = KMS. 'HSM dedicado só seu' = CloudHSM.",
-       "group": "Chaves e certificados"
+       "group": "Chaves e certificados",
+       "simple": "O serviço que cria e guarda as chaves que embaralham (criptografam) seus dados, e decide quem pode usá-las.",
+       "analogy": "É o chaveiro do prédio: as chaves nunca saem de lá; você pede para ele abrir a porta, e ele confere se você tem autorização.",
+       "problem": [
+        "Os dados estão cifrados, mas a chave fica num arquivo no próprio servidor. Quem invade o servidor leva os dados e a chave juntos.",
+        "A chave fica trancada no KMS. Mesmo roubando o disco, o atacante não consegue ler nada sem permissão na chave, e cada uso fica registrado."
+       ],
+       "vs": [
+        [
+         "AWS CloudHSM",
+         "KMS é compartilhado e gerenciado (mais simples); CloudHSM é um hardware só seu (mais controle e mais trabalho)."
+        ],
+        [
+         "AWS Secrets Manager",
+         "KMS guarda chaves de criptografia; Secrets Manager guarda senhas."
+        ]
+       ],
+       "terms": [
+        [
+         "policy",
+         "Documento JSON com as regras de permissão (Effect, Action, Resource, Condition)."
+        ],
+        [
+         "criptografia",
+         "Embaralhar dados para que só quem tem a chave consiga ler."
+        ],
+        [
+         "Lambda",
+         "Serviço que roda o seu código sob demanda, sem servidor para gerenciar."
+        ],
+        [
+         "rotação",
+         "Trocar uma senha ou chave periodicamente, para limitar o estrago se vazar."
+        ]
+       ]
       },
       {
        "name": "AWS CloudHSM",
@@ -724,7 +1317,37 @@
        ],
        "ex": "Um banco exige por regulação que as chaves fiquem em hardware exclusivo controlado só por ele.",
        "exam": "'Hardware dedicado / controle exclusivo das chaves / single-tenant' = CloudHSM.",
-       "group": "Chaves e certificados"
+       "group": "Chaves e certificados",
+       "simple": "Um aparelho de criptografia (HSM) exclusivo da sua empresa, dentro da AWS, que nem a AWS consegue acessar.",
+       "analogy": "Se o KMS é o cofre do banco, o CloudHSM é um cofre particular instalado na sua sala, com a combinação só sua.",
+       "problem": [
+        "Uma regulação exige que as chaves fiquem em hardware dedicado sob controle exclusivo da empresa, e o serviço compartilhado não atende.",
+        "Você tem o seu HSM, gerencia os próprios usuários e chaves, e cumpre a exigência."
+       ],
+       "vs": [
+        [
+         "AWS KMS (Key Management Service)",
+         "KMS = gerenciado e multi-tenant; CloudHSM = single-tenant, você administra."
+        ]
+       ],
+       "terms": [
+        [
+         "VPC",
+         "Virtual Private Cloud: a sua rede privada dentro da AWS."
+        ],
+        [
+         "criptografia",
+         "Embaralhar dados para que só quem tem a chave consiga ler."
+        ],
+        [
+         "HSM",
+         "Hardware Security Module: equipamento feito para guardar chaves e fazer criptografia com segurança."
+        ],
+        [
+         "single-tenant",
+         "Exclusivo de um cliente; multi-tenant = compartilhado entre clientes, isolado por software."
+        ]
+       ]
       },
       {
        "name": "AWS Certificate Manager (ACM)",
@@ -743,7 +1366,41 @@
        "ex": "O site passa a abrir com cadeado no ALB, e o certificado se renova sozinho todo ano.",
        "code": "aws acm request-certificate --domain-name www.exemplo.com \\\n  --validation-method DNS",
        "exam": "'Certificado SSL/TLS gratuito com renovação automática' = ACM.",
-       "group": "Chaves e certificados"
+       "group": "Chaves e certificados",
+       "simple": "Entrega de graça o certificado que faz o site abrir com 'https' e cadeado, e renova sozinho.",
+       "analogy": "É o documento de identidade do site, emitido e renovado automaticamente, sem você ir ao cartório.",
+       "problem": [
+        "O certificado do site vence num domingo, o navegador mostra 'site não seguro' e os clientes fogem.",
+        "O ACM renova antes de vencer e instala no balanceador ou no CloudFront sem você mexer."
+       ],
+       "vs": [
+        [
+         "AWS Private CA",
+         "ACM público = sites na internet; Private CA = certificados para uso interno da empresa."
+        ],
+        [
+         "AWS KMS (Key Management Service)",
+         "KMS cifra dados guardados; o certificado do ACM protege dados em trânsito (TLS)."
+        ]
+       ],
+       "terms": [
+        [
+         "API",
+         "A 'porta' por onde programas pedem coisas à AWS. Tudo na AWS é, no fundo, uma chamada de API."
+        ],
+        [
+         "DNS",
+         "O 'catálogo' que traduz nomes (exemplo.com) em endereços IP."
+        ],
+        [
+         "TLS",
+         "O protocolo que cifra a conexão (o 's' do https)."
+        ],
+        [
+         "certificado",
+         "Documento digital que prova a identidade de um site ou sistema e permite a conexão TLS."
+        ]
+       ]
       },
       {
        "name": "AWS Private CA",
@@ -757,7 +1414,33 @@
         "Emita certificados pelo ACM escolhendo 'Private'."
        ],
        "ex": "Os microsserviços internos só conversam entre si com certificados emitidos pela CA da empresa.",
-       "group": "Chaves e certificados"
+       "group": "Chaves e certificados",
+       "simple": "Seu próprio 'cartório' de certificados, para identificar sistemas e máquinas dentro da empresa.",
+       "analogy": "É a empresa emitindo os próprios crachás internos, que só valem dentro dela.",
+       "problem": [
+        "Os sistemas internos conversam sem provar quem são; qualquer máquina na rede pode se passar por outra.",
+        "Cada sistema tem um certificado emitido pela CA da empresa e só conversa com quem também tem."
+       ],
+       "vs": [
+        [
+         "AWS Certificate Manager (ACM)",
+         "ACM público é reconhecido pelos navegadores; Private CA vale só onde você confiar nela."
+        ]
+       ],
+       "terms": [
+        [
+         "VPN",
+         "Túnel cifrado que coloca você 'dentro' de uma rede remota."
+        ],
+        [
+         "certificado",
+         "Documento digital que prova a identidade de um site ou sistema e permite a conexão TLS."
+        ],
+        [
+         "mTLS",
+         "TLS mútuo: os dois lados apresentam certificado e provam quem são."
+        ]
+       ]
       },
       {
        "name": "S3 Block Public Access",
@@ -772,7 +1455,29 @@
        "ex": "Um dev tenta deixar um bucket público para 'testar rapidinho' e a AWS recusa.",
        "code": "aws s3api put-public-access-block --bucket meu-bucket \\\n  --public-access-block-configuration \\\n  BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true",
        "exam": "'Garantir que nenhum bucket da conta fique público' = Block Public Access no nível da conta.",
-       "group": "Proteger dados no S3 e EBS"
+       "group": "Proteger dados no S3 e EBS",
+       "simple": "Uma trava geral que impede qualquer bucket ou arquivo de ficar aberto para a internet.",
+       "analogy": "É a trava de segurança da janela do apartamento: mesmo que alguém tente abrir, ela não deixa passar do limite.",
+       "problem": [
+        "Um dev torna um bucket público 'só para um teste', esquece, e os dados de clientes ficam expostos por meses.",
+        "Com a trava ligada na conta, a AWS simplesmente recusa deixar qualquer coisa pública."
+       ],
+       "vs": [
+        [
+         "IAM policies (JSON)",
+         "Bucket policy define permissões; o Block Public Access passa por cima e bloqueia o que seria público."
+        ],
+        [
+         "Resource Control Policies (RCP)",
+         "RCP bloqueia acesso de fora da Organization em várias contas; Block Public Access trava o 'público' em uma conta/bucket."
+        ]
+       ],
+       "terms": [
+        [
+         "policy",
+         "Documento JSON com as regras de permissão (Effect, Action, Resource, Condition)."
+        ]
+       ]
       },
       {
        "name": "Criptografia padrão do S3 (SSE)",
@@ -788,7 +1493,29 @@
        "ex": "Bucket de dados de clientes com SSE-KMS usando a chave alias/clientes.",
        "code": "aws s3api put-bucket-encryption --bucket dados-clientes \\\n  --server-side-encryption-configuration \\\n  '{\"Rules\":[{\"ApplyServerSideEncryptionByDefault\":{\"SSEAlgorithm\":\"aws:kms\",\"KMSMasterKeyID\":\"alias/clientes\"}}]}'",
        "exam": "Controle e auditoria de quem usa a chave = SSE-KMS.",
-       "group": "Proteger dados no S3 e EBS"
+       "group": "Proteger dados no S3 e EBS",
+       "simple": "Faz o S3 embaralhar automaticamente todo arquivo que é salvo, sem você precisar lembrar.",
+       "analogy": "É o envelope lacrado automático: toda carta que entra no arquivo já é guardada lacrada.",
+       "problem": [
+        "Cada aplicação precisava cifrar os arquivos por conta própria, e alguma sempre esquecia.",
+        "O bucket cifra tudo no servidor. Com SSE-KMS, você ainda controla quem pode decifrar e vê cada uso no CloudTrail."
+       ],
+       "vs": [
+        [
+         "AWS KMS (Key Management Service)",
+         "O SSE é o S3 cifrando; o KMS é de onde vem a chave (no caso SSE-KMS)."
+        ],
+        [
+         "S3 Block Public Access",
+         "Criptografia protege se o disco/objeto for lido indevidamente; Block Public Access impede a exposição."
+        ]
+       ],
+       "terms": [
+        [
+         "criptografia",
+         "Embaralhar dados para que só quem tem a chave consiga ler."
+        ]
+       ]
       },
       {
        "name": "S3 Versioning e Object Lock",
@@ -805,7 +1532,41 @@
        "ex": "Ransomware com credenciais roubadas tenta apagar os backups, mas o Object Lock em Compliance mode não deixa.",
        "code": "aws s3api put-bucket-versioning --bucket backups \\\n  --versioning-configuration Status=Enabled",
        "exam": "'WORM / ninguém pode apagar por X anos' = Object Lock (Compliance mode).",
-       "group": "Proteger dados no S3 e EBS"
+       "group": "Proteger dados no S3 e EBS",
+       "simple": "Versioning guarda cada versão antiga de um arquivo; Object Lock proíbe apagar ou alterar até uma data.",
+       "analogy": "Versioning é o 'histórico de versões' do Google Docs; Object Lock é o cofre com timer que só abre na data marcada.",
+       "problem": [
+        "Um ransomware com acesso à conta apaga ou criptografa todos os backups antes de pedir resgate.",
+        "As versões antigas continuam lá, e com Object Lock em modo Compliance ninguém consegue apagá-las, nem o root."
+       ],
+       "vs": [
+        [
+         "AWS Backup (com Vault Lock)",
+         "Vault Lock faz o mesmo papel para backups do AWS Backup; Object Lock é para objetos do S3."
+        ],
+        [
+         "Criptografia padrão do S3 (SSE)",
+         "Criptografia protege a leitura; Object Lock protege contra exclusão."
+        ]
+       ],
+       "terms": [
+        [
+         "root",
+         "O login 'dono' da conta, criado com o e-mail do cadastro. Pode tudo; use só para tarefas raras."
+        ],
+        [
+         "WORM",
+         "Write Once, Read Many: gravar uma vez e nunca mais poder alterar ou apagar até o prazo."
+        ],
+        [
+         "ransomware",
+         "Malware que sequestra (cifra ou apaga) dados e pede resgate."
+        ],
+        [
+         "compliance",
+         "Estar em conformidade com uma lei, norma ou padrão."
+        ]
+       ]
       },
       {
        "name": "Criptografia padrão do EBS",
@@ -819,7 +1580,29 @@
        ],
        "ex": "Ninguém precisa lembrar de marcar 'Encrypt' ao criar disco.",
        "code": "aws ec2 enable-ebs-encryption-by-default --region sa-east-1",
-       "group": "Proteger dados no S3 e EBS"
+       "group": "Proteger dados no S3 e EBS",
+       "simple": "Faz todo disco novo das suas EC2 já nascer criptografado naquela Região.",
+       "analogy": "É mandar instalar fechadura em toda porta nova do prédio, sem depender de quem constrói lembrar.",
+       "problem": [
+        "Alguém cria um disco sem marcar 'criptografar' e um snapshot desse disco é compartilhado por engano, com tudo legível.",
+        "Com a opção ligada, nenhum disco novo nasce sem criptografia."
+       ],
+       "vs": [
+        [
+         "Criptografia padrão do S3 (SSE)",
+         "Mesma ideia, mas para objetos do S3; a do EBS é para discos de EC2."
+        ]
+       ],
+       "terms": [
+        [
+         "Região",
+         "Uma área geográfica da AWS (ex.: sa-east-1, São Paulo) com vários datacenters."
+        ],
+        [
+         "criptografia",
+         "Embaralhar dados para que só quem tem a chave consiga ler."
+        ]
+       ]
       },
       {
        "name": "Amazon Macie",
@@ -839,7 +1622,37 @@
        "code": "aws macie2 enable-macie",
        "exam": "'Descobrir dados sensíveis/PII no S3' = Macie.",
        "nova": "Na conta nova (por projeto) este serviço não aparece; use uma conta avançada (clássica) para praticar.",
-       "group": "Descobrir e preservar dados"
+       "group": "Descobrir e preservar dados",
+       "simple": "Varre seus buckets do S3 procurando dados sensíveis, como CPF, cartão de crédito e senhas, e avisa onde estão.",
+       "analogy": "É o cão farejador do aeroporto: passa pelas malas (arquivos) e late quando sente algo que não devia estar ali.",
+       "problem": [
+        "Ninguém sabe em quais dos 300 buckets existem dados pessoais. Na hora de cumprir a LGPD ou num vazamento, ninguém sabe o tamanho do problema.",
+        "O Macie aponta: 'bucket X tem 12 mil números de cartão; bucket Y está público'."
+       ],
+       "vs": [
+        [
+         "IAM Access Analyzer",
+         "Access Analyzer olha QUEM tem acesso; Macie olha O QUE tem dentro."
+        ],
+        [
+         "Amazon GuardDuty",
+         "GuardDuty detecta ataques; Macie classifica dados sensíveis."
+        ],
+        [
+         "Amazon Inspector",
+         "Inspector procura falhas de software, não dados."
+        ]
+       ],
+       "terms": [
+        [
+         "criptografia",
+         "Embaralhar dados para que só quem tem a chave consiga ler."
+        ],
+        [
+         "PII",
+         "Informação pessoal identificável: CPF, nome, e-mail, endereço..."
+        ]
+       ]
       },
       {
        "name": "AWS Backup (com Vault Lock)",
@@ -857,7 +1670,41 @@
        "ex": "Todo recurso com tag <i>Backup=sim</i> tem backup diário com cópia para outra Região, e ninguém consegue apagar antes de 35 dias.",
        "code": "aws backup create-backup-vault --backup-vault-name cofre-prod\naws backup put-backup-vault-lock-configuration \\\n  --backup-vault-name cofre-prod --min-retention-days 35",
        "exam": "'Gerenciar backups de vários serviços num lugar só' = AWS Backup.",
-       "group": "Descobrir e preservar dados"
+       "group": "Descobrir e preservar dados",
+       "simple": "Um lugar só para programar, guardar e proteger os backups de vários serviços da AWS.",
+       "analogy": "É a empresa de mudança que embala tudo da casa no mesmo padrão, guarda num depósito e não deixa ninguém jogar fora antes do prazo.",
+       "problem": [
+        "Cada time faz backup do seu jeito (ou não faz). No dia do desastre, metade não tem backup e a outra metade foi apagada pelo atacante.",
+        "Um plano único faz backup diário por tag, copia para outra Região e o Vault Lock impede apagar antes do prazo."
+       ],
+       "vs": [
+        [
+         "S3 Versioning e Object Lock",
+         "Object Lock protege objetos do S3; Backup cuida de EC2, RDS, DynamoDB, EFS e outros num só lugar."
+        ],
+        [
+         "Amazon EBS snapshots",
+         "Snapshot é um backup pontual de um disco; o AWS Backup orquestra e governa tudo."
+        ]
+       ],
+       "terms": [
+        [
+         "tag",
+         "Etiqueta 'chave=valor' que você cola nos recursos (ex.: Ambiente=prod) para organizar, filtrar e cobrar."
+        ],
+        [
+         "Região",
+         "Uma área geográfica da AWS (ex.: sa-east-1, São Paulo) com vários datacenters."
+        ],
+        [
+         "ransomware",
+         "Malware que sequestra (cifra ou apaga) dados e pede resgate."
+        ],
+        [
+         "compliance",
+         "Estar em conformidade com uma lei, norma ou padrão."
+        ]
+       ]
       }
      ]
     },
@@ -1004,7 +1851,41 @@
        "ex": "O banco só aceita a porta 5432 vinda do SG da aplicação; nada da internet chega nele.",
        "code": "aws ec2 authorize-security-group-ingress --group-id sg-0app \\\n  --protocol tcp --port 8080 --source-group sg-0alb",
        "exam": "SG = stateful, só allow, nível de instância.",
-       "group": "Firewalls da VPC"
+       "group": "Firewalls da VPC",
+       "simple": "Um firewall que fica 'grudado' em cada servidor e só deixa entrar o que você liberou.",
+       "analogy": "É o porteiro da porta de cada apartamento, com uma lista de quem pode entrar. Quem entrou, sai sem precisar de nova autorização.",
+       "problem": [
+        "O banco de dados fica aberto para a internet inteira e é atacado por robôs em minutos.",
+        "O banco só aceita conexões vindas do servidor da aplicação; o resto nem chega."
+       ],
+       "vs": [
+        [
+         "Network ACLs",
+         "SG fica na instância, só permite e lembra a conexão (stateful); NACL fica na subnet, permite e nega, e não lembra (stateless)."
+        ],
+        [
+         "AWS WAF",
+         "SG olha IP e porta; WAF olha o conteúdo da requisição web (ex.: SQL injection)."
+        ]
+       ],
+       "terms": [
+        [
+         "VPC",
+         "Virtual Private Cloud: a sua rede privada dentro da AWS."
+        ],
+        [
+         "stateful",
+         "Lembra a conexão: se a entrada foi liberada, a resposta volta sem regra extra."
+        ],
+        [
+         "0.0.0.0/0",
+         "Qualquer endereço da internet."
+        ],
+        [
+         "Lambda",
+         "Serviço que roda o seu código sob demanda, sem servidor para gerenciar."
+        ]
+       ]
       },
       {
        "name": "Network ACLs",
@@ -1020,7 +1901,37 @@
        "ex": "Um IP específico está atacando: você cria uma regra DENY de número baixo para ele na NACL da subnet pública.",
        "code": "aws ec2 create-network-acl-entry --network-acl-id acl-0abc \\\n  --ingress --rule-number 90 --protocol tcp \\\n  --port-range From=443,To=443 --cidr-block 203.0.113.7/32 --rule-action deny",
        "exam": "'Bloquear um IP específico' = NACL (SG não tem deny).",
-       "group": "Firewalls da VPC"
+       "group": "Firewalls da VPC",
+       "simple": "Um firewall na entrada de cada sub-rede, com regras de liberar E de bloquear, lidas em ordem.",
+       "analogy": "É a portaria do condomínio (sub-rede), que confere todo mundo que entra e que sai, inclusive moradores voltando.",
+       "problem": [
+        "Um IP específico está atacando e o Security Group não tem como 'negar' um IP.",
+        "Você cria uma regra DENY para esse IP na NACL e ele é barrado antes de chegar a qualquer servidor da sub-rede."
+       ],
+       "vs": [
+        [
+         "Security Groups",
+         "NACL = subnet, stateless, allow e deny; SG = instância, stateful, só allow."
+        ],
+        [
+         "AWS Network Firewall",
+         "Network Firewall faz inspeção profunda e IPS; NACL só olha IP, porta e protocolo."
+        ]
+       ],
+       "terms": [
+        [
+         "VPC",
+         "Virtual Private Cloud: a sua rede privada dentro da AWS."
+        ],
+        [
+         "subnet",
+         "Uma fatia da VPC. Pública = tem caminho para a internet; privada = não tem."
+        ],
+        [
+         "stateless",
+         "Não lembra: ida e volta precisam ser liberadas separadamente."
+        ]
+       ]
       },
       {
        "name": "AWS Network Firewall",
@@ -1036,7 +1947,49 @@
        ],
        "ex": "As instâncias só podem sair para a internet nos domínios *.ubuntu.com e api.parceiro.com; todo o resto é bloqueado.",
        "exam": "Inspeção de tráfego da VPC / IPS = Network Firewall.",
-       "group": "Firewalls da VPC"
+       "group": "Firewalls da VPC",
+       "simple": "Um firewall completo para a rede da VPC, que inspeciona o tráfego a fundo e pode bloquear ataques (IPS).",
+       "analogy": "É o raio-X do aeroporto para tudo que entra e sai da rede, não só a conferência da passagem.",
+       "problem": [
+        "Um servidor infectado manda dados para um site do atacante e nada na rede percebe.",
+        "O firewall só deixa a VPC falar com domínios aprovados e bloqueia padrões de ataque conhecidos."
+       ],
+       "vs": [
+        [
+         "Security Groups",
+         "SG é simples e por instância; Network Firewall inspeciona o tráfego da VPC inteira."
+        ],
+        [
+         "AWS WAF",
+         "WAF protege aplicações web na frente (HTTP); Network Firewall protege a rede da VPC (vários protocolos)."
+        ]
+       ],
+       "terms": [
+        [
+         "policy",
+         "Documento JSON com as regras de permissão (Effect, Action, Resource, Condition)."
+        ],
+        [
+         "VPC",
+         "Virtual Private Cloud: a sua rede privada dentro da AWS."
+        ],
+        [
+         "subnet",
+         "Uma fatia da VPC. Pública = tem caminho para a internet; privada = não tem."
+        ],
+        [
+         "stateful",
+         "Lembra a conexão: se a entrada foi liberada, a resposta volta sem regra extra."
+        ],
+        [
+         "IDS",
+         "Sistema de detecção de intrusão: percebe ataques no tráfego."
+        ],
+        [
+         "IPS",
+         "Sistema de prevenção de intrusão: percebe E bloqueia ataques no tráfego."
+        ]
+       ]
       },
       {
        "name": "Route 53 Resolver DNS Firewall",
@@ -1050,7 +2003,37 @@
         "Associe à VPC."
        ],
        "ex": "Um malware na instância tenta resolver o domínio do atacante e recebe NXDOMAIN.",
-       "group": "Firewalls da VPC"
+       "group": "Firewalls da VPC",
+       "simple": "Bloqueia quando uma máquina da sua rede tenta acessar um endereço (domínio) conhecido como malicioso.",
+       "analogy": "É a lista telefônica que se recusa a dar o número de golpistas conhecidos.",
+       "problem": [
+        "Um malware na instância 'liga para casa' pelo nome do domínio do atacante e recebe ordens.",
+        "A consulta DNS é bloqueada e o malware não encontra o servidor do atacante."
+       ],
+       "vs": [
+        [
+         "AWS Network Firewall",
+         "Network Firewall inspeciona o tráfego; DNS Firewall bloqueia só pelo nome consultado."
+        ],
+        [
+         "Amazon GuardDuty",
+         "GuardDuty DETECTA a consulta suspeita; DNS Firewall BLOQUEIA."
+        ]
+       ],
+       "terms": [
+        [
+         "VPC",
+         "Virtual Private Cloud: a sua rede privada dentro da AWS."
+        ],
+        [
+         "DNS",
+         "O 'catálogo' que traduz nomes (exemplo.com) em endereços IP."
+        ],
+        [
+         "comando e controle",
+         "Servidor do atacante que dá ordens às máquinas infectadas (C&C ou C2)."
+        ]
+       ]
       },
       {
        "name": "AWS WAF",
@@ -1070,7 +2053,41 @@
        "ex": "Bots testam senhas no /login: a rate-based rule bloqueia IPs com mais de 1.000 requisições na janela de 5 minutos.",
        "code": "{\n  \"Name\": \"limite-por-ip\",\n  \"Priority\": 1,\n  \"Statement\": {\"RateBasedStatement\": {\"Limit\": 1000, \"AggregateKeyType\": \"IP\"}},\n  \"Action\": {\"Block\": {}},\n  \"VisibilityConfig\": {\"SampledRequestsEnabled\": true,\n    \"CloudWatchMetricsEnabled\": true, \"MetricName\": \"limite\"}\n}",
        "exam": "SQL injection / XSS = WAF.",
-       "group": "Proteger aplicações web"
+       "group": "Proteger aplicações web",
+       "simple": "Um filtro que analisa cada pedido feito ao seu site e bloqueia os maliciosos antes de chegarem ao código.",
+       "analogy": "É o segurança da balada que olha cada pessoa na fila e barra quem está com 'cara de encrenca' (comportamento suspeito).",
+       "problem": [
+        "Robôs tentam SQL injection no formulário e testam milhares de senhas por minuto no login.",
+        "As regras prontas barram ataques conhecidos e a regra de limite por IP corta o robô que exagera."
+       ],
+       "vs": [
+        [
+         "AWS Shield",
+         "Shield aguenta enxurradas de tráfego (DDoS); WAF filtra pedidos maliciosos um a um."
+        ],
+        [
+         "Security Groups",
+         "SG só vê IP e porta; WAF entende o conteúdo do pedido HTTP."
+        ]
+       ],
+       "terms": [
+        [
+         "API",
+         "A 'porta' por onde programas pedem coisas à AWS. Tudo na AWS é, no fundo, uma chamada de API."
+        ],
+        [
+         "SQL injection",
+         "Ataque que injeta comandos de banco de dados num formulário para roubar ou apagar dados."
+        ],
+        [
+         "XSS",
+         "Cross-site scripting: ataque que injeta código malicioso numa página para rodar no navegador de outras pessoas."
+        ],
+        [
+         "camada 7",
+         "Camada de aplicação (HTTP, sites). Camadas 3/4 = rede e transporte (IP, TCP/UDP)."
+        ]
+       ]
       },
       {
        "name": "AWS Shield",
@@ -1086,7 +2103,29 @@
        ],
        "ex": "Durante a Black Friday, um DDoS grande atinge o site; com Advanced, o SRT ajuda a montar regras e a AWS credita o custo extra de escala.",
        "exam": "Grátis e automático = Standard. Time 24x7 + proteção de custo = Advanced.",
-       "group": "Proteger aplicações web"
+       "group": "Proteger aplicações web",
+       "simple": "Proteção contra DDoS, quando milhares de máquinas inundam seu site para derrubá-lo. A versão Standard é grátis e já vem ligada.",
+       "analogy": "É a barragem que segura a enchente: a Standard já vem construída; a Advanced tem uma equipe de plantão e seguro se a água subir.",
+       "problem": [
+        "Um ataque de tráfego derruba o site e a fatura dispara porque a infraestrutura escalou para aguentar.",
+        "A Standard segura os ataques comuns sem custo. A Advanced traz o time de resposta da AWS e crédito do custo extra."
+       ],
+       "vs": [
+        [
+         "AWS WAF",
+         "WAF bloqueia pedidos maliciosos (camada 7); Shield protege contra volume (DDoS)."
+        ],
+        [
+         "AWS Firewall Manager",
+         "Firewall Manager aplica o Shield Advanced e o WAF em várias contas; não protege sozinho."
+        ]
+       ],
+       "terms": [
+        [
+         "DDoS",
+         "Ataque em que milhares de máquinas inundam um alvo com tráfego para derrubá-lo."
+        ]
+       ]
       },
       {
        "name": "AWS Firewall Manager",
@@ -1103,7 +2142,37 @@
        ],
        "ex": "Toda ALB de todas as 80 contas passa a ter a mesma web ACL, inclusive as que forem criadas amanhã.",
        "exam": "'Gerenciar regras de firewall em várias contas' = Firewall Manager.",
-       "group": "Proteger aplicações web"
+       "group": "Proteger aplicações web",
+       "simple": "Um painel central que aplica as mesmas regras de firewall em todas as contas da empresa.",
+       "analogy": "É a central de uma rede de lojas que manda o mesmo manual de segurança para todas as filiais, inclusive as que abrirem amanhã.",
+       "problem": [
+        "Cada uma das 80 contas configura o WAF do seu jeito e algumas simplesmente esquecem.",
+        "Uma política central coloca as regras em todas as contas e nas novas também, e mostra quem está fora do padrão."
+       ],
+       "vs": [
+        [
+         "AWS WAF",
+         "WAF é o filtro; Firewall Manager é quem distribui e fiscaliza os filtros em várias contas."
+        ],
+        [
+         "Service Control Policies (SCP)",
+         "SCP limita o que se pode fazer; Firewall Manager aplica regras de rede."
+        ]
+       ],
+       "terms": [
+        [
+         "policy",
+         "Documento JSON com as regras de permissão (Effect, Action, Resource, Condition)."
+        ],
+        [
+         "DNS",
+         "O 'catálogo' que traduz nomes (exemplo.com) em endereços IP."
+        ],
+        [
+         "Organization",
+         "O conjunto de contas AWS da empresa administrado pelo AWS Organizations."
+        ]
+       ]
       },
       {
        "name": "VPC endpoints e PrivateLink",
@@ -1120,7 +2189,45 @@
        "ex": "Servidores em subnet privada gravam no S3 sem NAT Gateway e sem sair para a internet.",
        "code": "aws ec2 create-vpc-endpoint --vpc-id vpc-0abc \\\n  --service-name com.amazonaws.sa-east-1.s3 --route-table-ids rtb-0priv",
        "exam": "'Acessar S3 de subnet privada sem internet' = VPC gateway endpoint.",
-       "group": "Acesso privado e sem portas abertas"
+       "group": "Acesso privado e sem portas abertas",
+       "simple": "Um caminho privado entre sua rede e os serviços da AWS, sem passar pela internet.",
+       "analogy": "É um corredor interno entre o seu prédio e o banco ao lado, sem precisar sair na rua.",
+       "problem": [
+        "Servidores privados precisam de um NAT Gateway (pago) e de saída para a internet só para gravar no S3.",
+        "O endpoint leva o tráfego direto ao S3 pela rede da AWS, mais barato e sem exposição."
+       ],
+       "vs": [
+        [
+         "NAT Gateway",
+         "NAT dá saída geral para a internet; endpoint dá acesso privado a um serviço específico."
+        ],
+        [
+         "AWS Verified Access",
+         "Verified Access é para PESSOAS acessarem apps internas; endpoint é para recursos acessarem serviços."
+        ]
+       ],
+       "terms": [
+        [
+         "VPC",
+         "Virtual Private Cloud: a sua rede privada dentro da AWS."
+        ],
+        [
+         "subnet",
+         "Uma fatia da VPC. Pública = tem caminho para a internet; privada = não tem."
+        ],
+        [
+         "route table",
+         "A tabela que diz para onde o tráfego de uma subnet vai."
+        ],
+        [
+         "ENI",
+         "Elastic Network Interface: a 'placa de rede' virtual de um recurso na VPC."
+        ],
+        [
+         "NAT",
+         "Permite que máquinas privadas saiam para a internet sem poderem ser acessadas de fora."
+        ]
+       ]
       },
       {
        "name": "Systems Manager Session Manager",
@@ -1135,7 +2242,33 @@
        "ex": "O Security Group não tem nenhuma regra de entrada e mesmo assim o admin acessa o servidor, com tudo auditado.",
        "code": "aws ssm start-session --target i-0123456789abcdef0",
        "exam": "'Acessar EC2 sem abrir a porta 22 / sem bastion' = Session Manager.",
-       "group": "Acesso privado e sem portas abertas"
+       "group": "Acesso privado e sem portas abertas",
+       "simple": "Abre um terminal no servidor pelo navegador, sem precisar abrir a porta 22 (SSH) nem guardar chave.",
+       "analogy": "É entrar no prédio pela recepção com crachá e câmera, em vez de deixar uma porta dos fundos aberta.",
+       "problem": [
+        "A porta 22 fica aberta para a internet e robôs tentam senhas o dia todo. A chave .pem circula por e-mail entre o time.",
+        "Nenhuma porta aberta, acesso controlado pelo IAM e cada sessão pode ser gravada."
+       ],
+       "vs": [
+        [
+         "Security Groups",
+         "Com Session Manager, o SG não precisa liberar SSH."
+        ],
+        [
+         "Bastion host",
+         "Bastion é um servidor 'pulo' exposto que você mantém; Session Manager elimina essa necessidade."
+        ]
+       ],
+       "terms": [
+        [
+         "CLI",
+         "Command Line Interface: controlar a AWS digitando comandos no terminal."
+        ],
+        [
+         "porta 22",
+         "Porta do SSH, usada para acessar servidores Linux pelo terminal."
+        ]
+       ]
       },
       {
        "name": "AWS Verified Access",
@@ -1149,7 +2282,33 @@
         "Escreva a política de acesso."
        ],
        "ex": "O sistema interno de RH abre no navegador para quem é do RH e está num notebook da empresa; ninguém mais.",
-       "group": "Acesso privado e sem portas abertas"
+       "group": "Acesso privado e sem portas abertas",
+       "simple": "Dá acesso aos sistemas internos da empresa sem VPN, checando quem é a pessoa e se o computador é confiável a cada acesso.",
+       "analogy": "Em vez de uma chave que abre o prédio inteiro (VPN), cada sala confere o seu crachá e se você está de uniforme.",
+       "problem": [
+        "Com VPN, quem conecta 'está dentro da rede' e pode tentar acessar tudo; um notebook infectado vira porta de entrada.",
+        "Cada aplicação confere identidade e dispositivo a cada pedido (zero trust)."
+       ],
+       "vs": [
+        [
+         "AWS Client VPN",
+         "VPN dá acesso à rede; Verified Access dá acesso a aplicações específicas."
+        ],
+        [
+         "IAM Identity Center",
+         "Identity Center autentica o usuário; Verified Access usa essa identidade para liberar a aplicação."
+        ]
+       ],
+       "terms": [
+        [
+         "VPC",
+         "Virtual Private Cloud: a sua rede privada dentro da AWS."
+        ],
+        [
+         "VPN",
+         "Túnel cifrado que coloca você 'dentro' de uma rede remota."
+        ]
+       ]
       },
       {
        "name": "VPC Flow Logs",
@@ -1166,7 +2325,37 @@
        "ex": "Investigando: a instância comprometida conversou com quais IPs e quantos bytes enviou?",
        "code": "aws ec2 create-flow-logs --resource-type VPC --resource-ids vpc-0abc \\\n  --traffic-type ALL --log-destination-type s3 \\\n  --log-destination arn:aws:s3:::meus-logs-de-rede",
        "exam": "'Registrar tráfego IP da VPC' = VPC Flow Logs.",
-       "group": "Enxergar o tráfego"
+       "group": "Enxergar o tráfego",
+       "simple": "Um registro de quem conversou com quem na sua rede: IPs, portas, quanto foi enviado e se foi aceito ou bloqueado.",
+       "analogy": "É a conta de telefone detalhada: mostra os números e a duração das ligações, mas não o que foi falado.",
+       "problem": [
+        "Depois de uma invasão, ninguém sabe para onde a máquina mandou dados nem quanto.",
+        "Os Flow Logs mostram os IPs de destino, horários e o volume enviado."
+       ],
+       "vs": [
+        [
+         "AWS CloudTrail",
+         "CloudTrail registra chamadas de API (ações na AWS); Flow Logs registram tráfego de rede."
+        ],
+        [
+         "Amazon GuardDuty",
+         "GuardDuty ANALISA os Flow Logs para achar ameaças; os Flow Logs são o dado bruto."
+        ]
+       ],
+       "terms": [
+        [
+         "VPC",
+         "Virtual Private Cloud: a sua rede privada dentro da AWS."
+        ],
+        [
+         "subnet",
+         "Uma fatia da VPC. Pública = tem caminho para a internet; privada = não tem."
+        ],
+        [
+         "log",
+         "Registro escrito de eventos, com data e hora."
+        ]
+       ]
       }
      ]
     },
@@ -1325,7 +2514,45 @@
        "ex": "Uma instância apareceu do nada: no Event history, filtrando por RunInstances, você vê que foi a chave do svc-legado a partir de um IP estranho.",
        "code": "aws cloudtrail create-trail --name trilha-org --s3-bucket-name meus-logs \\\n  --is-multi-region-trail --enable-log-file-validation\naws cloudtrail start-logging --name trilha-org\naws cloudtrail lookup-events \\\n  --lookup-attributes AttributeKey=EventName,AttributeValue=ConsoleLogin",
        "exam": "'Quem fez tal ação / auditoria de API' = CloudTrail.",
-       "group": "Registrar e alertar"
+       "group": "Registrar e alertar",
+       "simple": "O 'histórico' da conta: grava cada ação feita na AWS, quem fez, quando e de onde.",
+       "analogy": "É a câmera de segurança com data e hora em cada porta do prédio.",
+       "problem": [
+        "Um servidor some e ninguém sabe quem apagou; vira discussão de 'não fui eu'.",
+        "Você filtra o histórico e vê: 'TerminateInstances, usuário ana, ontem 18:42, IP tal'."
+       ],
+       "vs": [
+        [
+         "Amazon CloudWatch",
+         "CloudWatch mede desempenho e guarda logs de aplicação; CloudTrail registra AÇÕES na AWS (quem fez o quê)."
+        ],
+        [
+         "AWS Config",
+         "Config mostra COMO o recurso estava configurado; CloudTrail mostra QUEM mudou."
+        ],
+        [
+         "VPC Flow Logs",
+         "Flow Logs = tráfego de rede; CloudTrail = chamadas de API."
+        ]
+       ],
+       "terms": [
+        [
+         "API",
+         "A 'porta' por onde programas pedem coisas à AWS. Tudo na AWS é, no fundo, uma chamada de API."
+        ],
+        [
+         "log",
+         "Registro escrito de eventos, com data e hora."
+        ],
+        [
+         "Lambda",
+         "Serviço que roda o seu código sob demanda, sem servidor para gerenciar."
+        ],
+        [
+         "Organization",
+         "O conjunto de contas AWS da empresa administrado pelo AWS Organizations."
+        ]
+       ]
       },
       {
        "name": "Amazon CloudWatch",
@@ -1342,7 +2569,37 @@
        "ex": "Toda vez que alguém usa o root, o time recebe um e-mail em minutos.",
        "code": "aws logs put-metric-filter --log-group-name cloudtrail-logs \\\n  --filter-name uso-do-root \\\n  --filter-pattern '{ $.userIdentity.type = \"Root\" && $.userIdentity.invokedBy NOT EXISTS }' \\\n  --metric-transformations metricName=UsoRoot,metricNamespace=Seguranca,metricValue=1",
        "exam": "CloudWatch = desempenho e alarmes; CloudTrail = quem fez o quê.",
-       "group": "Registrar e alertar"
+       "group": "Registrar e alertar",
+       "simple": "O painel de monitoramento: mostra números (CPU, erros, acessos), guarda logs e dispara alarmes.",
+       "analogy": "É o painel do carro: velocímetro, temperatura e a luz que acende quando algo passa do limite.",
+       "problem": [
+        "O servidor fica com a CPU em 100% a madrugada toda e ninguém percebe até os clientes reclamarem.",
+        "Um alarme avisa por e-mail quando a CPU passa de 80% ou quando alguém usa o root."
+       ],
+       "vs": [
+        [
+         "AWS CloudTrail",
+         "CloudTrail = quem fez o quê; CloudWatch = como está funcionando e alarmes."
+        ],
+        [
+         "Amazon EventBridge",
+         "CloudWatch alarma em MÉTRICAS; EventBridge reage a EVENTOS."
+        ]
+       ],
+       "terms": [
+        [
+         "root",
+         "O login 'dono' da conta, criado com o e-mail do cadastro. Pode tudo; use só para tarefas raras."
+        ],
+        [
+         "log",
+         "Registro escrito de eventos, com data e hora."
+        ],
+        [
+         "SNS",
+         "Serviço de notificações: envia e-mail, SMS ou mensagens para outros sistemas."
+        ]
+       ]
       },
       {
        "name": "Amazon EventBridge",
@@ -1359,7 +2616,41 @@
        "ex": "Achado do GuardDuty com severidade alta → e-mail para o time + Lambda que isola a instância.",
        "code": "{\n  \"source\": [\"aws.guardduty\"],\n  \"detail-type\": [\"GuardDuty Finding\"],\n  \"detail\": {\"severity\": [{\"numeric\": [\">=\", 7]}]}\n}",
        "exam": "Automação de resposta = EventBridge + Lambda/SSM.",
-       "group": "Registrar e alertar"
+       "group": "Registrar e alertar",
+       "simple": "Fica escutando acontecimentos na AWS e, quando um deles bate com a sua regra, dispara uma ação automática.",
+       "analogy": "É a automação de casa inteligente: 'SE a porta abrir de madrugada, ENTÃO acenda a luz e mande mensagem'.",
+       "problem": [
+        "O GuardDuty acha uma ameaça às 3h e o alerta fica parado no painel até alguém olhar de manhã.",
+        "A regra pega o achado na hora e manda e-mail, abre chamado ou roda uma Lambda que isola o servidor."
+       ],
+       "vs": [
+        [
+         "Amazon CloudWatch",
+         "Alarme do CloudWatch reage a números; EventBridge reage a eventos (achados, mudanças)."
+        ],
+        [
+         "Amazon SNS",
+         "SNS só entrega mensagens; EventBridge decide QUANDO e PARA ONDE mandar."
+        ]
+       ],
+       "terms": [
+        [
+         "finding",
+         "Um achado/alerta gerado por uma ferramenta de segurança."
+        ],
+        [
+         "severidade",
+         "O quão grave é um achado (baixa, média, alta, crítica)."
+        ],
+        [
+         "Lambda",
+         "Serviço que roda o seu código sob demanda, sem servidor para gerenciar."
+        ],
+        [
+         "SNS",
+         "Serviço de notificações: envia e-mail, SMS ou mensagens para outros sistemas."
+        ]
+       ]
       },
       {
        "name": "AWS Config",
@@ -1377,7 +2668,37 @@
        "ex": "A auditoria pergunta: 'esse Security Group estava aberto para o mundo no dia 3?'. O timeline do Config mostra a configuração exata naquele dia.",
        "code": "aws configservice put-config-rule --config-rule \\\n  '{\"ConfigRuleName\":\"s3-sem-leitura-publica\",\"Source\":{\"Owner\":\"AWS\",\"SourceIdentifier\":\"S3_BUCKET_PUBLIC_READ_PROHIBITED\"}}'",
        "exam": "'Histórico de configuração / recurso fora do padrão' = Config.",
-       "group": "Registrar e alertar"
+       "group": "Registrar e alertar",
+       "simple": "Guarda o histórico de configuração de cada recurso e confere se está tudo dentro das regras da empresa.",
+       "analogy": "É o fiscal de obra com álbum de fotos: sabe como cada parede estava em cada dia e aponta o que está fora da planta.",
+       "problem": [
+        "A auditoria pergunta como um firewall estava há 3 meses e ninguém tem como provar. Recursos fora do padrão passam despercebidos.",
+        "O Config mostra a linha do tempo do recurso e marca em vermelho tudo que viola as regras (ex.: bucket público)."
+       ],
+       "vs": [
+        [
+         "AWS CloudTrail",
+         "Config = estado da configuração ao longo do tempo; CloudTrail = quem fez cada mudança."
+        ],
+        [
+         "AWS Security Hub",
+         "Security Hub junta achados e usa regras do Config por baixo para checar padrões."
+        ]
+       ],
+       "terms": [
+        [
+         "root",
+         "O login 'dono' da conta, criado com o e-mail do cadastro. Pode tudo; use só para tarefas raras."
+        ],
+        [
+         "criptografia",
+         "Embaralhar dados para que só quem tem a chave consiga ler."
+        ],
+        [
+         "compliance",
+         "Estar em conformidade com uma lei, norma ou padrão."
+        ]
+       ]
       },
       {
        "name": "Amazon GuardDuty",
@@ -1396,7 +2717,53 @@
        "code": "aws guardduty create-detector --enable\naws guardduty list-detectors\naws guardduty create-sample-findings --detector-id <id>",
        "exam": "'Detecção inteligente de ameaças / atividade maliciosa' = GuardDuty.",
        "nova": "Na conta nova (por projeto) este serviço não aparece; use uma conta avançada (clássica) para praticar.",
-       "group": "Detectar e investigar"
+       "group": "Detectar e investigar",
+       "simple": "Um vigia automático que analisa os registros da conta e da rede e avisa quando parece que há um ataque acontecendo.",
+       "analogy": "É o alarme inteligente da casa que percebe 'alguém entrou pela janela às 3h' e dispara, sem você instalar sensor em cada cômodo.",
+       "problem": [
+        "Um atacante usa uma chave vazada para minerar criptomoeda e você só descobre pela fatura no fim do mês.",
+        "O GuardDuty avisa em minutos: 'credencial usada de IP malicioso', 'instância minerando cripto'."
+       ],
+       "vs": [
+        [
+         "Amazon Inspector",
+         "Inspector acha FALHAS (portas destrancadas); GuardDuty acha INVASORES (alguém entrando)."
+        ],
+        [
+         "Amazon Macie",
+         "Macie acha dados sensíveis; GuardDuty acha ameaças."
+        ],
+        [
+         "Amazon Detective",
+         "GuardDuty dá o alerta; Detective ajuda a investigar o alerta."
+        ]
+       ],
+       "terms": [
+        [
+         "API",
+         "A 'porta' por onde programas pedem coisas à AWS. Tudo na AWS é, no fundo, uma chamada de API."
+        ],
+        [
+         "VPC",
+         "Virtual Private Cloud: a sua rede privada dentro da AWS."
+        ],
+        [
+         "DNS",
+         "O 'catálogo' que traduz nomes (exemplo.com) em endereços IP."
+        ],
+        [
+         "finding",
+         "Um achado/alerta gerado por uma ferramenta de segurança."
+        ],
+        [
+         "severidade",
+         "O quão grave é um achado (baixa, média, alta, crítica)."
+        ],
+        [
+         "Lambda",
+         "Serviço que roda o seu código sob demanda, sem servidor para gerenciar."
+        ]
+       ]
       },
       {
        "name": "Amazon Inspector",
@@ -1414,7 +2781,37 @@
        "ex": "Sai uma CVE crítica do OpenSSL e o Inspector lista em minutos as 12 instâncias e 3 imagens afetadas.",
        "code": "aws inspector2 enable --resource-types EC2 ECR LAMBDA",
        "exam": "'Vulnerabilidades de software em EC2/contêiner' = Inspector.",
-       "group": "Detectar e investigar"
+       "group": "Detectar e investigar",
+       "simple": "Procura falhas de segurança conhecidas nos programas instalados nos seus servidores, contêineres e funções.",
+       "analogy": "É a vistoria que confere se a fechadura do seu modelo tem defeito conhecido, antes de algum ladrão tentar.",
+       "problem": [
+        "Sai uma falha grave numa biblioteca famosa e ninguém sabe quais dos 200 servidores usam a versão vulnerável.",
+        "O Inspector lista na hora quais máquinas, imagens e funções estão afetadas e o quão grave é."
+       ],
+       "vs": [
+        [
+         "Amazon GuardDuty",
+         "Inspector = vulnerabilidades (prevenção); GuardDuty = ataque acontecendo (detecção)."
+        ],
+        [
+         "AWS Systems Manager Patch Manager",
+         "Inspector encontra a falha; Patch Manager instala a correção."
+        ]
+       ],
+       "terms": [
+        [
+         "patch",
+         "Atualização que corrige falhas de um software."
+        ],
+        [
+         "CVE",
+         "Código público de uma vulnerabilidade conhecida (ex.: CVE-2024-1234)."
+        ],
+        [
+         "Lambda",
+         "Serviço que roda o seu código sob demanda, sem servidor para gerenciar."
+        ]
+       ]
       },
       {
        "name": "Amazon Detective",
@@ -1429,7 +2826,33 @@
        ],
        "ex": "Depois do alerta, você vê que a mesma role foi usada por outros 2 IPs e acessou 5 buckets.",
        "exam": "Detectar = GuardDuty. Investigar a fundo = Detective.",
-       "group": "Detectar e investigar"
+       "group": "Detectar e investigar",
+       "simple": "Ajuda a investigar um alerta: monta um mapa de quem fez o quê, com quem e quando.",
+       "analogy": "É o quadro de investigação do detetive, com fotos, linhas ligando suspeitos e uma linha do tempo.",
+       "problem": [
+        "Depois do alerta, o time passa dias cruzando logs à mão para entender o tamanho do estrago.",
+        "O Detective já mostra a linha do tempo, os IPs envolvidos e o que mais aquela credencial tocou."
+       ],
+       "vs": [
+        [
+         "Amazon GuardDuty",
+         "GuardDuty detecta; Detective investiga."
+        ],
+        [
+         "AWS CloudTrail",
+         "CloudTrail é o dado bruto; Detective organiza esse dado em gráficos para investigar."
+        ]
+       ],
+       "terms": [
+        [
+         "VPC",
+         "Virtual Private Cloud: a sua rede privada dentro da AWS."
+        ],
+        [
+         "finding",
+         "Um achado/alerta gerado por uma ferramenta de segurança."
+        ]
+       ]
       },
       {
        "name": "AWS Security Hub",
@@ -1448,7 +2871,45 @@
        "code": "aws securityhub enable-security-hub --enable-default-standards",
        "exam": "'Visão única dos alertas de segurança / postura contra padrões' = Security Hub.",
        "nova": "Na conta nova (por projeto) este serviço não aparece; use uma conta avançada (clássica) para praticar.",
-       "group": "Centralizar e recomendar"
+       "group": "Centralizar e recomendar",
+       "simple": "Um painel central que junta os alertas de todas as ferramentas de segurança e mostra uma nota de conformidade.",
+       "analogy": "É a central de monitoramento do shopping: todas as câmeras e alarmes aparecem numa parede só, por prioridade.",
+       "problem": [
+        "Os alertas ficam espalhados entre GuardDuty, Inspector, Macie e Config, em várias contas. Ninguém vê o quadro geral.",
+        "Tudo aparece num lugar, no mesmo formato, com prioridade e uma nota contra padrões como o CIS."
+       ],
+       "vs": [
+        [
+         "Amazon GuardDuty",
+         "GuardDuty gera alertas; Security Hub junta e prioriza alertas de várias fontes."
+        ],
+        [
+         "AWS Trusted Advisor",
+         "Trusted Advisor dá recomendações gerais (custo, desempenho, segurança); Security Hub é focado em segurança e padrões."
+        ]
+       ],
+       "terms": [
+        [
+         "root",
+         "O login 'dono' da conta, criado com o e-mail do cadastro. Pode tudo; use só para tarefas raras."
+        ],
+        [
+         "OCSF",
+         "Formato aberto e padronizado para logs de segurança."
+        ],
+        [
+         "PCI DSS",
+         "Padrão de segurança obrigatório para quem processa cartão de pagamento."
+        ],
+        [
+         "CIS",
+         "Center for Internet Security: publica checklists (benchmarks) de configuração segura."
+        ],
+        [
+         "NIST",
+         "Instituto americano que publica padrões de segurança muito usados (ex.: NIST 800-53)."
+        ]
+       ]
       },
       {
        "name": "Amazon Security Lake",
@@ -1461,7 +2922,33 @@
         "Security Lake → Get started → escolha fontes, Regiões e retenção."
        ],
        "ex": "O SOC conecta o SIEM da empresa ao Security Lake em vez de puxar logs de cada conta.",
-       "group": "Centralizar e recomendar"
+       "group": "Centralizar e recomendar",
+       "simple": "Um grande depósito central de registros de segurança de várias contas e ferramentas, num formato padrão.",
+       "analogy": "É o arquivo-morto organizado da empresa: todas as fitas das câmeras, etiquetadas no mesmo padrão e guardadas por anos.",
+       "problem": [
+        "Cada conta guarda os logs de um jeito, e investigar algo de 6 meses atrás exige juntar tudo à mão.",
+        "Os logs ficam centralizados num formato só e o SIEM ou o Athena consulta tudo de uma vez."
+       ],
+       "vs": [
+        [
+         "AWS Security Hub",
+         "Security Hub mostra achados e postura; Security Lake guarda logs brutos para análise longa."
+        ],
+        [
+         "AWS CloudTrail",
+         "CloudTrail é uma das fontes que alimentam o Security Lake."
+        ]
+       ],
+       "terms": [
+        [
+         "SIEM",
+         "Sistema que junta logs de várias fontes para detectar e investigar ataques."
+        ],
+        [
+         "OCSF",
+         "Formato aberto e padronizado para logs de segurança."
+        ]
+       ]
       },
       {
        "name": "AWS Trusted Advisor",
@@ -1475,7 +2962,37 @@
        ],
        "ex": "O Trusted Advisor alerta que um Security Group libera a porta 3389 para 0.0.0.0/0.",
        "exam": "Recomendações de boas práticas = Trusted Advisor.",
-       "group": "Centralizar e recomendar"
+       "group": "Centralizar e recomendar",
+       "simple": "Um consultor automático que revisa sua conta e dá dicas: custos, desempenho, segurança e limites.",
+       "analogy": "É a revisão do mecânico: aponta pneu careca, óleo vencido e luz queimada.",
+       "problem": [
+        "Portas abertas para o mundo, root sem MFA e recursos esquecidos gerando custo passam meses sem ninguém notar.",
+        "O painel lista os problemas com cores (vermelho, amarelo) e diz o que fazer."
+       ],
+       "vs": [
+        [
+         "AWS Security Hub",
+         "Security Hub é a central de segurança detalhada; Trusted Advisor é uma checagem geral de boas práticas."
+        ],
+        [
+         "AWS Health Dashboard",
+         "Health avisa eventos da AWS; Trusted Advisor avalia a SUA configuração."
+        ]
+       ],
+       "terms": [
+        [
+         "root",
+         "O login 'dono' da conta, criado com o e-mail do cadastro. Pode tudo; use só para tarefas raras."
+        ],
+        [
+         "console",
+         "O site da AWS onde você clica para configurar as coisas."
+        ],
+        [
+         "0.0.0.0/0",
+         "Qualquer endereço da internet."
+        ]
+       ]
       }
      ]
     },
@@ -1646,7 +3163,33 @@
        "ex": "Cada projeto tem sua conta; a fatura vem numa só e as regras de segurança valem para todas.",
        "code": "aws organizations create-organization --feature-set ALL\naws organizations create-organizational-unit --parent-id r-abcd --name Producao",
        "exam": "Várias contas + fatura consolidada + SCP = Organizations.",
-       "group": "Várias contas"
+       "group": "Várias contas",
+       "simple": "Junta várias contas AWS da empresa sob uma administração central, com uma fatura só.",
+       "analogy": "É a holding que controla várias empresas: cada uma tem seu CNPJ (conta), mas as regras e o caixa são centralizados.",
+       "problem": [
+        "Cada projeto tem uma conta solta, com cartão de crédito próprio e regras diferentes; ninguém tem visão do todo.",
+        "Todas as contas ficam organizadas em pastas (OUs), com fatura consolidada e regras aplicadas de cima."
+       ],
+       "vs": [
+        [
+         "AWS Control Tower",
+         "Organizations é a base; Control Tower monta em cima dela um ambiente pronto com boas práticas."
+        ],
+        [
+         "IAM groups",
+         "Grupo junta usuários numa conta; Organizations junta CONTAS."
+        ]
+       ],
+       "terms": [
+        [
+         "tag",
+         "Etiqueta 'chave=valor' que você cola nos recursos (ex.: Ambiente=prod) para organizar, filtrar e cobrar."
+        ],
+        [
+         "Organization",
+         "O conjunto de contas AWS da empresa administrado pelo AWS Organizations."
+        ]
+       ]
       },
       {
        "name": "AWS Control Tower",
@@ -1663,7 +3206,33 @@
        ],
        "ex": "A empresa sai de 1 conta bagunçada para 15 contas padronizadas, com logs centralizados e regras aplicadas.",
        "exam": "'Configurar e governar ambiente multi-conta seguindo boas práticas' = Control Tower.",
-       "group": "Várias contas"
+       "group": "Várias contas",
+       "simple": "Monta, quase no automático, um ambiente com várias contas já configurado do jeito seguro recomendado pela AWS.",
+       "analogy": "É comprar um condomínio planejado, com portaria, câmeras e regras prontas, em vez de construir tudo do zero.",
+       "problem": [
+        "Montar Organizations, contas de log, SSO, trilhas e regras à mão leva semanas e sempre fica algo faltando.",
+        "Em algumas horas você tem a landing zone pronta, com controles ativos e contas novas já nascendo no padrão."
+       ],
+       "vs": [
+        [
+         "AWS Organizations",
+         "Organizations é a peça; Control Tower é o kit montado e governado."
+        ],
+        [
+         "AWS Config",
+         "Os controles detectivos do Control Tower usam o Config por baixo."
+        ]
+       ],
+       "terms": [
+        [
+         "log",
+         "Registro escrito de eventos, com data e hora."
+        ],
+        [
+         "landing zone",
+         "Ambiente multi-conta inicial já configurado com segurança e governança."
+        ]
+       ]
       },
       {
        "name": "Service Control Policies (SCP)",
@@ -1681,7 +3250,45 @@
        "ex": "Nenhuma conta da OU Produção consegue criar recursos fora de São Paulo e Virgínia, nem desligar o CloudTrail.",
        "code": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [{\n    \"Sid\": \"SoRegioesAprovadas\",\n    \"Effect\": \"Deny\",\n    \"NotAction\": [\"iam:*\", \"organizations:*\", \"sts:*\", \"support:*\", \"cloudfront:*\", \"route53:*\"],\n    \"Resource\": \"*\",\n    \"Condition\": {\"StringNotEquals\": {\"aws:RequestedRegion\": [\"sa-east-1\", \"us-east-1\"]}}\n  }, {\n    \"Sid\": \"NaoDesligaTrilha\",\n    \"Effect\": \"Deny\",\n    \"Action\": [\"cloudtrail:StopLogging\", \"cloudtrail:DeleteTrail\"],\n    \"Resource\": \"*\"\n  }]\n}",
        "exam": "'Impedir até o admin de uma conta de fazer X' = SCP.",
-       "group": "Políticas da Organization"
+       "group": "Políticas da Organization",
+       "simple": "Regras que limitam o que QUALQUER pessoa dentro de uma conta pode fazer, até o administrador dela.",
+       "analogy": "É a lei federal: o prefeito (admin da conta) manda na cidade, mas não pode fazer o que a lei federal proíbe.",
+       "problem": [
+        "O admin de uma conta de dev desliga o CloudTrail ou cria servidores em Regiões não aprovadas.",
+        "A SCP proíbe essas ações para toda a conta; nem o admin consegue."
+       ],
+       "vs": [
+        [
+         "Permissions boundary",
+         "Boundary limita um usuário/role; SCP limita a conta inteira."
+        ],
+        [
+         "Resource Control Policies (RCP)",
+         "SCP limita quem é SEU; RCP limita quem acessa os SEUS recursos (inclusive gente de fora)."
+        ],
+        [
+         "IAM policies (JSON)",
+         "SCP nunca dá permissão; só tira."
+        ]
+       ],
+       "terms": [
+        [
+         "policy",
+         "Documento JSON com as regras de permissão (Effect, Action, Resource, Condition)."
+        ],
+        [
+         "Organization",
+         "O conjunto de contas AWS da empresa administrado pelo AWS Organizations."
+        ],
+        [
+         "OU",
+         "Organizational Unit: pasta que agrupa contas dentro da Organization."
+        ],
+        [
+         "JSON",
+         "Formato de texto com chaves e valores entre chaves {}; é como as políticas da AWS são escritas."
+        ]
+       ]
       },
       {
        "name": "Resource Control Policies (RCP)",
@@ -1695,7 +3302,37 @@
        ],
        "ex": "Mesmo que alguém escreva uma bucket policy pública, ninguém de fora da Organization consegue ler.",
        "code": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [{\n    \"Effect\": \"Deny\",\n    \"Principal\": \"*\",\n    \"Action\": \"s3:*\",\n    \"Resource\": \"*\",\n    \"Condition\": {\n      \"StringNotEqualsIfExists\": {\"aws:PrincipalOrgID\": \"o-exemplo123\"},\n      \"BoolIfExists\": {\"aws:PrincipalIsAWSService\": \"false\"}\n    }\n  }]\n}",
-       "group": "Políticas da Organization"
+       "group": "Políticas da Organization",
+       "simple": "Regras que limitam quem pode acessar os recursos das suas contas, inclusive pessoas de fora da empresa.",
+       "analogy": "É o muro do condomínio: não importa se um morador deu a chave para um estranho, quem não é do condomínio não passa do portão.",
+       "problem": [
+        "Alguém escreve uma bucket policy que libera acesso para outra conta ou para todo mundo, e os dados saem da empresa.",
+        "A RCP bloqueia qualquer acesso que não venha da sua Organization, em todas as contas de uma vez."
+       ],
+       "vs": [
+        [
+         "Service Control Policies (SCP)",
+         "SCP = o que suas identidades podem fazer; RCP = quem pode mexer nos seus recursos."
+        ],
+        [
+         "S3 Block Public Access",
+         "Block Public Access trava o 'público' em um bucket/conta; RCP cria um perímetro para a Organization inteira."
+        ]
+       ],
+       "terms": [
+        [
+         "policy",
+         "Documento JSON com as regras de permissão (Effect, Action, Resource, Condition)."
+        ],
+        [
+         "principal",
+         "Quem faz o pedido: um usuário, uma role, um serviço ou uma conta."
+        ],
+        [
+         "Organization",
+         "O conjunto de contas AWS da empresa administrado pelo AWS Organizations."
+        ]
+       ]
       },
       {
        "name": "Tag policies e Backup policies",
@@ -1708,7 +3345,33 @@
         "Organizations → Policies → habilite o tipo → crie e anexe à OU."
        ],
        "ex": "Ninguém consegue usar 'ti', 'T.I.' ou 'Ti' como centro de custo: só 'TI' é aceito.",
-       "group": "Políticas da Organization"
+       "group": "Políticas da Organization",
+       "simple": "Regras centrais que padronizam as etiquetas (tags) e os planos de backup em todas as contas.",
+       "analogy": "É o manual de etiquetas do almoxarifado: todo mundo escreve 'TI' do mesmo jeito, para a conta fechar.",
+       "problem": [
+        "Cada time escreve a tag de um jeito ('ti', 'T.I.', 'TI') e o relatório de custo por área sai errado.",
+        "Só os valores aprovados valem, e os backups seguem o mesmo plano em todas as contas."
+       ],
+       "vs": [
+        [
+         "Service Control Policies (SCP)",
+         "SCP limita ações; tag policy padroniza etiquetas."
+        ]
+       ],
+       "terms": [
+        [
+         "policy",
+         "Documento JSON com as regras de permissão (Effect, Action, Resource, Condition)."
+        ],
+        [
+         "tag",
+         "Etiqueta 'chave=valor' que você cola nos recursos (ex.: Ambiente=prod) para organizar, filtrar e cobrar."
+        ],
+        [
+         "OU",
+         "Organizational Unit: pasta que agrupa contas dentro da Organization."
+        ]
+       ]
       }
      ]
     },
@@ -1825,7 +3488,53 @@
        ],
        "ex": "O cliente pede a prova de que o provedor de nuvem é auditado: você baixa o SOC 2 no Artifact e envia.",
        "exam": "Relatórios de compliance DA AWS = Artifact.",
-       "group": "Provar a parte da AWS e a sua"
+       "group": "Provar a parte da AWS e a sua",
+       "simple": "O lugar onde você baixa os relatórios de auditoria da própria AWS e assina acordos como o de HIPAA.",
+       "analogy": "É a pasta de certidões da construtora: mostra que o prédio passou na vistoria, mas não que o SEU apartamento está em ordem.",
+       "problem": [
+        "O cliente exige provas de que o provedor de nuvem é auditado, e você não sabe onde conseguir.",
+        "Você baixa o SOC 2 ou o ISO 27001 da AWS no Artifact, de graça, na hora."
+       ],
+       "vs": [
+        [
+         "AWS Audit Manager",
+         "Artifact = provas da AWS; Audit Manager = provas SUAS."
+        ],
+        [
+         "AWS Config",
+         "Config avalia a sua configuração; Artifact só entrega documentos da AWS."
+        ]
+       ],
+       "terms": [
+        [
+         "console",
+         "O site da AWS onde você clica para configurar as coisas."
+        ],
+        [
+         "Organization",
+         "O conjunto de contas AWS da empresa administrado pelo AWS Organizations."
+        ],
+        [
+         "compliance",
+         "Estar em conformidade com uma lei, norma ou padrão."
+        ],
+        [
+         "SOC 2",
+         "Relatório de auditoria independente sobre segurança e disponibilidade de um provedor."
+        ],
+        [
+         "PCI DSS",
+         "Padrão de segurança obrigatório para quem processa cartão de pagamento."
+        ],
+        [
+         "HIPAA",
+         "Lei americana de proteção de dados de saúde."
+        ],
+        [
+         "BAA",
+         "Acordo exigido pela HIPAA entre a empresa e o provedor que guarda dados de saúde."
+        ]
+       ]
       },
       {
        "name": "AWS Audit Manager",
@@ -1842,7 +3551,49 @@
        ],
        "ex": "Na auditoria anual de PCI, as evidências do ano inteiro já estão organizadas por controle.",
        "exam": "Evidências SUAS para auditoria = Audit Manager.",
-       "group": "Provar a parte da AWS e a sua"
+       "group": "Provar a parte da AWS e a sua",
+       "simple": "Junta automaticamente as evidências de que a SUA empresa cumpre as regras de um padrão (PCI, SOC 2, LGPD...).",
+       "analogy": "É o contador que vai guardando cada nota fiscal durante o ano, para a declaração ficar pronta sem correria.",
+       "problem": [
+        "Na semana da auditoria, o time corre para tirar prints de configurações e montar planilhas.",
+        "As evidências já foram coletadas o ano inteiro e organizadas por controle do padrão."
+       ],
+       "vs": [
+        [
+         "AWS Artifact",
+         "Artifact = relatórios da AWS; Audit Manager = evidências dos seus controles."
+        ],
+        [
+         "AWS Security Hub",
+         "Security Hub checa a postura; Audit Manager organiza as evidências para o auditor."
+        ]
+       ],
+       "terms": [
+        [
+         "API",
+         "A 'porta' por onde programas pedem coisas à AWS. Tudo na AWS é, no fundo, uma chamada de API."
+        ],
+        [
+         "SOC 2",
+         "Relatório de auditoria independente sobre segurança e disponibilidade de um provedor."
+        ],
+        [
+         "PCI DSS",
+         "Padrão de segurança obrigatório para quem processa cartão de pagamento."
+        ],
+        [
+         "HIPAA",
+         "Lei americana de proteção de dados de saúde."
+        ],
+        [
+         "CIS",
+         "Center for Internet Security: publica checklists (benchmarks) de configuração segura."
+        ],
+        [
+         "NIST",
+         "Instituto americano que publica padrões de segurança muito usados (ex.: NIST 800-53)."
+        ]
+       ]
       },
       {
        "name": "Padrões do Security Hub CSPM e conformance packs",
@@ -1856,7 +3607,37 @@
         "Config → Conformance packs → Deploy → escolha um template."
        ],
        "ex": "Antes da auditoria, você vê que 8 controles do PCI estão reprovados e corrige com antecedência.",
-       "group": "Provar a parte da AWS e a sua"
+       "group": "Provar a parte da AWS e a sua",
+       "simple": "Conjuntos de checagens prontas que conferem sua conta contra padrões conhecidos (CIS, PCI, NIST).",
+       "analogy": "É o checklist oficial da vistoria, aplicado sozinho todo dia, em vez de só no dia da inspeção.",
+       "problem": [
+        "Você só descobre que não segue o padrão quando o auditor aponta.",
+        "Você vê antes, todo dia, a porcentagem de conformidade e o que corrigir."
+       ],
+       "vs": [
+        [
+         "AWS Audit Manager",
+         "As checagens encontram problemas; o Audit Manager guarda as evidências para a auditoria."
+        ]
+       ],
+       "terms": [
+        [
+         "PCI DSS",
+         "Padrão de segurança obrigatório para quem processa cartão de pagamento."
+        ],
+        [
+         "HIPAA",
+         "Lei americana de proteção de dados de saúde."
+        ],
+        [
+         "CIS",
+         "Center for Internet Security: publica checklists (benchmarks) de configuração segura."
+        ],
+        [
+         "NIST",
+         "Instituto americano que publica padrões de segurança muito usados (ex.: NIST 800-53)."
+        ]
+       ]
       }
      ]
     },
@@ -2015,7 +3796,33 @@
        ],
        "ex": "Um achado crítico aciona automaticamente o runbook que para a instância suspeita.",
        "code": "aws ssm start-automation-execution --document-name AWS-StopEC2Instance \\\n  --parameters InstanceId=i-0123456789abcdef0",
-       "group": "Agir no incidente"
+       "group": "Agir no incidente",
+       "simple": "Roteiros prontos que executam várias ações na AWS sozinhos, como 'parar este servidor e tirar uma cópia do disco'.",
+       "analogy": "É a receita de bolo seguida por um robô de cozinha: os mesmos passos, na mesma ordem, sem esquecer nada.",
+       "problem": [
+        "No meio de um incidente, às 3h, alguém tenta lembrar os 10 passos para isolar um servidor e pula um.",
+        "O runbook executa tudo na ordem certa, podendo ser disparado automaticamente pelo EventBridge."
+       ],
+       "vs": [
+        [
+         "Amazon EventBridge",
+         "EventBridge decide QUANDO disparar; o runbook é O QUE será feito."
+        ],
+        [
+         "AWS Lambda",
+         "Lambda é código seu; runbooks são roteiros prontos ou declarativos do Systems Manager."
+        ]
+       ],
+       "terms": [
+        [
+         "snapshot",
+         "Uma 'foto' de um disco num momento, usada como backup."
+        ],
+        [
+         "runbook",
+         "Roteiro de passos para uma tarefa operacional ou de resposta."
+        ]
+       ]
       },
       {
        "name": "AWS Security Incident Response",
@@ -2029,7 +3836,24 @@
         "Defina contatos e playbooks; abra um caso quando precisar."
        ],
        "ex": "Na madrugada de um incidente grande, o time abre um caso e trabalha junto com a equipe de resposta da AWS.",
-       "group": "Agir no incidente"
+       "group": "Agir no incidente",
+       "simple": "Serviço da AWS que ajuda a filtrar alertas e coloca especialistas da AWS para responder junto com você num incidente.",
+       "analogy": "É ter o corpo de bombeiros com contrato: em vez de ligar e esperar, eles já conhecem o seu prédio e chegam rápido.",
+       "problem": [
+        "No meio de um ataque grave, o time pequeno não sabe por onde começar e se afoga em alertas.",
+        "Os alertas vêm priorizados e há uma equipe da AWS disponível 24x7 para trabalhar o caso."
+       ],
+       "vs": [
+        [
+         "AWS Support",
+         "Support é para dúvidas e problemas técnicos em geral; Security Incident Response é dedicado a incidentes de segurança."
+        ],
+        [
+         "Amazon GuardDuty",
+         "GuardDuty gera alertas; o serviço de resposta ajuda a priorizar e agir."
+        ]
+       ],
+       "terms": []
       },
       {
        "name": "Formulário de abuso (AWS Trust & Safety)",
@@ -2043,7 +3867,25 @@
        ],
        "ex": "Seu servidor está recebendo scan de um IP da AWS: você reporta ao Trust & Safety.",
        "exam": "Abuso vindo da AWS = Trust & Safety, não o suporte técnico.",
-       "group": "Agir no incidente"
+       "group": "Agir no incidente",
+       "simple": "Onde você denuncia quando alguém está usando a AWS para atacar você ou fazer spam e golpes.",
+       "analogy": "É a ouvidoria da operadora de telefone quando um número dela está passando trote para você.",
+       "problem": [
+        "Você está recebendo ataques de IPs da AWS e não sabe a quem reclamar.",
+        "Você envia os detalhes ao Trust & Safety, que investiga e age contra o dono do recurso abusivo."
+       ],
+       "vs": [
+        [
+         "AWS Support",
+         "Support resolve problemas da SUA conta; abuso vindo de outro cliente vai para o Trust & Safety."
+        ]
+       ],
+       "terms": [
+        [
+         "phishing",
+         "Golpe que engana a pessoa para entregar senha ou dados (ex.: site falso)."
+        ]
+       ]
       },
       {
        "name": "AWS Security Bulletins, re:Post e Knowledge Center",
@@ -2058,7 +3900,20 @@
         "repost.aws e repost.aws/knowledge-center"
        ],
        "ex": "Sai uma falha grave numa biblioteca popular: o bulletin diz quais serviços foram afetados e se você precisa agir.",
-       "group": "Onde buscar informação"
+       "group": "Onde buscar informação",
+       "simple": "As fontes oficiais de avisos e respostas sobre segurança na AWS.",
+       "analogy": "Bulletins são o 'recall' da montadora; re:Post é o fórum dos donos do carro; Knowledge Center é o manual de perguntas frequentes.",
+       "problem": [
+        "Uma falha grave sai no noticiário e você não sabe se a AWS foi afetada nem o que fazer.",
+        "O bulletin oficial diz quais serviços foram afetados e se você precisa agir."
+       ],
+       "vs": [
+        [
+         "AWS Health Dashboard",
+         "Health avisa sobre os SEUS recursos; bulletins são avisos públicos gerais."
+        ]
+       ],
+       "terms": []
       },
       {
        "name": "AWS Well-Architected Tool",
@@ -2071,7 +3926,29 @@
         "Console → <b>Well-Architected Tool</b> → Define workload → responda o pilar Security."
        ],
        "ex": "A revisão aponta 'sem plano de resposta a incidentes' como risco alto.",
-       "group": "Onde buscar informação"
+       "group": "Onde buscar informação",
+       "simple": "Um questionário guiado que revisa a sua arquitetura e aponta riscos, incluindo os de segurança.",
+       "analogy": "É o check-up médico anual da sua arquitetura: perguntas padronizadas e uma lista do que tratar.",
+       "problem": [
+        "Ninguém sabe se o sistema segue boas práticas; os riscos só aparecem quando dá problema.",
+        "Você responde as perguntas do pilar de segurança e recebe uma lista priorizada de riscos e melhorias."
+       ],
+       "vs": [
+        [
+         "AWS Trusted Advisor",
+         "Trusted Advisor checa a configuração automaticamente; Well-Architected é uma revisão guiada do desenho."
+        ],
+        [
+         "AWS Security Hub",
+         "Security Hub avalia recursos; Well-Architected avalia decisões de arquitetura e processos."
+        ]
+       ],
+       "terms": [
+        [
+         "console",
+         "O site da AWS onde você clica para configurar as coisas."
+        ]
+       ]
       }
      ]
     },

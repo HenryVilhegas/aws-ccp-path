@@ -1,7 +1,7 @@
 // ===== Service Worker: modo offline do AWS Cloud Practitioner Path =====
 // Estratégia "rede primeiro, cache como reserva": com internet você sempre recebe
 // a versão mais nova (questões revisadas); sem internet, o app abre do cache.
-const CACHE_NAME = "awsccp-v10";
+const CACHE_NAME = "awsccp-v11";
 const MODULES = ["plano", "base", "d1", "d2", "d3", "d4", "svc", "pil", "lab"];
 const CORE_FILES = [
   "./", "./index.html", "./style.css", "./terminal.css",

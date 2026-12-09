@@ -597,12 +597,29 @@ async function openToolsAt(title) {
 const escCode = (c) => c.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const TOOL_ICONS = ["🤝", "🔑", "🔐", "🛡️", "🔎", "🏛️", "📜", "🚨"];
 function toolCard(t) {
-  return `<details class="tool"><summary><span class="tool-name">${t.name}</span><span class="tool-what">${t.what}</span></summary><div class="tool-body">` +
+  const known = new Set(toolGroups().flatMap((g) => g.tools.map((x) => x.name)));
+  const vs = (t.vs || []).map(([other, diff]) => `<li><b>${known.has(other) ? `<a href="#" class="tool-jump" data-tool="${encodeURIComponent(other)}">${other}</a>` : other}</b>: ${diff}</li>`).join("");
+  return `<details class="tool" id="tool-${slug(t.name)}"><summary><span class="tool-name">${t.name}</span><span class="tool-what">${t.what}</span></summary><div class="tool-body">` +
+    (t.simple ? `<div class="tool-simple"><b>💬 Em palavras simples</b><p>${t.simple}</p></div>` : "") +
+    (t.analogy ? `<div class="tool-analogy"><b>🧠 Pense assim</b><p>${t.analogy}</p></div>` : "") +
+    (t.problem ? `<div class="tool-problem"><div class="tp-sem"><b>😩 Sem ela</b><p>${t.problem[0]}</p></div><div class="tp-com"><b>😌 Com ela</b><p>${t.problem[1]}</p></div></div>` : "") +
     `<div class="tool-part"><h4>1 · O que faz</h4><ul>${t.does.map((i) => `<li>${i}</li>`).join("")}</ul></div>` +
     `<div class="tool-part"><h4>2 · Como usar</h4><ol>${t.how.map((i) => `<li>${i}</li>`).join("")}</ol></div>` +
     `<div class="tool-part"><h4>3 · Exemplo</h4><p>${t.ex}</p>` + (t.code ? `<pre class="codeblock"><code>${escCode(t.code)}</code></pre>` : "") + `</div>` +
+    (vs ? `<div class="tool-vs"><b>⚖️ Não confunda com</b><ul>${vs}</ul></div>` : "") +
+    (t.terms && t.terms.length ? `<details class="tool-terms"><summary>📖 Termos técnicos desta ferramenta (${t.terms.length})</summary><dl>${t.terms.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl></details>` : "") +
     (t.exam ? `<p class="tool-exam">🎯 <b>Na prova:</b> ${t.exam}</p>` : "") +
     (t.nova ? `<p class="tool-nova">🆕 ${t.nova}</p>` : "") + `</div></details>`;
+}
+
+function jumpToTool(name) {
+  const g = toolGroups().find((x) => x.tools.some((t) => t.name === name));
+  if (!g) return;
+  document.getElementById("studySearch").value = "";
+  state.toolsSection = g.title;
+  renderTools();
+  const el = document.getElementById(`tool-${slug(name)}`);
+  if (el) { el.open = true; setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 60); }
 }
 
 function toolGroups() {
@@ -612,6 +629,15 @@ function toolGroups() {
 
 function renderTools() {
   const container = document.getElementById("studyContent");
+  if (!container.dataset.jumpBound) {
+    container.dataset.jumpBound = "1";
+    container.addEventListener("click", (e) => {
+      const a = e.target.closest(".tool-jump");
+      if (!a) return;
+      e.preventDefault();
+      jumpToTool(decodeURIComponent(a.dataset.tool));
+    });
+  }
   const groups = toolGroups();
   const cur = groups.find((g) => g.title === state.toolsSection);
   if (!cur) {

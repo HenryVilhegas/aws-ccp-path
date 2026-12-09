@@ -493,3 +493,20 @@ mark { background: rgba(255, 153, 0, .35); color: inherit; border-radius: 3px; p
 .tool-where { font-size: .78rem; color: #e3b341; padding-left: 1.1em; }
 .tool-part { margin-bottom: 6px; }
 .tool > summary:hover .tool-name { color: #79c0ff; }
+.tool-simple { background: rgba(121,192,255,.08); border-left: 3px solid #79c0ff; padding: 8px 12px; border-radius: 6px; margin: 4px 0 10px; }
+.tool-simple p, .tool-analogy p { margin: 4px 0 0; }
+.tool-analogy { background: rgba(163,113,247,.1); border-left: 3px solid #a371f7; padding: 8px 12px; border-radius: 6px; margin: 0 0 10px; }
+.tool-problem { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 12px; }
+.tool-problem p { margin: 4px 0 0; font-size: .93rem; }
+.tp-sem { background: rgba(248,81,73,.08); border: 1px solid rgba(248,81,73,.35); border-radius: 8px; padding: 8px 12px; }
+.tp-com { background: rgba(63,185,80,.08); border: 1px solid rgba(63,185,80,.35); border-radius: 8px; padding: 8px 12px; }
+@media (max-width: 640px) { .tool-problem { grid-template-columns: 1fr; } }
+.tool-vs { background: rgba(227,179,65,.08); border-left: 3px solid #e3b341; padding: 8px 12px; border-radius: 6px; margin: 10px 0; }
+.tool-vs ul { margin: 4px 0 0; }
+.tool-vs a { color: #79c0ff; }
+.tool-terms { border: 1px solid rgba(255,255,255,.12); border-radius: 8px; padding: 6px 12px; margin: 10px 0; }
+.tool-terms > summary { cursor: pointer; font-weight: 600; }
+.tool-terms dl { margin: 6px 0 2px; display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; }
+.tool-terms dt { font-weight: 700; color: #79c0ff; }
+.tool-terms dd { margin: 0; font-size: .92rem; }
+@media (max-width: 640px) { .tool-terms dl { grid-template-columns: 1fr; } .tool-terms dd { margin-bottom: 6px; } }
