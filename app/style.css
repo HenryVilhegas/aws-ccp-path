@@ -480,3 +480,16 @@ mark { background: rgba(255, 153, 0, .35); color: inherit; border-radius: 3px; p
 .tool-nova { background: rgba(63,185,80,.1); border-left: 3px solid #3fb950; padding: 6px 10px; border-radius: 6px; font-size: .9rem; }
 .tools-link { margin: 4px 0 14px; border-color: rgba(88,166,255,.45); color: #79c0ff; }
 .tools-actions { display: flex; gap: 8px; margin: 6px 0 10px; }
+.tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin: 14px 0; }
+.tools-sec-card { text-align: left; display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,.1); background: #161b22; color: inherit; cursor: pointer; font: inherit; }
+.tools-sec-card:hover, .tools-sec-card:focus-visible { border-color: #79c0ff; background: #1c2330; }
+.tsc-ico { font-size: 1.5rem; }
+.tsc-title { font-weight: 700; font-size: 1.02rem; }
+.tsc-count { color: #79c0ff; font-size: .85rem; }
+.tsc-list { font-size: .82rem; opacity: .7; }
+.tools-sub { margin: 18px 0 6px; color: #e3b341; font-size: 1rem; }
+.tools-section { border: 0 !important; padding-top: 0 !important; }
+.tools-nav { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin: 22px 0 8px; }
+.tool-where { font-size: .78rem; color: #e3b341; padding-left: 1.1em; }
+.tool-part { margin-bottom: 6px; }
+.tool > summary:hover .tool-name { color: #79c0ff; }

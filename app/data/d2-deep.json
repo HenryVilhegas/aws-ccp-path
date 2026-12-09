@@ -29,7 +29,8 @@
        ],
        "ex": "Todas as EC2 com tag <i>Ambiente=prod</i> recebem patches toda terça às 3h.",
        "code": "aws ssm send-command \\\n  --document-name AWS-RunPatchBaseline \\\n  --targets Key=tag:Ambiente,Values=prod \\\n  --parameters Operation=Install",
-       "exam": "'Quem aplica patch do SO na EC2?' Cliente. 'Com qual serviço?' Systems Manager Patch Manager."
+       "exam": "'Quem aplica patch do SO na EC2?' Cliente. 'Com qual serviço?' Systems Manager Patch Manager.",
+       "group": "Sua parte na prática"
       },
       {
        "name": "AWS Health Dashboard",
@@ -45,7 +46,8 @@
         "Crie uma regra no EventBridge com source <i>aws.health</i> para receber e-mail."
        ],
        "ex": "A AWS vai aposentar o host físico de uma EC2 sua: o Health avisa a data e o que fazer (parar e iniciar para migrar de host).",
-       "exam": "'Onde ver eventos da AWS que afetam meus recursos?' AWS Health Dashboard (antes chamado Personal Health Dashboard)."
+       "exam": "'Onde ver eventos da AWS que afetam meus recursos?' AWS Health Dashboard (antes chamado Personal Health Dashboard).",
+       "group": "Sua parte na prática"
       }
      ]
     },
@@ -231,7 +233,8 @@
        ],
        "ex": "Um sistema antigo, fora da AWS, que só aceita chave fixa ganha o usuário <i>svc-legado</i> com permissão só de gravar em um bucket.",
        "code": "aws iam create-user --user-name svc-legado",
-       "exam": "Princípio: usuário novo não pode nada até receber permissão."
+       "exam": "Princípio: usuário novo não pode nada até receber permissão.",
+       "group": "Quem é quem (identidades)"
       },
       {
        "name": "IAM groups",
@@ -248,7 +251,8 @@
        ],
        "ex": "Grupo <i>Suporte</i> com ReadOnlyAccess: quem entra no time é colocado no grupo e já tem o acesso certo; quem sai é removido.",
        "code": "aws iam create-group --group-name Suporte\naws iam attach-group-policy --group-name Suporte \\\n  --policy-arn arn:aws:iam::aws:policy/ReadOnlyAccess\naws iam add-user-to-group --group-name Suporte --user-name ana",
-       "exam": "Grupos não se aninham e não são identidade."
+       "exam": "Grupos não se aninham e não são identidade.",
+       "group": "Quem é quem (identidades)"
       },
       {
        "name": "IAM roles",
@@ -266,7 +270,24 @@
        ],
        "ex": "A aplicação na EC2 lê arquivos do S3 sem nenhuma chave no código: a role <i>app-le-s3</i> está anexada à instância e o SDK pega credenciais temporárias sozinho.",
        "code": "# trust policy: quem pode assumir\n{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [{\n    \"Effect\": \"Allow\",\n    \"Principal\": {\"Service\": \"ec2.amazonaws.com\"},\n    \"Action\": \"sts:AssumeRole\"\n  }]\n}",
-       "exam": "'Aplicação na EC2 precisa acessar S3 com segurança' = IAM role, nunca access key no código."
+       "exam": "'Aplicação na EC2 precisa acessar S3 com segurança' = IAM role, nunca access key no código.",
+       "group": "Quem é quem (identidades)"
+      },
+      {
+       "name": "AWS STS (Security Token Service)",
+       "what": "O serviço que entrega as credenciais temporárias quando alguém assume uma role.",
+       "does": [
+        "<b>AssumeRole</b>: troca a sua identidade pela da role por um tempo (15 min a 12 h).",
+        "Base de acesso entre contas, federação e roles de EC2/Lambda.",
+        "<b>aws sts get-caller-identity</b> mostra 'quem sou eu agora'."
+       ],
+       "how": [
+        "Normalmente você não abre o STS: a console (Switch role), o SDK ou a CLI chamam por você."
+       ],
+       "ex": "A auditora da conta A entra na conta B assumindo a role <i>Auditor</i>, que confia na conta A.",
+       "code": "aws sts assume-role \\\n  --role-arn arn:aws:iam::222233334444:role/Auditor \\\n  --role-session-name ana-auditoria\naws sts get-caller-identity",
+       "exam": "Credencial temporária = STS.",
+       "group": "Quem é quem (identidades)"
       },
       {
        "name": "IAM policies (JSON)",
@@ -283,7 +304,8 @@
        ],
        "ex": "Política que deixa ler e gravar só na pasta do próprio projeto e exige MFA.",
        "code": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [{\n    \"Effect\": \"Allow\",\n    \"Action\": [\"s3:GetObject\", \"s3:PutObject\"],\n    \"Resource\": \"arn:aws:s3:::empresa-dados/projeto-x/*\",\n    \"Condition\": {\"Bool\": {\"aws:MultiFactorAuthPresent\": \"true\"}}\n  }]\n}",
-       "exam": "Deny explícito > Allow > negação implícita."
+       "exam": "Deny explícito > Allow > negação implícita.",
+       "group": "O que cada um pode fazer (permissões)"
       },
       {
        "name": "Permissions boundary",
@@ -300,22 +322,24 @@
        ],
        "ex": "O estagiário tem AdministratorAccess por engano, mas o boundary só permite S3 e CloudWatch: na prática ele só mexe em S3 e CloudWatch.",
        "code": "aws iam put-user-permissions-boundary --user-name estagiario \\\n  --permissions-boundary arn:aws:iam::111122223333:policy/TetoDev",
-       "exam": "Boundary limita identidades de UMA conta; SCP limita contas inteiras da Organization."
+       "exam": "Boundary limita identidades de UMA conta; SCP limita contas inteiras da Organization.",
+       "group": "O que cada um pode fazer (permissões)"
       },
       {
-       "name": "AWS STS (Security Token Service)",
-       "what": "O serviço que entrega as credenciais temporárias quando alguém assume uma role.",
+       "name": "IAM Policy Simulator",
+       "what": "Testa se uma identidade pode ou não executar uma ação, sem executar de verdade.",
        "does": [
-        "<b>AssumeRole</b>: troca a sua identidade pela da role por um tempo (15 min a 12 h).",
-        "Base de acesso entre contas, federação e roles de EC2/Lambda.",
-        "<b>aws sts get-caller-identity</b> mostra 'quem sou eu agora'."
+        "Mostra qual política permitiu ou negou.",
+        "Ajuda a depurar o famoso 'AccessDenied'."
        ],
        "how": [
-        "Normalmente você não abre o STS: a console (Switch role), o SDK ou a CLI chamam por você."
+        "Abra policysim.aws.amazon.com (ou IAM → política → Simulate).",
+        "Escolha o usuário/role, o serviço e as ações.",
+        "Clique em <b>Run simulation</b>."
        ],
-       "ex": "A auditora da conta A entra na conta B assumindo a role <i>Auditor</i>, que confia na conta A.",
-       "code": "aws sts assume-role \\\n  --role-arn arn:aws:iam::222233334444:role/Auditor \\\n  --role-session-name ana-auditoria\naws sts get-caller-identity",
-       "exam": "Credencial temporária = STS."
+       "ex": "Antes de entregar a role ao time, você confirma que ela consegue <i>s3:GetObject</i> mas NÃO consegue <i>s3:DeleteBucket</i>.",
+       "code": "aws iam simulate-principal-policy \\\n  --policy-source-arn arn:aws:iam::111122223333:user/ana \\\n  --action-names s3:DeleteBucket s3:GetObject",
+       "group": "O que cada um pode fazer (permissões)"
       },
       {
        "name": "MFA",
@@ -331,7 +355,8 @@
         "Escaneie o QR code e digite dois códigos seguidos."
        ],
        "ex": "A senha do root vazou num site de phishing, mas o atacante não entra porque não tem a chave FIDO2 do dono.",
-       "exam": "Melhor prática nº 1 de segurança da conta: MFA no root."
+       "exam": "Melhor prática nº 1 de segurança da conta: MFA no root.",
+       "group": "Proteger o login e as chaves"
       },
       {
        "name": "Password policy",
@@ -344,7 +369,8 @@
         "IAM → <b>Account settings</b> → Password policy → Edit."
        ],
        "ex": "Política da empresa: no mínimo 14 caracteres e sem repetir as últimas 24 senhas.",
-       "code": "aws iam update-account-password-policy \\\n  --minimum-password-length 14 \\\n  --require-symbols --require-numbers \\\n  --password-reuse-prevention 24"
+       "code": "aws iam update-account-password-policy \\\n  --minimum-password-length 14 \\\n  --require-symbols --require-numbers \\\n  --password-reuse-prevention 24",
+       "group": "Proteger o login e as chaves"
       },
       {
        "name": "Access keys",
@@ -360,7 +386,8 @@
        ],
        "ex": "Rotação da chave do sistema legado sem derrubar nada.",
        "code": "aws iam create-access-key --user-name svc-legado\n# troca a chave na aplicação, depois:\naws iam update-access-key --user-name svc-legado \\\n  --access-key-id AKIAEXEMPLOANTIGA --status Inactive\naws iam delete-access-key --user-name svc-legado \\\n  --access-key-id AKIAEXEMPLOANTIGA",
-       "exam": "Chave vazada: primeiro <b>desativar</b>, depois investigar."
+       "exam": "Chave vazada: primeiro <b>desativar</b>, depois investigar.",
+       "group": "Proteger o login e as chaves"
       },
       {
        "name": "Credential report",
@@ -374,7 +401,8 @@
        ],
        "ex": "A auditoria pede a lista de quem não tem MFA: você baixa o relatório e filtra a coluna <i>mfa_active = false</i>.",
        "code": "aws iam generate-credential-report\naws iam get-credential-report --query Content --output text\n# o conteúdo vem em base64: decodifique para ler o CSV",
-       "exam": "'Relatório de todos os usuários e status de senha, MFA e chaves' = credential report (nível da CONTA)."
+       "exam": "'Relatório de todos os usuários e status de senha, MFA e chaves' = credential report (nível da CONTA).",
+       "group": "Auditar e enxugar acessos"
       },
       {
        "name": "Access Advisor (último acesso)",
@@ -387,7 +415,8 @@
         "IAM → Users/Roles → escolha → aba <b>Last accessed</b>."
        ],
        "ex": "A role da aplicação tem acesso a 40 serviços, mas usou só S3 e DynamoDB nos últimos 90 dias: você corta o resto.",
-       "exam": "Credential report = visão da conta inteira; Access Advisor = o que UMA identidade usou."
+       "exam": "Credential report = visão da conta inteira; Access Advisor = o que UMA identidade usou.",
+       "group": "Auditar e enxugar acessos"
       },
       {
        "name": "IAM Access Analyzer",
@@ -404,22 +433,8 @@
        "ex": "O analyzer aponta que o bucket <i>backup-antigo</i> é legível por qualquer conta da AWS. Você não sabia.",
        "code": "aws accessanalyzer create-analyzer \\\n  --analyzer-name conta --type ACCOUNT\naws accessanalyzer list-findings --analyzer-arn <ARN do analyzer>",
        "exam": "'Identificar recursos compartilhados com entidades externas' = IAM Access Analyzer.",
-       "nova": "Na conta nova (por projeto) este serviço não aparece; use uma conta avançada (clássica) para praticar."
-      },
-      {
-       "name": "IAM Policy Simulator",
-       "what": "Testa se uma identidade pode ou não executar uma ação, sem executar de verdade.",
-       "does": [
-        "Mostra qual política permitiu ou negou.",
-        "Ajuda a depurar o famoso 'AccessDenied'."
-       ],
-       "how": [
-        "Abra policysim.aws.amazon.com (ou IAM → política → Simulate).",
-        "Escolha o usuário/role, o serviço e as ações.",
-        "Clique em <b>Run simulation</b>."
-       ],
-       "ex": "Antes de entregar a role ao time, você confirma que ela consegue <i>s3:GetObject</i> mas NÃO consegue <i>s3:DeleteBucket</i>.",
-       "code": "aws iam simulate-principal-policy \\\n  --policy-source-arn arn:aws:iam::111122223333:user/ana \\\n  --action-names s3:DeleteBucket s3:GetObject"
+       "nova": "Na conta nova (por projeto) este serviço não aparece; use uma conta avançada (clássica) para praticar.",
+       "group": "Auditar e enxugar acessos"
       },
       {
        "name": "IAM Identity Center",
@@ -437,7 +452,8 @@
        ],
        "ex": "Ana entra uma vez no portal com o login da empresa e acessa a conta de dev como Admin e a de produção só como ReadOnly.",
        "exam": "'Funcionários com SSO em várias contas' = IAM Identity Center.",
-       "nova": "Na conta nova (por projeto) este serviço não aparece; use uma conta avançada (clássica) para praticar."
+       "nova": "Na conta nova (por projeto) este serviço não aparece; use uma conta avançada (clássica) para praticar.",
+       "group": "Login de pessoas e clientes"
       },
       {
        "name": "Amazon Cognito",
@@ -453,7 +469,8 @@
         "Use a tela de login pronta (managed login) ou o SDK no app."
        ],
        "ex": "O app da loja permite 'Entrar com Google' e guarda os clientes num user pool.",
-       "exam": "Clientes do app = Cognito. Funcionários = Identity Center."
+       "exam": "Clientes do app = Cognito. Funcionários = Identity Center.",
+       "group": "Login de pessoas e clientes"
       },
       {
        "name": "AWS Directory Service",
@@ -468,7 +485,8 @@
         "Informe a VPC e subnets."
        ],
        "ex": "Servidores Windows em EC2 entram no domínio da empresa e usuários fazem login com a conta do AD.",
-       "exam": "'Usar o Active Directory existente' = Directory Service (AD Connector)."
+       "exam": "'Usar o Active Directory existente' = Directory Service (AD Connector).",
+       "group": "Login de pessoas e clientes"
       },
       {
        "name": "AWS Secrets Manager",
@@ -486,7 +504,8 @@
        ],
        "ex": "A senha do banco de produção troca sozinha a cada 30 dias e nenhum dev sabe qual é.",
        "code": "aws secretsmanager create-secret --name prod/db \\\n  --secret-string '{\"user\":\"app\",\"password\":\"troque-me\"}'\naws secretsmanager get-secret-value --secret-id prod/db",
-       "exam": "'Armazenar e ROTACIONAR credenciais de banco' = Secrets Manager."
+       "exam": "'Armazenar e ROTACIONAR credenciais de banco' = Secrets Manager.",
+       "group": "Guardar senhas e configurações"
       },
       {
        "name": "Systems Manager Parameter Store",
@@ -502,7 +521,8 @@
        ],
        "ex": "A URL da API de pagamentos e o nome do bucket ficam em parâmetros; o código lê na inicialização.",
        "code": "aws ssm put-parameter --name /loja/prod/api-url \\\n  --value https://api.exemplo.com --type String\naws ssm put-parameter --name /loja/prod/token \\\n  --value abc123 --type SecureString\naws ssm get-parameter --name /loja/prod/token --with-decryption",
-       "exam": "Sem rotação e barato = Parameter Store; rotação = Secrets Manager."
+       "exam": "Sem rotação e barato = Parameter Store; rotação = Secrets Manager.",
+       "group": "Guardar senhas e configurações"
       }
      ]
     },
@@ -686,7 +706,8 @@
        ],
        "ex": "O bucket de documentos usa a chave <i>alias/docs</i>; só a role da aplicação pode decifrar. Mesmo um admin de S3 sem permissão na chave não lê os arquivos.",
        "code": "aws kms create-key --description \"chave da app\"\naws kms create-alias --alias-name alias/app --target-key-id <KeyId>\naws kms enable-key-rotation --key-id alias/app\naws kms schedule-key-deletion --key-id <KeyId> --pending-window-in-days 30",
-       "exam": "'Criar e gerenciar chaves de criptografia' = KMS. 'HSM dedicado só seu' = CloudHSM."
+       "exam": "'Criar e gerenciar chaves de criptografia' = KMS. 'HSM dedicado só seu' = CloudHSM.",
+       "group": "Chaves e certificados"
       },
       {
        "name": "AWS CloudHSM",
@@ -702,7 +723,8 @@
         "A aplicação usa bibliotecas PKCS#11, JCE ou OpenSSL."
        ],
        "ex": "Um banco exige por regulação que as chaves fiquem em hardware exclusivo controlado só por ele.",
-       "exam": "'Hardware dedicado / controle exclusivo das chaves / single-tenant' = CloudHSM."
+       "exam": "'Hardware dedicado / controle exclusivo das chaves / single-tenant' = CloudHSM.",
+       "group": "Chaves e certificados"
       },
       {
        "name": "AWS Certificate Manager (ACM)",
@@ -720,7 +742,8 @@
        ],
        "ex": "O site passa a abrir com cadeado no ALB, e o certificado se renova sozinho todo ano.",
        "code": "aws acm request-certificate --domain-name www.exemplo.com \\\n  --validation-method DNS",
-       "exam": "'Certificado SSL/TLS gratuito com renovação automática' = ACM."
+       "exam": "'Certificado SSL/TLS gratuito com renovação automática' = ACM.",
+       "group": "Chaves e certificados"
       },
       {
        "name": "AWS Private CA",
@@ -733,7 +756,70 @@
         "Private CA → Create CA (raiz ou subordinada).",
         "Emita certificados pelo ACM escolhendo 'Private'."
        ],
-       "ex": "Os microsserviços internos só conversam entre si com certificados emitidos pela CA da empresa."
+       "ex": "Os microsserviços internos só conversam entre si com certificados emitidos pela CA da empresa.",
+       "group": "Chaves e certificados"
+      },
+      {
+       "name": "S3 Block Public Access",
+       "what": "Trava que impede tornar um bucket ou objeto público, mesmo que alguém escreva uma política pública.",
+       "does": [
+        "4 opções: bloquear ACLs públicas novas, ignorar ACLs públicas, bloquear policies públicas novas, restringir buckets com policy pública.",
+        "Ligado por padrão em buckets novos; pode ser aplicado na <b>conta inteira</b>."
+       ],
+       "how": [
+        "S3 → <b>Block Public Access settings for this account</b> → Edit → marque tudo."
+       ],
+       "ex": "Um dev tenta deixar um bucket público para 'testar rapidinho' e a AWS recusa.",
+       "code": "aws s3api put-public-access-block --bucket meu-bucket \\\n  --public-access-block-configuration \\\n  BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true",
+       "exam": "'Garantir que nenhum bucket da conta fique público' = Block Public Access no nível da conta.",
+       "group": "Proteger dados no S3 e EBS"
+      },
+      {
+       "name": "Criptografia padrão do S3 (SSE)",
+       "what": "Todo objeto gravado no bucket é cifrado no servidor automaticamente.",
+       "does": [
+        "<b>SSE-S3</b>: chave gerenciada pelo S3 (padrão em todos os buckets desde 2023).",
+        "<b>SSE-KMS</b>: usa uma chave do KMS, com controle de acesso e auditoria.",
+        "<b>DSSE-KMS</b>: duas camadas. <b>SSE-C</b>: você envia a chave em cada requisição."
+       ],
+       "how": [
+        "S3 → bucket → Properties → <b>Default encryption</b> → Edit → SSE-KMS e escolha a chave."
+       ],
+       "ex": "Bucket de dados de clientes com SSE-KMS usando a chave alias/clientes.",
+       "code": "aws s3api put-bucket-encryption --bucket dados-clientes \\\n  --server-side-encryption-configuration \\\n  '{\"Rules\":[{\"ApplyServerSideEncryptionByDefault\":{\"SSEAlgorithm\":\"aws:kms\",\"KMSMasterKeyID\":\"alias/clientes\"}}]}'",
+       "exam": "Controle e auditoria de quem usa a chave = SSE-KMS.",
+       "group": "Proteger dados no S3 e EBS"
+      },
+      {
+       "name": "S3 Versioning e Object Lock",
+       "what": "Versioning guarda todas as versões de um objeto; Object Lock impede apagar ou alterar por um período (WORM).",
+       "does": [
+        "Versioning protege contra exclusão e sobrescrita acidental.",
+        "Object Lock modo <b>Governance</b> (quem tem permissão especial remove) ou <b>Compliance</b> (ninguém remove, nem o root, até vencer).",
+        "<b>Legal hold</b>: trava sem prazo até ser retirada."
+       ],
+       "how": [
+        "S3 → bucket → Properties → <b>Bucket Versioning</b> → Enable.",
+        "Object Lock: ative ao criar o bucket (ou depois, com versionamento ligado) e defina a retenção padrão."
+       ],
+       "ex": "Ransomware com credenciais roubadas tenta apagar os backups, mas o Object Lock em Compliance mode não deixa.",
+       "code": "aws s3api put-bucket-versioning --bucket backups \\\n  --versioning-configuration Status=Enabled",
+       "exam": "'WORM / ninguém pode apagar por X anos' = Object Lock (Compliance mode).",
+       "group": "Proteger dados no S3 e EBS"
+      },
+      {
+       "name": "Criptografia padrão do EBS",
+       "what": "Faz todo volume EBS novo da Região nascer cifrado.",
+       "does": [
+        "Configuração por Região, por conta.",
+        "Snapshots de volumes cifrados também são cifrados."
+       ],
+       "how": [
+        "EC2 → <b>Settings / Data protection and security</b> → EBS encryption → Manage → Always encrypt new EBS volumes."
+       ],
+       "ex": "Ninguém precisa lembrar de marcar 'Encrypt' ao criar disco.",
+       "code": "aws ec2 enable-ebs-encryption-by-default --region sa-east-1",
+       "group": "Proteger dados no S3 e EBS"
       },
       {
        "name": "Amazon Macie",
@@ -752,65 +838,8 @@
        "ex": "O Macie encontra planilhas com números de cartão num bucket de 'exportações temporárias' que ninguém lembrava.",
        "code": "aws macie2 enable-macie",
        "exam": "'Descobrir dados sensíveis/PII no S3' = Macie.",
-       "nova": "Na conta nova (por projeto) este serviço não aparece; use uma conta avançada (clássica) para praticar."
-      },
-      {
-       "name": "S3 Block Public Access",
-       "what": "Trava que impede tornar um bucket ou objeto público, mesmo que alguém escreva uma política pública.",
-       "does": [
-        "4 opções: bloquear ACLs públicas novas, ignorar ACLs públicas, bloquear policies públicas novas, restringir buckets com policy pública.",
-        "Ligado por padrão em buckets novos; pode ser aplicado na <b>conta inteira</b>."
-       ],
-       "how": [
-        "S3 → <b>Block Public Access settings for this account</b> → Edit → marque tudo."
-       ],
-       "ex": "Um dev tenta deixar um bucket público para 'testar rapidinho' e a AWS recusa.",
-       "code": "aws s3api put-public-access-block --bucket meu-bucket \\\n  --public-access-block-configuration \\\n  BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true",
-       "exam": "'Garantir que nenhum bucket da conta fique público' = Block Public Access no nível da conta."
-      },
-      {
-       "name": "Criptografia padrão do S3 (SSE)",
-       "what": "Todo objeto gravado no bucket é cifrado no servidor automaticamente.",
-       "does": [
-        "<b>SSE-S3</b>: chave gerenciada pelo S3 (padrão em todos os buckets desde 2023).",
-        "<b>SSE-KMS</b>: usa uma chave do KMS, com controle de acesso e auditoria.",
-        "<b>DSSE-KMS</b>: duas camadas. <b>SSE-C</b>: você envia a chave em cada requisição."
-       ],
-       "how": [
-        "S3 → bucket → Properties → <b>Default encryption</b> → Edit → SSE-KMS e escolha a chave."
-       ],
-       "ex": "Bucket de dados de clientes com SSE-KMS usando a chave alias/clientes.",
-       "code": "aws s3api put-bucket-encryption --bucket dados-clientes \\\n  --server-side-encryption-configuration \\\n  '{\"Rules\":[{\"ApplyServerSideEncryptionByDefault\":{\"SSEAlgorithm\":\"aws:kms\",\"KMSMasterKeyID\":\"alias/clientes\"}}]}'",
-       "exam": "Controle e auditoria de quem usa a chave = SSE-KMS."
-      },
-      {
-       "name": "S3 Versioning e Object Lock",
-       "what": "Versioning guarda todas as versões de um objeto; Object Lock impede apagar ou alterar por um período (WORM).",
-       "does": [
-        "Versioning protege contra exclusão e sobrescrita acidental.",
-        "Object Lock modo <b>Governance</b> (quem tem permissão especial remove) ou <b>Compliance</b> (ninguém remove, nem o root, até vencer).",
-        "<b>Legal hold</b>: trava sem prazo até ser retirada."
-       ],
-       "how": [
-        "S3 → bucket → Properties → <b>Bucket Versioning</b> → Enable.",
-        "Object Lock: ative ao criar o bucket (ou depois, com versionamento ligado) e defina a retenção padrão."
-       ],
-       "ex": "Ransomware com credenciais roubadas tenta apagar os backups, mas o Object Lock em Compliance mode não deixa.",
-       "code": "aws s3api put-bucket-versioning --bucket backups \\\n  --versioning-configuration Status=Enabled",
-       "exam": "'WORM / ninguém pode apagar por X anos' = Object Lock (Compliance mode)."
-      },
-      {
-       "name": "Criptografia padrão do EBS",
-       "what": "Faz todo volume EBS novo da Região nascer cifrado.",
-       "does": [
-        "Configuração por Região, por conta.",
-        "Snapshots de volumes cifrados também são cifrados."
-       ],
-       "how": [
-        "EC2 → <b>Settings / Data protection and security</b> → EBS encryption → Manage → Always encrypt new EBS volumes."
-       ],
-       "ex": "Ninguém precisa lembrar de marcar 'Encrypt' ao criar disco.",
-       "code": "aws ec2 enable-ebs-encryption-by-default --region sa-east-1"
+       "nova": "Na conta nova (por projeto) este serviço não aparece; use uma conta avançada (clássica) para praticar.",
+       "group": "Descobrir e preservar dados"
       },
       {
        "name": "AWS Backup (com Vault Lock)",
@@ -827,7 +856,8 @@
        ],
        "ex": "Todo recurso com tag <i>Backup=sim</i> tem backup diário com cópia para outra Região, e ninguém consegue apagar antes de 35 dias.",
        "code": "aws backup create-backup-vault --backup-vault-name cofre-prod\naws backup put-backup-vault-lock-configuration \\\n  --backup-vault-name cofre-prod --min-retention-days 35",
-       "exam": "'Gerenciar backups de vários serviços num lugar só' = AWS Backup."
+       "exam": "'Gerenciar backups de vários serviços num lugar só' = AWS Backup.",
+       "group": "Descobrir e preservar dados"
       }
      ]
     },
@@ -973,7 +1003,8 @@
        ],
        "ex": "O banco só aceita a porta 5432 vinda do SG da aplicação; nada da internet chega nele.",
        "code": "aws ec2 authorize-security-group-ingress --group-id sg-0app \\\n  --protocol tcp --port 8080 --source-group sg-0alb",
-       "exam": "SG = stateful, só allow, nível de instância."
+       "exam": "SG = stateful, só allow, nível de instância.",
+       "group": "Firewalls da VPC"
       },
       {
        "name": "Network ACLs",
@@ -988,7 +1019,38 @@
        ],
        "ex": "Um IP específico está atacando: você cria uma regra DENY de número baixo para ele na NACL da subnet pública.",
        "code": "aws ec2 create-network-acl-entry --network-acl-id acl-0abc \\\n  --ingress --rule-number 90 --protocol tcp \\\n  --port-range From=443,To=443 --cidr-block 203.0.113.7/32 --rule-action deny",
-       "exam": "'Bloquear um IP específico' = NACL (SG não tem deny)."
+       "exam": "'Bloquear um IP específico' = NACL (SG não tem deny).",
+       "group": "Firewalls da VPC"
+      },
+      {
+       "name": "AWS Network Firewall",
+       "what": "Firewall gerenciado para a VPC, com inspeção stateful e IDS/IPS.",
+       "does": [
+        "Filtra por IP, porta, protocolo e domínio; regras compatíveis com Suricata.",
+        "Fica numa subnet própria; o tráfego é roteado por ele."
+       ],
+       "how": [
+        "VPC → <b>Network Firewall</b> → crie rule groups (ex.: lista de domínios permitidos).",
+        "Crie a firewall policy e o firewall.",
+        "Ajuste as route tables para passar pelo endpoint do firewall."
+       ],
+       "ex": "As instâncias só podem sair para a internet nos domínios *.ubuntu.com e api.parceiro.com; todo o resto é bloqueado.",
+       "exam": "Inspeção de tráfego da VPC / IPS = Network Firewall.",
+       "group": "Firewalls da VPC"
+      },
+      {
+       "name": "Route 53 Resolver DNS Firewall",
+       "what": "Bloqueia consultas DNS para domínios maliciosos feitas de dentro da VPC.",
+       "does": [
+        "Listas gerenciadas pela AWS (malware, botnet) ou listas suas.",
+        "Corta a comunicação com servidores de comando e controle pelo nome."
+       ],
+       "how": [
+        "Route 53 → Resolver → <b>DNS Firewall</b> → crie um rule group com a lista e ação BLOCK.",
+        "Associe à VPC."
+       ],
+       "ex": "Um malware na instância tenta resolver o domínio do atacante e recebe NXDOMAIN.",
+       "group": "Firewalls da VPC"
       },
       {
        "name": "AWS WAF",
@@ -1007,7 +1069,8 @@
        ],
        "ex": "Bots testam senhas no /login: a rate-based rule bloqueia IPs com mais de 1.000 requisições na janela de 5 minutos.",
        "code": "{\n  \"Name\": \"limite-por-ip\",\n  \"Priority\": 1,\n  \"Statement\": {\"RateBasedStatement\": {\"Limit\": 1000, \"AggregateKeyType\": \"IP\"}},\n  \"Action\": {\"Block\": {}},\n  \"VisibilityConfig\": {\"SampledRequestsEnabled\": true,\n    \"CloudWatchMetricsEnabled\": true, \"MetricName\": \"limite\"}\n}",
-       "exam": "SQL injection / XSS = WAF."
+       "exam": "SQL injection / XSS = WAF.",
+       "group": "Proteger aplicações web"
       },
       {
        "name": "AWS Shield",
@@ -1022,7 +1085,8 @@
         "Advanced: WAF & Shield → <b>Subscribe to Shield Advanced</b> → adicione os recursos protegidos."
        ],
        "ex": "Durante a Black Friday, um DDoS grande atinge o site; com Advanced, o SRT ajuda a montar regras e a AWS credita o custo extra de escala.",
-       "exam": "Grátis e automático = Standard. Time 24x7 + proteção de custo = Advanced."
+       "exam": "Grátis e automático = Standard. Time 24x7 + proteção de custo = Advanced.",
+       "group": "Proteger aplicações web"
       },
       {
        "name": "AWS Firewall Manager",
@@ -1038,51 +1102,8 @@
         "Escolha o escopo (OUs/contas)."
        ],
        "ex": "Toda ALB de todas as 80 contas passa a ter a mesma web ACL, inclusive as que forem criadas amanhã.",
-       "exam": "'Gerenciar regras de firewall em várias contas' = Firewall Manager."
-      },
-      {
-       "name": "AWS Network Firewall",
-       "what": "Firewall gerenciado para a VPC, com inspeção stateful e IDS/IPS.",
-       "does": [
-        "Filtra por IP, porta, protocolo e domínio; regras compatíveis com Suricata.",
-        "Fica numa subnet própria; o tráfego é roteado por ele."
-       ],
-       "how": [
-        "VPC → <b>Network Firewall</b> → crie rule groups (ex.: lista de domínios permitidos).",
-        "Crie a firewall policy e o firewall.",
-        "Ajuste as route tables para passar pelo endpoint do firewall."
-       ],
-       "ex": "As instâncias só podem sair para a internet nos domínios *.ubuntu.com e api.parceiro.com; todo o resto é bloqueado.",
-       "exam": "Inspeção de tráfego da VPC / IPS = Network Firewall."
-      },
-      {
-       "name": "Route 53 Resolver DNS Firewall",
-       "what": "Bloqueia consultas DNS para domínios maliciosos feitas de dentro da VPC.",
-       "does": [
-        "Listas gerenciadas pela AWS (malware, botnet) ou listas suas.",
-        "Corta a comunicação com servidores de comando e controle pelo nome."
-       ],
-       "how": [
-        "Route 53 → Resolver → <b>DNS Firewall</b> → crie um rule group com a lista e ação BLOCK.",
-        "Associe à VPC."
-       ],
-       "ex": "Um malware na instância tenta resolver o domínio do atacante e recebe NXDOMAIN."
-      },
-      {
-       "name": "VPC Flow Logs",
-       "what": "Registra metadados do tráfego de rede: IP de origem e destino, porta, bytes, ACCEPT/REJECT.",
-       "does": [
-        "Pode ser ligado na VPC, subnet ou interface de rede.",
-        "Envia para CloudWatch Logs, S3 ou Firehose.",
-        "Não grava o conteúdo dos pacotes."
-       ],
-       "how": [
-        "VPC → selecione a VPC → <b>Flow logs</b> → Create flow log.",
-        "Filtro: All ou Reject; destino: S3."
-       ],
-       "ex": "Investigando: a instância comprometida conversou com quais IPs e quantos bytes enviou?",
-       "code": "aws ec2 create-flow-logs --resource-type VPC --resource-ids vpc-0abc \\\n  --traffic-type ALL --log-destination-type s3 \\\n  --log-destination arn:aws:s3:::meus-logs-de-rede",
-       "exam": "'Registrar tráfego IP da VPC' = VPC Flow Logs."
+       "exam": "'Gerenciar regras de firewall em várias contas' = Firewall Manager.",
+       "group": "Proteger aplicações web"
       },
       {
        "name": "VPC endpoints e PrivateLink",
@@ -1098,7 +1119,8 @@
        ],
        "ex": "Servidores em subnet privada gravam no S3 sem NAT Gateway e sem sair para a internet.",
        "code": "aws ec2 create-vpc-endpoint --vpc-id vpc-0abc \\\n  --service-name com.amazonaws.sa-east-1.s3 --route-table-ids rtb-0priv",
-       "exam": "'Acessar S3 de subnet privada sem internet' = VPC gateway endpoint."
+       "exam": "'Acessar S3 de subnet privada sem internet' = VPC gateway endpoint.",
+       "group": "Acesso privado e sem portas abertas"
       },
       {
        "name": "Systems Manager Session Manager",
@@ -1112,7 +1134,8 @@
        ],
        "ex": "O Security Group não tem nenhuma regra de entrada e mesmo assim o admin acessa o servidor, com tudo auditado.",
        "code": "aws ssm start-session --target i-0123456789abcdef0",
-       "exam": "'Acessar EC2 sem abrir a porta 22 / sem bastion' = Session Manager."
+       "exam": "'Acessar EC2 sem abrir a porta 22 / sem bastion' = Session Manager.",
+       "group": "Acesso privado e sem portas abertas"
       },
       {
        "name": "AWS Verified Access",
@@ -1125,7 +1148,25 @@
         "VPC → <b>Verified Access</b> → crie a instância, o trust provider e o endpoint da aplicação.",
         "Escreva a política de acesso."
        ],
-       "ex": "O sistema interno de RH abre no navegador para quem é do RH e está num notebook da empresa; ninguém mais."
+       "ex": "O sistema interno de RH abre no navegador para quem é do RH e está num notebook da empresa; ninguém mais.",
+       "group": "Acesso privado e sem portas abertas"
+      },
+      {
+       "name": "VPC Flow Logs",
+       "what": "Registra metadados do tráfego de rede: IP de origem e destino, porta, bytes, ACCEPT/REJECT.",
+       "does": [
+        "Pode ser ligado na VPC, subnet ou interface de rede.",
+        "Envia para CloudWatch Logs, S3 ou Firehose.",
+        "Não grava o conteúdo dos pacotes."
+       ],
+       "how": [
+        "VPC → selecione a VPC → <b>Flow logs</b> → Create flow log.",
+        "Filtro: All ou Reject; destino: S3."
+       ],
+       "ex": "Investigando: a instância comprometida conversou com quais IPs e quantos bytes enviou?",
+       "code": "aws ec2 create-flow-logs --resource-type VPC --resource-ids vpc-0abc \\\n  --traffic-type ALL --log-destination-type s3 \\\n  --log-destination arn:aws:s3:::meus-logs-de-rede",
+       "exam": "'Registrar tráfego IP da VPC' = VPC Flow Logs.",
+       "group": "Enxergar o tráfego"
       }
      ]
     },
@@ -1283,7 +1324,8 @@
        ],
        "ex": "Uma instância apareceu do nada: no Event history, filtrando por RunInstances, você vê que foi a chave do svc-legado a partir de um IP estranho.",
        "code": "aws cloudtrail create-trail --name trilha-org --s3-bucket-name meus-logs \\\n  --is-multi-region-trail --enable-log-file-validation\naws cloudtrail start-logging --name trilha-org\naws cloudtrail lookup-events \\\n  --lookup-attributes AttributeKey=EventName,AttributeValue=ConsoleLogin",
-       "exam": "'Quem fez tal ação / auditoria de API' = CloudTrail."
+       "exam": "'Quem fez tal ação / auditoria de API' = CloudTrail.",
+       "group": "Registrar e alertar"
       },
       {
        "name": "Amazon CloudWatch",
@@ -1299,7 +1341,8 @@
        ],
        "ex": "Toda vez que alguém usa o root, o time recebe um e-mail em minutos.",
        "code": "aws logs put-metric-filter --log-group-name cloudtrail-logs \\\n  --filter-name uso-do-root \\\n  --filter-pattern '{ $.userIdentity.type = \"Root\" && $.userIdentity.invokedBy NOT EXISTS }' \\\n  --metric-transformations metricName=UsoRoot,metricNamespace=Seguranca,metricValue=1",
-       "exam": "CloudWatch = desempenho e alarmes; CloudTrail = quem fez o quê."
+       "exam": "CloudWatch = desempenho e alarmes; CloudTrail = quem fez o quê.",
+       "group": "Registrar e alertar"
       },
       {
        "name": "Amazon EventBridge",
@@ -1315,7 +1358,8 @@
        ],
        "ex": "Achado do GuardDuty com severidade alta → e-mail para o time + Lambda que isola a instância.",
        "code": "{\n  \"source\": [\"aws.guardduty\"],\n  \"detail-type\": [\"GuardDuty Finding\"],\n  \"detail\": {\"severity\": [{\"numeric\": [\">=\", 7]}]}\n}",
-       "exam": "Automação de resposta = EventBridge + Lambda/SSM."
+       "exam": "Automação de resposta = EventBridge + Lambda/SSM.",
+       "group": "Registrar e alertar"
       },
       {
        "name": "AWS Config",
@@ -1332,7 +1376,8 @@
        ],
        "ex": "A auditoria pergunta: 'esse Security Group estava aberto para o mundo no dia 3?'. O timeline do Config mostra a configuração exata naquele dia.",
        "code": "aws configservice put-config-rule --config-rule \\\n  '{\"ConfigRuleName\":\"s3-sem-leitura-publica\",\"Source\":{\"Owner\":\"AWS\",\"SourceIdentifier\":\"S3_BUCKET_PUBLIC_READ_PROHIBITED\"}}'",
-       "exam": "'Histórico de configuração / recurso fora do padrão' = Config."
+       "exam": "'Histórico de configuração / recurso fora do padrão' = Config.",
+       "group": "Registrar e alertar"
       },
       {
        "name": "Amazon GuardDuty",
@@ -1350,7 +1395,8 @@
        "ex": "Às 3h, uma access key começa a chamar a API de um país onde a empresa não opera: o GuardDuty gera um finding de alta severidade.",
        "code": "aws guardduty create-detector --enable\naws guardduty list-detectors\naws guardduty create-sample-findings --detector-id <id>",
        "exam": "'Detecção inteligente de ameaças / atividade maliciosa' = GuardDuty.",
-       "nova": "Na conta nova (por projeto) este serviço não aparece; use uma conta avançada (clássica) para praticar."
+       "nova": "Na conta nova (por projeto) este serviço não aparece; use uma conta avançada (clássica) para praticar.",
+       "group": "Detectar e investigar"
       },
       {
        "name": "Amazon Inspector",
@@ -1367,7 +1413,8 @@
        ],
        "ex": "Sai uma CVE crítica do OpenSSL e o Inspector lista em minutos as 12 instâncias e 3 imagens afetadas.",
        "code": "aws inspector2 enable --resource-types EC2 ECR LAMBDA",
-       "exam": "'Vulnerabilidades de software em EC2/contêiner' = Inspector."
+       "exam": "'Vulnerabilidades de software em EC2/contêiner' = Inspector.",
+       "group": "Detectar e investigar"
       },
       {
        "name": "Amazon Detective",
@@ -1381,7 +1428,8 @@
         "Num finding do GuardDuty ou Security Hub, clique em <b>Investigate in Detective</b>."
        ],
        "ex": "Depois do alerta, você vê que a mesma role foi usada por outros 2 IPs e acessou 5 buckets.",
-       "exam": "Detectar = GuardDuty. Investigar a fundo = Detective."
+       "exam": "Detectar = GuardDuty. Investigar a fundo = Detective.",
+       "group": "Detectar e investigar"
       },
       {
        "name": "AWS Security Hub",
@@ -1399,7 +1447,8 @@
        "ex": "O painel mostra 62% no padrão CIS; os itens reprovados são root sem MFA e CloudTrail desligado em 2 Regiões.",
        "code": "aws securityhub enable-security-hub --enable-default-standards",
        "exam": "'Visão única dos alertas de segurança / postura contra padrões' = Security Hub.",
-       "nova": "Na conta nova (por projeto) este serviço não aparece; use uma conta avançada (clássica) para praticar."
+       "nova": "Na conta nova (por projeto) este serviço não aparece; use uma conta avançada (clássica) para praticar.",
+       "group": "Centralizar e recomendar"
       },
       {
        "name": "Amazon Security Lake",
@@ -1411,7 +1460,8 @@
        "how": [
         "Security Lake → Get started → escolha fontes, Regiões e retenção."
        ],
-       "ex": "O SOC conecta o SIEM da empresa ao Security Lake em vez de puxar logs de cada conta."
+       "ex": "O SOC conecta o SIEM da empresa ao Security Lake em vez de puxar logs de cada conta.",
+       "group": "Centralizar e recomendar"
       },
       {
        "name": "AWS Trusted Advisor",
@@ -1424,7 +1474,8 @@
         "Console → <b>Trusted Advisor</b> → Security."
        ],
        "ex": "O Trusted Advisor alerta que um Security Group libera a porta 3389 para 0.0.0.0/0.",
-       "exam": "Recomendações de boas práticas = Trusted Advisor."
+       "exam": "Recomendações de boas práticas = Trusted Advisor.",
+       "group": "Centralizar e recomendar"
       }
      ]
     },
@@ -1594,7 +1645,25 @@
        ],
        "ex": "Cada projeto tem sua conta; a fatura vem numa só e as regras de segurança valem para todas.",
        "code": "aws organizations create-organization --feature-set ALL\naws organizations create-organizational-unit --parent-id r-abcd --name Producao",
-       "exam": "Várias contas + fatura consolidada + SCP = Organizations."
+       "exam": "Várias contas + fatura consolidada + SCP = Organizations.",
+       "group": "Várias contas"
+      },
+      {
+       "name": "AWS Control Tower",
+       "what": "Monta e governa um ambiente multi-conta seguro (landing zone) com poucos cliques.",
+       "does": [
+        "Cria Organizations, contas Log Archive e Audit, Identity Center e trilhas centralizadas.",
+        "<b>Controles</b> (guardrails): preventivos (SCP), detectivos (Config) e proativos (CloudFormation hooks).",
+        "<b>Account Factory</b>: novas contas já nascem no padrão."
+       ],
+       "how": [
+        "Control Tower → <b>Set up landing zone</b> (escolha Regiões).",
+        "Ative controles nas OUs.",
+        "Crie contas pelo Account Factory."
+       ],
+       "ex": "A empresa sai de 1 conta bagunçada para 15 contas padronizadas, com logs centralizados e regras aplicadas.",
+       "exam": "'Configurar e governar ambiente multi-conta seguindo boas práticas' = Control Tower.",
+       "group": "Várias contas"
       },
       {
        "name": "Service Control Policies (SCP)",
@@ -1611,7 +1680,8 @@
        ],
        "ex": "Nenhuma conta da OU Produção consegue criar recursos fora de São Paulo e Virgínia, nem desligar o CloudTrail.",
        "code": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [{\n    \"Sid\": \"SoRegioesAprovadas\",\n    \"Effect\": \"Deny\",\n    \"NotAction\": [\"iam:*\", \"organizations:*\", \"sts:*\", \"support:*\", \"cloudfront:*\", \"route53:*\"],\n    \"Resource\": \"*\",\n    \"Condition\": {\"StringNotEquals\": {\"aws:RequestedRegion\": [\"sa-east-1\", \"us-east-1\"]}}\n  }, {\n    \"Sid\": \"NaoDesligaTrilha\",\n    \"Effect\": \"Deny\",\n    \"Action\": [\"cloudtrail:StopLogging\", \"cloudtrail:DeleteTrail\"],\n    \"Resource\": \"*\"\n  }]\n}",
-       "exam": "'Impedir até o admin de uma conta de fazer X' = SCP."
+       "exam": "'Impedir até o admin de uma conta de fazer X' = SCP.",
+       "group": "Políticas da Organization"
       },
       {
        "name": "Resource Control Policies (RCP)",
@@ -1624,23 +1694,8 @@
         "Organizations → Policies → <b>Resource control policies</b> → Enable → crie e anexe."
        ],
        "ex": "Mesmo que alguém escreva uma bucket policy pública, ninguém de fora da Organization consegue ler.",
-       "code": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [{\n    \"Effect\": \"Deny\",\n    \"Principal\": \"*\",\n    \"Action\": \"s3:*\",\n    \"Resource\": \"*\",\n    \"Condition\": {\n      \"StringNotEqualsIfExists\": {\"aws:PrincipalOrgID\": \"o-exemplo123\"},\n      \"BoolIfExists\": {\"aws:PrincipalIsAWSService\": \"false\"}\n    }\n  }]\n}"
-      },
-      {
-       "name": "AWS Control Tower",
-       "what": "Monta e governa um ambiente multi-conta seguro (landing zone) com poucos cliques.",
-       "does": [
-        "Cria Organizations, contas Log Archive e Audit, Identity Center e trilhas centralizadas.",
-        "<b>Controles</b> (guardrails): preventivos (SCP), detectivos (Config) e proativos (CloudFormation hooks).",
-        "<b>Account Factory</b>: novas contas já nascem no padrão."
-       ],
-       "how": [
-        "Control Tower → <b>Set up landing zone</b> (escolha Regiões).",
-        "Ative controles nas OUs.",
-        "Crie contas pelo Account Factory."
-       ],
-       "ex": "A empresa sai de 1 conta bagunçada para 15 contas padronizadas, com logs centralizados e regras aplicadas.",
-       "exam": "'Configurar e governar ambiente multi-conta seguindo boas práticas' = Control Tower."
+       "code": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [{\n    \"Effect\": \"Deny\",\n    \"Principal\": \"*\",\n    \"Action\": \"s3:*\",\n    \"Resource\": \"*\",\n    \"Condition\": {\n      \"StringNotEqualsIfExists\": {\"aws:PrincipalOrgID\": \"o-exemplo123\"},\n      \"BoolIfExists\": {\"aws:PrincipalIsAWSService\": \"false\"}\n    }\n  }]\n}",
+       "group": "Políticas da Organization"
       },
       {
        "name": "Tag policies e Backup policies",
@@ -1652,7 +1707,8 @@
        "how": [
         "Organizations → Policies → habilite o tipo → crie e anexe à OU."
        ],
-       "ex": "Ninguém consegue usar 'ti', 'T.I.' ou 'Ti' como centro de custo: só 'TI' é aceito."
+       "ex": "Ninguém consegue usar 'ti', 'T.I.' ou 'Ti' como centro de custo: só 'TI' é aceito.",
+       "group": "Políticas da Organization"
       }
      ]
     },
@@ -1768,7 +1824,8 @@
         "Agreements → escolha o acordo → Accept."
        ],
        "ex": "O cliente pede a prova de que o provedor de nuvem é auditado: você baixa o SOC 2 no Artifact e envia.",
-       "exam": "Relatórios de compliance DA AWS = Artifact."
+       "exam": "Relatórios de compliance DA AWS = Artifact.",
+       "group": "Provar a parte da AWS e a sua"
       },
       {
        "name": "AWS Audit Manager",
@@ -1784,7 +1841,8 @@
         "Acompanhe as evidências e gere o assessment report."
        ],
        "ex": "Na auditoria anual de PCI, as evidências do ano inteiro já estão organizadas por controle.",
-       "exam": "Evidências SUAS para auditoria = Audit Manager."
+       "exam": "Evidências SUAS para auditoria = Audit Manager.",
+       "group": "Provar a parte da AWS e a sua"
       },
       {
        "name": "Padrões do Security Hub CSPM e conformance packs",
@@ -1797,7 +1855,8 @@
         "Security Hub → Security standards → Enable.",
         "Config → Conformance packs → Deploy → escolha um template."
        ],
-       "ex": "Antes da auditoria, você vê que 8 controles do PCI estão reprovados e corrige com antecedência."
+       "ex": "Antes da auditoria, você vê que 8 controles do PCI estão reprovados e corrige com antecedência.",
+       "group": "Provar a parte da AWS e a sua"
       }
      ]
     },
@@ -1955,7 +2014,8 @@
         "Escolha o runbook e informe os parâmetros."
        ],
        "ex": "Um achado crítico aciona automaticamente o runbook que para a instância suspeita.",
-       "code": "aws ssm start-automation-execution --document-name AWS-StopEC2Instance \\\n  --parameters InstanceId=i-0123456789abcdef0"
+       "code": "aws ssm start-automation-execution --document-name AWS-StopEC2Instance \\\n  --parameters InstanceId=i-0123456789abcdef0",
+       "group": "Agir no incidente"
       },
       {
        "name": "AWS Security Incident Response",
@@ -1968,7 +2028,8 @@
         "Assine o serviço na conta de gerenciamento/delegada.",
         "Defina contatos e playbooks; abra um caso quando precisar."
        ],
-       "ex": "Na madrugada de um incidente grande, o time abre um caso e trabalha junto com a equipe de resposta da AWS."
+       "ex": "Na madrugada de um incidente grande, o time abre um caso e trabalha junto com a equipe de resposta da AWS.",
+       "group": "Agir no incidente"
       },
       {
        "name": "Formulário de abuso (AWS Trust & Safety)",
@@ -1981,7 +2042,8 @@
         "Pesquise 'Report suspicious activity AWS' e preencha o formulário com IPs, horários e logs."
        ],
        "ex": "Seu servidor está recebendo scan de um IP da AWS: você reporta ao Trust & Safety.",
-       "exam": "Abuso vindo da AWS = Trust & Safety, não o suporte técnico."
+       "exam": "Abuso vindo da AWS = Trust & Safety, não o suporte técnico.",
+       "group": "Agir no incidente"
       },
       {
        "name": "AWS Security Bulletins, re:Post e Knowledge Center",
@@ -1995,7 +2057,8 @@
         "aws.amazon.com/security/security-bulletins",
         "repost.aws e repost.aws/knowledge-center"
        ],
-       "ex": "Sai uma falha grave numa biblioteca popular: o bulletin diz quais serviços foram afetados e se você precisa agir."
+       "ex": "Sai uma falha grave numa biblioteca popular: o bulletin diz quais serviços foram afetados e se você precisa agir.",
+       "group": "Onde buscar informação"
       },
       {
        "name": "AWS Well-Architected Tool",
@@ -2007,7 +2070,8 @@
        "how": [
         "Console → <b>Well-Architected Tool</b> → Define workload → responda o pilar Security."
        ],
-       "ex": "A revisão aponta 'sem plano de resposta a incidentes' como risco alto."
+       "ex": "A revisão aponta 'sem plano de resposta a incidentes' como risco alto.",
+       "group": "Onde buscar informação"
       }
      ]
     },

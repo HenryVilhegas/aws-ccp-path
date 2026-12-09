@@ -589,55 +589,84 @@ function renderStudy() {
 }
 
 async function openToolsAt(title) {
+  state.toolsSection = title;
   await openStudy("tools");
-  setTimeout(() => {
-    const el = document.getElementById(`tools-${slug(title)}`);
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-  }, 120);
+  window.scrollTo({ top: 0 });
 }
 
 const escCode = (c) => c.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const TOOL_ICONS = ["🤝", "🔑", "🔐", "🛡️", "🔎", "🏛️", "📜", "🚨"];
 function toolCard(t) {
   return `<details class="tool"><summary><span class="tool-name">${t.name}</span><span class="tool-what">${t.what}</span></summary><div class="tool-body">` +
-    `<h4>O que faz</h4><ul>${t.does.map((i) => `<li>${i}</li>`).join("")}</ul>` +
-    `<h4>Como usar</h4><ol>${t.how.map((i) => `<li>${i}</li>`).join("")}</ol>` +
-    `<h4>Exemplo</h4><p>${t.ex}</p>` + (t.code ? `<pre class="codeblock"><code>${escCode(t.code)}</code></pre>` : "") +
+    `<div class="tool-part"><h4>1 · O que faz</h4><ul>${t.does.map((i) => `<li>${i}</li>`).join("")}</ul></div>` +
+    `<div class="tool-part"><h4>2 · Como usar</h4><ol>${t.how.map((i) => `<li>${i}</li>`).join("")}</ol></div>` +
+    `<div class="tool-part"><h4>3 · Exemplo</h4><p>${t.ex}</p>` + (t.code ? `<pre class="codeblock"><code>${escCode(t.code)}</code></pre>` : "") + `</div>` +
     (t.exam ? `<p class="tool-exam">🎯 <b>Na prova:</b> ${t.exam}</p>` : "") +
     (t.nova ? `<p class="tool-nova">🆕 ${t.nova}</p>` : "") + `</div></details>`;
 }
 
+function toolGroups() {
+  return state.studyDeep.sections.map((sec, i) => ({ title: sec.title, icon: TOOL_ICONS[i] || "🧰", tools: sec.blocks.flatMap((b) => b.tools || []) }))
+    .filter((g) => g.tools.length);
+}
+
 function renderTools() {
-  const study = state.studyDeep;
   const container = document.getElementById("studyContent");
-  const groups = study.sections.map((sec) => ({ title: sec.title, tools: sec.blocks.flatMap((b) => b.tools || []) })).filter((g) => g.tools.length);
-  const total = groups.reduce((n, g) => n + g.tools.length, 0);
-  let html = `<h1>${state.data.name} — Caixa de ferramentas</h1>` +
-    `<p class="muted">${total} ferramentas. Toque numa para ver o que faz, como usar, um exemplo e como cai na prova.</p>` +
-    `<div class="tools-actions"><button class="btn small" id="toolsOpenAll">Abrir todas</button><button class="btn small" id="toolsCloseAll">Fechar todas</button></div>` +
-    `<nav class="study-toc" aria-label="Seções">` + groups.map((g) => `<a class="toc-chip" href="#tools-${slug(g.title)}">${g.title} (${g.tools.length})</a>`).join("") + `</nav>`;
-  for (const g of groups) {
-    html += `<section class="study-section tools-section" id="tools-${slug(g.title)}"><h2>${g.title}</h2><div class="toolbox">` +
-      g.tools.map(toolCard).join("") + `</div>` +
-      `<div class="section-actions"><button class="btn small tools-back" data-sec="${encodeURIComponent(g.title)}">📚 Ler a seção completa</button></div></section>`;
-  }
-  container.innerHTML = html;
-  document.getElementById("toolsOpenAll").onclick = () => container.querySelectorAll(".tool").forEach((d) => (d.open = true));
-  document.getElementById("toolsCloseAll").onclick = () => container.querySelectorAll(".tool").forEach((d) => (d.open = false));
-  container.querySelectorAll(".tools-back").forEach((b) => {
-    b.onclick = async () => {
+  const groups = toolGroups();
+  const cur = groups.find((g) => g.title === state.toolsSection);
+  if (!cur) {
+    // Nível 1: escolher a seção
+    const total = groups.reduce((n, g) => n + g.tools.length, 0);
+    container.innerHTML = `<h1>🧰 Caixa de ferramentas</h1>` +
+      `<p class="muted">${total} ferramentas do ${state.data.name}, separadas por assunto. Escolha um assunto ou busque pelo nome acima.</p>` +
+      `<div class="tools-grid">` + groups.map((g) =>
+        `<button class="tools-sec-card" data-sec="${encodeURIComponent(g.title)}"><span class="tsc-ico">${g.icon}</span>` +
+        `<span class="tsc-title">${g.title}</span><span class="tsc-count">${g.tools.length} ferramenta${g.tools.length > 1 ? "s" : ""}</span>` +
+        `<span class="tsc-list">${g.tools.slice(0, 4).map((t) => t.name.replace(/\s*\(.*?\)/, "")).join(" · ")}${g.tools.length > 4 ? " …" : ""}</span></button>`).join("") +
+      `</div><div id="toolsResults"></div>`;
+    container.querySelectorAll(".tools-sec-card").forEach((b) => (b.onclick = () => { state.toolsSection = decodeURIComponent(b.dataset.sec); renderTools(); window.scrollTo({ top: 0 }); }));
+  } else {
+    // Nível 2: ferramentas de uma seção, em subgrupos
+    const idx = groups.indexOf(cur), prev = groups[idx - 1], next = groups[idx + 1];
+    const sub = [];
+    for (const t of cur.tools) {
+      const name = t.group || "Ferramentas";
+      let g = sub.find((x) => x.name === name);
+      if (!g) sub.push((g = { name, items: [] }));
+      g.items.push(t);
+    }
+    container.innerHTML = `<button class="btn small" id="toolsHome">← Todos os assuntos</button>` +
+      `<h1>${cur.icon} ${cur.title}</h1><p class="muted">${cur.tools.length} ferramentas. Toque no nome para abrir; cada uma tem 3 partes: o que faz, como usar e exemplo.</p>` +
+      sub.map((g) => `<section class="study-section tools-section"><h3 class="tools-sub">${g.name}</h3><div class="toolbox">${g.items.map(toolCard).join("")}</div></section>`).join("") +
+      `<div class="tools-nav">` +
+      (prev ? `<button class="btn small" data-go="${encodeURIComponent(prev.title)}">← ${prev.title}</button>` : "<span></span>") +
+      `<button class="btn small" id="toolsRead">📚 Ler a teoria desta seção</button>` +
+      (next ? `<button class="btn small" data-go="${encodeURIComponent(next.title)}">${next.title} →</button>` : "<span></span>") + `</div>`;
+    document.getElementById("toolsHome").onclick = () => { state.toolsSection = null; renderTools(); window.scrollTo({ top: 0 }); };
+    container.querySelectorAll("[data-go]").forEach((b) => (b.onclick = () => { state.toolsSection = decodeURIComponent(b.dataset.go); renderTools(); window.scrollTo({ top: 0 }); }));
+    document.getElementById("toolsRead").onclick = async () => {
       await openStudy("deep");
-      setTimeout(() => {
-        const el = document.getElementById(`sec-${slug(decodeURIComponent(b.dataset.sec))}`);
-        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 120);
+      setTimeout(() => { const el = document.getElementById(`sec-${slug(cur.title)}`); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 120);
     };
-  });
+  }
   applyStudySearch();
 }
 
 function applyToolsSearch() {
   const raw = document.getElementById("studySearch").value.trim();
   const q = fold(raw);
+  const info = document.getElementById("studySearchInfo");
+  const results = document.getElementById("toolsResults");
+  if (results) {
+    const grid = document.querySelector("#studyContent .tools-grid");
+    if (!q) { results.innerHTML = ""; grid.style.display = ""; info.textContent = ""; return; }
+    const hits = toolGroups().flatMap((g) => g.tools.filter((t) => fold(`${t.name} ${t.what} ${t.does.join(" ")} ${t.ex}`).includes(q)).map((t) => ({ g, t })));
+    grid.style.display = "none";
+    info.textContent = `${hits.length} ferramenta(s) com "${raw}"`;
+    results.innerHTML = hits.length ? `<div class="toolbox">` + hits.map(({ g, t }) => toolCard(t).replace('<span class="tool-what">', `<span class="tool-where">${g.icon} ${g.title}</span><span class="tool-what">`)).join("") + `</div>`
+      : `<p class="muted">Nenhuma ferramenta encontrada. Tente outro termo (ex.: chave, firewall, log).</p>`;
+    return;
+  }
   let shown = 0;
   document.querySelectorAll("#studyContent .tools-section").forEach((s) => {
     let any = false;
@@ -648,7 +677,7 @@ function applyToolsSearch() {
     });
     s.style.display = any ? "" : "none";
   });
-  document.getElementById("studySearchInfo").textContent = q ? `${shown} ferramenta(s) com "${raw}"` : "";
+  info.textContent = q ? `${shown} ferramenta(s) com "${raw}" neste assunto` : "";
 }
 
 function applyStudySearch() {
@@ -1160,7 +1189,7 @@ function bindEvents() {
       const mode = c.dataset.mode;
       if (mode === "study") openStudy("resumo");
       else if (mode === "study-deep") openStudy("deep");
-      else if (mode === "tools") openStudy("tools");
+      else if (mode === "tools") { state.toolsSection = null; openStudy("tools"); }
       else if (mode === "flashcards") openFlashcards();
       else if (mode === "quiz") startQuiz("quiz");
       else if (mode === "exam") openExamConfig();
