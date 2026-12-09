@@ -20,6 +20,7 @@ const LEVELS = [
 // Módulos que têm terminal (AWS CLI) e cenários práticos.
 const HAS_TERMINAL = ["d1", "d2", "d3", "d4", "pil"];
 const HAS_PBQ = ["d1", "d2", "d3", "d4", "svc", "pil"];
+const HAS_TOOLS = ["d2"];
 
 // Peso oficial dos domínios do CLF-C02 (simulado geral).
 const DOMAINS = [
@@ -353,7 +354,8 @@ function renderHome() {
     const hide = (m === "flashcards" && !d.flashcards.length) ||
       ((m === "quiz" || m === "exam") && !d.questions.length) ||
       (m === "terminal" && !HAS_TERMINAL.includes(state.levelId)) ||
-      (m === "pbq" && !HAS_PBQ.includes(state.levelId));
+      (m === "pbq" && !HAS_PBQ.includes(state.levelId)) ||
+      (m === "tools" && !HAS_TOOLS.includes(state.levelId));
     c.style.display = hide ? "none" : "";
   });
   document.getElementById("backupCard").style.display = isPlan ? "flex" : "none";
@@ -491,8 +493,9 @@ async function openStudy(variant = "resumo") {
   const container = document.getElementById("studyContent");
   container.innerHTML = "<p class='muted'>Carregando material…</p>";
   document.getElementById("studySearch").value = "";
+  document.getElementById("studySearch").placeholder = variant === "tools" ? "Buscar ferramenta (ex.: KMS, role, WAF, CloudTrail)" : "Buscar no material (ex.: GuardDuty, Savings Plans, NACL)";
   showView("study");
-  const isDeep = variant === "deep";
+  const isDeep = variant === "deep" || variant === "tools";
   let study = isDeep ? state.studyDeep : state.study;
   if (!study) {
     study = await fetchJSON(isDeep ? `${state.levelId}-deep.json` : `${state.levelId}-study.json`);
@@ -509,6 +512,7 @@ const slug = (t) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().rep
 const fold = (t) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 function renderStudy() {
+  if (state.studyVariant === "tools") return renderTools();
   const isDeep = state.studyVariant === "deep";
   const study = isDeep ? state.studyDeep : state.study;
   const container = document.getElementById("studyContent");
@@ -526,16 +530,7 @@ function renderStudy() {
       if (b.scene) html += `<div class="scene"><b>🎬 Cenário</b><p>${b.scene.story}</p><p class="scene-ask">🤔 ${b.scene.ask}</p>` +
         `<details><summary>Pense um pouco e toque para ver a resposta</summary><p>${b.scene.answer}</p></details></div>`;
       if (b.analogy) html += `<div class="callout analogy"><b>🧠 Analogia</b><p>${b.analogy}</p></div>`;
-      if (b.tools) {
-        const escC = (c) => c.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-        html += `<div class="toolbox"><div class="toolbox-head"><b>🧰 Caixa de ferramentas</b><span>${b.tools.length} ferramentas · toque para abrir</span></div>` +
-          b.tools.map((t) => `<details class="tool"><summary><span class="tool-name">${t.name}</span><span class="tool-what">${t.what}</span></summary><div class="tool-body">` +
-            `<h4>O que faz</h4><ul>${t.does.map((i) => `<li>${i}</li>`).join("")}</ul>` +
-            `<h4>Como usar</h4><ol>${t.how.map((i) => `<li>${i}</li>`).join("")}</ol>` +
-            `<h4>Exemplo</h4><p>${t.ex}</p>` + (t.code ? `<pre class="codeblock"><code>${escC(t.code)}</code></pre>` : "") +
-            (t.exam ? `<p class="tool-exam">🎯 <b>Na prova:</b> ${t.exam}</p>` : "") +
-            (t.nova ? `<p class="tool-nova">🆕 ${t.nova}</p>` : "") + `</div></details>`).join("") + `</div>`;
-      }
+      if (b.tools) html += `<button class="btn small tools-link" data-sec="${encodeURIComponent(sec.title)}">🧰 Ver as ${b.tools.length} ferramentas desta seção</button>`;
       if (b.h) html += `<h3>${b.h}</h3>`;
       if (b.p) html += `<p>${b.p}</p>`;
       if (b.list) html += "<ul>" + b.list.map((i) => `<li>${i}</li>`).join("") + "</ul>";
@@ -587,10 +582,77 @@ function renderStudy() {
       }, 150);
     };
   });
+  container.querySelectorAll(".tools-link").forEach((b) => {
+    b.onclick = () => openToolsAt(decodeURIComponent(b.dataset.sec));
+  });
   applyStudySearch();
 }
 
+async function openToolsAt(title) {
+  await openStudy("tools");
+  setTimeout(() => {
+    const el = document.getElementById(`tools-${slug(title)}`);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, 120);
+}
+
+const escCode = (c) => c.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+function toolCard(t) {
+  return `<details class="tool"><summary><span class="tool-name">${t.name}</span><span class="tool-what">${t.what}</span></summary><div class="tool-body">` +
+    `<h4>O que faz</h4><ul>${t.does.map((i) => `<li>${i}</li>`).join("")}</ul>` +
+    `<h4>Como usar</h4><ol>${t.how.map((i) => `<li>${i}</li>`).join("")}</ol>` +
+    `<h4>Exemplo</h4><p>${t.ex}</p>` + (t.code ? `<pre class="codeblock"><code>${escCode(t.code)}</code></pre>` : "") +
+    (t.exam ? `<p class="tool-exam">🎯 <b>Na prova:</b> ${t.exam}</p>` : "") +
+    (t.nova ? `<p class="tool-nova">🆕 ${t.nova}</p>` : "") + `</div></details>`;
+}
+
+function renderTools() {
+  const study = state.studyDeep;
+  const container = document.getElementById("studyContent");
+  const groups = study.sections.map((sec) => ({ title: sec.title, tools: sec.blocks.flatMap((b) => b.tools || []) })).filter((g) => g.tools.length);
+  const total = groups.reduce((n, g) => n + g.tools.length, 0);
+  let html = `<h1>${state.data.name} — Caixa de ferramentas</h1>` +
+    `<p class="muted">${total} ferramentas. Toque numa para ver o que faz, como usar, um exemplo e como cai na prova.</p>` +
+    `<div class="tools-actions"><button class="btn small" id="toolsOpenAll">Abrir todas</button><button class="btn small" id="toolsCloseAll">Fechar todas</button></div>` +
+    `<nav class="study-toc" aria-label="Seções">` + groups.map((g) => `<a class="toc-chip" href="#tools-${slug(g.title)}">${g.title} (${g.tools.length})</a>`).join("") + `</nav>`;
+  for (const g of groups) {
+    html += `<section class="study-section tools-section" id="tools-${slug(g.title)}"><h2>${g.title}</h2><div class="toolbox">` +
+      g.tools.map(toolCard).join("") + `</div>` +
+      `<div class="section-actions"><button class="btn small tools-back" data-sec="${encodeURIComponent(g.title)}">📚 Ler a seção completa</button></div></section>`;
+  }
+  container.innerHTML = html;
+  document.getElementById("toolsOpenAll").onclick = () => container.querySelectorAll(".tool").forEach((d) => (d.open = true));
+  document.getElementById("toolsCloseAll").onclick = () => container.querySelectorAll(".tool").forEach((d) => (d.open = false));
+  container.querySelectorAll(".tools-back").forEach((b) => {
+    b.onclick = async () => {
+      await openStudy("deep");
+      setTimeout(() => {
+        const el = document.getElementById(`sec-${slug(decodeURIComponent(b.dataset.sec))}`);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 120);
+    };
+  });
+  applyStudySearch();
+}
+
+function applyToolsSearch() {
+  const raw = document.getElementById("studySearch").value.trim();
+  const q = fold(raw);
+  let shown = 0;
+  document.querySelectorAll("#studyContent .tools-section").forEach((s) => {
+    let any = false;
+    s.querySelectorAll(".tool").forEach((t) => {
+      const hit = !q || fold(t.textContent).includes(q);
+      t.style.display = hit ? "" : "none";
+      if (hit) { any = true; shown++; }
+    });
+    s.style.display = any ? "" : "none";
+  });
+  document.getElementById("studySearchInfo").textContent = q ? `${shown} ferramenta(s) com "${raw}"` : "";
+}
+
 function applyStudySearch() {
+  if (state.studyVariant === "tools") return applyToolsSearch();
   const q = fold(document.getElementById("studySearch").value.trim());
   let shown = 0;
   document.querySelectorAll("#studyContent .study-section").forEach((s) => {
@@ -1098,6 +1160,7 @@ function bindEvents() {
       const mode = c.dataset.mode;
       if (mode === "study") openStudy("resumo");
       else if (mode === "study-deep") openStudy("deep");
+      else if (mode === "tools") openStudy("tools");
       else if (mode === "flashcards") openFlashcards();
       else if (mode === "quiz") startQuiz("quiz");
       else if (mode === "exam") openExamConfig();

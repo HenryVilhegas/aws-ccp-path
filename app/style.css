@@ -478,3 +478,5 @@ mark { background: rgba(255, 153, 0, .35); color: inherit; border-radius: 3px; p
 .tool-body ul, .tool-body ol { margin: 4px 0; padding-left: 1.2em; }
 .tool-exam { background: rgba(255,153,0,.1); border-left: 3px solid #ff9900; padding: 6px 10px; border-radius: 6px; }
 .tool-nova { background: rgba(63,185,80,.1); border-left: 3px solid #3fb950; padding: 6px 10px; border-radius: 6px; font-size: .9rem; }
+.tools-link { margin: 4px 0 14px; border-color: rgba(88,166,255,.45); color: #79c0ff; }
+.tools-actions { display: flex; gap: 8px; margin: 6px 0 10px; }
