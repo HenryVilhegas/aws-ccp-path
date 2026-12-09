@@ -18,7 +18,8 @@
       "Varia por serviço: em EC2 você corrige o SO; em RDS/Lambda a AWS corrige o SO/motor.",
       "Compartilhados: gestão de patches, gestão de configuração, conscientização/treinamento (cada um na sua camada).",
       "O que muda por serviço é <b>onde termina</b> a parte da AWS: em EC2 você cuida do SO; em RDS, não; em Lambda, nem do runtime.",
-      "Dados, identidades, permissões e a decisão de criptografar são <b>sempre</b> do cliente, em qualquer serviço."
+      "Dados, identidades, permissões e a decisão de criptografar são <b>sempre</b> do cliente, em qualquer serviço.",
+      "🧰 <b>Ferramentas desta seção</b>: AWS Systems Manager Patch Manager, AWS Health Dashboard. Abra o modo aprofundado para ver o que cada uma faz, como usar e um exemplo."
      ]
     }
    ]
@@ -42,7 +43,8 @@
       "Segredos: <b>Secrets Manager</b> (rotação automática) e Parameter Store.",
       "<b>Federação</b> (SAML/OIDC), <b>Directory Service</b> (AD gerenciado), <b>RAM</b> (compartilhar recursos entre contas).",
       "Tipos de MFA: app autenticador (TOTP), chave de segurança FIDO2/passkey e token físico. Até 8 dispositivos de MFA por usuário (inclusive root).",
-      "<b>Identity Center</b> = pessoas da empresa (SSO). <b>Cognito</b> = clientes do seu app. <b>Directory Service</b> = Active Directory. <b>IAM users</b> = exceção."
+      "<b>Identity Center</b> = pessoas da empresa (SSO). <b>Cognito</b> = clientes do seu app. <b>Directory Service</b> = Active Directory. <b>IAM users</b> = exceção.",
+      "🧰 <b>Ferramentas desta seção</b>: IAM users, IAM groups, IAM roles, IAM policies, Permissions boundary, AWS STS, MFA, Password policy, Access keys, Credential report, Access Advisor, IAM Access Analyzer, IAM Policy Simulator, IAM Identity Center, Amazon Cognito, AWS Directory Service, AWS Secrets Manager, Systems Manager Parameter Store. Abra o modo aprofundado para ver o que cada uma faz, como usar e um exemplo."
      ]
     }
    ]
@@ -63,7 +65,8 @@
       "Em trânsito: TLS. <b>ACM</b> emite e renova certificados SSL/TLS de graça para ELB/CloudFront.",
       "<b>Macie</b>: acha dados sensíveis (PII) no S3. S3 Block Public Access, versionamento, Object Lock.",
       "Tipos de chave no KMS: <b>AWS owned</b> (invisível), <b>AWS managed</b> (aws/s3, aws/ebs; rotação anual automática) e <b>customer managed</b> (você controla policy, rotação e exclusão).",
-      "<b>Envelope encryption</b>: a chave do KMS cifra uma chave de dados, que cifra os dados. Por isso o KMS aguenta arquivos de qualquer tamanho."
+      "<b>Envelope encryption</b>: a chave do KMS cifra uma chave de dados, que cifra os dados. Por isso o KMS aguenta arquivos de qualquer tamanho.",
+      "🧰 <b>Ferramentas desta seção</b>: AWS KMS, AWS CloudHSM, AWS Certificate Manager, AWS Private CA, Amazon Macie, S3 Block Public Access, Criptografia padrão do S3, S3 Versioning e Object Lock, Criptografia padrão do EBS, AWS Backup. Abra o modo aprofundado para ver o que cada uma faz, como usar e um exemplo."
      ]
     }
    ]
@@ -86,7 +89,8 @@
       "<b>Firewall Manager</b>: regras centralizadas em várias contas. <b>Network Firewall</b>: firewall gerenciado para a VPC.",
       "<b>DNS Firewall</b>, <b>PrivateLink</b>; produtos de terceiros no <b>Marketplace</b>. WAF: CloudFront, ALB, API Gateway, AppSync.",
       "<b>Shield Advanced</b>: cerca de US$ 3.000/mês por organização, compromisso de 1 ano; inclui o SRT 24x7, proteção de custo e WAF sem custo extra nos recursos protegidos.",
-      "<b>AWS Verified Access</b>: acesso a aplicações internas sem VPN, checando identidade e postura do dispositivo a cada requisição (zero trust)."
+      "<b>AWS Verified Access</b>: acesso a aplicações internas sem VPN, checando identidade e postura do dispositivo a cada requisição (zero trust).",
+      "🧰 <b>Ferramentas desta seção</b>: Security Groups, Network ACLs, AWS WAF, AWS Shield, AWS Firewall Manager, AWS Network Firewall, Route 53 Resolver DNS Firewall, VPC Flow Logs, VPC endpoints e PrivateLink, Systems Manager Session Manager, AWS Verified Access. Abra o modo aprofundado para ver o que cada uma faz, como usar e um exemplo."
      ]
     }
    ]
@@ -110,7 +114,8 @@
       "<b>Security Hub</b>: painel central de achados e conformidade.",
       "<b>Security Hub</b> (achados + exposições) e <b>Security Hub CSPM</b> (padrões CIS/FSBP/PCI). GuardDuty tem <b>Attack Sequences</b>. <b>Security Lake</b>: logs em OCSF.",
       "CloudTrail: <b>Event history</b> guarda 90 dias de eventos de gerenciamento grátis; <b>trail</b> guarda para sempre no S3; <b>data events</b> (GetObject, Invoke) são opcionais e pagos; <b>CloudTrail Lake</b> permite consultar com SQL.",
-      "<b>Inspector</b> = vulnerabilidades (CVE) em EC2, imagens ECR e Lambda. <b>Macie</b> = dados sensíveis no S3. <b>GuardDuty</b> = ameaça ativa. <b>Detective</b> = investigação."
+      "<b>Inspector</b> = vulnerabilidades (CVE) em EC2, imagens ECR e Lambda. <b>Macie</b> = dados sensíveis no S3. <b>GuardDuty</b> = ameaça ativa. <b>Detective</b> = investigação.",
+      "🧰 <b>Ferramentas desta seção</b>: AWS CloudTrail, Amazon CloudWatch, Amazon EventBridge, AWS Config, Amazon GuardDuty, Amazon Inspector, Amazon Detective, AWS Security Hub, Amazon Security Lake, AWS Trusted Advisor. Abra o modo aprofundado para ver o que cada uma faz, como usar e um exemplo."
      ]
     }
    ]
@@ -132,7 +137,8 @@
       "<b>Audit Manager</b>: coleta evidências para auditoria. <b>Config</b> + conformance packs.",
       "Compliance da AWS não torna sua carga compliant: a parte do cliente continua sua.",
       "<b>Control Tower</b> aplica controles de 3 tipos: <b>preventivos</b> (SCP), <b>detectivos</b> (regras do Config) e <b>proativos</b> (checam o CloudFormation antes de criar).",
-      "Políticas do Organizations: <b>SCP</b> (teto para identidades), <b>RCP</b> (teto para recursos, ex.: ninguém de fora da Organization acessa meus buckets), tag policies, backup policies."
+      "Políticas do Organizations: <b>SCP</b> (teto para identidades), <b>RCP</b> (teto para recursos, ex.: ninguém de fora da Organization acessa meus buckets), tag policies, backup policies.",
+      "🧰 <b>Ferramentas desta seção</b>: AWS Organizations, Service Control Policies, Resource Control Policies, AWS Control Tower, Tag policies e Backup policies. Abra o modo aprofundado para ver o que cada uma faz, como usar e um exemplo."
      ]
     }
    ]
@@ -153,7 +159,8 @@
       "<b>A certificação da AWS não certifica a sua aplicação.</b> Você herda os controles físicos e de infraestrutura e precisa provar os seus.",
       "Compliance varia por <b>serviço e Região</b>: confira a lista 'AWS Services in Scope by Compliance Program'.",
       "HIPAA: a AWS assina o <b>BAA</b> (pelo Artifact) e só os serviços <b>HIPAA eligible</b> podem guardar dados de saúde.",
-      "Para provar a <b>sua</b> parte: Audit Manager (evidências), Config + conformance packs (configuração), Security Hub CSPM (checagens), CloudTrail (trilha)."
+      "Para provar a <b>sua</b> parte: Audit Manager (evidências), Config + conformance packs (configuração), Security Hub CSPM (checagens), CloudTrail (trilha).",
+      "🧰 <b>Ferramentas desta seção</b>: AWS Artifact, AWS Audit Manager, Padrões do Security Hub CSPM e conformance packs. Abra o modo aprofundado para ver o que cada uma faz, como usar e um exemplo."
      ]
     }
    ]
@@ -174,7 +181,8 @@
       "Na AWS: preparar (CloudTrail, GuardDuty, roles de resposta, playbooks), detectar (GuardDuty, Security Hub), analisar (Detective, CloudTrail Lake), conter (revogar credenciais, isolar com SG), recuperar (AMI limpa, backups).",
       "<b>Pentest</b>: permitido sem pedir autorização em uma lista de serviços (EC2, RDS, Lambda, CloudFront...). <b>DoS/DDoS</b> e flooding são proibidos sem aprovação.",
       "Recurso da AWS sendo usado para atacar alguém (spam, scan)? Denuncie ao <b>AWS Trust & Safety</b> (formulário de abuso).",
-      "Onde aprender e pedir ajuda: Security Center, Security Blog, Knowledge Center, re:Post, Security Bulletins, Well-Architected (pilar de segurança), Marketplace, AWS Support e AWS Security Incident Response."
+      "Onde aprender e pedir ajuda: Security Center, Security Blog, Knowledge Center, re:Post, Security Bulletins, Well-Architected (pilar de segurança), Marketplace, AWS Support e AWS Security Incident Response.",
+      "🧰 <b>Ferramentas desta seção</b>: Systems Manager Automation, AWS Security Incident Response, Formulário de abuso, AWS Security Bulletins, re:Post e Knowledge Center, AWS Well-Architected Tool. Abra o modo aprofundado para ver o que cada uma faz, como usar e um exemplo."
      ]
     }
    ]

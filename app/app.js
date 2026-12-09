@@ -526,6 +526,16 @@ function renderStudy() {
       if (b.scene) html += `<div class="scene"><b>🎬 Cenário</b><p>${b.scene.story}</p><p class="scene-ask">🤔 ${b.scene.ask}</p>` +
         `<details><summary>Pense um pouco e toque para ver a resposta</summary><p>${b.scene.answer}</p></details></div>`;
       if (b.analogy) html += `<div class="callout analogy"><b>🧠 Analogia</b><p>${b.analogy}</p></div>`;
+      if (b.tools) {
+        const escC = (c) => c.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        html += `<div class="toolbox"><div class="toolbox-head"><b>🧰 Caixa de ferramentas</b><span>${b.tools.length} ferramentas · toque para abrir</span></div>` +
+          b.tools.map((t) => `<details class="tool"><summary><span class="tool-name">${t.name}</span><span class="tool-what">${t.what}</span></summary><div class="tool-body">` +
+            `<h4>O que faz</h4><ul>${t.does.map((i) => `<li>${i}</li>`).join("")}</ul>` +
+            `<h4>Como usar</h4><ol>${t.how.map((i) => `<li>${i}</li>`).join("")}</ol>` +
+            `<h4>Exemplo</h4><p>${t.ex}</p>` + (t.code ? `<pre class="codeblock"><code>${escC(t.code)}</code></pre>` : "") +
+            (t.exam ? `<p class="tool-exam">🎯 <b>Na prova:</b> ${t.exam}</p>` : "") +
+            (t.nova ? `<p class="tool-nova">🆕 ${t.nova}</p>` : "") + `</div></details>`).join("") + `</div>`;
+      }
       if (b.h) html += `<h3>${b.h}</h3>`;
       if (b.p) html += `<p>${b.p}</p>`;
       if (b.list) html += "<ul>" + b.list.map((i) => `<li>${i}</li>`).join("") + "</ul>";

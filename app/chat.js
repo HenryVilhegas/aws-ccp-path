@@ -30,7 +30,8 @@ const expandQuery = (q) => { const t = tokensOf(q); return t.concat(...t.map((w)
 
 const blocksText = (blocks) => blocks.map((b) => [b.h, b.p, (b.list || []).join(" "), (b.table || []).map((r) => r.join(" ")).join(" "),
   b.tip, b.warn, b.analogy, (b.aws || []).join(" "), b.scene && `${b.scene.story} ${b.scene.ask} ${b.scene.answer}`,
-  [].concat(b.red || []).join(" "), [].concat(b.blue || []).join(" ")].filter(Boolean).join(" ")).join(" ");
+  [].concat(b.red || []).join(" "), [].concat(b.blue || []).join(" "),
+  (b.tools || []).map((t) => [t.name, t.what, t.does.join(" "), t.how.join(" "), t.ex, t.exam].join(" ")).join(" ")].filter(Boolean).join(" ")).join(" ");
 
 async function chatBuildIndex() {
   if (chat.index) return;

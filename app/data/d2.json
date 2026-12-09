@@ -464,6 +464,270 @@
    "topic": "Resposta a incidentes e recursos de segurança",
    "front": "Isolar EC2",
    "back": "Snapshot → SG sem regras → tirar do ASG → revogar sessões da role → investigar → recriar de AMI limpa."
+  },
+  {
+   "id": "d2-fc-78",
+   "topic": "Responsabilidade compartilhada",
+   "front": "AWS Systems Manager Patch Manager",
+   "back": "Aplica patches de segurança no sistema operacional das suas EC2 de forma automática."
+  },
+  {
+   "id": "d2-fc-79",
+   "topic": "Responsabilidade compartilhada",
+   "front": "AWS Health Dashboard",
+   "back": "Mostra eventos da AWS que afetam a SUA conta: manutenção agendada, falhas e avisos de segurança."
+  },
+  {
+   "id": "d2-fc-80",
+   "topic": "IAM e gestão de acesso",
+   "front": "IAM users",
+   "back": "Uma identidade de longo prazo (pessoa ou sistema) com senha e/ou access key."
+  },
+  {
+   "id": "d2-fc-81",
+   "topic": "IAM e gestão de acesso",
+   "front": "IAM groups",
+   "back": "Conjunto de usuários que recebem as mesmas permissões."
+  },
+  {
+   "id": "d2-fc-82",
+   "topic": "IAM e gestão de acesso",
+   "front": "IAM roles",
+   "back": "Identidade SEM senha e SEM chave fixa, que alguém ou algo 'assume' e recebe credenciais temporárias."
+  },
+  {
+   "id": "d2-fc-83",
+   "topic": "IAM e gestão de acesso",
+   "front": "IAM policies (JSON)",
+   "back": "O documento que diz o que é permitido ou negado: Effect, Action, Resource e Condition."
+  },
+  {
+   "id": "d2-fc-84",
+   "topic": "IAM e gestão de acesso",
+   "front": "Permissions boundary",
+   "back": "Um 'teto' de permissões para um usuário ou role: ele nunca passa disso, mesmo que alguém anexe AdministratorAccess."
+  },
+  {
+   "id": "d2-fc-85",
+   "topic": "IAM e gestão de acesso",
+   "front": "AWS STS (Security Token Service)",
+   "back": "O serviço que entrega as credenciais temporárias quando alguém assume uma role."
+  },
+  {
+   "id": "d2-fc-86",
+   "topic": "IAM e gestão de acesso",
+   "front": "MFA",
+   "back": "Um segundo fator além da senha: app autenticador, chave FIDO2/passkey ou token físico."
+  },
+  {
+   "id": "d2-fc-87",
+   "topic": "IAM e gestão de acesso",
+   "front": "Password policy",
+   "back": "Regras de senha para os IAM users da conta."
+  },
+  {
+   "id": "d2-fc-88",
+   "topic": "IAM e gestão de acesso",
+   "front": "Access keys",
+   "back": "Par Access Key ID + Secret Access Key, usado por CLI, SDK e API."
+  },
+  {
+   "id": "d2-fc-89",
+   "topic": "IAM e gestão de acesso",
+   "front": "Credential report",
+   "back": "Planilha (CSV) com TODOS os usuários da conta e o estado das credenciais."
+  },
+  {
+   "id": "d2-fc-90",
+   "topic": "IAM e gestão de acesso",
+   "front": "Access Advisor (último acesso)",
+   "back": "Mostra quais serviços uma identidade realmente usou e quando."
+  },
+  {
+   "id": "d2-fc-91",
+   "topic": "IAM e gestão de acesso",
+   "front": "IAM Policy Simulator",
+   "back": "Testa se uma identidade pode ou não executar uma ação, sem executar de verdade."
+  },
+  {
+   "id": "d2-fc-92",
+   "topic": "IAM e gestão de acesso",
+   "front": "AWS Secrets Manager",
+   "back": "Guarda segredos (senhas, tokens, chaves de API) e os rotaciona automaticamente."
+  },
+  {
+   "id": "d2-fc-93",
+   "topic": "IAM e gestão de acesso",
+   "front": "Systems Manager Parameter Store",
+   "back": "Guarda configurações e segredos simples de forma hierárquica (/app/prod/url)."
+  },
+  {
+   "id": "d2-fc-94",
+   "topic": "Proteção de dados e criptografia",
+   "front": "AWS KMS (Key Management Service)",
+   "back": "Cria e controla as chaves de criptografia usadas pelos serviços da AWS e pelas suas aplicações."
+  },
+  {
+   "id": "d2-fc-95",
+   "topic": "Proteção de dados e criptografia",
+   "front": "AWS Certificate Manager (ACM)",
+   "back": "Emite, instala e renova certificados TLS/SSL para HTTPS."
+  },
+  {
+   "id": "d2-fc-96",
+   "topic": "Proteção de dados e criptografia",
+   "front": "S3 Block Public Access",
+   "back": "Trava que impede tornar um bucket ou objeto público, mesmo que alguém escreva uma política pública."
+  },
+  {
+   "id": "d2-fc-97",
+   "topic": "Proteção de dados e criptografia",
+   "front": "Criptografia padrão do S3 (SSE)",
+   "back": "Todo objeto gravado no bucket é cifrado no servidor automaticamente."
+  },
+  {
+   "id": "d2-fc-98",
+   "topic": "Proteção de dados e criptografia",
+   "front": "S3 Versioning e Object Lock",
+   "back": "Versioning guarda todas as versões de um objeto; Object Lock impede apagar ou alterar por um período (WORM)."
+  },
+  {
+   "id": "d2-fc-99",
+   "topic": "Proteção de dados e criptografia",
+   "front": "Criptografia padrão do EBS",
+   "back": "Faz todo volume EBS novo da Região nascer cifrado."
+  },
+  {
+   "id": "d2-fc-100",
+   "topic": "Proteção de dados e criptografia",
+   "front": "AWS Backup (com Vault Lock)",
+   "back": "Centraliza e automatiza backups de EC2, EBS, RDS, DynamoDB, EFS, S3 e outros."
+  },
+  {
+   "id": "d2-fc-101",
+   "topic": "Segurança de rede e proteção",
+   "front": "Security Groups",
+   "back": "Firewall virtual stateful anexado à interface de rede (EC2, RDS, ALB, Lambda na VPC)."
+  },
+  {
+   "id": "d2-fc-102",
+   "topic": "Segurança de rede e proteção",
+   "front": "Network ACLs",
+   "back": "Firewall stateless no nível da subnet, com regras de permitir E negar."
+  },
+  {
+   "id": "d2-fc-103",
+   "topic": "Segurança de rede e proteção",
+   "front": "AWS Shield",
+   "back": "Proteção contra DDoS. Standard: grátis e automático para todos. Advanced: pago, com time de resposta."
+  },
+  {
+   "id": "d2-fc-104",
+   "topic": "Segurança de rede e proteção",
+   "front": "AWS Network Firewall",
+   "back": "Firewall gerenciado para a VPC, com inspeção stateful e IDS/IPS."
+  },
+  {
+   "id": "d2-fc-105",
+   "topic": "Segurança de rede e proteção",
+   "front": "VPC Flow Logs",
+   "back": "Registra metadados do tráfego de rede: IP de origem e destino, porta, bytes, ACCEPT/REJECT."
+  },
+  {
+   "id": "d2-fc-106",
+   "topic": "Segurança de rede e proteção",
+   "front": "VPC endpoints e PrivateLink",
+   "back": "Acesso privado a serviços da AWS (e de parceiros) sem passar pela internet."
+  },
+  {
+   "id": "d2-fc-107",
+   "topic": "Segurança de rede e proteção",
+   "front": "Systems Manager Session Manager",
+   "back": "Abre um terminal na EC2 pelo navegador ou CLI, sem SSH, sem porta 22 e sem chave."
+  },
+  {
+   "id": "d2-fc-108",
+   "topic": "Segurança de rede e proteção",
+   "front": "AWS Verified Access",
+   "back": "Acesso a aplicações internas sem VPN, checando identidade e dispositivo a cada requisição."
+  },
+  {
+   "id": "d2-fc-109",
+   "topic": "Detecção e monitoramento",
+   "front": "Amazon CloudWatch",
+   "back": "Métricas, logs e alarmes dos seus recursos e aplicações."
+  },
+  {
+   "id": "d2-fc-110",
+   "topic": "Detecção e monitoramento",
+   "front": "Amazon EventBridge",
+   "back": "Barramento de eventos: quando algo acontece, dispara uma ação automaticamente."
+  },
+  {
+   "id": "d2-fc-111",
+   "topic": "Detecção e monitoramento",
+   "front": "AWS Trusted Advisor",
+   "back": "Checagens automáticas de boas práticas: custo, desempenho, segurança, tolerância a falhas e limites."
+  },
+  {
+   "id": "d2-fc-112",
+   "topic": "Compliance e governança",
+   "front": "AWS Organizations",
+   "back": "Agrupa várias contas AWS sob uma gestão central."
+  },
+  {
+   "id": "d2-fc-113",
+   "topic": "Compliance e governança",
+   "front": "Service Control Policies (SCP)",
+   "back": "Define o MÁXIMO que as identidades de uma conta/OU podem fazer, inclusive o admin da conta."
+  },
+  {
+   "id": "d2-fc-114",
+   "topic": "Compliance e governança",
+   "front": "Resource Control Policies (RCP)",
+   "back": "Define o MÁXIMO de acesso aos RECURSOS das contas (S3, KMS, STS, SQS, Secrets Manager), venha de quem vier."
+  },
+  {
+   "id": "d2-fc-115",
+   "topic": "Compliance e governança",
+   "front": "Tag policies e Backup policies",
+   "back": "Políticas do Organizations para padronizar tags e planos de backup em todas as contas."
+  },
+  {
+   "id": "d2-fc-116",
+   "topic": "Compliance na prática: padrões e leis",
+   "front": "Padrões do Security Hub CSPM e conformance packs",
+   "back": "Checagem automática contínua da sua configuração contra padrões conhecidos."
+  },
+  {
+   "id": "d2-fc-117",
+   "topic": "Resposta a incidentes e recursos de segurança",
+   "front": "Systems Manager Automation (runbooks)",
+   "back": "Executa roteiros prontos ou seus para tarefas operacionais e de resposta."
+  },
+  {
+   "id": "d2-fc-118",
+   "topic": "Resposta a incidentes e recursos de segurança",
+   "front": "AWS Security Incident Response",
+   "back": "Serviço de resposta a incidentes: triagem automática dos achados e acesso à equipe de resposta da AWS (CIRT)."
+  },
+  {
+   "id": "d2-fc-119",
+   "topic": "Resposta a incidentes e recursos de segurança",
+   "front": "Formulário de abuso (AWS Trust & Safety)",
+   "back": "Canal para denunciar recursos da AWS usados em ataques, spam, phishing ou conteúdo ilegal."
+  },
+  {
+   "id": "d2-fc-120",
+   "topic": "Resposta a incidentes e recursos de segurança",
+   "front": "AWS Security Bulletins, re:Post e Knowledge Center",
+   "back": "Fontes oficiais de informação de segurança e ajuda."
+  },
+  {
+   "id": "d2-fc-121",
+   "topic": "Resposta a incidentes e recursos de segurança",
+   "front": "AWS Well-Architected Tool",
+   "back": "Questionário guiado que revisa sua arquitetura contra os 6 pilares, inclusive o de Segurança."
   }
  ],
  "questions": [

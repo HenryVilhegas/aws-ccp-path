@@ -460,3 +460,21 @@ mark { background: rgba(255, 153, 0, .35); color: inherit; border-radius: 3px; p
 .chat-form { display: flex; gap: 10px; margin-top: 12px; align-items: stretch; }
 .chat-form textarea { flex: 1; resize: vertical; padding: 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--panel); color: var(--text); font: inherit; font-size: 16px; }
 .chat-form .btn { min-width: 110px; }
+
+/* Caixa de ferramentas */
+.toolbox { border: 1px solid rgba(88,166,255,.35); background: rgba(88,166,255,.05); border-radius: 12px; padding: 10px 12px; margin: 8px 0 16px; }
+.toolbox-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.toolbox-head b { color: #79c0ff; }
+.toolbox-head span { font-size: .82rem; opacity: .75; }
+.tool { border-top: 1px solid rgba(255,255,255,.08); }
+.tool > summary { cursor: pointer; list-style: none; padding: 9px 4px; display: flex; flex-direction: column; gap: 2px; }
+.tool > summary::-webkit-details-marker { display: none; }
+.tool > summary .tool-name { font-weight: 600; }
+.tool > summary .tool-name::before { content: "▸ "; color: #79c0ff; }
+.tool[open] > summary .tool-name::before { content: "▾ "; }
+.tool > summary .tool-what { font-size: .9rem; opacity: .8; padding-left: 1.1em; }
+.tool-body { padding: 0 6px 12px 1.3em; }
+.tool-body h4 { margin: 10px 0 4px; font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; color: #79c0ff; }
+.tool-body ul, .tool-body ol { margin: 4px 0; padding-left: 1.2em; }
+.tool-exam { background: rgba(255,153,0,.1); border-left: 3px solid #ff9900; padding: 6px 10px; border-radius: 6px; }
+.tool-nova { background: rgba(63,185,80,.1); border-left: 3px solid #3fb950; padding: 6px 10px; border-radius: 6px; font-size: .9rem; }

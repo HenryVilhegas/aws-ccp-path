@@ -12,6 +12,44 @@
      }
     },
     {
+     "tools": [
+      {
+       "name": "AWS Systems Manager Patch Manager",
+       "what": "Aplica patches de segurança no sistema operacional das suas EC2 de forma automática.",
+       "does": [
+        "Em EC2 o patch do SO é <b>seu</b>; o Patch Manager é a ferramenta da AWS para cumprir essa parte.",
+        "Usa uma <b>patch baseline</b> (quais patches aprovar) e uma <b>janela de manutenção</b> (quando instalar).",
+        "Mostra um relatório de compliance de patch por instância."
+       ],
+       "how": [
+        "Garanta que a instância tem o SSM Agent e uma role com <b>AmazonSSMManagedInstanceCore</b>.",
+        "Systems Manager → <b>Patch Manager</b> → Configure patching.",
+        "Escolha as instâncias (por tag), a baseline e o horário.",
+        "Acompanhe em <b>Compliance</b>."
+       ],
+       "ex": "Todas as EC2 com tag <i>Ambiente=prod</i> recebem patches toda terça às 3h.",
+       "code": "aws ssm send-command \\\n  --document-name AWS-RunPatchBaseline \\\n  --targets Key=tag:Ambiente,Values=prod \\\n  --parameters Operation=Install",
+       "exam": "'Quem aplica patch do SO na EC2?' Cliente. 'Com qual serviço?' Systems Manager Patch Manager."
+      },
+      {
+       "name": "AWS Health Dashboard",
+       "what": "Mostra eventos da AWS que afetam a SUA conta: manutenção agendada, falhas e avisos de segurança.",
+       "does": [
+        "É o lado da AWS da responsabilidade compartilhada ficando visível para você.",
+        "<b>Service health</b>: status público de todos os serviços. <b>Your account health</b>: o que afeta os seus recursos.",
+        "Integra com EventBridge para alertar o time."
+       ],
+       "how": [
+        "Console → ícone de sino / <b>AWS Health Dashboard</b>.",
+        "Veja <b>Open and recent issues</b> e <b>Scheduled changes</b>.",
+        "Crie uma regra no EventBridge com source <i>aws.health</i> para receber e-mail."
+       ],
+       "ex": "A AWS vai aposentar o host físico de uma EC2 sua: o Health avisa a data e o que fazer (parar e iniciar para migrar de host).",
+       "exam": "'Onde ver eventos da AWS que afetam meus recursos?' AWS Health Dashboard (antes chamado Personal Health Dashboard)."
+      }
+     ]
+    },
+    {
      "h": "O modelo que explica quase todo incidente em nuvem",
      "p": "A maioria dos incidentes na AWS não é a AWS sendo invadida: é o <b>cliente configurando errado</b> o que está sob a responsabilidade dele (bucket público, chave vazada, porta aberta)."
     },
@@ -176,6 +214,299 @@
      }
     },
     {
+     "tools": [
+      {
+       "name": "IAM users",
+       "what": "Uma identidade de longo prazo (pessoa ou sistema) com senha e/ou access key.",
+       "does": [
+        "Pode ter senha para a console e até 2 access keys para CLI/API.",
+        "Começa <b>sem permissão nenhuma</b>.",
+        "Hoje é exceção: para pessoas use Identity Center; para apps, roles."
+       ],
+       "how": [
+        "IAM → Users → <b>Create user</b>.",
+        "Marque acesso à console se for pessoa.",
+        "Adicione a um <b>grupo</b> em vez de anexar políticas direto.",
+        "Ative MFA."
+       ],
+       "ex": "Um sistema antigo, fora da AWS, que só aceita chave fixa ganha o usuário <i>svc-legado</i> com permissão só de gravar em um bucket.",
+       "code": "aws iam create-user --user-name svc-legado",
+       "exam": "Princípio: usuário novo não pode nada até receber permissão."
+      },
+      {
+       "name": "IAM groups",
+       "what": "Conjunto de usuários que recebem as mesmas permissões.",
+       "does": [
+        "Você anexa a política no grupo; todo usuário do grupo herda.",
+        "Grupo <b>não</b> pode conter outro grupo e <b>não</b> é uma identidade (não dá para usar grupo como Principal em policy).",
+        "Um usuário pode estar em vários grupos."
+       ],
+       "how": [
+        "IAM → User groups → <b>Create group</b>.",
+        "Anexe as políticas (ex.: ReadOnlyAccess).",
+        "Adicione os usuários."
+       ],
+       "ex": "Grupo <i>Suporte</i> com ReadOnlyAccess: quem entra no time é colocado no grupo e já tem o acesso certo; quem sai é removido.",
+       "code": "aws iam create-group --group-name Suporte\naws iam attach-group-policy --group-name Suporte \\\n  --policy-arn arn:aws:iam::aws:policy/ReadOnlyAccess\naws iam add-user-to-group --group-name Suporte --user-name ana",
+       "exam": "Grupos não se aninham e não são identidade."
+      },
+      {
+       "name": "IAM roles",
+       "what": "Identidade SEM senha e SEM chave fixa, que alguém ou algo 'assume' e recebe credenciais temporárias.",
+       "does": [
+        "Tem duas políticas: <b>trust policy</b> (QUEM pode assumir) e <b>permissions policy</b> (O QUE pode fazer).",
+        "Usos: EC2/Lambda acessando outros serviços, acesso entre contas, login federado.",
+        "As credenciais expiram sozinhas (STS)."
+       ],
+       "how": [
+        "IAM → Roles → <b>Create role</b>.",
+        "Escolha a entidade confiável (ex.: <b>AWS service → EC2</b>).",
+        "Anexe as permissões (ex.: leitura em um bucket).",
+        "Na EC2: Actions → Security → <b>Modify IAM role</b>."
+       ],
+       "ex": "A aplicação na EC2 lê arquivos do S3 sem nenhuma chave no código: a role <i>app-le-s3</i> está anexada à instância e o SDK pega credenciais temporárias sozinho.",
+       "code": "# trust policy: quem pode assumir\n{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [{\n    \"Effect\": \"Allow\",\n    \"Principal\": {\"Service\": \"ec2.amazonaws.com\"},\n    \"Action\": \"sts:AssumeRole\"\n  }]\n}",
+       "exam": "'Aplicação na EC2 precisa acessar S3 com segurança' = IAM role, nunca access key no código."
+      },
+      {
+       "name": "IAM policies (JSON)",
+       "what": "O documento que diz o que é permitido ou negado: Effect, Action, Resource e Condition.",
+       "does": [
+        "<b>Identity-based</b>: anexada a usuário, grupo ou role. <b>Resource-based</b>: anexada ao recurso (bucket policy, key policy).",
+        "<b>AWS managed</b> (prontas), <b>customer managed</b> (suas, reutilizáveis) e <b>inline</b> (presas a uma identidade).",
+        "Regra de ouro: negação explícita vence; sem Allow, é negado."
+       ],
+       "how": [
+        "IAM → Policies → <b>Create policy</b>.",
+        "Use o editor visual ou JSON.",
+        "Dê um nome e anexe a um grupo ou role."
+       ],
+       "ex": "Política que deixa ler e gravar só na pasta do próprio projeto e exige MFA.",
+       "code": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [{\n    \"Effect\": \"Allow\",\n    \"Action\": [\"s3:GetObject\", \"s3:PutObject\"],\n    \"Resource\": \"arn:aws:s3:::empresa-dados/projeto-x/*\",\n    \"Condition\": {\"Bool\": {\"aws:MultiFactorAuthPresent\": \"true\"}}\n  }]\n}",
+       "exam": "Deny explícito > Allow > negação implícita."
+      },
+      {
+       "name": "Permissions boundary",
+       "what": "Um 'teto' de permissões para um usuário ou role: ele nunca passa disso, mesmo que alguém anexe AdministratorAccess.",
+       "does": [
+        "Permissão efetiva = o que a política dá <b>E</b> o que o boundary permite (interseção).",
+        "Serve para delegar: o dev pode criar roles, mas só com o boundary aplicado.",
+        "Não dá permissão sozinho."
+       ],
+       "how": [
+        "Crie uma política com o máximo permitido.",
+        "IAM → Users/Roles → <b>Permissions boundary</b> → Set boundary.",
+        "Escolha a política."
+       ],
+       "ex": "O estagiário tem AdministratorAccess por engano, mas o boundary só permite S3 e CloudWatch: na prática ele só mexe em S3 e CloudWatch.",
+       "code": "aws iam put-user-permissions-boundary --user-name estagiario \\\n  --permissions-boundary arn:aws:iam::111122223333:policy/TetoDev",
+       "exam": "Boundary limita identidades de UMA conta; SCP limita contas inteiras da Organization."
+      },
+      {
+       "name": "AWS STS (Security Token Service)",
+       "what": "O serviço que entrega as credenciais temporárias quando alguém assume uma role.",
+       "does": [
+        "<b>AssumeRole</b>: troca a sua identidade pela da role por um tempo (15 min a 12 h).",
+        "Base de acesso entre contas, federação e roles de EC2/Lambda.",
+        "<b>aws sts get-caller-identity</b> mostra 'quem sou eu agora'."
+       ],
+       "how": [
+        "Normalmente você não abre o STS: a console (Switch role), o SDK ou a CLI chamam por você."
+       ],
+       "ex": "A auditora da conta A entra na conta B assumindo a role <i>Auditor</i>, que confia na conta A.",
+       "code": "aws sts assume-role \\\n  --role-arn arn:aws:iam::222233334444:role/Auditor \\\n  --role-session-name ana-auditoria\naws sts get-caller-identity",
+       "exam": "Credencial temporária = STS."
+      },
+      {
+       "name": "MFA",
+       "what": "Um segundo fator além da senha: app autenticador, chave FIDO2/passkey ou token físico.",
+       "does": [
+        "Até 8 dispositivos por usuário (inclusive root).",
+        "Pode ser exigido em políticas com a condição <b>aws:MultiFactorAuthPresent</b>.",
+        "Primeira coisa a fazer na conta: MFA no root."
+       ],
+       "how": [
+        "Menu da conta → <b>Security credentials</b> → Assign MFA device.",
+        "Escolha passkey/chave de segurança ou app autenticador.",
+        "Escaneie o QR code e digite dois códigos seguidos."
+       ],
+       "ex": "A senha do root vazou num site de phishing, mas o atacante não entra porque não tem a chave FIDO2 do dono.",
+       "exam": "Melhor prática nº 1 de segurança da conta: MFA no root."
+      },
+      {
+       "name": "Password policy",
+       "what": "Regras de senha para os IAM users da conta.",
+       "does": [
+        "Tamanho mínimo, exigir símbolos/números/maiúsculas, expiração e impedir reuso.",
+        "Não vale para o root nem para o Identity Center."
+       ],
+       "how": [
+        "IAM → <b>Account settings</b> → Password policy → Edit."
+       ],
+       "ex": "Política da empresa: no mínimo 14 caracteres e sem repetir as últimas 24 senhas.",
+       "code": "aws iam update-account-password-policy \\\n  --minimum-password-length 14 \\\n  --require-symbols --require-numbers \\\n  --password-reuse-prevention 24"
+      },
+      {
+       "name": "Access keys",
+       "what": "Par Access Key ID + Secret Access Key, usado por CLI, SDK e API.",
+       "does": [
+        "Credencial de longo prazo: se vazar, vale até alguém desativar.",
+        "No máximo <b>2 por usuário</b>, para permitir rotação sem parada.",
+        "Nunca crie para o root; prefira roles."
+       ],
+       "how": [
+        "IAM → Users → usuário → <b>Security credentials</b> → Create access key.",
+        "Para rotacionar: crie a 2ª, troque na aplicação, desative a 1ª, observe, apague."
+       ],
+       "ex": "Rotação da chave do sistema legado sem derrubar nada.",
+       "code": "aws iam create-access-key --user-name svc-legado\n# troca a chave na aplicação, depois:\naws iam update-access-key --user-name svc-legado \\\n  --access-key-id AKIAEXEMPLOANTIGA --status Inactive\naws iam delete-access-key --user-name svc-legado \\\n  --access-key-id AKIAEXEMPLOANTIGA",
+       "exam": "Chave vazada: primeiro <b>desativar</b>, depois investigar."
+      },
+      {
+       "name": "Credential report",
+       "what": "Planilha (CSV) com TODOS os usuários da conta e o estado das credenciais.",
+       "does": [
+        "Mostra: senha ativa? último login? MFA ativo? idade e último uso de cada access key.",
+        "Ótimo para auditoria: achar usuário sem MFA ou chave parada há 200 dias."
+       ],
+       "how": [
+        "IAM → <b>Credential report</b> → Download credentials report."
+       ],
+       "ex": "A auditoria pede a lista de quem não tem MFA: você baixa o relatório e filtra a coluna <i>mfa_active = false</i>.",
+       "code": "aws iam generate-credential-report\naws iam get-credential-report --query Content --output text\n# o conteúdo vem em base64: decodifique para ler o CSV",
+       "exam": "'Relatório de todos os usuários e status de senha, MFA e chaves' = credential report (nível da CONTA)."
+      },
+      {
+       "name": "Access Advisor (último acesso)",
+       "what": "Mostra quais serviços uma identidade realmente usou e quando.",
+       "does": [
+        "Fica na aba <b>Last accessed</b> de usuários, grupos, roles e políticas.",
+        "Serve para aplicar menor privilégio: removendo o que nunca foi usado."
+       ],
+       "how": [
+        "IAM → Users/Roles → escolha → aba <b>Last accessed</b>."
+       ],
+       "ex": "A role da aplicação tem acesso a 40 serviços, mas usou só S3 e DynamoDB nos últimos 90 dias: você corta o resto.",
+       "exam": "Credential report = visão da conta inteira; Access Advisor = o que UMA identidade usou."
+      },
+      {
+       "name": "IAM Access Analyzer",
+       "what": "Encontra recursos compartilhados com quem está fora da sua conta/Organization e permissões não usadas.",
+       "does": [
+        "<b>External access</b>: bucket, role, chave KMS, fila SQS acessíveis de fora.",
+        "<b>Unused access</b>: roles, chaves e permissões paradas.",
+        "<b>Validação de políticas</b>: aponta erros e riscos no JSON antes de salvar."
+       ],
+       "how": [
+        "IAM → <b>Access Analyzer</b> → Create analyzer (zona de confiança: conta ou Organization).",
+        "Revise os findings: <i>Archive</i> se for intencional, corrija se não for."
+       ],
+       "ex": "O analyzer aponta que o bucket <i>backup-antigo</i> é legível por qualquer conta da AWS. Você não sabia.",
+       "code": "aws accessanalyzer create-analyzer \\\n  --analyzer-name conta --type ACCOUNT\naws accessanalyzer list-findings --analyzer-arn <ARN do analyzer>",
+       "exam": "'Identificar recursos compartilhados com entidades externas' = IAM Access Analyzer.",
+       "nova": "Na conta nova (por projeto) este serviço não aparece; use uma conta avançada (clássica) para praticar."
+      },
+      {
+       "name": "IAM Policy Simulator",
+       "what": "Testa se uma identidade pode ou não executar uma ação, sem executar de verdade.",
+       "does": [
+        "Mostra qual política permitiu ou negou.",
+        "Ajuda a depurar o famoso 'AccessDenied'."
+       ],
+       "how": [
+        "Abra policysim.aws.amazon.com (ou IAM → política → Simulate).",
+        "Escolha o usuário/role, o serviço e as ações.",
+        "Clique em <b>Run simulation</b>."
+       ],
+       "ex": "Antes de entregar a role ao time, você confirma que ela consegue <i>s3:GetObject</i> mas NÃO consegue <i>s3:DeleteBucket</i>.",
+       "code": "aws iam simulate-principal-policy \\\n  --policy-source-arn arn:aws:iam::111122223333:user/ana \\\n  --action-names s3:DeleteBucket s3:GetObject"
+      },
+      {
+       "name": "IAM Identity Center",
+       "what": "Login único (SSO) dos funcionários em todas as contas AWS e em apps.",
+       "does": [
+        "Conecta ao seu diretório (Microsoft Entra ID, Okta, Google, AD) ou usa o diretório próprio.",
+        "<b>Permission sets</b>: modelos de permissão aplicados em várias contas.",
+        "Usuário entra num portal e escolhe conta + papel; credenciais temporárias."
+       ],
+       "how": [
+        "Ative o Identity Center (precisa de Organizations).",
+        "Escolha a fonte de identidade.",
+        "Crie permission sets (ex.: ReadOnly, Admin).",
+        "Atribua grupos às contas com um permission set."
+       ],
+       "ex": "Ana entra uma vez no portal com o login da empresa e acessa a conta de dev como Admin e a de produção só como ReadOnly.",
+       "exam": "'Funcionários com SSO em várias contas' = IAM Identity Center.",
+       "nova": "Na conta nova (por projeto) este serviço não aparece; use uma conta avançada (clássica) para praticar."
+      },
+      {
+       "name": "Amazon Cognito",
+       "what": "Cadastro e login dos clientes do SEU aplicativo (web e mobile).",
+       "does": [
+        "<b>User pools</b>: diretório de usuários do app (cadastro, login, MFA, login social com Google/Apple/Facebook).",
+        "<b>Identity pools</b>: troca o login por credenciais AWS temporárias (ex.: app mobile grava direto no S3).",
+        "Escala para milhões de usuários."
+       ],
+       "how": [
+        "Cognito → <b>Create user pool</b>.",
+        "Escolha opções de login (e-mail, Google...).",
+        "Use a tela de login pronta (managed login) ou o SDK no app."
+       ],
+       "ex": "O app da loja permite 'Entrar com Google' e guarda os clientes num user pool.",
+       "exam": "Clientes do app = Cognito. Funcionários = Identity Center."
+      },
+      {
+       "name": "AWS Directory Service",
+       "what": "Active Directory gerenciado na AWS ou ponte para o AD da empresa.",
+       "does": [
+        "<b>AWS Managed Microsoft AD</b>: um AD de verdade rodando na AWS.",
+        "<b>AD Connector</b>: proxy para o AD local (sem copiar dados).",
+        "<b>Simple AD</b>: compatível com AD, básico e barato."
+       ],
+       "how": [
+        "Directory Service → <b>Set up directory</b> → escolha o tipo.",
+        "Informe a VPC e subnets."
+       ],
+       "ex": "Servidores Windows em EC2 entram no domínio da empresa e usuários fazem login com a conta do AD.",
+       "exam": "'Usar o Active Directory existente' = Directory Service (AD Connector)."
+      },
+      {
+       "name": "AWS Secrets Manager",
+       "what": "Guarda segredos (senhas, tokens, chaves de API) e os rotaciona automaticamente.",
+       "does": [
+        "Segredo cifrado com KMS; acesso controlado por IAM; cada leitura auditada no CloudTrail.",
+        "<b>Rotação automática</b> (nativa para RDS, Aurora, Redshift, DocumentDB; Lambda para o resto).",
+        "Cobrado por segredo por mês + chamadas de API."
+       ],
+       "how": [
+        "Secrets Manager → <b>Store a new secret</b>.",
+        "Escolha o tipo (ex.: credenciais do RDS) e o banco.",
+        "Ative <b>Automatic rotation</b> (ex.: a cada 30 dias).",
+        "Na aplicação, leia o segredo pelo SDK em vez de deixar a senha no código."
+       ],
+       "ex": "A senha do banco de produção troca sozinha a cada 30 dias e nenhum dev sabe qual é.",
+       "code": "aws secretsmanager create-secret --name prod/db \\\n  --secret-string '{\"user\":\"app\",\"password\":\"troque-me\"}'\naws secretsmanager get-secret-value --secret-id prod/db",
+       "exam": "'Armazenar e ROTACIONAR credenciais de banco' = Secrets Manager."
+      },
+      {
+       "name": "Systems Manager Parameter Store",
+       "what": "Guarda configurações e segredos simples de forma hierárquica (/app/prod/url).",
+       "does": [
+        "Tipos: <b>String</b>, <b>StringList</b> e <b>SecureString</b> (cifrado com KMS).",
+        "Camada padrão gratuita; sem rotação nativa.",
+        "Bom para URLs, flags e configurações."
+       ],
+       "how": [
+        "Systems Manager → <b>Parameter Store</b> → Create parameter.",
+        "Escolha o tipo (SecureString para segredo)."
+       ],
+       "ex": "A URL da API de pagamentos e o nome do bucket ficam em parâmetros; o código lê na inicialização.",
+       "code": "aws ssm put-parameter --name /loja/prod/api-url \\\n  --value https://api.exemplo.com --type String\naws ssm put-parameter --name /loja/prod/token \\\n  --value abc123 --type SecureString\naws ssm get-parameter --name /loja/prod/token --with-decryption",
+       "exam": "Sem rotação e barato = Parameter Store; rotação = Secrets Manager."
+      }
+     ]
+    },
+    {
      "h": "Root user",
      "list": [
       "Criado com a conta (e-mail + senha). Tem acesso total e <b>não pode ser limitado por IAM policy</b> (só por SCP em contas membro).",
@@ -337,6 +668,170 @@
      }
     },
     {
+     "tools": [
+      {
+       "name": "AWS KMS (Key Management Service)",
+       "what": "Cria e controla as chaves de criptografia usadas pelos serviços da AWS e pelas suas aplicações.",
+       "does": [
+        "Chaves ficam em HSMs validados (FIPS 140-3) e nunca saem deles.",
+        "Integrado a S3, EBS, RDS, DynamoDB, Lambda, Secrets Manager e muitos outros.",
+        "Key policy, rotação, desativar, agendar exclusão; todo uso vai para o CloudTrail."
+       ],
+       "how": [
+        "KMS → <b>Create key</b> → Symmetric → Encrypt and decrypt.",
+        "Dê um alias (ex.: alias/app).",
+        "Defina <b>administradores</b> e <b>usuários</b> da chave (vira a key policy).",
+        "Ative a rotação automática.",
+        "Nos serviços, escolha essa chave (SSE-KMS)."
+       ],
+       "ex": "O bucket de documentos usa a chave <i>alias/docs</i>; só a role da aplicação pode decifrar. Mesmo um admin de S3 sem permissão na chave não lê os arquivos.",
+       "code": "aws kms create-key --description \"chave da app\"\naws kms create-alias --alias-name alias/app --target-key-id <KeyId>\naws kms enable-key-rotation --key-id alias/app\naws kms schedule-key-deletion --key-id <KeyId> --pending-window-in-days 30",
+       "exam": "'Criar e gerenciar chaves de criptografia' = KMS. 'HSM dedicado só seu' = CloudHSM."
+      },
+      {
+       "name": "AWS CloudHSM",
+       "what": "Um HSM (hardware de criptografia) dedicado, só seu, dentro da sua VPC.",
+       "does": [
+        "<b>Single-tenant</b>: a AWS não tem acesso às suas chaves.",
+        "Validado FIPS 140-3 nível 3.",
+        "Você gerencia usuários e chaves do HSM; a AWS cuida do hardware."
+       ],
+       "how": [
+        "CloudHSM → Create cluster na sua VPC.",
+        "Inicialize o cluster e crie os usuários do HSM.",
+        "A aplicação usa bibliotecas PKCS#11, JCE ou OpenSSL."
+       ],
+       "ex": "Um banco exige por regulação que as chaves fiquem em hardware exclusivo controlado só por ele.",
+       "exam": "'Hardware dedicado / controle exclusivo das chaves / single-tenant' = CloudHSM."
+      },
+      {
+       "name": "AWS Certificate Manager (ACM)",
+       "what": "Emite, instala e renova certificados TLS/SSL para HTTPS.",
+       "does": [
+        "Certificados <b>públicos gratuitos</b> com <b>renovação automática</b>.",
+        "Usados em ELB, CloudFront, API Gateway (não dá para baixar a chave privada de um certificado público).",
+        "Validação por DNS (recomendado) ou e-mail."
+       ],
+       "how": [
+        "ACM → <b>Request certificate</b> → Public.",
+        "Domínio: www.exemplo.com.",
+        "Validação por DNS: crie o registro CNAME (o Route 53 faz com um clique).",
+        "No ALB/CloudFront, selecione o certificado."
+       ],
+       "ex": "O site passa a abrir com cadeado no ALB, e o certificado se renova sozinho todo ano.",
+       "code": "aws acm request-certificate --domain-name www.exemplo.com \\\n  --validation-method DNS",
+       "exam": "'Certificado SSL/TLS gratuito com renovação automática' = ACM."
+      },
+      {
+       "name": "AWS Private CA",
+       "what": "Sua própria autoridade certificadora privada, gerenciada pela AWS.",
+       "does": [
+        "Emite certificados para uso interno: microsserviços com mTLS, VPN, dispositivos IoT.",
+        "Pago por CA e por certificado."
+       ],
+       "how": [
+        "Private CA → Create CA (raiz ou subordinada).",
+        "Emita certificados pelo ACM escolhendo 'Private'."
+       ],
+       "ex": "Os microsserviços internos só conversam entre si com certificados emitidos pela CA da empresa."
+      },
+      {
+       "name": "Amazon Macie",
+       "what": "Usa machine learning para encontrar dados sensíveis (PII, cartões, credenciais) em buckets S3.",
+       "does": [
+        "Faz inventário: buckets públicos, sem criptografia, compartilhados.",
+        "<b>Discovery jobs</b> varrem objetos e mostram onde há CPF, cartão, e-mail, chaves.",
+        "Findings vão para Security Hub e EventBridge."
+       ],
+       "how": [
+        "Macie → <b>Get started</b> → Enable.",
+        "Veja o inventário de buckets (S3 bucket summary).",
+        "Ative o <b>automated sensitive data discovery</b> ou crie um job para buckets específicos.",
+        "Revise os findings."
+       ],
+       "ex": "O Macie encontra planilhas com números de cartão num bucket de 'exportações temporárias' que ninguém lembrava.",
+       "code": "aws macie2 enable-macie",
+       "exam": "'Descobrir dados sensíveis/PII no S3' = Macie.",
+       "nova": "Na conta nova (por projeto) este serviço não aparece; use uma conta avançada (clássica) para praticar."
+      },
+      {
+       "name": "S3 Block Public Access",
+       "what": "Trava que impede tornar um bucket ou objeto público, mesmo que alguém escreva uma política pública.",
+       "does": [
+        "4 opções: bloquear ACLs públicas novas, ignorar ACLs públicas, bloquear policies públicas novas, restringir buckets com policy pública.",
+        "Ligado por padrão em buckets novos; pode ser aplicado na <b>conta inteira</b>."
+       ],
+       "how": [
+        "S3 → <b>Block Public Access settings for this account</b> → Edit → marque tudo."
+       ],
+       "ex": "Um dev tenta deixar um bucket público para 'testar rapidinho' e a AWS recusa.",
+       "code": "aws s3api put-public-access-block --bucket meu-bucket \\\n  --public-access-block-configuration \\\n  BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true",
+       "exam": "'Garantir que nenhum bucket da conta fique público' = Block Public Access no nível da conta."
+      },
+      {
+       "name": "Criptografia padrão do S3 (SSE)",
+       "what": "Todo objeto gravado no bucket é cifrado no servidor automaticamente.",
+       "does": [
+        "<b>SSE-S3</b>: chave gerenciada pelo S3 (padrão em todos os buckets desde 2023).",
+        "<b>SSE-KMS</b>: usa uma chave do KMS, com controle de acesso e auditoria.",
+        "<b>DSSE-KMS</b>: duas camadas. <b>SSE-C</b>: você envia a chave em cada requisição."
+       ],
+       "how": [
+        "S3 → bucket → Properties → <b>Default encryption</b> → Edit → SSE-KMS e escolha a chave."
+       ],
+       "ex": "Bucket de dados de clientes com SSE-KMS usando a chave alias/clientes.",
+       "code": "aws s3api put-bucket-encryption --bucket dados-clientes \\\n  --server-side-encryption-configuration \\\n  '{\"Rules\":[{\"ApplyServerSideEncryptionByDefault\":{\"SSEAlgorithm\":\"aws:kms\",\"KMSMasterKeyID\":\"alias/clientes\"}}]}'",
+       "exam": "Controle e auditoria de quem usa a chave = SSE-KMS."
+      },
+      {
+       "name": "S3 Versioning e Object Lock",
+       "what": "Versioning guarda todas as versões de um objeto; Object Lock impede apagar ou alterar por um período (WORM).",
+       "does": [
+        "Versioning protege contra exclusão e sobrescrita acidental.",
+        "Object Lock modo <b>Governance</b> (quem tem permissão especial remove) ou <b>Compliance</b> (ninguém remove, nem o root, até vencer).",
+        "<b>Legal hold</b>: trava sem prazo até ser retirada."
+       ],
+       "how": [
+        "S3 → bucket → Properties → <b>Bucket Versioning</b> → Enable.",
+        "Object Lock: ative ao criar o bucket (ou depois, com versionamento ligado) e defina a retenção padrão."
+       ],
+       "ex": "Ransomware com credenciais roubadas tenta apagar os backups, mas o Object Lock em Compliance mode não deixa.",
+       "code": "aws s3api put-bucket-versioning --bucket backups \\\n  --versioning-configuration Status=Enabled",
+       "exam": "'WORM / ninguém pode apagar por X anos' = Object Lock (Compliance mode)."
+      },
+      {
+       "name": "Criptografia padrão do EBS",
+       "what": "Faz todo volume EBS novo da Região nascer cifrado.",
+       "does": [
+        "Configuração por Região, por conta.",
+        "Snapshots de volumes cifrados também são cifrados."
+       ],
+       "how": [
+        "EC2 → <b>Settings / Data protection and security</b> → EBS encryption → Manage → Always encrypt new EBS volumes."
+       ],
+       "ex": "Ninguém precisa lembrar de marcar 'Encrypt' ao criar disco.",
+       "code": "aws ec2 enable-ebs-encryption-by-default --region sa-east-1"
+      },
+      {
+       "name": "AWS Backup (com Vault Lock)",
+       "what": "Centraliza e automatiza backups de EC2, EBS, RDS, DynamoDB, EFS, S3 e outros.",
+       "does": [
+        "<b>Backup plan</b>: frequência, retenção e cópia para outra Região/conta.",
+        "<b>Vault Lock</b>: impede apagar backups antes do prazo (proteção contra ransomware).",
+        "Relatórios de compliance de backup."
+       ],
+       "how": [
+        "AWS Backup → <b>Create backup plan</b> (ex.: diário, reter 35 dias).",
+        "Atribua recursos por tag (ex.: Backup=sim).",
+        "No vault, configure o <b>Vault Lock</b>."
+       ],
+       "ex": "Todo recurso com tag <i>Backup=sim</i> tem backup diário com cópia para outra Região, e ninguém consegue apagar antes de 35 dias.",
+       "code": "aws backup create-backup-vault --backup-vault-name cofre-prod\naws backup put-backup-vault-lock-configuration \\\n  --backup-vault-name cofre-prod --min-retention-days 35",
+       "exam": "'Gerenciar backups de vários serviços num lugar só' = AWS Backup."
+      }
+     ]
+    },
+    {
      "h": "Criptografia em repouso e em trânsito",
      "table": [
       [
@@ -460,6 +955,179 @@
       "ask": "Que camadas colocar na frente da aplicação?",
       "answer": "<b>AWS Shield</b> (DDoS; o Standard já vem incluído), <b>AWS WAF</b> (regras contra SQL injection/XSS) no CloudFront ou ALB, e Security Groups deixando a aplicação acessível só a partir do balanceador."
      }
+    },
+    {
+     "tools": [
+      {
+       "name": "Security Groups",
+       "what": "Firewall virtual <b>stateful</b> anexado à interface de rede (EC2, RDS, ALB, Lambda na VPC).",
+       "does": [
+        "Só regras de <b>permitir</b>; tudo que não está liberado é bloqueado.",
+        "Stateful: se a entrada foi permitida, a resposta sai automaticamente.",
+        "Pode referenciar outro SG como origem (ex.: só o SG do ALB acessa a app)."
+       ],
+       "how": [
+        "EC2 → <b>Security Groups</b> → Create.",
+        "Inbound: HTTPS 443 de 0.0.0.0/0 (no ALB).",
+        "Na app: porta 8080 com origem = SG do ALB."
+       ],
+       "ex": "O banco só aceita a porta 5432 vinda do SG da aplicação; nada da internet chega nele.",
+       "code": "aws ec2 authorize-security-group-ingress --group-id sg-0app \\\n  --protocol tcp --port 8080 --source-group sg-0alb",
+       "exam": "SG = stateful, só allow, nível de instância."
+      },
+      {
+       "name": "Network ACLs",
+       "what": "Firewall <b>stateless</b> no nível da subnet, com regras de permitir E negar.",
+       "does": [
+        "Regras numeradas, avaliadas em ordem (a menor primeiro).",
+        "Stateless: precisa liberar a ida e a volta (portas efêmeras).",
+        "A NACL padrão libera tudo."
+       ],
+       "how": [
+        "VPC → <b>Network ACLs</b> → escolha a da subnet → Inbound rules → Edit."
+       ],
+       "ex": "Um IP específico está atacando: você cria uma regra DENY de número baixo para ele na NACL da subnet pública.",
+       "code": "aws ec2 create-network-acl-entry --network-acl-id acl-0abc \\\n  --ingress --rule-number 90 --protocol tcp \\\n  --port-range From=443,To=443 --cidr-block 203.0.113.7/32 --rule-action deny",
+       "exam": "'Bloquear um IP específico' = NACL (SG não tem deny)."
+      },
+      {
+       "name": "AWS WAF",
+       "what": "Firewall de aplicação web (camada 7): filtra requisições HTTP antes de chegarem à aplicação.",
+       "does": [
+        "Regras contra SQL injection, XSS, bots, IPs ruins e país.",
+        "<b>Rate-based rules</b> limitam requisições por IP.",
+        "Fica na frente de CloudFront, ALB, API Gateway, AppSync, Cognito."
+       ],
+       "how": [
+        "WAF & Shield → <b>Create web ACL</b>.",
+        "Associe ao ALB ou CloudFront.",
+        "Adicione <b>AWS managed rules</b> (Core rule set, SQL database, Known bad inputs).",
+        "Adicione uma rate-based rule.",
+        "Teste em modo <b>Count</b> antes de bloquear."
+       ],
+       "ex": "Bots testam senhas no /login: a rate-based rule bloqueia IPs com mais de 1.000 requisições na janela de 5 minutos.",
+       "code": "{\n  \"Name\": \"limite-por-ip\",\n  \"Priority\": 1,\n  \"Statement\": {\"RateBasedStatement\": {\"Limit\": 1000, \"AggregateKeyType\": \"IP\"}},\n  \"Action\": {\"Block\": {}},\n  \"VisibilityConfig\": {\"SampledRequestsEnabled\": true,\n    \"CloudWatchMetricsEnabled\": true, \"MetricName\": \"limite\"}\n}",
+       "exam": "SQL injection / XSS = WAF."
+      },
+      {
+       "name": "AWS Shield",
+       "what": "Proteção contra DDoS. <b>Standard</b>: grátis e automático para todos. <b>Advanced</b>: pago, com time de resposta.",
+       "does": [
+        "Standard: ataques de rede comuns (camadas 3 e 4), sem configurar nada.",
+        "Advanced: detecção mais fina, Shield Response Team 24x7, proteção de custo (créditos se o ataque fizer sua conta escalar), WAF incluso nos recursos protegidos.",
+        "Advanced protege CloudFront, Route 53, ELB, Global Accelerator, Elastic IP."
+       ],
+       "how": [
+        "Standard: já está ligado.",
+        "Advanced: WAF & Shield → <b>Subscribe to Shield Advanced</b> → adicione os recursos protegidos."
+       ],
+       "ex": "Durante a Black Friday, um DDoS grande atinge o site; com Advanced, o SRT ajuda a montar regras e a AWS credita o custo extra de escala.",
+       "exam": "Grátis e automático = Standard. Time 24x7 + proteção de custo = Advanced."
+      },
+      {
+       "name": "AWS Firewall Manager",
+       "what": "Aplica e mantém regras de segurança iguais em todas as contas da Organization.",
+       "does": [
+        "Gerencia WAF, Shield Advanced, Security Groups, Network Firewall e DNS Firewall de forma central.",
+        "Conta nova entra na Organization e já recebe as regras.",
+        "Pré-requisitos: Organizations + AWS Config."
+       ],
+       "how": [
+        "Defina uma conta administradora do Firewall Manager.",
+        "Crie uma <b>policy</b> (ex.: web ACL obrigatória em todo ALB).",
+        "Escolha o escopo (OUs/contas)."
+       ],
+       "ex": "Toda ALB de todas as 80 contas passa a ter a mesma web ACL, inclusive as que forem criadas amanhã.",
+       "exam": "'Gerenciar regras de firewall em várias contas' = Firewall Manager."
+      },
+      {
+       "name": "AWS Network Firewall",
+       "what": "Firewall gerenciado para a VPC, com inspeção stateful e IDS/IPS.",
+       "does": [
+        "Filtra por IP, porta, protocolo e domínio; regras compatíveis com Suricata.",
+        "Fica numa subnet própria; o tráfego é roteado por ele."
+       ],
+       "how": [
+        "VPC → <b>Network Firewall</b> → crie rule groups (ex.: lista de domínios permitidos).",
+        "Crie a firewall policy e o firewall.",
+        "Ajuste as route tables para passar pelo endpoint do firewall."
+       ],
+       "ex": "As instâncias só podem sair para a internet nos domínios *.ubuntu.com e api.parceiro.com; todo o resto é bloqueado.",
+       "exam": "Inspeção de tráfego da VPC / IPS = Network Firewall."
+      },
+      {
+       "name": "Route 53 Resolver DNS Firewall",
+       "what": "Bloqueia consultas DNS para domínios maliciosos feitas de dentro da VPC.",
+       "does": [
+        "Listas gerenciadas pela AWS (malware, botnet) ou listas suas.",
+        "Corta a comunicação com servidores de comando e controle pelo nome."
+       ],
+       "how": [
+        "Route 53 → Resolver → <b>DNS Firewall</b> → crie um rule group com a lista e ação BLOCK.",
+        "Associe à VPC."
+       ],
+       "ex": "Um malware na instância tenta resolver o domínio do atacante e recebe NXDOMAIN."
+      },
+      {
+       "name": "VPC Flow Logs",
+       "what": "Registra metadados do tráfego de rede: IP de origem e destino, porta, bytes, ACCEPT/REJECT.",
+       "does": [
+        "Pode ser ligado na VPC, subnet ou interface de rede.",
+        "Envia para CloudWatch Logs, S3 ou Firehose.",
+        "Não grava o conteúdo dos pacotes."
+       ],
+       "how": [
+        "VPC → selecione a VPC → <b>Flow logs</b> → Create flow log.",
+        "Filtro: All ou Reject; destino: S3."
+       ],
+       "ex": "Investigando: a instância comprometida conversou com quais IPs e quantos bytes enviou?",
+       "code": "aws ec2 create-flow-logs --resource-type VPC --resource-ids vpc-0abc \\\n  --traffic-type ALL --log-destination-type s3 \\\n  --log-destination arn:aws:s3:::meus-logs-de-rede",
+       "exam": "'Registrar tráfego IP da VPC' = VPC Flow Logs."
+      },
+      {
+       "name": "VPC endpoints e PrivateLink",
+       "what": "Acesso privado a serviços da AWS (e de parceiros) sem passar pela internet.",
+       "does": [
+        "<b>Gateway endpoint</b>: S3 e DynamoDB, grátis, via route table.",
+        "<b>Interface endpoint</b> (PrivateLink): uma ENI com IP privado para a maioria dos serviços.",
+        "Permite subnets privadas sem NAT acessarem os serviços."
+       ],
+       "how": [
+        "VPC → <b>Endpoints</b> → Create endpoint.",
+        "Escolha o serviço (ex.: com.amazonaws.sa-east-1.s3) e as route tables."
+       ],
+       "ex": "Servidores em subnet privada gravam no S3 sem NAT Gateway e sem sair para a internet.",
+       "code": "aws ec2 create-vpc-endpoint --vpc-id vpc-0abc \\\n  --service-name com.amazonaws.sa-east-1.s3 --route-table-ids rtb-0priv",
+       "exam": "'Acessar S3 de subnet privada sem internet' = VPC gateway endpoint."
+      },
+      {
+       "name": "Systems Manager Session Manager",
+       "what": "Abre um terminal na EC2 pelo navegador ou CLI, sem SSH, sem porta 22 e sem chave.",
+       "does": [
+        "Acesso controlado por IAM e registrado (pode gravar a sessão no S3/CloudWatch).",
+        "A instância precisa do SSM Agent e da role AmazonSSMManagedInstanceCore."
+       ],
+       "how": [
+        "EC2 → instância → <b>Connect</b> → aba Session Manager → Connect."
+       ],
+       "ex": "O Security Group não tem nenhuma regra de entrada e mesmo assim o admin acessa o servidor, com tudo auditado.",
+       "code": "aws ssm start-session --target i-0123456789abcdef0",
+       "exam": "'Acessar EC2 sem abrir a porta 22 / sem bastion' = Session Manager."
+      },
+      {
+       "name": "AWS Verified Access",
+       "what": "Acesso a aplicações internas sem VPN, checando identidade e dispositivo a cada requisição.",
+       "does": [
+        "Integra com o provedor de identidade (Identity Center, Okta...) e de dispositivo (CrowdStrike, Jamf...).",
+        "Políticas como 'grupo Financeiro + notebook gerenciado'."
+       ],
+       "how": [
+        "VPC → <b>Verified Access</b> → crie a instância, o trust provider e o endpoint da aplicação.",
+        "Escreva a política de acesso."
+       ],
+       "ex": "O sistema interno de RH abre no navegador para quem é do RH e está num notebook da empresa; ninguém mais."
+      }
+     ]
     },
     {
      "h": "Security Group x Network ACL",
@@ -596,6 +1264,169 @@
       "ask": "Que serviço detecta isso e como o time fica sabendo?",
       "answer": "<b>GuardDuty</b> detecta o comportamento anormal (analisa CloudTrail, VPC Flow Logs e DNS). O achado vai para o <b>EventBridge</b>, que avisa por <b>SNS</b> ou aciona uma Lambda para bloquear. O <b>Security Hub</b> centraliza tudo."
      }
+    },
+    {
+     "tools": [
+      {
+       "name": "AWS CloudTrail",
+       "what": "Registra as chamadas de API da conta: quem fez, o quê, quando, de onde.",
+       "does": [
+        "<b>Event history</b>: 90 dias de eventos de gerenciamento, grátis.",
+        "<b>Trail</b>: guarda tudo no S3 pelo tempo que quiser; multi-Região e da Organization inteira.",
+        "<b>Data events</b> (S3, Lambda), <b>Insights</b> (volume anormal), <b>validação de integridade</b> e <b>Lake</b> (SQL)."
+       ],
+       "how": [
+        "CloudTrail → <b>Create trail</b>.",
+        "Marque multi-Região (e Organization, se tiver).",
+        "Destino: bucket S3; ative log file validation e SSE-KMS.",
+        "Para investigar rápido: <b>Event history</b> → filtre por usuário ou evento."
+       ],
+       "ex": "Uma instância apareceu do nada: no Event history, filtrando por RunInstances, você vê que foi a chave do svc-legado a partir de um IP estranho.",
+       "code": "aws cloudtrail create-trail --name trilha-org --s3-bucket-name meus-logs \\\n  --is-multi-region-trail --enable-log-file-validation\naws cloudtrail start-logging --name trilha-org\naws cloudtrail lookup-events \\\n  --lookup-attributes AttributeKey=EventName,AttributeValue=ConsoleLogin",
+       "exam": "'Quem fez tal ação / auditoria de API' = CloudTrail."
+      },
+      {
+       "name": "Amazon CloudWatch",
+       "what": "Métricas, logs e alarmes dos seus recursos e aplicações.",
+       "does": [
+        "<b>Metrics</b>: CPU, requisições, erros. <b>Logs</b>: logs de app, sistema, CloudTrail, Flow Logs. <b>Alarms</b>: avisam (SNS) ou agem (Auto Scaling).",
+        "<b>Metric filter</b> transforma padrões nos logs em métricas (ex.: login do root)."
+       ],
+       "how": [
+        "Envie o trail do CloudTrail para um log group.",
+        "CloudWatch → Log group → <b>Create metric filter</b> com o padrão.",
+        "Crie um <b>alarme</b> na métrica com ação SNS (e-mail)."
+       ],
+       "ex": "Toda vez que alguém usa o root, o time recebe um e-mail em minutos.",
+       "code": "aws logs put-metric-filter --log-group-name cloudtrail-logs \\\n  --filter-name uso-do-root \\\n  --filter-pattern '{ $.userIdentity.type = \"Root\" && $.userIdentity.invokedBy NOT EXISTS }' \\\n  --metric-transformations metricName=UsoRoot,metricNamespace=Seguranca,metricValue=1",
+       "exam": "CloudWatch = desempenho e alarmes; CloudTrail = quem fez o quê."
+      },
+      {
+       "name": "Amazon EventBridge",
+       "what": "Barramento de eventos: quando algo acontece, dispara uma ação automaticamente.",
+       "does": [
+        "Recebe eventos de serviços da AWS (GuardDuty, Config, Health, CloudTrail) e de apps.",
+        "Uma <b>rule</b> filtra o evento e envia para um <b>target</b>: Lambda, SNS, SQS, Step Functions, SSM Automation."
+       ],
+       "how": [
+        "EventBridge → <b>Rules</b> → Create rule.",
+        "Cole o padrão do evento.",
+        "Escolha o target (ex.: tópico SNS do time de segurança)."
+       ],
+       "ex": "Achado do GuardDuty com severidade alta → e-mail para o time + Lambda que isola a instância.",
+       "code": "{\n  \"source\": [\"aws.guardduty\"],\n  \"detail-type\": [\"GuardDuty Finding\"],\n  \"detail\": {\"severity\": [{\"numeric\": [\">=\", 7]}]}\n}",
+       "exam": "Automação de resposta = EventBridge + Lambda/SSM."
+      },
+      {
+       "name": "AWS Config",
+       "what": "Inventário e histórico de configuração dos recursos, com regras que dizem se está tudo no padrão.",
+       "does": [
+        "<b>Configuration recorder</b>: grava cada mudança de configuração.",
+        "<b>Rules</b>: compliant / noncompliant (ex.: bucket público, EBS sem criptografia, root sem MFA).",
+        "<b>Remediation</b> automática com SSM Automation; <b>conformance packs</b>; <b>aggregator</b> multi-conta."
+       ],
+       "how": [
+        "Config → <b>Get started</b> (liga o recorder e escolhe o bucket).",
+        "Add rule → escolha uma regra gerenciada (ex.: s3-bucket-public-read-prohibited).",
+        "Veja o painel de compliance e o <b>timeline</b> de cada recurso."
+       ],
+       "ex": "A auditoria pergunta: 'esse Security Group estava aberto para o mundo no dia 3?'. O timeline do Config mostra a configuração exata naquele dia.",
+       "code": "aws configservice put-config-rule --config-rule \\\n  '{\"ConfigRuleName\":\"s3-sem-leitura-publica\",\"Source\":{\"Owner\":\"AWS\",\"SourceIdentifier\":\"S3_BUCKET_PUBLIC_READ_PROHIBITED\"}}'",
+       "exam": "'Histórico de configuração / recurso fora do padrão' = Config."
+      },
+      {
+       "name": "Amazon GuardDuty",
+       "what": "Detecção de ameaças: analisa logs e comportamento para achar ataque acontecendo.",
+       "does": [
+        "Lê CloudTrail, VPC Flow Logs e DNS logs sem você configurar nada disso.",
+        "Achados: mineração de cripto, credencial usada de IP malicioso, comunicação com C&C, força bruta.",
+        "Proteções extras: S3, EKS, RDS (login), Lambda, malware em EBS/S3, runtime; <b>Extended Threat Detection</b> junta eventos em sequências de ataque."
+       ],
+       "how": [
+        "GuardDuty → <b>Get started</b> → Enable (30 dias de teste).",
+        "Para ver exemplos: Settings → <b>Generate sample findings</b>.",
+        "Mande os achados para o EventBridge/Security Hub."
+       ],
+       "ex": "Às 3h, uma access key começa a chamar a API de um país onde a empresa não opera: o GuardDuty gera um finding de alta severidade.",
+       "code": "aws guardduty create-detector --enable\naws guardduty list-detectors\naws guardduty create-sample-findings --detector-id <id>",
+       "exam": "'Detecção inteligente de ameaças / atividade maliciosa' = GuardDuty.",
+       "nova": "Na conta nova (por projeto) este serviço não aparece; use uma conta avançada (clássica) para praticar."
+      },
+      {
+       "name": "Amazon Inspector",
+       "what": "Procura vulnerabilidades conhecidas (CVE) e exposição de rede de forma contínua.",
+       "does": [
+        "Varre EC2 (pacotes do SO), imagens no ECR e funções Lambda (código e dependências).",
+        "Dá uma nota de risco ajustada ao contexto (ex.: está exposta à internet?).",
+        "Rescaneia automaticamente quando sai CVE nova."
+       ],
+       "how": [
+        "Inspector → <b>Activate</b>.",
+        "Veja findings por instância, imagem ou função.",
+        "Corrija (patch, atualizar biblioteca) e o achado fecha sozinho."
+       ],
+       "ex": "Sai uma CVE crítica do OpenSSL e o Inspector lista em minutos as 12 instâncias e 3 imagens afetadas.",
+       "code": "aws inspector2 enable --resource-types EC2 ECR LAMBDA",
+       "exam": "'Vulnerabilidades de software em EC2/contêiner' = Inspector."
+      },
+      {
+       "name": "Amazon Detective",
+       "what": "Investigação: monta um grafo de atividades para entender causa raiz e escopo de um incidente.",
+       "does": [
+        "Usa CloudTrail, VPC Flow Logs, GuardDuty e EKS logs automaticamente.",
+        "Mostra linha do tempo, IPs, usuários e recursos relacionados."
+       ],
+       "how": [
+        "Ative o Detective.",
+        "Num finding do GuardDuty ou Security Hub, clique em <b>Investigate in Detective</b>."
+       ],
+       "ex": "Depois do alerta, você vê que a mesma role foi usada por outros 2 IPs e acessou 5 buckets.",
+       "exam": "Detectar = GuardDuty. Investigar a fundo = Detective."
+      },
+      {
+       "name": "AWS Security Hub",
+       "what": "Painel central que junta e prioriza achados de segurança de várias ferramentas e contas.",
+       "does": [
+        "Recebe achados de GuardDuty, Inspector, Macie, Config, Access Analyzer e produtos parceiros num formato padrão (ASFF/OCSF).",
+        "<b>Security Hub CSPM</b>: checagens automáticas contra padrões (AWS Foundational Security Best Practices, CIS, PCI DSS, NIST) com nota de conformidade.",
+        "Agrega várias contas e Regiões."
+       ],
+       "how": [
+        "Security Hub → <b>Enable</b> (escolha os padrões).",
+        "Veja a pontuação e os controles que falharam.",
+        "Corrija pelos links de remediação."
+       ],
+       "ex": "O painel mostra 62% no padrão CIS; os itens reprovados são root sem MFA e CloudTrail desligado em 2 Regiões.",
+       "code": "aws securityhub enable-security-hub --enable-default-standards",
+       "exam": "'Visão única dos alertas de segurança / postura contra padrões' = Security Hub.",
+       "nova": "Na conta nova (por projeto) este serviço não aparece; use uma conta avançada (clássica) para praticar."
+      },
+      {
+       "name": "Amazon Security Lake",
+       "what": "Data lake de segurança: centraliza logs (CloudTrail, Flow Logs, Route 53, Security Hub e terceiros) no formato aberto OCSF.",
+       "does": [
+        "Fica num bucket S3 da sua conta; consulte com Athena ou ferramentas de SIEM.",
+        "Bom para retenção longa e caça a ameaças."
+       ],
+       "how": [
+        "Security Lake → Get started → escolha fontes, Regiões e retenção."
+       ],
+       "ex": "O SOC conecta o SIEM da empresa ao Security Lake em vez de puxar logs de cada conta."
+      },
+      {
+       "name": "AWS Trusted Advisor",
+       "what": "Checagens automáticas de boas práticas: custo, desempenho, segurança, tolerância a falhas e limites.",
+       "does": [
+        "No plano Basic/Developer: checagens essenciais (MFA no root, SG com portas abertas, buckets S3 abertos, cotas).",
+        "Business ou superior: todas as checagens."
+       ],
+       "how": [
+        "Console → <b>Trusted Advisor</b> → Security."
+       ],
+       "ex": "O Trusted Advisor alerta que um Security Group libera a porta 3389 para 0.0.0.0/0.",
+       "exam": "Recomendações de boas práticas = Trusted Advisor."
+      }
+     ]
     },
     {
      "h": "Quem faz o quê",
@@ -747,6 +1578,85 @@
      }
     },
     {
+     "tools": [
+      {
+       "name": "AWS Organizations",
+       "what": "Agrupa várias contas AWS sob uma gestão central.",
+       "does": [
+        "<b>Conta de gerenciamento</b> + contas membro organizadas em <b>OUs</b>.",
+        "Fatura consolidada (descontos por volume somados).",
+        "Políticas: SCP, RCP, tag, backup. Serviços integrados com delegated admin."
+       ],
+       "how": [
+        "Organizations → <b>Create an organization</b>.",
+        "Convide contas existentes ou crie novas.",
+        "Crie OUs (ex.: Produção, Dev, Segurança)."
+       ],
+       "ex": "Cada projeto tem sua conta; a fatura vem numa só e as regras de segurança valem para todas.",
+       "code": "aws organizations create-organization --feature-set ALL\naws organizations create-organizational-unit --parent-id r-abcd --name Producao",
+       "exam": "Várias contas + fatura consolidada + SCP = Organizations."
+      },
+      {
+       "name": "Service Control Policies (SCP)",
+       "what": "Define o MÁXIMO que as identidades de uma conta/OU podem fazer, inclusive o admin da conta.",
+       "does": [
+        "Não concede permissão; só limita.",
+        "Não afeta a conta de gerenciamento.",
+        "Exemplos: proibir sair de Regiões aprovadas, proibir desligar CloudTrail, proibir sair da Organization."
+       ],
+       "how": [
+        "Organizations → Policies → <b>Service control policies</b> → Enable.",
+        "Create policy → escreva o JSON.",
+        "Attach na OU ou conta."
+       ],
+       "ex": "Nenhuma conta da OU Produção consegue criar recursos fora de São Paulo e Virgínia, nem desligar o CloudTrail.",
+       "code": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [{\n    \"Sid\": \"SoRegioesAprovadas\",\n    \"Effect\": \"Deny\",\n    \"NotAction\": [\"iam:*\", \"organizations:*\", \"sts:*\", \"support:*\", \"cloudfront:*\", \"route53:*\"],\n    \"Resource\": \"*\",\n    \"Condition\": {\"StringNotEquals\": {\"aws:RequestedRegion\": [\"sa-east-1\", \"us-east-1\"]}}\n  }, {\n    \"Sid\": \"NaoDesligaTrilha\",\n    \"Effect\": \"Deny\",\n    \"Action\": [\"cloudtrail:StopLogging\", \"cloudtrail:DeleteTrail\"],\n    \"Resource\": \"*\"\n  }]\n}",
+       "exam": "'Impedir até o admin de uma conta de fazer X' = SCP."
+      },
+      {
+       "name": "Resource Control Policies (RCP)",
+       "what": "Define o MÁXIMO de acesso aos RECURSOS das contas (S3, KMS, STS, SQS, Secrets Manager), venha de quem vier.",
+       "does": [
+        "Complementa a SCP: a SCP limita quem é seu; a RCP limita quem acessa o que é seu.",
+        "Usada para o <b>perímetro de dados</b>: só identidades da sua Organization."
+       ],
+       "how": [
+        "Organizations → Policies → <b>Resource control policies</b> → Enable → crie e anexe."
+       ],
+       "ex": "Mesmo que alguém escreva uma bucket policy pública, ninguém de fora da Organization consegue ler.",
+       "code": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [{\n    \"Effect\": \"Deny\",\n    \"Principal\": \"*\",\n    \"Action\": \"s3:*\",\n    \"Resource\": \"*\",\n    \"Condition\": {\n      \"StringNotEqualsIfExists\": {\"aws:PrincipalOrgID\": \"o-exemplo123\"},\n      \"BoolIfExists\": {\"aws:PrincipalIsAWSService\": \"false\"}\n    }\n  }]\n}"
+      },
+      {
+       "name": "AWS Control Tower",
+       "what": "Monta e governa um ambiente multi-conta seguro (landing zone) com poucos cliques.",
+       "does": [
+        "Cria Organizations, contas Log Archive e Audit, Identity Center e trilhas centralizadas.",
+        "<b>Controles</b> (guardrails): preventivos (SCP), detectivos (Config) e proativos (CloudFormation hooks).",
+        "<b>Account Factory</b>: novas contas já nascem no padrão."
+       ],
+       "how": [
+        "Control Tower → <b>Set up landing zone</b> (escolha Regiões).",
+        "Ative controles nas OUs.",
+        "Crie contas pelo Account Factory."
+       ],
+       "ex": "A empresa sai de 1 conta bagunçada para 15 contas padronizadas, com logs centralizados e regras aplicadas.",
+       "exam": "'Configurar e governar ambiente multi-conta seguindo boas práticas' = Control Tower."
+      },
+      {
+       "name": "Tag policies e Backup policies",
+       "what": "Políticas do Organizations para padronizar tags e planos de backup em todas as contas.",
+       "does": [
+        "Tag policy: define chaves e valores permitidos (ex.: CentroDeCusto = TI | RH | Vendas).",
+        "Backup policy: aplica planos do AWS Backup em todas as contas."
+       ],
+       "how": [
+        "Organizations → Policies → habilite o tipo → crie e anexe à OU."
+       ],
+       "ex": "Ninguém consegue usar 'ti', 'T.I.' ou 'Ti' como centro de custo: só 'TI' é aceito."
+      }
+     ]
+    },
+    {
      "h": "Compliance",
      "list": [
       "<b>AWS Artifact</b>: portal self-service com relatórios de auditoria da AWS (SOC 1/2/3, PCI DSS, ISO 27001) e acordos (ex.: BAA para HIPAA).",
@@ -842,6 +1752,54 @@
       "ask": "De onde vem cada documento e o que continua sendo sua obrigação?",
       "answer": "Os relatórios e acordos da AWS saem do <b>AWS Artifact</b> (Reports e Agreements; o DPA do GDPR já faz parte dos termos da AWS). Mas eles cobrem a parte da AWS: você ainda precisa do <b>seu</b> SOC 2, usar só serviços <b>HIPAA eligible</b> e provar seus controles com Audit Manager, Config e CloudTrail."
      }
+    },
+    {
+     "tools": [
+      {
+       "name": "AWS Artifact",
+       "what": "Portal self-service com os relatórios de compliance da AWS e os acordos (agreements) com a AWS.",
+       "does": [
+        "<b>Reports</b>: SOC 1/2/3, ISO, PCI DSS AOC, C5 e outros (alguns exigem aceitar termos de confidencialidade).",
+        "<b>Agreements</b>: aceitar o BAA (HIPAA) e outros acordos para a conta ou Organization.",
+        "Gratuito."
+       ],
+       "how": [
+        "Console → <b>AWS Artifact</b> → Reports → busque 'SOC 2' → aceite os termos → baixe.",
+        "Agreements → escolha o acordo → Accept."
+       ],
+       "ex": "O cliente pede a prova de que o provedor de nuvem é auditado: você baixa o SOC 2 no Artifact e envia.",
+       "exam": "Relatórios de compliance DA AWS = Artifact."
+      },
+      {
+       "name": "AWS Audit Manager",
+       "what": "Coleta evidências dos SEUS controles de forma contínua e prepara relatórios de auditoria.",
+       "does": [
+        "Frameworks prontos: PCI DSS, HIPAA, SOC 2, CIS, NIST, GDPR e outros.",
+        "Puxa evidências do Config, CloudTrail, Security Hub e chamadas de API.",
+        "Delegue a revisão de controles para os responsáveis."
+       ],
+       "how": [
+        "Audit Manager → <b>Create assessment</b>.",
+        "Escolha o framework e as contas.",
+        "Acompanhe as evidências e gere o assessment report."
+       ],
+       "ex": "Na auditoria anual de PCI, as evidências do ano inteiro já estão organizadas por controle.",
+       "exam": "Evidências SUAS para auditoria = Audit Manager."
+      },
+      {
+       "name": "Padrões do Security Hub CSPM e conformance packs",
+       "what": "Checagem automática contínua da sua configuração contra padrões conhecidos.",
+       "does": [
+        "Security Hub CSPM: AWS Foundational Security Best Practices, CIS, PCI DSS, NIST 800-53.",
+        "Config conformance packs: pacotes de regras + remediação (ex.: Operational Best Practices for HIPAA Security)."
+       ],
+       "how": [
+        "Security Hub → Security standards → Enable.",
+        "Config → Conformance packs → Deploy → escolha um template."
+       ],
+       "ex": "Antes da auditoria, você vê que 8 controles do PCI estão reprovados e corrige com antecedência."
+      }
+     ]
     },
     {
      "h": "Os padrões que mais aparecem"
@@ -982,6 +1940,76 @@
       "ask": "Quais são os 5 primeiros passos, na ordem?",
       "answer": "1) <b>Snapshot</b> dos volumes (evidência). 2) <b>Isolar</b>: trocar o SG por um sem regras e tirar do Auto Scaling/target group. 3) <b>Revogar as sessões</b> da role da instância. 4) <b>Investigar</b> com Detective e CloudTrail: como entrou, o que tocou. 5) <b>Recriar</b> a partir de AMI limpa e corrigir a causa. Depois: lições aprendidas e automação."
      }
+    },
+    {
+     "tools": [
+      {
+       "name": "Systems Manager Automation (runbooks)",
+       "what": "Executa roteiros prontos ou seus para tarefas operacionais e de resposta.",
+       "does": [
+        "Centenas de runbooks da AWS (parar instância, criar snapshot, remover acesso público de bucket).",
+        "Pode ser acionado por EventBridge ou pela remediação do Config."
+       ],
+       "how": [
+        "Systems Manager → <b>Automation</b> → Execute automation.",
+        "Escolha o runbook e informe os parâmetros."
+       ],
+       "ex": "Um achado crítico aciona automaticamente o runbook que para a instância suspeita.",
+       "code": "aws ssm start-automation-execution --document-name AWS-StopEC2Instance \\\n  --parameters InstanceId=i-0123456789abcdef0"
+      },
+      {
+       "name": "AWS Security Incident Response",
+       "what": "Serviço de resposta a incidentes: triagem automática dos achados e acesso à equipe de resposta da AWS (CIRT).",
+       "does": [
+        "Prioriza alertas do GuardDuty e de parceiros, reduz ruído.",
+        "Abre casos e conta com especialistas da AWS 24x7 durante o incidente."
+       ],
+       "how": [
+        "Assine o serviço na conta de gerenciamento/delegada.",
+        "Defina contatos e playbooks; abra um caso quando precisar."
+       ],
+       "ex": "Na madrugada de um incidente grande, o time abre um caso e trabalha junto com a equipe de resposta da AWS."
+      },
+      {
+       "name": "Formulário de abuso (AWS Trust & Safety)",
+       "what": "Canal para denunciar recursos da AWS usados em ataques, spam, phishing ou conteúdo ilegal.",
+       "does": [
+        "Use quando o ataque VEM de um IP/recurso da AWS.",
+        "Se o SEU recurso foi denunciado, a AWS avisa e você precisa agir."
+       ],
+       "how": [
+        "Pesquise 'Report suspicious activity AWS' e preencha o formulário com IPs, horários e logs."
+       ],
+       "ex": "Seu servidor está recebendo scan de um IP da AWS: você reporta ao Trust & Safety.",
+       "exam": "Abuso vindo da AWS = Trust & Safety, não o suporte técnico."
+      },
+      {
+       "name": "AWS Security Bulletins, re:Post e Knowledge Center",
+       "what": "Fontes oficiais de informação de segurança e ajuda.",
+       "does": [
+        "<b>Security Bulletins</b>: avisos de vulnerabilidades que afetam a AWS e o que fazer.",
+        "<b>re:Post</b>: comunidade de perguntas e respostas (com especialistas da AWS).",
+        "<b>Knowledge Center</b>: artigos com as dúvidas mais comuns."
+       ],
+       "how": [
+        "aws.amazon.com/security/security-bulletins",
+        "repost.aws e repost.aws/knowledge-center"
+       ],
+       "ex": "Sai uma falha grave numa biblioteca popular: o bulletin diz quais serviços foram afetados e se você precisa agir."
+      },
+      {
+       "name": "AWS Well-Architected Tool",
+       "what": "Questionário guiado que revisa sua arquitetura contra os 6 pilares, inclusive o de Segurança.",
+       "does": [
+        "Gera lista de riscos (alto/médio) e plano de melhoria.",
+        "Gratuito."
+       ],
+       "how": [
+        "Console → <b>Well-Architected Tool</b> → Define workload → responda o pilar Security."
+       ],
+       "ex": "A revisão aponta 'sem plano de resposta a incidentes' como risco alto."
+      }
+     ]
     },
     {
      "h": "O ciclo na AWS"
